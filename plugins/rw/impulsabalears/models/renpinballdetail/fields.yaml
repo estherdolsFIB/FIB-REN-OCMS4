@@ -1,0 +1,25 @@
+fields:
+    activity_branch:
+        label: 'Rama de actividad'
+        span: auto
+        type: textarea
+    companies:
+        label: Empresas
+        span: auto
+        type: text
+    workers:
+        label: Trabajadores
+        span: auto
+        type: text
+    level1:
+        label: 'Nivel 1'
+        span: auto
+        type: text
+    level2:
+        label: 'Nivel 2'
+        span: auto
+        type: text
+    level3:
+        label: 'Nivel 3'
+        span: auto
+        type: text

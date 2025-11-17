@@ -1,0 +1,25 @@
+columns:
+    id:
+        label: id
+        type: number
+        searchable: true
+        invisible: true
+        sortable: true
+    aplication_id:
+        label: 'rw.impulsabalears::lang.fields.aplication'
+        type: number
+        searchable: true
+        sortable: true
+        select: title
+        relation: aplication
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        type: text
+        searchable: true
+        sortable: true
+    sort_order:
+        label: 'rw.impulsabalears::lang.impulsabalears.sort_order'
+        type: number
+        searchable: true
+        invisible: true
+        sortable: true

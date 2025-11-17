@@ -1,0 +1,12 @@
+list: $/rw/impulsabalears/models/meetingxvideo/columns.yaml
+modelClass: Rw\Impulsabalears\Models\MeetingxVideo
+title: MeetingxVideos
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'rw/impulsabalears/meetingxvideos/update/:id'

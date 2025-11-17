@@ -1,0 +1,48 @@
+fields:
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        span: full
+        type: text
+    category:
+        label: 'rw.impulsabalears::lang.fields.category'
+        nameFrom: title
+        span: auto
+        type: relation
+    tab_id:
+        label: 'rw.impulsabalears::lang.fields.tab'
+        emptyOption: Ninguna
+        default: 0
+        nameFrom: title
+        span: auto
+        type: dropdown
+        dependsOn: category
+    session_id:
+        label: 'rw.impulsabalears::lang.fields.session'
+        emptyOption: Ninguna
+        default: 0
+        nameFrom: title
+        span: auto
+        type: dropdown
+        dependsOn: tab_id
+    pdf_es:
+        label: 'PDF ES'
+        mode: file
+        fileTypes: pdf
+        mimeTypes: pdf
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: left
+        type: fileupload
+    pdf_ca:
+        label: 'PDF CA'
+        span: auto
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        fileTypes: pdf
+        mimeTypes: pdf
+        type: fileupload

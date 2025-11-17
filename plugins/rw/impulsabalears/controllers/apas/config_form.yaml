@@ -1,0 +1,10 @@
+name: Apas
+form: $/rw/impulsabalears/models/apa/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Apa
+defaultRedirect: rw/impulsabalears/apas
+create:
+    redirect: 'rw/impulsabalears/apas/update/:id'
+    redirectClose: rw/impulsabalears/apas
+update:
+    redirect: rw/impulsabalears/apas
+    redirectClose: rw/impulsabalears/apas

@@ -1,0 +1,4 @@
+title: MeetingxVideos
+modelClass: Rw\Impulsabalears\Models\MeetingxVideo
+toolbar:
+    buttons: reorder_toolbar

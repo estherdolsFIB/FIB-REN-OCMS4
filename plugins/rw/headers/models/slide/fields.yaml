@@ -1,0 +1,22 @@
+fields:
+    title:
+        label: 'rw.headers::lang.fields.title'
+        span: auto
+        type: text
+    is_active:
+        label: 'rw.headers::lang.fields.is_active'
+        span: auto
+        type: switch
+    image:
+        label: 'rw.headers::lang.fields.image'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: full
+        type: fileupload
+    description:
+        label: 'rw.headers::lang.fields.description'
+        span: full
+        type: richeditor

@@ -1,0 +1,94 @@
+[CircularApaList]
+[CircularLAList]
+==
+<div class="u-mrt-s u-mrt-xxxh@m u-display-none#l">
+    <div class="u-align-center">
+        <span data-tooltip="vigilanciaCircular" class="c-tooltip-info js-tooltip u-uppercase">{{'Niveles de vigilancia'|_ }}
+           <img data-tooltip="vigilanciaCircular" class="js-tooltip" width="22" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" />
+       </span><br/><br/>
+   </div>
+    <div class="o-layout o-layout--gutter-l js-tab-container c-box-icg__tabs">
+        <div class="o-layout__item u-1/6@s u-flex js-tab-selector"></div>
+        <div class="o-layout__item u-1/3@s u-flex js-tab-selector">
+            <a id="circularAPA" href="#" class="c-box-icg c-box-icg--primary-gradient c-box-icg--containers" data-tab-toggle="true" data-target="content-1" onclick="change_list('APA');">
+                <div class="c-grid-blocks-2cols__item-title">{{'Desempeño circular'|_ }}<br/><br/><br/></div>
+            </a>
+        </div>
+
+        <div class="o-layout__item u-1/3@s u-flex js-tab-selector">
+            <a id="circularLA" href="#" class="c-box-icg  c-box-icg--light-primary c-box-icg--containers" data-tab-toggle="true" data-target="content-2" onclick="change_list('LA');">
+                <div class="c-grid-blocks-2cols__item-title">{{'Acción circular'|_ }}<br/><br/><br/></div>
+            </a>
+        </div>
+        <div class="o-layout__item u-1/6@s u-flex js-tab-selector"></div>
+
+        <span class="c-box-icg__container c-box-icg--primary-gradient c-tabs__item" data-tab="content-1" id="content-APA" style="padding: 20px;">
+            <div class="c-box-icg__container-inside">
+                <div class="u-bg-color-shade-0 u-pd-xs">
+                    {% partial 'AreaPrivada/circular_APATable' %}                                                       
+                </div>
+            </div>
+        </span>
+        <span class="c-box-icg__container c-box-icg--light-primary c-tabs__item" data-tab="content-2" id="content-LA" style="padding: 20px;">
+            <div class="c-box-icg__container-inside">
+                <div class="u-bg-color-shade-0 u-pd-xs">
+                    {% partial 'AreaPrivada/circular_LATable' %}
+                </div>
+            </div>
+        </span>
+    </div>
+</div>
+<input type="hidden" id="url_parameter" value="{{ dashboard }}" />
+<input type="hidden" id="powerBI" value="{{ powerBI['dashboard'] }}" />
+
+<div class="c-circular-tooltip c-circular-tooltip_taronja" id="tooltip_3">
+    {{ 'Adecuada' |_ }}
+</div>
+
+<div class="c-circular-tooltip c-circular-tooltip_gris" id="tooltip_2">
+    {{ 'Neutra' |_ }}
+</div>
+<div class="c-circular-tooltip c-circular-tooltip_negre" id="tooltip_1">
+    {{ 'No adecuada' |_ }}
+</div>
+<div class="c-circular-tooltip c-circular-tooltip_gris" id="tooltip_4" style="width:230px;">
+    {{ 'Vigilancia ligada al resto de APAs' |_ }}
+</div>
+<div class="c-circular-tooltip c-circular-tooltip_gris" id="tooltip_5" style="width:230px;">
+    {{ 'Vigilancia ligada al resto de LAs' |_ }}
+</div>
+{% put scripts %}
+<script>
+    $(document).ready(function(){
+        var param = $("#url_parameter").val();
+        var powerBI = $('#powerBI').val();
+        if (param.split('_')[0]=="APA") {
+            changeDiv('APA',powerBI);
+        }else if (param.split('_')[0]=="LA") {
+            changeDivLA('LA',powerBI);
+        }
+
+        $(document).mousemove(function(e){
+            var y = e.pageY-0;
+            var x = e.pageX+20;
+            $('.c-circular-tooltip').css('top', y).css('left', x);
+		});
+    });
+
+    function show(id) {
+		document.getElementById(id).style.visibility = "visible";
+	}
+	function hide(id) {
+		document.getElementById(id).style.visibility = "hidden";
+	}
+
+function change_list(tipus) {
+    $('#tableAPA').show();
+    $('#frameAPA').hide();
+    $('#frame_powerBI').attr('src',''); 
+    $('#tableLA').show();
+    $('#frameLA').hide();
+    $('#frame_powerBI').attr('src',''); 
+} 
+</script>
+{% endput %}

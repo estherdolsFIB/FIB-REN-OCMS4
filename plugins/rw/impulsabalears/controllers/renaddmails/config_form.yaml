@@ -1,0 +1,10 @@
+name: RenaddMails
+form: $/rw/impulsabalears/models/renaddmail/fields.yaml
+modelClass: Rw\Impulsabalears\Models\RenaddMail
+defaultRedirect: rw/impulsabalears/renaddmails
+create:
+    redirect: 'rw/impulsabalears/renaddmails/update/:id'
+    redirectClose: rw/impulsabalears/renaddmails
+update:
+    redirect: rw/impulsabalears/renaddmails
+    redirectClose: rw/impulsabalears/renaddmails

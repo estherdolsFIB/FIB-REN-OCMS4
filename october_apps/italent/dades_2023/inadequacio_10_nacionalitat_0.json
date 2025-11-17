@@ -1,0 +1,20 @@
+{"nodes":[
+    {"name":"Alt","ocupats_total": 166298,"percentatge":41.9},
+    {"name":"Mitjà","ocupats_total": 98957,"percentatge":24.9},
+    {"name":"Baix","ocupats_total": 131723,"percentatge":33.2},
+    {"name":"Alta","ocupats_total":152531,"percentatge":38.4},
+    {"name":"Mitjana","ocupats_total":213636,"percentatge":53.8},
+    {"name":"Baixa","ocupats_total":30813,"percentatge":7.8}
+    ],
+    "links":[
+    {"source":2,"target":5,"value":6.0,"ocupats":23837,"ocupats_total_nivell": 131723,"ocupats_total_categoria": 30813},
+    {"source":1,"target":5,"value":1.4,"ocupats":5616,"ocupats_total_nivell": 98957,"ocupats_total_categoria": 30813},
+    {"source":0,"target":5,"value":0.3,"ocupats":1360,"ocupats_total_nivell": 166298,"ocupats_total_categoria": 30813},
+    {"source":2,"target":4,"value":23.6,"ocupats":93869,"ocupats_total_nivell": 131723,"ocupats_total_categoria": 213636},
+    {"source":1,"target":4,"value":17.6,"ocupats":70050,"ocupats_total_nivell": 98957,"ocupats_total_categoria": 213636},
+    {"source":0,"target":4,"value":12.5,"ocupats":49717,"ocupats_total_nivell": 166298,"ocupats_total_categoria": 213636},
+    {"source":2,"target":3,"value":3.5,"ocupats":14018,"ocupats_total_nivell": 131723,"ocupats_total_categoria": 152531},
+    {"source":1,"target":3,"value":5.9,"ocupats":23291,"ocupats_total_nivell": 98957,"ocupats_total_categoria": 152531},
+    {"source":0,"target":3,"value":29.0,"ocupats":115222,"ocupats_total_nivell": 166298,"ocupats_total_categoria": 152531}
+    
+    ]}

@@ -1,0 +1,83 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        span: auto
+        required: 1
+        type: text
+    slug:
+        label: 'rw.impulsabalears::lang.fields.slug'
+        span: auto
+        preset:
+            field: name
+            type: slug
+        type: text
+    image:
+        label: 'rw.impulsabalears::lang.impulsabalears.profile'
+        mode: image
+        fileTypes: 'jpeg,svg,png'
+        mimeTypes: 'jpeg,svg,png'
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    description:
+        label: 'rw.impulsabalears::lang.fields.company_description'
+        size: large
+        span: auto
+        required: 0
+        type: richeditor
+        toolbarButtons: fullscreen|bold|italic|underline|color|align|formatOL|formatUL|quote|insertHR-insertLink|insertTable|undo|redo|clearFormatting|selectAll|html
+        comment: 'rw.impulsabalears::lang.comment.color_primary'
+    banner_image:
+        label: 'rw.impulsabalears::lang.fields.banner_image'
+        mode: image
+        fileTypes: 'jpeg,svg,png'
+        mimeTypes: 'jpeg,svg,png'
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    link:
+        label: 'rw.impulsabalears::lang.fields.company_link'
+        span: auto
+        type: text
+        comment: 'rw.impulsabalears::lang.comment.company_link'
+    is_patrono:
+        label: 'rw.impulsabalears::lang.fields.is_patrono'
+        span: auto
+        type: switch
+tabs:
+    fields:
+        manager_name:
+            label: 'rw.impulsabalears::lang.fields.manager_name'
+            span: auto
+            required: 0
+            type: text
+            tab: 'rw.impulsabalears::lang.tab.maganer'
+        manager_position:
+            label: 'rw.impulsabalears::lang.fields.manager_position'
+            span: auto
+            type: text
+            tab: 'rw.impulsabalears::lang.tab.maganer'
+        manager_quote:
+            label: 'rw.impulsabalears::lang.fields.manager_quote'
+            size: large
+            span: auto
+            type: richeditor
+            toolbarButtons: fullscreen|bold|italic|underline|color|align|formatOL|formatUL|quote|insertHR-insertLink|insertTable|undo|redo|clearFormatting|selectAll|html
+            comment: 'rw.impulsabalears::lang.comment.color_primary'
+            tab: 'rw.impulsabalears::lang.tab.maganer'
+        manager_image:
+            label: 'rw.impulsabalears::lang.fields.manager_image'
+            mode: image
+            useCaption: true
+            thumbOptions:
+                mode: crop
+                extension: auto
+            span: auto
+            type: fileupload
+            tab: 'rw.impulsabalears::lang.tab.maganer'

@@ -1,0 +1,130 @@
+[StaticTexts]
+
+[pageHeaderDetails]
+
+[sitePicker]
+
+[account]
+paramCode = "code"
+forceSecure = 0
+requirePassword = 0
+
+[authentication]
+
+[registration]
+
+[resetPassword]
+paramCode = "code"
+
+[session]
+paramCode = "code"
+forceSecure = 0
+requirePassword = 0
+
+[SearchEngine]
+
+[captcha]
+
+[scripts]
+
+[seoPage]
+
+[seoPage seoPage2]
+
+[seoPage seoPage3]
+
+[seoPage seoPage4]
+
+[seoPage seoPage5]
+
+[seoPage seoPage6]
+
+[dynamicSeo]
+urlParam = "slug"
+modelField = "slug"
+==
+<!DOCTYPE html>
+<html lang="{{ this.site.code }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    {% component 'seoPage' %}
+    {% component 'dynamicSeo' %}
+    {% if seoContent.title %}
+    {% else %}
+        <title>{{ 'Impulsa Balears'|_ }}</title>
+    {% endif %}
+    <link rel="apple-touch-icon" sizes="57x57" href="{{ 'assets/images/favicon/apple-icon-57x57.png'|theme }}">
+    <link rel="apple-touch-icon" sizes="60x60" href="{{ 'assets/images/favicon/apple-icon-60x60.png'|theme }}">
+    <link rel="apple-touch-icon" sizes="72x72" href="{{ 'assets/images/favicon/apple-icon-72x72.png'|theme }}">
+    <link rel="apple-touch-icon" sizes="76x76" href="{{ 'assets/images/favicon/apple-icon-76x76.png'|theme }}">
+    <link rel="apple-touch-icon" sizes="114x114" href="{{ 'assets/images/favicon/apple-icon-114x114.png'|theme }}">
+    <link rel="apple-touch-icon" sizes="120x120" href="{{ 'assets/images/favicon/apple-icon-120x120.png'|theme }}">
+    <link rel="apple-touch-icon" sizes="144x144" href="{{ 'assets/images/favicon/apple-icon-144x144.png'|theme }}">
+    <link rel="apple-touch-icon" sizes="152x152" href="{{ 'assets/images/favicon/apple-icon-152x152.png'|theme }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ 'assets/images/favicon/apple-icon-180x180.png'|theme }}">
+    <link rel="icon" type="image/png" sizes="192x192"  href="{{ 'assets/images/favicon/android-icon-192x192.png'|theme }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ 'assets/images/favicon/favicon-32x32.png'|theme }}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ 'assets/images/favicon/favicon-96x96.png'|theme }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ 'assets/images/favicon/favicon-16x16.png'|theme }}">
+    <link rel="manifest" href="{{ 'assets/images/favicon/manifest.json'|theme }}">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="{{ 'assets/images/favicon/ms-icon-144x144.png'|theme }}">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/png" href="{{ 'assets/images/faviconimpulsa.png'|theme }}">
+    <link href="{{ 'assets/css/app.css'|theme }}" rel="stylesheet">
+    <link href="{{ 'assets/css/custom.css'|theme }}" rel="stylesheet">
+    <link href="{{ 'assets/css/style.css'|theme }}" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    {% styles %}
+    {% placeholder analytics %}
+</head>
+
+<body>
+    {% placeholder noscripts %}
+    <div>
+        {% partial 'site/header' %}
+    </div>
+    <div>
+        {% page %}
+    </div>
+    <div>
+        {% partial 'site/footer' %}
+    </div>
+
+    <script src="{{ [
+        'assets/js/app.js',
+        'assets/js/custom.js',
+        'assets/js/gdpr-rw-cookie-notice.min.js',
+    ]|theme }}"></script>
+
+    {% put scripts %}
+        <script>
+            $(window).on('load', function () {
+                $('.c-modal').css('display', 'flex');
+            })
+            {% if this.environment != 'local' %}
+            gdprCookieNotice({
+                locale: '{{this.site.code}}', // Idioma del aviso de cookies, default: es
+                localeStrings: { // * Opcional Sirve para sobreescribir strings del idioma que indiquemos o para generar uno nuevo.
+                },
+                timeout: 500, // Delay para que aparezca el aviso default: 500
+                expiration: 30, // expiración de la cookie, default: 30
+                domain: document.domain, // SIN ESTO NO FUNCIONA Dominio del aviso de cookies (tiene que empezar con ., por ejemplo .refineriaweb.com
+                statement:'{{"politica-de-cookies"|page}}', // Link a la página de cookies
+                performance: ['preferred_locale'], // Array con las cookies de rendimiento
+                analytics: ['ga'], // Array con las cookies de analítica
+                marketing: ['sharp_cookie'] // Array con las cookies de marketing
+            });
+            {% endif %}
+        </script>
+    {% endput %}
+
+    {% framework extras %}
+    {% scripts %}
+
+</body>
+
+</html>

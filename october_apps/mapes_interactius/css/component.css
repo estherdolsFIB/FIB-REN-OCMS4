@@ -1,0 +1,680 @@
+*,
+*:after,
+*::before {
+		-webkit-box-sizing: border-box;
+		-moz-box-sizing: border-box;
+		box-sizing: border-box;
+}
+
+@font-face {
+		font-weight: normal;
+		font-style: normal;
+		font-family: 'ecoicons';
+		src: url("../fonts/ecoicons/ecoicons.eot");
+		src: url("../fonts/ecoicons/ecoicons.eot?#iefix") format("embedded-opentype"), url("../fonts/ecoicons/ecoicons.woff") format("woff"), url("../fonts/ecoicons/ecoicons.ttf") format("truetype"), url("../fonts/ecoicons/ecoicons.svg#ecoicons") format("svg");
+}
+
+
+/* MAPA */
+ #map {
+	  position:absolute;
+	  left:0px;
+	  top:0px;
+        height: 100%;
+		width:100%;
+		float:left;
+        padding: 0;
+        margin: 0;
+      }
+	  
+	  #guyana, #martinica, #reunion, 
+	  #canarias, #ceuta, #melilla, #madeira, #azores {
+	 	 position:relative;
+	  	left:0px;
+	  	top:0px;
+        width: 100%;
+		height:70%;
+		min-width:300px;
+		min-height:300px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:100;
+      }
+	  
+	  
+	  .guayana {
+		position: fixed;
+		font-family: Helvetica, Arial, sans-serif;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		background: rgba(0,0,0,0.8);
+		z-index: 99999;
+		opacity:0;
+		-webkit-transition: opacity 400ms ease-in;
+		-moz-transition: opacity 400ms ease-in;
+		transition: opacity 400ms ease-in;
+		pointer-events: none;
+	}
+
+	.guayana:target {
+		opacity:1;
+		pointer-events: auto;
+	}
+
+@media screen and (max-width: 481px) {
+
+.guayana > div {
+		max-width:280px;
+	
+		position: relative;
+		margin: 10% auto;
+		padding: 5px 20px 13px 20px;
+		border-radius: 10px;
+		background: #fff;
+	
+	}
+	
+}
+	.guayana > div {
+		width: 60%;
+		height:65%;
+		min-width:340px;
+		min-height:340px;
+		position: relative;
+		margin: 10% auto;
+		padding: 5px 20px 13px 20px;
+		border-radius: 10px;
+		background: #fff;
+	
+	}
+
+	.close {
+		background: #606061;
+		color: #FFFFFF;
+		line-height: 25px;
+		position: absolute;
+		right: -12px;
+		text-align: center;
+		top: -10px;
+		width: 24px;
+		text-decoration: none;
+		font-weight: bold;
+		-webkit-border-radius: 12px;
+		-moz-border-radius: 12px;
+		border-radius: 12px;
+		-moz-box-shadow: 1px 1px 3px #000;
+		-webkit-box-shadow: 1px 1px 3px #000;
+		box-shadow: 1px 1px 3px #000;
+	}
+
+	.close:hover { background: #ffa101; }
+	
+	.leaflet-control-attribution{
+		display:none;
+	}
+	
+
+@media screen and (min-width: 620px) {
+
+#guyana_petit {
+	 	 position:absolute;
+	  	right:20px;
+	  	top:100px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:100;
+      }
+	  
+	  #guyana_petit_damunt {
+	 	 position:absolute;
+	  	right:20px;
+	  	top:100px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:999;
+	
+      }
+	  
+	  #martinica_petit {
+	 	 position:absolute;
+	  	right:140px;
+	  	top:100px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:100;
+      }
+	  
+	  #martinica_petit_damunt {
+	 	 position:absolute;
+	  	right:140px;
+	  	top:100px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:999;
+	
+      }
+	  
+	  #reunion_petit {
+	 	 position:absolute;
+	  	right:140px;
+	  	top:220px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:100;
+      }
+	  
+	  #reunion_petit_damunt {
+	 	 position:absolute;
+	  	right:140px;
+	  	top:220px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:999;
+	
+      }
+	  
+	  #canarias_petit {
+	 	 position:absolute;
+	  	right:20px;
+	  	top:220px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:100;
+      }
+	  
+	  #canarias_petit_damunt {
+	 	 position:absolute;
+	  	right:20px;
+	  	top:220px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:999;
+	
+      }
+	  
+	  #ceuta_petit {
+	 	 position:absolute;
+	  	right:20px;
+	  	top:340px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:100;
+      }
+	  
+	  #ceuta_petit_damunt {
+	 	 position:absolute;
+	  	right:20px;
+	  	top:340px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:999;
+	
+      }
+	  
+	  #melilla_petit {
+	 	 position:absolute;
+	  	right:140px;
+	  	top:340px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:100;
+      }
+	  
+	  #melilla_petit_damunt {
+	 	 position:absolute;
+	  	right:140px;
+	  	top:340px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:999;
+	
+      }
+	  
+	  #madeira_petit {
+	 	 position:absolute;
+	  	right:140px;
+	  	top:460px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:100;
+      }
+	  
+	  #madeira_petit_damunt {
+	 	 position:absolute;
+	  	right:140px;
+	  	top:460px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:999;
+	
+      }
+	  
+	  #azores_petit {
+	 	 position:absolute;
+	  	right:20px;
+	  	top:460px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:100;
+      }
+	  
+	  #azores_petit_damunt {
+	 	 position:absolute;
+	  	right:20px;
+	  	top:460px;
+        width: 100px;
+		height:100px;
+		min-width:60px;
+		min-height:60px;
+		border:1px solid #444;
+        padding: 0;
+        margin: 0;
+		z-index:999;
+	
+      }
+	  
+}
+	
+/* MAPA */
+
+/* Icomoon.com */
+
+.gn-menu-main,
+.gn-menu-main ul {
+		margin: 0;
+		padding: 0;
+		background: white;
+		color: #444;
+		list-style: none;
+		text-transform: none;
+		font-weight: 300;
+		font-family: Helvetica, Arial, sans-serif;
+		line-height: 60px;
+}
+
+.gn-menu-main {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 60px;
+		font-size: 13px;
+}
+
+.gn-menu-main a {
+		display: block;
+		height: 100%;
+		color: #444;
+		text-decoration: none;
+		cursor: pointer;
+}
+
+.gn-menu-main a:hover {
+		display: block;
+		height: 100%;
+		color: #ffa101;
+		text-decoration: none;
+		cursor: pointer;
+}
+
+.no-touch .gn-menu-main a:hover,
+.no-touch .gn-menu li.gn-search-item:hover,
+.no-touch .gn-menu li.gn-search-item:hover a {
+		background: #5f6f81;
+		color: white;
+}
+
+.gn-menu-main > li {
+		display: block;
+		float: left;
+		height: 100%;
+		border-right: 0px dashed #444;
+		text-align: center;
+}
+
+/* icon-only trigger (menu item) */
+
+.gn-menu-main li.gn-trigger {
+		position: relative;
+		width: 60px;
+		-webkit-touch-callout: none;
+		-webkit-user-select: none;
+		-khtml-user-select: none;
+		-moz-user-select: none;
+		-ms-user-select: none;
+		user-select: none;
+}
+
+.gn-menu-main > li:last-child {
+		float: right;
+		border-right: none;
+		border-left: 0px dashed #444;
+}
+
+.gn-menu-main > li > a {
+		padding: 0 30px;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+		font-weight: bold;
+}
+
+.gn-menu-main:after {
+		display: table;
+		clear: both;
+		content: "";
+}
+
+.gn-menu-wrapper {
+		position: fixed;
+		top: 60px;
+		bottom: 0;
+		left: 0;
+		overflow: hidden;
+		width: 60px;
+		border-top: 1px solid #fff;
+		border-right:1px solid #c6d0da;
+		background: white;
+		-webkit-transform: translateX(-60px);
+		-moz-transform: translateX(-60px);
+		transform: translateX(-60px);
+		-webkit-transition: -webkit-transform 0.3s, width 0.3s;
+		-moz-transition: -moz-transform 0.3s, width 0.3s;
+		transition: transform 0.3s, width 0.3s;
+}
+
+.gn-scroller {
+		position: absolute;
+		overflow-y: scroll;
+		width: 370px;
+		height: 100%;
+}
+
+.gn-menu {
+		border-bottom: 1px solid #c6d0da;
+		text-align: left;
+		font-size: 18px;
+}
+
+.gn-menu li:not(:first-child),
+.gn-menu li li {
+		box-shadow: inset 0 1px #c6d0da
+}
+
+.gn-submenu li {
+		overflow: hidden;
+		height: 0;
+		-webkit-transition: height 0.3s;
+		-moz-transition: height 0.3s;
+		transition: height 0.3s;
+}
+
+.gn-submenu li a {
+		color: #c1c9d1
+}
+
+input.gn-search {
+		position: relative;
+		z-index: 10;
+		padding-left: 60px;
+		outline: none;
+		border: none;
+		background: transparent;
+		color: #5f6f81;
+		font-weight: 300;
+		font-family: 'Lato', Arial, sans-serif;
+		cursor: pointer;
+}
+
+/* placeholder */
+
+.gn-search::-webkit-input-placeholder {
+		color: #5f6f81
+}
+
+.gn-search:-moz-placeholder {
+		color: #5f6f81
+}
+
+.gn-search::-moz-placeholder {
+		color: #5f6f81
+}
+
+.gn-search:-ms-input-placeholder {
+		color: #5f6f81
+}
+
+/* hide placeholder when active in Chrome */
+
+.gn-search:focus::-webkit-input-placeholder,
+.no-touch .gn-menu li.gn-search-item:hover .gn-search:focus::-webkit-input-placeholder {
+		color: transparent
+}
+
+input.gn-search:focus {
+		cursor: text
+}
+
+.no-touch .gn-menu li.gn-search-item:hover input.gn-search {
+		color: white
+}
+
+/* placeholder */
+
+.no-touch .gn-menu li.gn-search-item:hover .gn-search::-webkit-input-placeholder {
+		color: white
+}
+
+.no-touch .gn-menu li.gn-search-item:hover .gn-search:-moz-placeholder {
+		color: white
+}
+
+.no-touch .gn-menu li.gn-search-item:hover .gn-search::-moz-placeholder {
+		color: white
+}
+
+.no-touch .gn-menu li.gn-search-item:hover .gn-search:-ms-input-placeholder {
+		color: white
+}
+
+.gn-menu-main a.gn-icon-search {
+		position: absolute;
+		top: 0;
+		left: 0;
+		height: 60px;
+}
+
+.gn-icon::before {
+		display: inline-block;
+		width: 60px;
+		text-align: center;
+		text-transform: none;
+		font-weight: normal;
+		font-style: normal;
+		font-variant: normal;
+		font-family: 'ecoicons';
+		line-height: 1;
+		speak: none;
+		-webkit-font-smoothing: antialiased;
+}
+
+.gn-icon-help::before {
+		content: "\e000"
+}
+
+.gn-icon-earth::before {
+		content: "\e004"
+}
+
+.gn-icon-cog::before {
+		content: "\e006"
+}
+
+.gn-icon-search::before {
+		content: "\e005"
+}
+
+.gn-icon-download::before {
+		content: "\e007"
+}
+
+.gn-icon-photoshop::before {
+		content: "\e001"
+}
+
+.gn-icon-illustrator::before {
+		content: "\e002"
+}
+
+.gn-icon-archive::before {
+		content: "\e00d"
+}
+
+.gn-icon-article::before {
+		content: "\e003"
+}
+
+.gn-icon-pictures::before {
+		content: "\e008"
+}
+
+.gn-icon-videos::before {
+		content: "\e009"
+}
+
+/* if an icon anchor has a span, hide the span */
+
+.gn-icon span {
+		width: 0;
+		height: 0;
+		display: block;
+		overflow: hidden;
+}
+
+.gn-icon-menu::before {
+		margin-left: -15px;
+		vertical-align: -2px;
+		width: 20px;
+		height: 3px;
+		background: #444;
+		box-shadow: 0 3px white, 0 -6px #444, 0 -9px white, 0 -12px #444;
+		content: '';
+}
+
+.no-touch .gn-icon-menu:hover::before,
+.no-touch .gn-icon-menu.gn-selected:hover::before {
+		background: ffa101;
+		box-shadow: 0 3px #ffa101, 0 -6px white, 0 -9px #ffa101, 0 -12px white;
+}
+
+.gn-icon-menu.gn-selected::before {
+		background: #ffa101;
+		box-shadow: 0 3px ffa101, 0 -6px #ffa101, 0 -9px white, 0 -12px #ffa101;
+}
+
+/* styles for opening menu */
+
+.gn-menu-wrapper.gn-open-all,
+.gn-menu-wrapper.gn-open-part {
+		-webkit-transform: translateX(0px);
+		-moz-transform: translateX(0px);
+		transform: translateX(0px);
+}
+
+.gn-menu-wrapper.gn-open-all {
+		width: 340px
+}
+
+.gn-menu-wrapper.gn-open-all .gn-submenu li {
+		height: 60px
+}
+
+@media screen and (max-width: 422px) { 
+	.gn-menu-wrapper.gn-open-all {
+			-webkit-transform: translateX(0px);
+			-moz-transform: translateX(0px);
+			transform: translateX(0px);
+			width: 100%;
+	}
+
+	.gn-menu-wrapper.gn-open-all .gn-scroller {
+			width: 130%
+	}
+}

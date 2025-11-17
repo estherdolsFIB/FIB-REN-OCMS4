@@ -1,0 +1,32 @@
+plugin:
+    name: 'rw.headers::lang.plugin.name'
+    description: 'rw.headers::lang.plugin.description'
+    author: 'Refineria Web'
+    icon: oc-icon-file-text-o
+    homepage: 'https://www.refineriaweb.com'
+permissions:
+    rw-headers-headers:
+        tab: 'rw.headers::lang.permissions.headers_tab'
+        label: 'rw.headers::lang.permissions.headers'
+    rw-headers-breadcrumbs:
+        tab: 'rw.headers::lang.permissions.headers_tab'
+        label: 'rw.headers::lang.permissions.breadcrumbs'
+    rw-headers-sliders:
+        tab: 'rw.headers::lang.permissions.headers_tab'
+        label: 'rw.headers::lang.permissions.sliders'
+navigation:
+    main-headers:
+        label: 'rw.headers::lang.menu.headers'
+        url: rw/headers/pageheaders
+        icon: icon-file-text-o
+        permissions:
+            - rw-headers-headers
+            - rw-headers-breadcrumbs
+            - rw-headers-sliders
+        sideMenu:
+            inner-headers:
+                label: 'rw.headers::lang.menu.headers'
+                url: rw/headers/pageheaders
+                icon: icon-file-text-o
+                permissions:
+                    - rw-headers-headers

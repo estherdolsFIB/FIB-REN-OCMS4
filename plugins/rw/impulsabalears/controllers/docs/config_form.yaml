@@ -1,0 +1,10 @@
+name: Docs
+form: $/rw/impulsabalears/models/doc/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Doc
+defaultRedirect: rw/impulsabalears/docs
+create:
+    redirect: 'rw/impulsabalears/docs/update/:id'
+    redirectClose: rw/impulsabalears/docs
+update:
+    redirect: rw/impulsabalears/docs
+    redirectClose: rw/impulsabalears/docs

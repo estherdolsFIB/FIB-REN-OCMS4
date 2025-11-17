@@ -1,0 +1,10 @@
+columns:
+    sort_order:
+        label: 'rw.impulsabalears::lang.impulsabalears.sort_order'
+        type: number
+        sortable: true
+    name:
+        label: 'rw.impulsabalears::lang.fields.image_name'
+        type: text
+        searchable: true
+        sortable: true

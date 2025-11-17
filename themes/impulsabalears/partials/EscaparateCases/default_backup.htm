@@ -1,0 +1,112 @@
+{% set header = __SELF__.header %}
+<div class="u-position-relative c-banner-heading u-flex u-flex-middle">
+<picture class="u-images u-images--background">
+    <img src="{{ case.photo.thumb(auto,auto) }}" alt="{{header.title}}">
+</picture>
+<div class="o-wrapper o-wrapper--l u-pdv-xxh">
+    <div class="u-color-shade-0 c-banner-heading__title u-mrb-l"> {{ case.title|striptags('<strong><em><u><br/><br>')|raw }}</div>
+</div>
+</div>
+
+
+<div class="o-wrapper o-wrapper--l u-pdv-l">
+    <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+        <li><a href="{{ 'index'|page }}">{{ 'Home'|_ }}</a></li>
+        <li><a href="{{ 'reN/reN'|page }}" style="text-transform: none;">{{ 're<sup>N</sup>'|_ }}</a></li>
+        <li><a href="{{ 'reN/escaparate'|page }}">{{ 'Escaparate'|_ }}</a></li>
+        <li class="active">{{ case.title|striptags('<strong><em><u>')|raw }}</li>
+    </ul>
+</div>
+
+<div class="o-wrapper o-wrapper--l u-pdv-l aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000">   
+    <div class="c-title--v1 u-mrb-m">
+        {{ case.title|striptags('<strong><em><u><br/><br>')|raw }}
+    </div>
+    <div class="c-title--small-v2 c-title__h2 u-mrb-m" style="color: var(--color-text); font-weight: 400 !important;">
+        {{ case.statement|striptags('<strong><em><u>')|raw }}
+    </div>
+    <div style="display: inline-grid; column-gap:15px; grid-template-columns: auto auto auto;  margin-bottom: 30px; opacity: 1;">
+        {% for apa in case.apas %}
+        <div style="background-color: var(--color-secondary); color:#fff; padding:6px; min-width: 120px; text-align: center; font-size: var(--font-size-s); border-radius:25px;">{{ apa.description }}</div>
+        {% endfor %}
+
+        {% for eje in case.axes %}
+        <div style="background-color: var(--color-shade-600); color:#fff; padding:6px; min-width: 120px; text-align: center; font-size: var(--font-size-s); border-radius:25px;">{{ eje.description }}</div>
+        {% endfor %}
+    </div>
+    <br/><br/>
+    <div class="c-title--small-v2 c-title__h3 u-mrb-m" >{{'Retos y oportunidades'|_ }}</div>
+    <div style="float:right; margin-left: 50px; max-width: 150px;">
+    
+    </div>
+    <div class="c-description--v1" data-aos-delay="300">
+        <p>
+        {{ case.challenges|striptags('<strong><em><u><ul><li></li>')|raw }}
+        </p>
+    </div>
+    
+
+    <div class="o-layout o-layout--gutter-xh@m u-pdv-l">
+        <div class="o-layout__item u-1/4@m u-mrb-xl u-mrb-none@m aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000">
+
+        </div>
+        <div class="o-layout__item u-2/4@m aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+            <div class="c-patronato__quote u-flex">
+                <p class=" c-title__h3" style="font-weight:500 !important;">{{ case.phrase|striptags('<strong><em><u><ul><li>')|raw }}</p>
+            </div>
+        </div>
+
+    </div>
+    <br/><br/>
+    <div class="c-title--small-v2 c-title__h3 u-mrb-m" >{{'Líneas de actuación y soluciones'|_ }}</div>
+    <div class="c-description--v1" data-aos-delay="300">
+        <p>
+        {{ case.solutions|striptags('<strong><em><u><ul><li></li>')|raw }}
+        </p>
+    </div>
+
+        <div class="c-title--small-v2 c-title__h3 u-mrb-m" >{{'Resultados y desempeño'|_ }}</div>
+        <div class="c-description--v1" data-aos-delay="300">
+            <p>
+            {{ case.results|striptags('<strong><em><u><ul><li>')|raw }}
+            </p>
+        </div>
+   
+    <br/><br/>
+    
+    <!--RECURSOS RELACIONADES (ENLACES VIDEOS) -->
+    {% if (case.url1!='') %}
+    <div style="text-align: center;">
+            <iframe  width="560" height="315" id="prensa__video-iframe" style = "left: 25%; margin-bottom: 20px;" allowfullscreen src="{{ case.url1}}" frameBorder="0">
+            </iframe>
+    </div>
+    
+    {% elseif (case.fileupload1.getPath()) %}
+        {% partial '@slider' %}
+    {% endif %}
+    {% if (case.case_url!='') %}
+    <div class="c-description--v1" data-aos-delay="300">
+        <p>
+        <b>Para saber más:</b> <a href="{{ case.case_url|raw }}" target="_blank">{{ case.case_url|striptags('<strong><em><u><ul><li>')|raw }}</a>
+        </p>
+    </div>
+    {% endif %}
+    <hr style="margin-top:30px; margin-bottom:30px;"/>
+    <div class="c-title--small-v2 c-title__h3 u-mrb-m">{{'Sobre '|_ }} {{ case.company.name|striptags('<strong><em><u>')|raw }}</div><br/>
+
+    <div class="c-description--v1" data-aos-delay="300">
+        <p>
+        {{ case.company_desc|striptags('<strong><em><u>')|raw }}
+        </p>
+    </div>
+</div>
+
+{% put scripts %}
+<script>
+    $('body').on('click', '.c-video__photo img', function (event) {
+        var id = $(this).attr('id');
+
+        $('#prensa__video-iframe').attr('src' , id) ;
+    });
+</script>
+{% endput %}

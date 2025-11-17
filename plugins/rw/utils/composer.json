@@ -1,0 +1,29 @@
+{
+    "name": "rw/utils",
+    "type": "october-plugin",
+    "extra": {
+        "installer-name": "utils"
+    },
+    "description": "RefineriaWeb utils plugin for October CMS",
+    "homepage": "https://gitlab.com/refineriaweb/october-utils.git",
+    "keywords": ["october", "octobercms", "refineriaweb", "utils"],
+    "license": "MIT",
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "authors": [
+        {
+            "name": "Adrian Rodriguez",
+            "email": "arodriguez@refineriaweb.com",
+            "role": "Maintainer"
+        },
+        {
+            "name": "Xavier Seguí",
+            "email": "xsegui@refineriaweb.com",
+            "role": "Maintainer"
+        }
+    ],
+    "require": {
+        "composer/installers": "~1.0",
+        "rainlab/translate-plugin": "^1.9"
+    }
+}

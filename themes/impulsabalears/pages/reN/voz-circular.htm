@@ -1,0 +1,112 @@
+title = "Voz circular"
+layout = "default"
+url = "/reN/voces-circulares/:slug"
+
+[viewBag]
+localeUrl[ca] = "/reN/veus-circulars/:slug"
+
+[VoiceDetail]
+==
+
+{% set header = __SELF__.header %}
+<div class="u-position-relative c-banner-heading u-flex u-flex-middle" style="background-color: transparent;">
+<picture class="u-images u-images--background">
+    <img src="{{ this.site.code == 'ca' ? voice.header_ca_image.thumb(auto,auto) : voice.header_image.thumb(auto,auto) }}">
+</picture>
+<div class="o-wrapper o-wrapper--l u-pdv-xxh">
+    <div class="u-color-shade-0 c-banner-heading__title u-mrb-l">{{ voice.voice|striptags('<strong><em><u>')|raw }}</div>
+    <div class="u-color-shade-0 c-banner-heading__subtitle u-mrb-l">{{ voice.position|striptags('<strong><em><u>')|raw }}, {{ voice.company.name|striptags('<strong><em><u>')|raw }}</div>
+</div>
+</div>
+
+
+    <div class="o-wrapper o-wrapper--l u-pdt-l u-pdb-xxh">
+        <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+            <li><a href="{{ 'index'|page }}">{{ 'Home'|_ }}</a></li>
+            <li><a href="{{ 'reN/reN'|page }}" style="text-transform: none;">{{ 're<sup>N</sup>'|_ }}</a></li>
+            <li><a href="{{ 'reN/voces-circulares'|page }}">{{ 'Voces circulares'|_ }}</a></li>
+            <li class="active">{{ voice.voice|striptags('<strong><em><u>')|raw }}</li>
+        </ul>
+    </div>
+    <div class="o-wrapper o-wrapper--l u-pdb-l" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m">
+            {{ voice.title|striptags('<strong><em><u><br/><br>')|raw }}
+        </div>
+        <div class="c-description--v1" data-aos-delay="300">
+            {{ voice.intro_voice|striptags('<p></p><strong><em><u><br/><br><a>')|raw }}
+        </div>
+
+        <!--{% if voice.url_video %}
+        <div class="c-organigrama__image u-3/4@m u-mrt-xl u-align-center" style="margin: auto;" data-aos-delay="400">
+            <iframe style="height:100%; width:90%; min-height: 445px; " allowfullscreen src="{{ voice.url_video }}" frameBorder="0" autoplay=0>
+            </iframe>
+        </div>
+        {% else %}
+        <picture class="c-organigrama__image u-3/4@m u-mrt-xl" style="margin: auto;" data-aos-delay="400">
+            <img src="{{ voice.image_es.thumb(auto,auto) }}">
+        </picture>
+        {% endif %}-->
+        <div class="o-layout u-mrv-s u-6/6@m aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000">
+            <div class="o-layout__item u-1/7@m u-bg-color-primary">
+                <p></p>
+            </div>
+            <div class="o-layout__item u-5/7@m u-align-center u-pdh-s">
+                {% if voice.url_video %}
+                <iframe style="height:100%; width:100%; min-height: 445px; " allowfullscreen src="{{ voice.url_video }}" frameBorder="0" autoplay=0>
+                </iframe>
+                 {% else %}
+                    <img src="{{ voice.image_es.thumb(auto,auto) }}">
+                {% endif %}
+            </div>
+            <div class="o-layout__item u-1/7@m u-bg-color-shade-300">
+                <p></p>
+            </div>
+            <div class="o-layout__item u-4/4@m u-bg-color-secondary u-pdr-xs u-pdb-xs " style="margin-top: var(--space-s);">
+                <div class="c-contact-banner__title footer c-contact-banner__quotes u-pd-l u-5/6@m u-font-size-xl" style="margin: auto"> {{ voice.quote|raw }} </div>
+            </div>
+        </div>
+
+        <div class="c-vquestion">
+            {% for question in voice.questions %}
+             <div class="c-vquestion__item js-vquestion">
+                <button class="c-vquestion__trigger js-vquestion-trigger">
+                    {{question.question|raw}}
+                <span class="c-vquestion__icon">+</span>
+                </button>
+                <div class="c-vquestion__content js-vquestion-content">
+                {{question.response|raw}}
+                </div>
+            </div>
+            {% endfor %}
+            <div class="c-vquestion__item js-vquestion is-download">
+                <button class="c-vquestion__trigger js-vquestion-trigger">
+                    {% for text in texts %}
+                    {% if text.key == 'reN-voices-download-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+                <span class="c-vquestion__icon">+</span>
+                </button>
+                <div class="c-vquestion__content js-vquestion-content">
+                <div class="o-layout">
+                    <div class="o-layout__item u-3/4@m u-align-left u-pdb-s">
+                        {{'Te la transcribimos y aportamos en formato pdf'|_}}. {{'El tiempo estimado de lectura es '|_}} {{ voice.read_time }}
+                    </div>
+                    <div class="o-layout__item u-1/4@m u-align-right u-pdb-s">
+                        <a class="u-color-primary c-line-animation c-line-animation--primary u-font-weight-500" href="{{ this.site.code == 'ca' ? voice.pdf_ca.path : voice.pdf_es.path }}"  target="_blank">{{ 'Descargar'|_ }}</a>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div class="u-line-height-s u-font-size-xs u-bg-color-shade-200 u-pd-s" data-aos-delay="300">
+            {% for text in texts %}
+                {% if text.key == 'reN-voices-footer' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+<div class="c-contact-banner--no-margin">
+    {% partial 'componentsREN/contactBannerRENVoces' %}
+    </div>

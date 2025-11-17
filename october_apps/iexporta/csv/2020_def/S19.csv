@@ -1,0 +1,157 @@
+debtor,creditor,amount,risk
+Illes Balears,Alemania,952.72091,1
+Illes Balears,Francia,129.33574,1
+Illes Balears,Países Bajos,71.62963,1
+Illes Balears,Grecia,49.34177,1
+Illes Balears,Portugal,47.04645,1
+Illes Balears,Eslovenia,13.71526,1
+Illes Balears,Italia,5.51035,1
+Illes Balears,Luxemburgo,5.34537,1
+Illes Balears,Bélgica,1.1392,1
+Illes Balears,Eslovaquia,0.54387,1
+Illes Balears,Chipre,0.32111,1
+Illes Balears,Irlanda,0.19028,1
+Illes Balears,Austria,0.05342,1
+Illes Balears,Reino Unido,16.04826,2
+Illes Balears,Rumanía,2.616,2
+Illes Balears,Hungría,0.72468,2
+Illes Balears,Polonia,0.34646,2
+Illes Balears,Dinamarca,0.2687,2
+Illes Balears,Noruega,121.35904,3
+Illes Balears,Andorra,104.34513,3
+Illes Balears,Suiza,86.40071,3
+Illes Balears,Gibraltar,16.19996,3
+Illes Balears,Turquía,14.73865,3
+Illes Balears,Albania,8,3
+Illes Balears,Montenegro,5.84523,3
+Illes Balears,Islandia,0.57,3
+Illes Balears,Rusia,0.05229,3
+Illes Balears,Emiratos Árabes Unidos,305.5111,4
+Illes Balears,Arabia Saudí,28.3306,4
+Illes Balears,Qatar,12.241,4
+Illes Balears,Kuwait,5.83572,4
+Illes Balears,Israel,0.22343,4
+Illes Balears,Sri Lanka,3.065,5
+Illes Balears,Nepal,0.5038,5
+Illes Balears,India,0.3,5
+Illes Balears,Japón,86.93562,6
+Illes Balears,China,8.6431,6
+Illes Balears,Hong-Kong,3.29217,6
+Illes Balears,Taiwán,2.0312,6
+Illes Balears,Corea del Sur,1.47857,6
+Illes Balears,Islas Maldivas,11.2,7
+Illes Balears,Indonesia,1.512,7
+Illes Balears,Singapur,1.11156,7
+Illes Balears,Vietnam,0.20281,7
+Illes Balears,Tailandia,0.05,7
+Illes Balears,Malasia,0.05,7
+Illes Balears,Marruecos,233.34381,8
+Illes Balears,Argelia,16.61521,8
+Illes Balears,Túnez,7.83831,8
+Illes Balears,Egipto,0.16639,8
+Illes Balears,Cabo Verde,3853.08751,9
+Illes Balears,Tanzania,395.17537,9
+Illes Balears,Costa de Marfil,290.70655,9
+Illes Balears,Senegal,3.98,9
+Illes Balears,Nigeria,3.46048,9
+Illes Balears,Guinea Ecuatorial,2.265,9
+Illes Balears,Mali,0.25,9
+Illes Balears,Estados Unidos,938.27619,10
+Illes Balears,Canadá,39.28883,10
+Illes Balears,Jamaica,2333.59837,11
+Illes Balears,República Dominicana,2110.39483,11
+Illes Balears,México,1436.53295,11
+Illes Balears,Cuba,269.52497,11
+Illes Balears,Dominica,10.5767,11
+Illes Balears,Chile,9.64608,11
+Illes Balears,Venezuela,5.93042,11
+Illes Balears,Panamá,4.2372,11
+Illes Balears,Granada,1.677,11
+Illes Balears,Perú,1.43449,11
+Illes Balears,Costa Rica,0.82598,11
+Illes Balears,Honduras,0.445,11
+Illes Balears,Antigua y Barbuda,0.37867,11
+Illes Balears,Argentina,0.319,11
+Illes Balears,Paraguay,0.178,11
+Illes Balears,Brasil,0.1,11
+Illes Balears,Nueva Zelanda,0.75635,12
+Illes Balears,Australia,0.37147,12
+Illes Balears,Sin clasificar,1.35157,14
+Alemania,No,0,0
+Francia,No,0,0
+Países Bajos,No,0,0
+Grecia,No,0,0
+Portugal,No,0,0
+Eslovenia,No,0,0
+Italia,No,0,0
+Luxemburgo,No,0,0
+Bélgica,No,0,0
+Eslovaquia,No,0,0
+Chipre,No,0,0
+Irlanda,No,0,0
+Austria,No,0,0
+Reino Unido,No,0,0
+Rumanía,No,0,0
+Hungría,No,0,0
+Polonia,No,0,0
+Dinamarca,No,0,0
+Noruega,No,0,0
+Andorra,No,0,0
+Suiza,No,0,0
+Gibraltar,No,0,0
+Turquía,No,0,0
+Albania,No,0,0
+Montenegro,No,0,0
+Islandia,No,0,0
+Rusia,No,0,0
+Emiratos Árabes Unidos,No,0,0
+Arabia Saudí,No,0,0
+Qatar,No,0,0
+Kuwait,No,0,0
+Israel,No,0,0
+Sri Lanka,No,0,0
+Nepal,No,0,0
+India,No,0,0
+Japón,No,0,0
+China,No,0,0
+Hong-Kong,No,0,0
+Taiwán,No,0,0
+Corea del Sur,No,0,0
+Islas Maldivas,No,0,0
+Indonesia,No,0,0
+Singapur,No,0,0
+Vietnam,No,0,0
+Tailandia,No,0,0
+Malasia,No,0,0
+Marruecos,No,0,0
+Argelia,No,0,0
+Túnez,No,0,0
+Egipto,No,0,0
+Cabo Verde,No,0,0
+Tanzania,No,0,0
+Costa de Marfil,No,0,0
+Senegal,No,0,0
+Nigeria,No,0,0
+Guinea Ecuatorial,No,0,0
+Mali,No,0,0
+Estados Unidos,No,0,0
+Canadá,No,0,0
+Jamaica,No,0,0
+República Dominicana,No,0,0
+México,No,0,0
+Cuba,No,0,0
+Dominica,No,0,0
+Chile,No,0,0
+Venezuela,No,0,0
+Panamá,No,0,0
+Granada,No,0,0
+Perú,No,0,0
+Costa Rica,No,0,0
+Honduras,No,0,0
+Antigua y Barbuda,No,0,0
+Argentina,No,0,0
+Paraguay,No,0,0
+Brasil,No,0,0
+Nueva Zelanda,No,0,0
+Australia,No,0,0
+Sin clasificar,No,0,0

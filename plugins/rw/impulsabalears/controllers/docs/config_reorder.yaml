@@ -1,0 +1,5 @@
+title: Docs
+modelClass: Rw\Impulsabalears\Models\Doc
+nameFrom: title
+toolbar:
+    buttons: reorder_toolbar

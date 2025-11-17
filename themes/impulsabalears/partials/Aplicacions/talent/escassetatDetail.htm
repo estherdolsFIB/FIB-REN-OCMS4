@@ -1,0 +1,474 @@
+<div id="escassedat2023" class="infoTable c-carousel o-layout o-layout--gutter-l">
+    <div  id="chartOfertaUpdate" style="display: none;">{{ talentGOferta|json_encode() }}</div>
+    <div  id="chartDemandaUpdate" style="display: none;">{{ talentGDemanda|json_encode() }}</div>
+    <div class="u-pdh-xs o-layout__item u-2/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color: var(--color-secondary)">
+            <div class="c-carousel__title"> 
+                <span data-tooltip="desajust_laboral" class="js-tooltip">{{ 'Indicador de desajuste laboral'|_ }} · {{2024 - talentYear + 1}}
+                    <img data-tooltip="desajust_laboral" class="js-tooltip hover_distance" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" style="width:4%; cursor:pointer;" />
+                </span></div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/4@l u-1/1@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item btnTotal" onclick="canviaTaula('Total')" style="cursor:pointer; background-color: var(--color-text); padding:10px;line-height: var(--line-height-s);">{{'Total <br/>segmentos'|_}}</div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/4@l u-1/1@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item btnBaix" onclick="canviaTaula('Baix')" style="cursor:pointer; background-color: var(--color-text); padding:10px;line-height: var(--line-height-s); opacity: 0.6;">{{'Segmento <br/>bajo'|_}}</div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/4@l u-1/1@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item btnMitja" onclick="canviaTaula('Mitja')" style="cursor:pointer; background-color: var(--color-text); padding:10px;line-height: var(--line-height-s); opacity: 0.6;">{{'Segmento <br/>medio'|_}}</div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/4@l u-1/1@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item btnAlt" onclick="canviaTaula('Alt')" style="cursor:pointer; background-color: var(--color-text); padding:10px;line-height: var(--line-height-s); opacity: 0.6;">{{'Segmento <br/>alto'|_}}</div>
+    </div>
+    <!--SEGMENT TOTAL-->
+    {% if talentYear == 1  %}
+        {% set total_oferta1 = talentShortage[0].year1_total %}
+        {% set total_OOcup1 = talentShortage[0].year1_busy %}
+        {% set total_ORest1 = talentShortage[0].year1_rest %}
+        {% set total_demanda1 = talentShortage[4].year1_total %}
+        {% set total_DOcup1 = talentShortage[4].year1_busy %}
+        {% set total_DRest1 = talentShortage[4].year1_rest %}
+    {% elseif talentYear == 2 %}
+        {% set total_oferta1 = talentShortage[0].year2_total %}
+        {% set total_OOcup1 = talentShortage[0].year2_busy %}
+        {% set total_ORest1 = talentShortage[0].year2_rest %}
+        {% set total_demanda1 = talentShortage[4].year2_total %}
+        {% set total_DOcup1 = talentShortage[4].year2_busy %}
+        {% set total_DRest1 = talentShortage[4].year2_rest %}
+    {% elseif talentYear == 3 %}
+        {% set total_oferta1 = talentShortage[0].year3_total %}
+        {% set total_OOcup1 = talentShortage[0].year3_busy %}
+        {% set total_ORest1 = talentShortage[0].year3_rest %}
+        {% set total_demanda1 = talentShortage[4].year3_total %}
+        {% set total_DOcup1 = talentShortage[4].year3_busy %}
+        {% set total_DRest1 = talentShortage[4].year3_rest %}
+    {% elseif talentYear == 4 %}
+        {% set total_oferta1 = talentShortage[0].year4_total %}
+        {% set total_OOcup1 = talentShortage[0].year4_busy %}
+        {% set total_ORest1 = talentShortage[0].year4_rest %}
+        {% set total_demanda1 = talentShortage[4].year4_total %}
+        {% set total_DOcup1 = talentShortage[4].year4_busy %}
+        {% set total_DRest1 = talentShortage[4].year4_rest %}
+    {% elseif talentYear == 5 %}
+        {% set total_oferta1 = talentShortage[0].year5_total %}
+        {% set total_OOcup1 = talentShortage[0].year5_busy %}
+        {% set total_ORest1 = talentShortage[0].year5_rest %}
+        {% set total_demanda1 = talentShortage[4].year5_total %}
+        {% set total_DOcup1 = talentShortage[4].year5_busy %}
+        {% set total_DRest1 = talentShortage[4].year5_rest %}
+    {% endif %}
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentTotal margesTRight" style="padding-bottom: var(--space-s); padding-right: 0px !important;">
+        <div class="c-carousel__item"  style="background-color: var(--color-text); ">
+            <div class="c-carousel__title"> 
+                {{ (total_oferta1 / total_demanda1*100) |  number_format(1,',','.') }}%
+            </div>
+        </div>  
+    </div>
+    
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentTotal margesTLeft" style="padding-bottom: var(--space-s); padding-left: 0px !important;">
+        <div class="c-carousel__item"  style=" background-color: {% if ((total_oferta1 / total_demanda1*100)<100) %} var(--color-shade-400); {% else %} var(--color-tertiary); {% endif %}">
+            <div class="arrow-left {% if ((total_oferta1 / total_demanda1*100)<100) %} arrow-left--grey {% endif %} active" style="background-color: {% if ((total_oferta1 / total_demanda1*100)<100) %} var(--color-shade-400); {% else %} var(--color-tertiary); {% endif %}">
+                {% if ((total_oferta1 / total_demanda1*100)>=100) %}
+                    {{'No existe escasez<br/> de competencias' |_}}
+                {% else %}
+                {{'Existe escasez<br/> de competencias' |_}}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentTotal" style="padding-bottom: var(--space-s);">
+            
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <div class="u-align-center" style="width: 90%;">
+            <table style="padding: 20px; line-height: var(--line-height-m); text-align: left;">
+                <tr>
+                    <td colspan="2" style="padding: 0px; font-weight: 700; text-align: center;padding: 0 0 15px 0;">{{'Oferta'|_}}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;padding: 0 0 15px 0;">Total</td>
+                    <td style="font-weight: 700; text-align: right; padding: 0 0 15px 0;">{{ (total_oferta1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Ocupados'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (total_OOcup1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0; padding: 0 0 15px 0;">{{'Parados'|_}}</td>
+                    <td style="text-align: right; padding: 0 0 15px 0;">{{ (total_ORest1) |  number_format(0,',','.') }}</td>
+                </tr>
+            </table></div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentTotal" style="padding-bottom: var(--space-s);">
+            
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <div class="u-align-center" style="width: 90%;">
+            <table style="padding: 20px; line-height: var(--line-height-m); text-align: left;">
+                <tr>
+                    <td colspan="2" style="padding: 0px; font-weight: 700; text-align: center;padding: 0 0 15px 0;">{{'Demanda'|_}}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;padding: 0 0 15px 0;">Total</td>
+                    <td style="font-weight: 700; text-align: right;padding: 0 0 15px 0;">{{ (total_demanda1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Ocupados'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (total_DOcup1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Vacantes'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (total_DRest1) |  number_format(0,',','.') }}</td>
+                </tr>
+            </table></div>
+        </div>
+    </div>
+
+    
+    <!--SEGMENT BAIX-->
+    {% if talentYear == 1  %}
+        {% set baix_oferta1 = talentShortage[1].year1_total %}
+        {% set baix_OOcup1 = talentShortage[1].year1_busy %}
+        {% set baix_ORest1 = talentShortage[1].year1_rest %}
+        {% set baix_demanda1 = talentShortage[5].year1_total %}
+        {% set baix_DOcup1 = talentShortage[5].year1_busy %}
+        {% set baix_DRest1 = talentShortage[5].year1_rest %}
+    {% elseif talentYear == 2 %}
+        {% set baix_oferta1 = talentShortage[1].year2_total %}
+        {% set baix_OOcup1 = talentShortage[1].year2_busy %}
+        {% set baix_ORest1 = talentShortage[1].year2_rest %}
+        {% set baix_demanda1 = talentShortage[5].year2_total %}
+        {% set baix_DOcup1 = talentShortage[5].year2_busy %}
+        {% set baix_DRest1 = talentShortage[5].year2_rest %}
+    {% elseif talentYear == 3 %}
+        {% set baix_oferta1 = talentShortage[1].year3_total %}
+        {% set baix_OOcup1 = talentShortage[1].year3_busy %}
+        {% set baix_ORest1 = talentShortage[1].year3_rest %}
+        {% set baix_demanda1 = talentShortage[5].year3_total %}
+        {% set baix_DOcup1 = talentShortage[5].year3_busy %}
+        {% set baix_DRest1 = talentShortage[5].year3_rest %}
+    {% elseif talentYear == 4 %}
+        {% set baix_oferta1 = talentShortage[1].year4_total %}
+        {% set baix_OOcup1 = talentShortage[1].year4_busy %}
+        {% set baix_ORest1 = talentShortage[1].year4_rest %}
+        {% set baix_demanda1 = talentShortage[5].year4_total %}
+        {% set baix_DOcup1 = talentShortage[5].year4_busy %}
+        {% set baix_DRest1 = talentShortage[5].year4_rest %}
+    {% elseif talentYear == 5 %}
+        {% set baix_oferta1 = talentShortage[1].year5_total %}
+        {% set baix_OOcup1 = talentShortage[1].year5_busy %}
+        {% set baix_ORest1 = talentShortage[1].year5_rest %}
+        {% set baix_demanda1 = talentShortage[5].year5_total %}
+        {% set baix_DOcup1 = talentShortage[5].year5_busy %}
+        {% set baix_DRest1 = talentShortage[5].year5_rest %}
+    {% endif %}
+
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentBaix margesBRight" style="padding-bottom: var(--space-s); padding-right: 0px !important;">
+        <div class="c-carousel__item"  style="background-color: var(--color-text); ">
+            <div class="c-carousel__title"> 
+                {{ (baix_oferta1 / baix_demanda1*100) |  number_format(1,',','.') }}%
+            </div>
+        </div>  
+    </div>
+    
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentBaix margesBLeft" style="padding-bottom: var(--space-s); padding-left: 0px !important;">
+        <div class="c-carousel__item"  style="background-color: var(--color-tertiary); ">
+            <div class="arrow-left active">
+                {% if ((baix_oferta1 / baix_demanda1*100)>=100) %}
+                    {{'No existe escasez<br/> de competencias' |_}}
+                {% else %}
+                {{'Existe escasez<br/> de competencias' |_}}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentBaix" style="padding-bottom: var(--space-s);">
+            
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <div class="u-align-center" style="width: 90%;">
+            <table style="padding: 20px; line-height: var(--line-height-m); text-align: left;">
+                <tr>
+                    <td colspan="2" style="padding: 0px; font-weight: 700; text-align: center;padding: 0 0 15px 0;">{{'Oferta'|_}}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;padding: 0 0 15px 0;">Total</td>
+                    <td style="font-weight: 700; text-align: right;padding: 0 0 15px 0;">{{ (baix_oferta1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Ocupados'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (baix_OOcup1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Parados'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (baix_ORest1) |  number_format(0,',','.') }}</td>
+                </tr>
+            </table></div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentBaix" style="padding-bottom: var(--space-s);">
+            
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <div class="u-align-center" style="width: 90%;">
+            <table style="padding: 20px; line-height: var(--line-height-m); text-align: left;">
+                <tr>
+                    <td colspan="2" style="padding: 0px; font-weight: 700; text-align: center;padding: 0 0 15px 0;">{{'Demanda'|_}}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;padding: 0 0 15px 0;">Total</td>
+                    <td style="font-weight: 700; text-align: right;padding: 0 0 15px 0;">{{ (baix_demanda1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Ocupados'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (baix_DOcup1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Vacantes'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (baix_DRest1) |  number_format(0,',','.') }}</td>
+                </tr>
+            </table></div>
+        </div>
+    </div>
+    
+    <!--SEGMENT MITJA-->         
+    {% if talentYear == 1  %}
+        {% set mitja_oferta1 = talentShortage[2].year1_total %}
+        {% set mitja_OOcup1 = talentShortage[2].year1_busy %}
+        {% set mitja_ORest1 = talentShortage[2].year1_rest %}
+        {% set mitja_demanda1 = talentShortage[6].year1_total %}
+        {% set mitja_DOcup1 = talentShortage[6].year1_busy %}
+        {% set mitja_DRest1 = talentShortage[6].year1_rest %}
+    {% elseif talentYear == 2 %}
+        {% set mitja_oferta1 = talentShortage[2].year2_total %}
+        {% set mitja_OOcup1 = talentShortage[2].year2_busy %}
+        {% set mitja_ORest1 = talentShortage[2].year2_rest %}
+        {% set mitja_demanda1 = talentShortage[6].year2_total %}
+        {% set mitja_DOcup1 = talentShortage[6].year2_busy %}
+        {% set mitja_DRest1 = talentShortage[6].year2_rest %}
+    {% elseif talentYear == 3 %}
+        {% set mitja_oferta1 = talentShortage[2].year3_total %}
+        {% set mitja_OOcup1 = talentShortage[2].year3_busy %}
+        {% set mitja_ORest1 = talentShortage[2].year3_rest %}
+        {% set mitja_demanda1 = talentShortage[6].year3_total %}
+        {% set mitja_DOcup1 = talentShortage[6].year3_busy %}
+        {% set mitja_DRest1 = talentShortage[6].year3_rest %}
+    {% elseif talentYear == 4 %}
+        {% set mitja_oferta1 = talentShortage[2].year4_total %}
+        {% set mitja_OOcup1 = talentShortage[2].year4_busy %}
+        {% set mitja_ORest1 = talentShortage[2].year4_rest %}
+        {% set mitja_demanda1 = talentShortage[6].year4_total %}
+        {% set mitja_DOcup1 = talentShortage[6].year4_busy %}
+        {% set mitja_DRest1 = talentShortage[6].year4_rest %}
+    {% elseif talentYear == 5 %}
+        {% set mitja_oferta1 = talentShortage[2].year5_total %}
+        {% set mitja_OOcup1 = talentShortage[2].year5_busy %}
+        {% set mitja_ORest1 = talentShortage[2].year5_rest %}
+        {% set mitja_demanda1 = talentShortage[6].year5_total %}
+        {% set mitja_DOcup1 = talentShortage[6].year5_busy %}
+        {% set mitja_DRest1 = talentShortage[6].year5_rest %}
+    {% endif %}
+
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentMitja margesMiRight" style="padding-bottom: var(--space-s); padding-right: 0px !important;">
+        <div class="c-carousel__item"  style="background-color: var(--color-text); ">
+            <div class="c-carousel__title"> 
+                {{ (mitja_oferta1 / mitja_demanda1*100) |  number_format(1,',','.') }}%
+            </div>
+        </div>  
+    </div>
+    
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentMitja margesMiLeft" style="padding-bottom: var(--space-s); padding-left: 0px !important;">
+                <div class="c-carousel__item"  style=" background-color: {% if ((mitja_oferta1 / mitja_demanda1*100)<100) %} var(--color-shade-400); {% else %} var(--color-tertiary); {% endif %}">
+                    <div class="arrow-left {% if ((mitja_oferta1 / mitja_demanda1*100)<100) %} arrow-left--grey {% endif %} active" style="background-color: {% if ((mitja_oferta1 / mitja_demanda1*100)<100) %} var(--color-shade-400); {% else %} var(--color-tertiary); {% endif %}">
+                {% if ((mitja_oferta1 / mitja_demanda1*100)>=100) %}
+                    {{'No existe escasez<br/> de competencias' |_}}
+                {% else %}
+                {{'Existe escasez<br/> de competencias' |_}}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentMitja" style="padding-bottom: var(--space-s);">
+            
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <div class="u-align-center" style="width: 90%;">
+            <table style="padding: 20px; line-height: var(--line-height-m); text-align: left;">
+                <tr>
+                    <td colspan="2" style="padding: 0px; font-weight: 700; text-align: center;padding: 0 0 15px 0;">{{'Oferta'|_}}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;padding: 0 0 15px 0;">Total</td>
+                    <td style="font-weight: 700; text-align: right;padding: 0 0 15px 0;">{{ (mitja_oferta1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Ocupados'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (mitja_OOcup1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Parados'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (mitja_ORest1) |  number_format(0,',','.') }}</td>
+                </tr>
+            </table></div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentMitja" style="padding-bottom: var(--space-s);">
+            
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <div class="u-align-center" style="width: 90%;">
+            <table style="padding: 20px; line-height: var(--line-height-m); text-align: left;">
+                <tr>
+                    <td colspan="2" style="padding: 0px; font-weight: 700; text-align: center;padding: 0 0 15px 0;">{{'Demanda'|_}}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;padding: 0 0 15px 0;">Total</td>
+                    <td style="font-weight: 700; text-align: right;padding: 0 0 15px 0;">{{ (mitja_demanda1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Ocupados'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (mitja_DOcup1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Vacantes'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (mitja_DRest1) |  number_format(0,',','.') }}</td>
+                </tr>
+            </table></div>
+        </div>
+    </div>
+
+    <!--SEGMENT ALT-->
+    {% if talentYear == 1  %}
+        {% set alt_oferta1 = talentShortage[3].year1_total %}
+        {% set alt_OOcup1 = talentShortage[3].year1_busy %}
+        {% set alt_ORest1 = talentShortage[3].year1_rest %}
+        {% set alt_demanda1 = talentShortage[7].year1_total %}
+        {% set alt_DOcup1 = talentShortage[7].year1_busy %}
+        {% set alt_DRest1 = talentShortage[7].year1_rest %}
+    {% elseif talentYear == 2 %}
+        {% set alt_oferta1 = talentShortage[3].year2_total %}
+        {% set alt_OOcup1 = talentShortage[3].year2_busy %}
+        {% set alt_ORest1 = talentShortage[3].year2_rest %}
+        {% set alt_demanda1 = talentShortage[7].year2_total %}
+        {% set alt_DOcup1 = talentShortage[7].year2_busy %}
+        {% set alt_DRest1 = talentShortage[7].year2_rest %}
+    {% elseif talentYear == 3 %}
+        {% set alt_oferta1 = talentShortage[3].year3_total %}
+        {% set alt_OOcup1 = talentShortage[3].year3_busy %}
+        {% set alt_ORest1 = talentShortage[3].year3_rest %}
+        {% set alt_demanda1 = talentShortage[7].year3_total %}
+        {% set alt_DOcup1 = talentShortage[7].year3_busy %}
+        {% set alt_DRest1 = talentShortage[7].year3_rest %}
+    {% elseif talentYear == 4 %}
+        {% set alt_oferta1 = talentShortage[3].year4_total %}
+        {% set alt_OOcup1 = talentShortage[3].year4_busy %}
+        {% set alt_ORest1 = talentShortage[3].year4_rest %}
+        {% set alt_demanda1 = talentShortage[7].year4_total %}
+        {% set alt_DOcup1 = talentShortage[7].year4_busy %}
+        {% set alt_DRest1 = talentShortage[7].year4_rest %}
+    {% elseif talentYear == 5 %}
+        {% set alt_oferta1 = talentShortage[3].year5_total %}
+        {% set alt_OOcup1 = talentShortage[3].year5_busy %}
+        {% set alt_ORest1 = talentShortage[3].year5_rest %}
+        {% set alt_demanda1 = talentShortage[7].year5_total %}
+        {% set alt_DOcup1 = talentShortage[7].year5_busy %}
+        {% set alt_DRest1 = talentShortage[7].year5_rest %}
+    {% endif %}
+
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentAlt margesARight" style="padding-bottom: var(--space-s); padding-right: 0px !important;">
+        <div class="c-carousel__item"  style="background-color: var(--color-text); ">
+            <div class="c-carousel__title"> 
+                {{ (alt_oferta1 / alt_demanda1*100) |  number_format(1,',','.') }}%
+            </div>
+        </div>  
+    </div>
+    
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentAlt margesALeft" style="padding-bottom: var(--space-s); padding-left: 0px !important;">
+        <div class="c-carousel__item"  style="background-color: var(--color-tertiary); ">
+            <div class="arrow-left active"> 
+                {% if ((alt_oferta1 / alt_demanda1*100)>=100) %}
+                    {{'No existe escasez<br/> de competencias' |_}}
+                {% else %}
+                {{'Existe escasez<br/> de competencias' |_}}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentAlt" style="padding-bottom: var(--space-s);">
+            
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <div class="u-align-center" style="width: 90%;">
+            <table style="padding: 20px; line-height: var(--line-height-m); text-align: left;">
+                <tr>
+                    <td colspan="2" style="padding: 0px; font-weight: 700; text-align: center;padding: 0 0 15px 0;">{{'Oferta'|_}}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;padding: 0 0 15px 0;">Total</td>
+                    <td style="font-weight: 700; text-align: right;padding: 0 0 15px 0;">{{ (alt_oferta1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Ocupados'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (alt_OOcup1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Parados'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (alt_ORest1) |  number_format(0,',','.') }}</td>
+                </tr>
+            </table></div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex segmentAlt" style="padding-bottom: var(--space-s);">
+            
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <div class="u-align-center" style="width: 90%;">
+            <table style="padding: 20px; line-height: var(--line-height-m); text-align: left;">
+                <tr>
+                    <td colspan="2" style="padding: 0px; font-weight: 700; text-align: center;padding: 0 0 15px 0;">{{'Demanda'|_}}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;padding: 0 0 15px 0;">Total</td>
+                    <td style="font-weight: 700; text-align: right;padding: 0 0 15px 0;">{{ (alt_demanda1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Ocupados'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (alt_DOcup1) |  number_format(0,',','.') }}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0 0 15px 0;">{{'Vacantes'|_}}</td>
+                    <td style="text-align: right;padding: 0 0 15px 0;">{{ (alt_DRest1) |  number_format(0,',','.') }}</td>
+                </tr>
+            </table></div>
+        </div>
+    </div>
+</div>
+
+{% put styles  %}
+<style>
+    .arrow-left {
+      text-align: center;
+      color: white;
+      line-height: var(--line-height-xs);
+      margin-left: 0px;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: var(--color-tertiary);
+    }
+    
+    .arrow-left--grey {
+      background-color: var(--color-shade-400) !important;
+    }
+    
+    .arrow-left.active:before {
+      content: '';
+      position: absolute;
+      left: -75px;
+      width: 0;
+      height: 0;
+      top: -15px;
+      border: transparent solid 30px;
+      border-right-color: var(--color-tertiary); /* Color por defecto */
+    }
+    
+    /* Si el elemento tiene ambas clases, cambia también el color del borde */
+    .arrow-left--grey.active:before {
+      border-right-color: var(--color-shade-400); /* Cambia el borde si es grey */
+    }
+    </style> 
+{% endput %}

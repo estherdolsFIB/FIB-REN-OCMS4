@@ -1,0 +1,72 @@
+fields:
+    number:
+        label: 'rw.impulsabalears::lang.fields.session_number'
+        span: auto
+        type: text
+    serie:
+        label: 'rw.impulsabalears::lang.fields.serie'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    initiative:
+        label: 'rw.impulsabalears::lang.fields.strategic_initiative'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: dropdown
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    intervention:
+        label: 'rw.impulsabalears::lang.fields.intervention'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: dropdown
+        dependsOn:
+            - initiative
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    date:
+        label: 'rw.impulsabalears::lang.fields.date'
+        span: auto
+        type: datepicker
+    date_end:
+        label: 'rw.impulsabalears::lang.fields.date_end'
+        mode: datetime
+        span: auto
+        type: datepicker
+    duration:
+        label: 'rw.impulsabalears::lang.fields.duration'
+        span: auto
+        type: text
+    goal:
+        label: 'rw.impulsabalears::lang.fields.goal'
+        size: large
+        span: auto
+        type: richeditor
+        toolbarButtons: bold|italic|underline
+    main_aspects:
+        label: 'rw.impulsabalears::lang.fields.main_aspects'
+        size: large
+        span: auto
+        type: richeditor
+        toolbarButtons: fullscreen|bold|italic|underline|color|align|formatOL|formatUL|quote|insertHR|insertLink|insertTable|undo|redo|clearFormatting|selectAll|html
+        comment: 'rw.impulsabalears::lang.comment.color_primary'
+    files:
+        label: 'rw.impulsabalears::lang.fields.files_results'
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    image:
+        label: 'rw.impulsabalears::lang.fields.image'
+        span: auto
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        type: fileupload

@@ -1,0 +1,10 @@
+name: CIHChallenges
+form: $/rw/impulsabalears/models/cihchallenge/fields.yaml
+modelClass: Rw\Impulsabalears\Models\CIHChallenge
+defaultRedirect: rw/impulsabalears/cihchallenges
+create:
+    redirect: 'rw/impulsabalears/cihchallenges/update/:id'
+    redirectClose: rw/impulsabalears/cihchallenges
+update:
+    redirect: rw/impulsabalears/cihchallenges
+    redirectClose: rw/impulsabalears/cihchallenges

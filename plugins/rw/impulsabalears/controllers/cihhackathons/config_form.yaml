@@ -1,0 +1,10 @@
+name: CIHHackathons
+form: $/rw/impulsabalears/models/cihhackathon/fields.yaml
+modelClass: Rw\Impulsabalears\Models\CIHHackathon
+defaultRedirect: rw/impulsabalears/cihhackathons
+create:
+    redirect: 'rw/impulsabalears/cihhackathons/update/:id'
+    redirectClose: rw/impulsabalears/cihhackathons
+update:
+    redirect: rw/impulsabalears/cihhackathons
+    redirectClose: rw/impulsabalears/cihhackathons

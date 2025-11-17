@@ -1,0 +1,10 @@
+name: MailSubjects
+form: $/rw/impulsabalears/models/mailsubject/fields.yaml
+modelClass: Rw\Impulsabalears\Models\MailSubject
+defaultRedirect: rw/impulsabalears/mailsubjects
+create:
+    redirect: 'rw/impulsabalears/mailsubjects/update/:id'
+    redirectClose: rw/impulsabalears/mailsubjects
+update:
+    redirect: rw/impulsabalears/mailsubjects
+    redirectClose: rw/impulsabalears/mailsubjects

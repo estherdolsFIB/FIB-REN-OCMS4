@@ -1,0 +1,10 @@
+name: UsTabs
+form: $/rw/impulsabalears/models/ustab/fields.yaml
+modelClass: Rw\Impulsabalears\Models\UsTab
+defaultRedirect: rw/impulsabalears/ustabs
+create:
+    redirect: 'rw/impulsabalears/ustabs/update/:id'
+    redirectClose: rw/impulsabalears/ustabs
+update:
+    redirect: rw/impulsabalears/ustabs
+    redirectClose: rw/impulsabalears/ustabs

@@ -1,0 +1,17 @@
+title = "Entrevistas"
+layout = "default"
+url = "/sala-prensa/entrevistas"
+
+[viewBag]
+localeUrl[ca] = "/sala-premsa/entrevistes"
+
+[InterviewsList]
+
+[MediaFilter]
+==
+{% component 'InterviewsList' %}
+
+
+<div class="c-contact-banner--no-margin">
+    {% partial 'components/contactBanner' %}
+</div>

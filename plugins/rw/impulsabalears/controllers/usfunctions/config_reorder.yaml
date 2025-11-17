@@ -1,0 +1,4 @@
+title: UsFunctions
+modelClass: Rw\Impulsabalears\Models\UsFunction
+toolbar:
+    buttons: reorder_toolbar

@@ -1,0 +1,10 @@
+members:
+    label: 'rw.impulsabalears::lang.fields.member'
+    view:
+        list: $/rw/impulsabalears/models/member/columns.yaml
+        toolbarButtons: add|remove
+    manage:
+        list: $/rw/impulsabalears/models/member/columns.yaml
+        form: $/rw/impulsabalears/models/member/fields.yaml
+        recordsPerPage: 10
+        showSearch: true

@@ -1,0 +1,16 @@
+fields:
+    text:
+        label: 'rw.impulsabalears::lang.fields.aplication_comment'
+        size: large
+        span: full
+        type: richeditor
+        toolbarButtons:
+            - bold
+            - italic
+            - underline
+            - html
+    alert_iframe:
+        label: Iframe
+        span: full
+        size: large
+        type: textarea

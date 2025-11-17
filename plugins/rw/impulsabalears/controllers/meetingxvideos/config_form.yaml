@@ -1,0 +1,10 @@
+name: MeetingxVideos
+form: $/rw/impulsabalears/models/meetingxvideo/fields.yaml
+modelClass: Rw\Impulsabalears\Models\MeetingxVideo
+defaultRedirect: rw/impulsabalears/meetingxvideos
+create:
+    redirect: 'rw/impulsabalears/meetingxvideos/update/:id'
+    redirectClose: rw/impulsabalears/meetingxvideos
+update:
+    redirect: rw/impulsabalears/meetingxvideos
+    redirectClose: rw/impulsabalears/meetingxvideos

@@ -1,0 +1,24 @@
+columns:
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        type: text
+    surnames:
+        label: 'rw.impulsabalears::lang.fields.surnames'
+        type: text
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        type: text
+    email:
+        label: 'rw.impulsabalears::lang.fields.email'
+        type: text
+    subject_id:
+        label: 'rw.impulsabalears::lang.fields.subject'
+        type: text
+        select: name
+        relation: subject
+    type:
+        label: 'rw.impulsabalears::lang.fields.mail_type'
+        type: text
+    created_at:
+        label: 'rw.impulsabalears::lang.fields.created_at'
+        type: datetime

@@ -1,0 +1,702 @@
+<!-- CONTENEDOR PRINCIPAL -->
+<div
+  style="max-width: 1400px; margin: 0 auto; padding: 40px 20px; display: flex; gap: 30px; align-items: flex-start; flex-wrap: wrap;">
+
+  <!-- GRÁFICO -->
+  <div style="flex: 2.8; min-width: 580px; margin-top: 20px;">
+    <div id="sunburst-container" style="height: 700px; width: 100%;"></div>
+    <div class="chart-legend" id="chart-legend"></div>
+  </div>
+
+  <!-- TABLA Y SELECTOR -->
+  <div class="panel-datos">
+    <div style="margin-bottom: 30px;">
+      <label for="region-select" style="display: block; margin-bottom: 16px; font-weight: bold;">
+        {{ 'Selecciona el territorio de tu interés'|_ }}:
+      </label>
+
+      <!-- SELECTOR sin optgroup (encabezados como option) -->
+      <select id="region-select" style="width: 100%; padding: 8px;">
+        <option value="BALEARS" data-scope="regional">BALEARS</option>
+
+        {% if territories['Islas'] is not empty %}
+          <option value="__lbl_islas" class="group-label" data-label="group">{{ 'Islas'|_ }}</option>
+          {% for isla in territories['Islas'] %}
+            <option value="{{ isla }}" data-scope="insular">{{ isla }}</option>
+          {% endfor %}
+        {% endif %}
+
+        {% if territories['Municipios'] is not empty %}
+          {% for isla, municipios in territories['Municipios'] %}
+            <option value="__lbl_mun_{{ loop.index }}" class="group-label" data-label="group">{{ 'Municipios de'|_ }} {{ isla }}</option>
+            {% for municipio in municipios %}
+              <option value="{{ municipio }}" data-scope="municipal">{{ municipio }}</option>
+            {% endfor %}
+          {% endfor %}
+        {% endif %}
+      </select>
+    </div>
+
+    <!-- TABLA DE DATOS -->
+    <table
+      style="width: 100%; border-collapse: separate; border-spacing: 0 15px; font-family: var(--font-family-primary);">
+      <thead>
+        <tr style="background-color: #d2511f; color: white; text-align: center;">
+          <th colspan="4" style="padding: 22px; font-size: 20px;" id="table-title">Total</th>
+        </tr>
+        <tr style="background-color: #ccc; font-weight: bold;">
+          <th style="padding: 12px; text-align: left; min-width: 140px;"></th>
+          <th style="padding: 12px; text-align: center;">VAB</th>
+          <th style="padding: 12px; text-align: center;">{{ 'Empleo'|_ }}</th>
+          <th style="padding: 12px; text-align: center;">{{ 'Empresas'|_ }}</th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        <tr style="background-color: #eee; text-align: center;">
+          <td></td>
+          <td>{{ regionTotals.totals.vab | number_format(2, ',', '.') }} <span class="unit">{{ 'millones de euros'|_|lower }}</span></td>
+          <td>{{ regionTotals.totals.empleo | number_format(0, '.', '.') }} <span class="unit">{{ 'ocupados'|_|lower }}</span></td>
+          <td>{{ regionTotals.totals.empresas | number_format(0, '.', '.') }} <span class="unit">{{ 'empresas'|_|lower }}</span></td>
+        </tr>
+
+        {% set realTotals = {'vab': 0, 'empleo': 0, 'empresas': 0} %}
+        {% for sector in regionTotals.sectors %}
+          {% set realTotals = {
+            vab: realTotals.vab + sector.vab,
+            empleo: realTotals.empleo + sector.empleo,
+            empresas: realTotals.empresas + sector.empresas
+          } %}
+        {% endfor %}
+
+        {% for id, sector in regionTotals.sectors %}
+          {% set pctVab       = realTotals.vab      > 0 ? (sector.vab      * 100 / realTotals.vab)      : 0 %}
+          {% set pctEmpleo    = realTotals.empleo   > 0 ? (sector.empleo   * 100 / realTotals.empleo)   : 0 %}
+          {% set pctEmpresas  = realTotals.empresas > 0 ? (sector.empresas * 100 / realTotals.empresas) : 0 %}
+          <tr class="sector-row" data-sector-id="{{ id }}" style="background-color: #f5f5f5;">
+            <td style="text-align: left;"><strong>{{ sector.name }}</strong></td>
+            <!-- Dejamos un valor de respaldo y añadimos data-* para que JS aplique la regla al cargar -->
+            <td class="pct-cell" style="text-align:center;"
+                data-metric="vab" data-abs="{{ sector.vab }}" data-pct="{{ pctVab }}">
+              {{ pctVab|number_format(1, ',', '.') }}%
+            </td>
+            <td class="pct-cell" style="text-align:center;"
+                data-metric="empleo" data-abs="{{ sector.empleo }}" data-pct="{{ pctEmpleo }}">
+              {{ pctEmpleo|number_format(1, ',', '.') }}%
+            </td>
+            <td class="pct-cell" style="text-align:center;"
+                data-metric="empresas" data-abs="{{ sector.empresas }}" data-pct="{{ pctEmpresas }}">
+              {{ pctEmpresas|number_format(1, ',', '.') }}%
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div id="pagination-controls" style="text-align: center; display: none; background-color: #ccc;">
+      <button onclick="prevPage()" style="margin-right: 10px; margin-top: 10px; margin-bottom: 10px;">&lt;&lt;</button>
+      <span id="pagination-info"></span>
+      <button onclick="nextPage()" style="margin-left: 10px; margin-top: 10px; margin-bottom: 10px;">&gt;&gt;</button>
+    </div>
+  </div>
+</div>
+
+{% put scripts %}
+<script src="https://code.highcharts.com/modules/sunburst.js"></script>
+<script>
+  // ===== Helpers ámbito =====
+  function getSelectedOption() { const sel = document.getElementById('region-select'); return sel.options[sel.selectedIndex]; }
+  function getScope() { return getSelectedOption()?.dataset?.scope || 'regional'; }
+  function getScopeWordLower() { const s = getScope(); if (s === 'insular') return 'insular'; if (s === 'municipal') return 'municipal'; return 'regional'; }
+  function getRegionLabel() { const s = getScope(); if (s === 'insular') return '% Insular'; if (s === 'municipal') return '% Municipal'; return '% Regional'; }
+
+  // Evitar que se seleccione un encabezado (Islas/Municipios de…)
+  (function lockGroupLabels() {
+    const sel = document.getElementById('region-select');
+    let lastValid = sel.value || 'BALEARS';
+    sel.addEventListener('change', function () {
+      const opt = this.options[this.selectedIndex];
+      if (opt && opt.dataset && opt.dataset.label === 'group') { this.value = lastValid; }
+      else { lastValid = this.value; }
+    }, true);
+  })();
+
+  // === formato
+  const fmt = (val, decimals = 0) => Number.isFinite(+val)
+    ? (+val).toLocaleString('es-ES', { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: true })
+    : '0';
+
+  // === regla "Resultats"
+  function percentLikeResultats(pct, absolute) {
+    const p = Number(pct);
+    const abs = Number(absolute);
+    if (Number.isFinite(abs) && abs === 0) return '0,0%';
+    if (Number.isFinite(abs) && abs > 0) {
+      if (!Number.isFinite(p) || p === 0 || (p > 0 && p < 0.05)) return '&lt;0,1%';
+    }
+    if (!Number.isFinite(p)) return '—';
+    return p.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  }
+
+  // === misma regla, distinguiendo métricas (empleo/empresas redondeadas a 0 -> 0,0%)
+  function percentForMetric(pct, abs, metric) {
+    const nabs = Number(abs);
+    if (metric === 'empleo' || metric === 'empresas') {
+      if (Number.isFinite(nabs) && Math.round(nabs) === 0) return '0,0%';
+    } else {
+      if (Number.isFinite(nabs) && nabs === 0) return '0,0%';
+    }
+    return percentLikeResultats(pct, nabs);
+  }
+
+  // === Aplicar la regla al render inicial (Twig) usando data-*
+  (function reformatInitialSectorPercentages() {
+    document.querySelectorAll('#table-body .pct-cell').forEach(td => {
+      const pct = Number(td.getAttribute('data-pct'));
+      const abs = Number(td.getAttribute('data-abs'));
+      const metric = td.getAttribute('data-metric');
+      td.innerHTML = percentForMetric(pct, abs, metric);
+    });
+  })();
+
+  // === datos y colores
+  const chartData = {{ chartData| json_encode | raw }};
+  const cssVars = getComputedStyle(document.documentElement);
+  const sectorColorsById = {
+    1: cssVars.getPropertyValue('--color-soft-grey').trim(),
+    2: cssVars.getPropertyValue('--color-secondary').trim(),
+    3: cssVars.getPropertyValue('--color-text').trim(),
+    4: cssVars.getPropertyValue('--color-primary').trim()
+  };
+  chartData.forEach(p => {
+    if (p.id && p.id.startsWith('sector_')) {
+      const id = parseInt(p.id.replace('sector_', ''), 10);
+      if (sectorColorsById[id]) p.color = sectorColorsById[id];
+    }
+  });
+
+  // Leyenda
+  const initialSectors = {{ regionTotals.sectors| json_encode | raw }};
+  function renderLegendFromSectors(sectorsObj) {
+    const el = document.getElementById('chart-legend');
+    el.innerHTML = Object.entries(sectorsObj).map(([id, s]) => {
+      const color = sectorColorsById[parseInt(id, 10)] || '#999';
+      return `<span class="legend-item" style="--legend-color:${color}">${s.name}</span>`;
+    }).join('');
+  }
+  renderLegendFromSectors(initialSectors);
+
+  // === Highcharts
+  let chart = Highcharts.chart('sunburst-container', {
+    chart: { height: '100%', backgroundColor: 'transparent', style: { fontFamily: 'var(--font-family-primary)' } },
+    accessibility: { enabled: false }, credits: { enabled: false },
+    title: { text: 'BALEARS', align: 'center', verticalAlign: 'middle', style: { fontSize: '20px', fontWeight: 'bold' } },
+    plotOptions: { series: { point: { events: { click: function () { handleClickSunburst(this); } } } } },
+    series: [{
+      type: 'sunburst',
+      data: chartData,
+      allowDrillToNode: false,
+      cursor: 'pointer',
+      rootId: 'root',
+      levels: [{ level: 1, color: 'transparent' }, { level: 2, colorByPoint: false }, { level: 3, colorByPoint: false }],
+      dataLabels: { enabled: false }
+    }],
+    tooltip: {
+      useHTML: true, borderWidth: 0, backgroundColor: 'transparent', shadow: false, style: { zIndex: 1000 },
+      formatter: function () {
+        if (this.point.id === 'root') return false;
+        const c = this.point.custom || {};
+
+        // VAB en millones
+        let vabM = null;
+        if (typeof c.vab_millones === 'number') vabM = c.vab_millones;
+        else if (typeof c.vab === 'number') vabM = c.vab / 1e6;
+        else if (typeof c.vabFormatted === 'string') {
+          const euros = Number(c.vabFormatted.replace(/[^\d,.\-]/g, '').replace(/\./g, '').replace(',', '.'));
+          if (Number.isFinite(euros)) vabM = euros / 1e6;
+        }
+        const vabText = (vabM != null) ? `${fmt(vabM, 2)} M€` : '—';
+
+        // Absoluto en € para la regla
+        let absEuros = NaN;
+        if (typeof c.vab === 'number') absEuros = c.vab;
+        else if (typeof c.vab_millones === 'number') absEuros = c.vab_millones * 1e6;
+        else if (vabM != null) absEuros = vabM * 1e6;
+
+        const percentText = percentLikeResultats(c.percentVabRegional, absEuros);
+
+        const name = (c.fullName || this.point.name || '');
+        const pointColor = this.point.color || '#f8af2c';
+        const scopeLower = getScopeWordLower();
+
+        return `
+          <div style="background:white;padding:16px 20px;font-size:14px;color:#333;max-width:340px;box-shadow:0 2px 8px rgba(0,0,0,.15);">
+            <div style="background-color:${pointColor};color:white;padding:8px 16px;font-weight:bold;font-size:15px;width:260px;margin:0 auto 16px auto;text-align:center;white-space:normal;line-height:1.2;">
+              ${name}
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;color:#222;">
+              <span>VAB</span><span style="color:#555;">${vabText}</span>
+            </div>
+            <hr style="border:none;border-top:1px solid #ddd;margin:10px 0;">
+            <div style="display:flex;justify-content:space-between;color:#222;">
+              <span>% VAB ${scopeLower}</span><span style="color:#555;">${percentText}</span>
+            </div>
+            <hr style="border:none;border-top:1px solid #ddd;margin:10px 0 12px;">
+            <div style="font-size:11px;color:#aaa;text-align:left;">{{ '* Más información haciendo clic'|_ }}</div>
+          </div>`;
+      }
+    }
+  });
+
+  // ===== Paginación / tabla
+  let currentSubsectorNode = null, currentPage = 1, rowsPerPage = 7, currentMode = "sector", currentData = [], ramasRows = [];
+  function resetPagination() { currentPage = 1; ramasRows = []; document.getElementById('pagination-controls').style.display = 'none'; document.getElementById('pagination-info').innerText = ''; currentData = []; }
+  function paginateTable() { if (currentMode === 'ramas') return paginateRamas(); const tbody = document.getElementById('table-body'); tbody.innerHTML = ''; const start = (currentPage - 1) * rowsPerPage; const end = start + rowsPerPage; currentData.slice(start, end).forEach(row => tbody.insertAdjacentHTML('beforeend', row)); const totalPages = Math.max(1, Math.ceil(currentData.length / rowsPerPage)); const p = document.getElementById('pagination-controls'); p.style.display = totalPages > 1 ? 'block' : 'none'; document.getElementById('pagination-info').innerText = `Página ${currentPage} de ${totalPages}`; }
+  function paginateRamas() { const tbody = document.getElementById('table-body'); const totalItems = ramasRows.length; const totalPages = Math.max(1, Math.ceil(totalItems / rowsPerPage)); if (currentPage > totalPages) currentPage = totalPages; const start = (currentPage - 1) * rowsPerPage; const end = Math.min(start + rowsPerPage, totalItems); const visible = ramasRows.slice(start, end); let ghosts = ''; if (totalPages > 1) { const pad = rowsPerPage - visible.length; for (let i = 0; i < pad; i++) { ghosts += `<tr class="ghost-inner"><td class="rama-nombre">&nbsp;</td><td class="rama-num">&nbsp;</td><td class="rama-num">&nbsp;</td><td class="rama-num">&nbsp;</td></tr>`; } } const wrapper = `<tr class="ramas-block"><td colspan="4" class="ramas-cell"><table class="ramas-inner"><tbody>${visible.join('')}${ghosts}</tbody></table></td></tr>`; tbody.innerHTML = wrapper; const p = document.getElementById('pagination-controls'); p.style.display = totalPages > 1 ? 'block' : 'none'; document.getElementById('pagination-info').innerText = totalPages > 1 ? `Página ${currentPage} de ${totalPages}` : ''; }
+  function nextPage() { if (currentMode === 'ramas') { const totalPages = Math.max(1, Math.ceil(ramasRows.length / rowsPerPage)); if (currentPage < totalPages) { currentPage++; paginateRamas(); } return; } const totalPages = Math.max(1, Math.ceil(currentData.length / rowsPerPage)); if (currentPage < totalPages) { currentPage++; paginateTable(); } }
+  function prevPage() { if (currentMode === 'ramas') { if (currentPage > 1) { currentPage--; paginateRamas(); } return; } if (currentPage > 1) { currentPage--; paginateTable(); } }
+  function renderTable(data, mode) { resetPagination(); currentMode = mode; if (mode === 'ramas') return; currentData = Array.isArray(data) ? data : [data]; rowsPerPage = 4; paginateTable(); }
+  function setRamasLayout(isRamas) { const table = document.querySelector('#table-body')?.closest('table'); if (!table) return; table.classList.toggle('is-ramas', !!isRamas); }
+  const percentSmart = v => { const n = Number(v); if (!Number.isFinite(n)) return '—'; if (n > 0 && n < 0.01) return '&lt;0,01%'; return fmt(n, 1) + '%'; };
+  function renderSubsectorRamasBody(response) {
+    const safe = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": "\'" }[m]));
+    ramasRows = (response.branches || [])
+      .filter(b => (+(b?.vab || 0) !== 0) || (+(b?.empleo || 0) !== 0) || (+(b?.empresas || 0) !== 0))
+      .sort((a, b) => (+(b?.vab || 0)) - (+(a?.vab || 0)))
+      .map(b => `<tr><td class="rama-nombre">${safe(b?.name)}</td><td class="rama-num">${percentSmart(b?.vab)}</td><td class="rama-num">${percentSmart(b?.empleo)}</td><td class="rama-num">${percentSmart(b?.empresas)}</td></tr>`);
+    currentMode = 'ramas'; currentPage = 1; rowsPerPage = 7; paginateRamas();
+  }
+
+  // Cambio de región
+  document.getElementById('region-select').addEventListener('change', function () {
+    const region = this.value; const selected = this.options[this.selectedIndex]; if (selected?.dataset?.label === 'group') return;
+    $.request('onUpdateRegion', {
+      data: { region },
+      success: function (response) {
+        setRamasLayout(false); resetPagination();
+        const title = document.getElementById('table-title');
+        title.innerText = region === 'BALEARS' ? 'Total' : region;
+        title.style.backgroundColor = '#d2511f';
+
+        // Colores
+        response.chartData.forEach(point => {
+          if (point.id && point.id.startsWith('sector_')) {
+            const id = parseInt(point.id.replace('sector_', ''), 10);
+            if (sectorColorsById[id]) point.color = sectorColorsById[id];
+          }
+        });
+        chart.series[0].setData(response.chartData);
+        chart.setTitle({
+          text: (region.length > 18 ? region.split(' ').slice(0, Math.ceil(region.split(' ').length / 2)).join(' ') + '<br>' + region.split(' ').slice(Math.ceil(region.split(' ').length / 2)).join(' ') : region),
+          useHTML: true,
+          style: { fontSize: '20px', fontWeight: 'bold', textAlign: 'center', whiteSpace: 'normal', wordWrap: 'break-word', width: '100px' }
+        });
+        chart.series[0].data.forEach(p => p.setState(''));
+        document.querySelectorAll('#table-body tr.sector-row').forEach(tr => tr.classList.remove('selected-row'));
+
+        const tbody = document.getElementById('table-body');
+        tbody.innerHTML = '';
+        const totals = response.regionTotals.totals;
+        const sectors = response.regionTotals.sectors;
+
+        tbody.insertAdjacentHTML('beforeend', `
+<tr style="background-color:#eee; text-align:center;">
+  <td style="padding:22px;"></td>
+  <td style="padding:22px;">${fmt(totals.vab, 2)} <span class="unit">{{'millones de euros'|_|lower}}</span></td>
+  <td style="padding:22px;">${fmt(totals.empleo)} <span class="unit">{{'ocupados'|_|lower}}</span></td>
+  <td style="padding:22px;">${fmt(totals.empresas)} <span class="unit">{{'empresas'|_|lower}}</span></td>
+</tr>`);
+
+        // totales reales por métrica
+        const realTotals = Object.values(sectors).reduce((acc, s) => {
+          acc.vab += (+s.vab || 0); acc.empleo += (+s.empleo || 0); acc.empresas += (+s.empresas || 0); return acc;
+        }, { vab: 0, empleo: 0, empresas: 0 });
+
+        Object.entries(sectors).forEach(([id, sector]) => {
+          const pctVab      = realTotals.vab      ? (sector.vab      * 100 / realTotals.vab)      : 0;
+          const pctEmpleo   = realTotals.empleo   ? (sector.empleo   * 100 / realTotals.empleo)   : 0;
+          const pctEmpresas = realTotals.empresas ? (sector.empresas * 100 / realTotals.empresas) : 0;
+
+          tbody.insertAdjacentHTML('beforeend', `
+<tr class="sector-row" data-sector-id="${id}" style="background-color:#f5f5f5;">
+  <td style="padding:22px; text-align:left;"><strong>${sector.name}</strong></td>
+  <td style="text-align:center;">${percentForMetric(pctVab,      sector.vab,      'vab')}</td>
+  <td style="text-align:center;">${realTotals.empleo   ? percentForMetric(pctEmpleo,   sector.empleo,   'empleo')   : '0,0%'}</td>
+  <td style="text-align:center;">${realTotals.empresas ? percentForMetric(pctEmpresas, sector.empresas, 'empresas') : '0,0%'}</td>
+</tr>`);
+        });
+
+        renderLegendFromSectors(sectors);
+      }
+    });
+  });
+
+  // Click en sunburst
+  function handleClickSunburst(node) {
+    const title = document.getElementById('table-title');
+    const tbody = document.getElementById('table-body');
+    const thead = document.querySelector('#table-body').closest('table').querySelector('thead');
+    const region = document.getElementById('region-select').value;
+
+    chart.series[0].data.forEach(p => p.setState(''));
+    document.querySelectorAll('#table-body tr.sector-row').forEach(tr => tr.classList.remove('selected-row'));
+    setRamasLayout(false); resetPagination();
+
+    if (node.id === 'root') {
+      title.innerText = region === 'BALEARS' ? 'Total' : region;
+      thead.innerHTML = `
+        <tr style="background-color:#d2511f; color:white; text-align:center;">
+          <th colspan="4" style="padding:22px; font-size:20px;" id="table-title">${region === 'BALEARS' ? 'Total' : region}</th>
+        </tr>
+        <tr id="thead-static-row" style="background-color:#ccc; font-weight:bold;">
+          <th style="padding:12px; text-align:left; min-width:140px;"></th>
+          <th style="padding:12px; text-align:center;">VAB</th>
+          <th style="padding:12px; text-align:center;">{{ 'Empleo'|_ }}</th>
+          <th style="padding:12px; text-align:center;">{{ 'Empresas'|_ }}</th>
+        </tr>`;
+      $.request('onUpdateRegion', {
+        data: { region },
+        success: function (response) {
+          document.getElementById('pagination-controls').style.display = 'none';
+          tbody.innerHTML = '';
+          const totals = response.regionTotals.totals;
+          const sectors = response.regionTotals.sectors;
+
+          tbody.insertAdjacentHTML('beforeend', `
+<tr style="background-color:#eee; text-align:center;">
+  <td style="padding:22px;"></td>
+  <td style="padding:22px;">${fmt(totals.vab, 2)} <span class="unit">{{'millones de euros'|_|lower}}</span></td>
+  <td style="padding:22px;">${fmt(totals.empleo)} <span class="unit">{{'ocupados'|_|lower}}</span></td>
+  <td style="padding:22px;">${fmt(totals.empresas)} <span class="unit">{{'empresas'|_|lower}}</span></td>
+</tr>`);
+
+          const realTotals = Object.values(sectors).reduce((acc, s) => {
+            acc.vab += (+s.vab || 0); acc.empleo += (+s.empleo || 0); acc.empresas += (+s.empresas || 0); return acc;
+          }, { vab: 0, empleo: 0, empresas: 0 });
+
+          Object.entries(sectors).forEach(([id, sector]) => {
+            const pctVab      = realTotals.vab      ? (sector.vab      * 100 / realTotals.vab)      : 0;
+            const pctEmpleo   = realTotals.empleo   ? (sector.empleo   * 100 / realTotals.empleo)   : 0;
+            const pctEmpresas = realTotals.empresas ? (sector.empresas * 100 / realTotals.empresas) : 0;
+
+            tbody.insertAdjacentHTML('beforeend', `
+<tr class="sector-row" data-sector-id="${id}" style="background-color:#f5f5f5;">
+  <td style="padding:22px; text-align:left;"><strong>${sector.name}</strong></td>
+  <td style="text-align:center;">${percentForMetric(pctVab,      sector.vab,      'vab')}</td>
+  <td style="text-align:center;">${realTotals.empleo   ? percentForMetric(pctEmpleo,   sector.empleo,   'empleo')   : '0,0%'}</td>
+  <td style="text-align:center;">${realTotals.empresas ? percentForMetric(pctEmpresas, sector.empresas, 'empresas') : '0,0%'}</td>
+</tr>`);
+          });
+          renderLegendFromSectors(sectors);
+        }
+      });
+      return;
+    }
+
+    if (node.id.startsWith('sector_')) {
+      const sectorId = parseInt(node.id.replace('sector_', ''), 10);
+      $.request('onUpdateRegion', {
+        data: { region, sectorId },
+        success: function (response) {
+          const displayedTotals = response.regionTotals.totals;
+          const sectors = response.regionTotals.sectors;
+          const realTotals = Object.values(sectors).reduce((acc, s) => { acc.vab += (+s.vab || 0); acc.empleo += (+s.empleo || 0); acc.empresas += (+s.empresas || 0); return acc; }, { vab: 0, empleo: 0, empresas: 0 });
+          const longTitle = sectors[sectorId]?.fullName || sectors[sectorId]?.name || 'Sector';
+
+          thead.innerHTML = `
+            <tr style="background-color:#d2511f; color:white; text-align:center;">
+              <th colspan="4" style="padding:22px; font-size:20px;" id="table-title">${longTitle}</th>
+            </tr>
+            <tr id="thead-static-row" style="background-color:#ccc; font-weight:bold;">
+              <th style="padding:12px; text-align:left; min-width:140px;"></th>
+              <th style="padding:12px; text-align:center;">VAB</th>
+              <th style="padding:12px; text-align:center;">{{ 'Empleo'|_ }}</th>
+              <th style="padding:12px; text-align:center;">{{ 'Empresas'|_ }}</th>
+            </tr>`;
+          tbody.innerHTML = '';
+
+          tbody.insertAdjacentHTML('beforeend', `
+<tr style="background-color:#eee; text-align:center;">
+  <td style="padding:22px;"></td>
+  <td style="padding:22px;">${fmt(displayedTotals.vab, 2)} <span class="unit">{{'millones de euros'|_|lower}}</span></td>
+  <td style="padding:22px;">${fmt(displayedTotals.empleo)} <span class="unit">{{'ocupados'|_|lower}}</span></td>
+  <td style="padding:22px;">${fmt(displayedTotals.empresas)} <span class="unit">{{'empresas'|_|lower}}</span></td>
+</tr>`);
+
+          Object.entries(sectors).forEach(([id, sector]) => {
+            const isSelected = parseInt(id) === sectorId;
+
+            const pctVab      = realTotals.vab      ? (sector.vab      * 100 / realTotals.vab)      : 0;
+            const pctEmpleo   = realTotals.empleo   ? (sector.empleo   * 100 / realTotals.empleo)   : 0;
+            const pctEmpresas = realTotals.empresas ? (sector.empresas * 100 / realTotals.empresas) : 0;
+
+            tbody.insertAdjacentHTML('beforeend', `
+<tr class="sector-row${isSelected ? ' selected-row' : ''}" data-sector-id="${id}" style="background-color:#f5f5f5;">
+  <td style="padding:22px; text-align:left;"><strong>${sector.name}</strong></td>
+  <td style="text-align:center;">${percentForMetric(pctVab,      sector.vab,      'vab')}</td>
+  <td style="text-align:center;">${realTotals.empleo   ? percentForMetric(pctEmpleo,   sector.empleo,   'empleo')   : '0,0%'}</td>
+  <td style="text-align:center;">${realTotals.empresas ? percentForMetric(pctEmpresas, sector.empresas, 'empresas') : '0,0%'}</td>
+</tr>`);
+          });
+
+          renderLegendFromSectors(sectors);
+          node.setState('hover');
+        }
+      });
+      return;
+    }
+
+    if (node.id.startsWith('subsector_')) {
+      $.request('onSelectSunburstNode', {
+        data: { nodeId: node.id, region },
+        success: function (response) {
+          const hasBranch = parseInt(response.hasBranch) === 1;
+          currentSubsectorNode = node;
+          title.innerText = node.name || 'Subsector';
+
+          if (hasBranch) { setRamasLayout(false); renderTableHeaderWithTabs(title.innerText); }
+          else {
+            setRamasLayout(false);
+            thead.innerHTML = `
+              <tr style="background-color:#d2511f; color:white; text-align:center;">
+                <th colspan="4" style="padding:22px; font-size:20px;" id="table-title">${title.innerText}</th>
+              </tr>
+              <tr id="thead-static-row" style="background-color:#ccc; font-weight:bold;">
+                <th style="padding:12px; text-align:left;">&nbsp;</th>
+                <th style="padding:12px; text-align:center;">VAB</th>
+                <th style="padding:12px; text-align:center;">{{ 'Empleo'|_ }}</th>
+                <th style="padding:12px; text-align:center;">{{ 'Empresas'|_ }}</th>
+              </tr>`;
+          }
+
+          const perc = response.percentages;
+          const abs = response.subsectorData; // {vab, empleo, empresas}
+
+          const subsectorRows = `
+<tr style="background-color:#eee; text-align:center;">
+  <td style="padding:22px;"></td>
+  <td style="padding:22px;">${fmt(abs.vab / 1e6, 2)} <span class="unit">{{'millones de euros'|_|lower}}</span></td>
+  <td style="padding:22px;">${fmt(abs.empleo)} <span class="unit">{{'ocupados'|_|lower}}</span></td>
+  <td style="padding:22px;">${fmt(abs.empresas)} <span class="unit">{{'empresas'|_|lower}}</span></td>
+</tr>
+<tr style="background-color:#eee; text-align:center;">
+  <td style="padding:16px; text-align:left;"><strong>${getRegionLabel()}</strong></td>
+  <td style="padding:16px;">${percentForMetric(perc.regional.vab, abs.vab, 'vab')}</td>
+  <td style="padding:16px;">${percentForMetric(perc.regional.empleo, abs.empleo, 'empleo')}</td>
+  <td style="padding:16px;">${percentForMetric(perc.regional.empresas, abs.empresas, 'empresas')}</td>
+</tr>
+<tr style="background-color:#eee; text-align:center;">
+  <td style="padding:16px; text-align:left; white-space:nowrap; min-width:160px;"><strong>%&nbsp;${perc.sectorName ?? 'Sector'}</strong></td>
+  <td style="padding:16px;">${percentForMetric(perc.sector.vab, abs.vab, 'vab')}</td>
+  <td style="padding:16px;">${percentForMetric(perc.sector.empleo, abs.empleo, 'empleo')}</td>
+  <td style="padding:16px;">${percentForMetric(perc.sector.empresas, abs.empresas, 'empresas')}</td>
+</tr>`;
+          renderTable([subsectorRows], "sector");
+          node.setState('hover');
+        }
+      });
+    }
+  }
+
+  function switchTableView(view) {
+    if (!currentSubsectorNode) return;
+    const region = document.getElementById('region-select').value;
+    $.request('onSelectSunburstNode', {
+      data: { nodeId: currentSubsectorNode.id, region },
+      success: function (response) {
+        const perc = response.percentages;
+        const abs = response.subsectorData;
+
+        if (view === 'sector') {
+          setRamasLayout(false); resetPagination(); renderTableHeaderWithTabs(currentSubsectorNode.name);
+          const row = `
+<tr style="background-color:#eee; text-align:center;">
+  <td style="padding:22px;"></td>
+  <td style="padding:22px;">${fmt(abs.vab / 1e6, 2)} <span class="unit">{{'millones de euros'|_|lower}}</span></td>
+  <td style="padding:22px;">${fmt(abs.empleo)} <span class="unit">{{'ocupados'|_|lower}}</span></td>
+  <td style="padding:22px;">${fmt(abs.empresas)} <span class="unit">{{'empresas'|_|lower}}</span></td>
+</tr>
+<tr style="background-color:#eee; text-align:center;">
+  <td style="padding:16px; text-align:left;"><strong>${getRegionLabel()}</strong></td>
+  <td style="padding:16px;">${percentForMetric(perc.regional.vab, abs.vab, 'vab')}</td>
+  <td style="padding:16px;">${percentForMetric(perc.regional.empleo, abs.empleo, 'empleo')}</td>
+  <td style="padding:16px;">${percentForMetric(perc.regional.empresas, abs.empresas, 'empresas')}</td>
+</tr>
+<tr style="background-color:#eee; text-align:center;">
+  <td style="padding:16px; text-align:left; white-space:nowrap; min-width:160px;"><strong>%&nbsp;${perc.sectorName ?? 'Sector'}</strong></td>
+  <td style="padding:16px;">${percentForMetric(perc.sector.vab, abs.vab, 'vab')}</td>
+  <td style="padding:16px;">${percentForMetric(perc.sector.empleo, abs.empleo, 'empleo')}</td>
+  <td style="padding:16px;">${percentForMetric(perc.sector.empresas, abs.empresas, 'empresas')}</td>
+</tr>`;
+          renderTable([row], "sector");
+          document.getElementById('tab-sector').style.backgroundColor = '#333';
+          document.getElementById('tab-ramas').style.backgroundColor = '#888';
+        } else {
+          setRamasLayout(true); renderSubsectorRamasBody(response);
+          document.getElementById('tab-sector').style.backgroundColor = '#888';
+          document.getElementById('tab-ramas').style.backgroundColor = '#333';
+        }
+      }
+    });
+  }
+
+  function renderTableHeaderWithTabs(titleText) {
+    const thead = document.querySelector('#table-body').closest('table').querySelector('thead');
+    thead.innerHTML = `
+      <tr>
+        <th colspan="4" style="background-color:#d2511f; color:white; padding:22px; font-size:20px; text-align:center;" id="table-title">${titleText}</th>
+      </tr>
+      <tr>
+        <th colspan="4" style="padding:0;">
+          <div style="display:flex; width:100%; gap:12px;">
+            <div id="tab-sector" onclick="switchTableView('sector')" style="cursor:pointer; flex:1; padding:20px; background-color:#333; color:white; text-align:center;">{{ 'Subsector'|_ }}</div>
+            <div id="tab-ramas" onclick="switchTableView('ramas')" style="cursor:pointer; flex:1; padding:20px; background-color:#888; color:white; text-align:center;">{{ 'Rama de actividad'|_ }}</div>
+          </div>
+        </th>
+      </tr>
+      <tr style="background-color:#ccc; font-weight:bold;">
+        <th style="padding:12px; text-align:left;">&nbsp;</th>
+        <th style="padding:12px; text-align:center;">VAB</th>
+        <th style="padding:12px; text-align:center;">{{ 'Empleo'|_ }}</th>
+        <th style="padding:12px; text-align:center;">{{ 'Empresas'|_ }}</th>
+      </tr>`;
+  }
+</script>
+{% endput %}
+
+{% put styles %}
+<style>
+  .dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 40px 20px;
+    align-items: flex-start;
+  }
+
+  #pagination-controls {
+    display: none;
+    background: #ccc;
+    font-size: 14px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .chart-legend {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  .chart-legend .legend-item {
+    color: #000;
+    margin: 0 18px 0 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .chart-legend .legend-item::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: var(--legend-color);
+    display: inline-block;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
+  }
+
+  #sunburst-container {
+    height: 500px;
+    width: 100%;
+  }
+
+  .unit {
+    color: #444;
+    white-space: nowrap;
+    font-size: .9em;
+  }
+
+  .panel-datos {
+    flex: 2;
+    min-width: 560px;
+    overflow-x: hidden;
+  }
+
+  .selected-row {
+    background: #444 !important;
+    color: #fff;
+  }
+
+  thead tr:first-child th {
+    background: #d2511f;
+    color: #fff;
+    padding: 22px;
+    font-size: 20px;
+    text-align: center;
+  }
+
+  #table-body>tr:not(.ramas-block) td {
+    padding: 22px;
+    font-size: 16px;
+  }
+
+  table.is-ramas thead tr:last-child th:nth-child(1) {
+    width: 50%;
+    padding-left: 0;
+  }
+  table.is-ramas thead tr:last-child th:nth-child(2),
+  table.is-ramas thead tr:last-child th:nth-child(3),
+  table.is-ramas thead tr:last-child th:nth-child(4) {
+    width: calc(50%/3);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .ramas-cell { padding: 0 !important; }
+  .ramas-inner {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #f5f5f5;
+  }
+  .ramas-inner td {
+    padding: 10px 0 10px 14px;
+    font-size: 16px;
+    line-height: 1.35;
+    color: #333;
+    box-sizing: border-box;
+  }
+  .ramas-inner td:nth-child(1) {
+    width: 50%;
+    text-align: left;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  .ramas-inner td:nth-child(2),
+  .ramas-inner td:nth-child(3),
+  .ramas-inner td:nth-child(4) {
+    width: calc(50%/3);
+    text-align: center;
+    white-space: nowrap;
+    padding: 10px 18px;
+    min-width: 6ch;
+  }
+  .ramas-inner tr td { border-top: 0; }
+
+  /* Selector alineado a la izquierda y encabezados simulados en negro y negrita */
+  #region-select {
+    font-size: 16px;
+    line-height: 1.35;
+    font-family: var(--font-family-primary);
+    text-align: left;
+    text-align-last: left;
+    -moz-text-align-last: left;
+    direction: ltr;
+  }
+  #region-select option { text-align: left; text-indent: 0; padding-inline-start: 0; }
+  #region-select option.group-label { font-weight: 700; color: #000; background: #fff; }
+</style>
+{% endput %}

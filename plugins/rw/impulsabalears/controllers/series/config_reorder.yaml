@@ -1,0 +1,4 @@
+title: Series
+modelClass: Rw\Impulsabalears\Models\Serie
+toolbar:
+    buttons: reorder_toolbar

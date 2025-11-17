@@ -1,0 +1,46 @@
+<div class="u-pdt-xxxl u-pdb-xl u-pdv-xxxl@m u-pdv-xxxh@l" >
+    <div class="o-wrapper o-wrapper--l u-pdt-xl u-pdt-xxxh@xl">
+        <h1 class="c-title--v6"><a href="{{ 'aplicacion'|page({slug: solution.slug}) }}">i|{{ solution.title }}</a></h1>
+        {% if not user or (user and solution.is_patrono and 'patronos' not in user.groups|column('code') and 'empleado-patrono' not in user.groups|column('code')) %}
+        <div class="u-mrt-xl u-mrt-xxxl@m u-mrt-xxxh@xl">
+             <div class="u-pdh-xxxh@m u-mrt-xh">
+                <div class="u-flex u-flex-between u-flex-bottom">
+                    <div class="u-pdr-xxxh@m u-pdr-s">
+                        <div class="c-title c-title--v5 u-color-primary">{{ solution.comment ? solution.comment : '¿Buscas ayuda para definir tu estrategia económico-financiera?'|_ }}
+                        </div>
+                        <div class="c-description--v2 u-color-primary u-mrt-m">
+                            {{ 'Este conjunto de aplicaciones es de uso
+                        exclusivo para nuestros patronos'|_ }}.<br>
+                            {{ 'Contacta con nosotros para que podamos ver cómo ayudarte'|_ }}.
+                        </div>
+                    </div>
+                    <div class="u-flex-shrink-0">
+                        <img src="{{ 'assets/images/usuario2.svg'|theme }}" alt=""/>
+                    </div>
+                </div>
+            </div>
+            <div class="u-align-right u-mrt-xl u-mrt-xxl@m u-mrt-xh@xl">
+                <a class="c-btn c-btn--primary c-btn--fw-mb u-mrb-xs u-mrb-none@s" href="{{ 'index'|page }}" >{{ 'Volver a
+                web impulsa'|_ }}</a>
+                {% if not user %}
+                    <a class="c-btn c-btn--grey c-btn--fw-mb u-mrl-s@s" data-toggle-class="is-active" data-toggle-class-item="login" href="#">{{ 'Accede o regístrate como usuario'|_ }}</a>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+            <div class="u-mrt-xl u-mrt-xxxl@m u-mrt-xxxh@xl">
+                <div class="c-box-icg c-box-icg--light-primary">
+                    <div class="c-box-icg__title">{{ 'Sistema de alertas'|_ }}</div>
+                    <div class="c-box-icg__description u-mrt-s u-mrb-xl@m">{{ solution.alertSystem.text|raw }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="o-wrapper o-wrapper--xl u-pdh-none@xl">
+            <div class="u-pdh-xxxh@m u-mrt-xxl">
+                {{ solution.alertSystem.alert_iframe|replace({'{{userId}}': user.id})|raw }}
+            </div>
+        </div>
+        <div class="o-wrapper o-wrapper--l">
+        {% endif %}
+    </div>
+</div>

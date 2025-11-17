@@ -1,0 +1,4 @@
+parentClass: Rw\Impulsabalears\Models\RenCase
+apas:
+    modelClass: Rw\Impulsabalears\Models\Apa
+    pivot: true

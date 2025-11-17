@@ -1,0 +1,95 @@
+debtor,creditor,amount,risk
+Illes Balears,Francia,304.12885,1
+Illes Balears,Italia,237.70849,1
+Illes Balears,Portugal,19.60822,1
+Illes Balears,Alemania,6.97251,1
+Illes Balears,Malta,0.7129,1
+Illes Balears,Turquía,2173.7751,3
+Illes Balears,Suiza,1197.65664,3
+Illes Balears,Reino Unido,107.21162,3
+Illes Balears,Rusia,89.36925,3
+Illes Balears,Azerbaiján,37.98361,3
+Illes Balears,Gibraltar,21.32391,3
+Illes Balears,Noruega,10.07038,3
+Illes Balears,Montenegro,4.57797,3
+Illes Balears,Andorra,3.79771,3
+Illes Balears,Macedonia,2.76944,3
+Illes Balears,Israel,86.94167,4
+Illes Balears,Arabia Saudí,30.8177,4
+Illes Balears,Emiratos Árabes Unidos,6.6605,4
+Illes Balears,Kazajstán,83.81991,5
+Illes Balears,India,2.04422,5
+Illes Balears,Hong-Kong,1142.47097,6
+Illes Balears,Japón,20.7317,6
+Illes Balears,China,15.83789,6
+Illes Balears,Corea del Sur,5.67283,6
+Illes Balears,Taiwán,0.14038,6
+Illes Balears,Singapur,1.45001,7
+Illes Balears,Indonesia,0.054,7
+Illes Balears,Egipto,9.9783,8
+Illes Balears,Libia,7.7646,8
+Illes Balears,Marruecos,1.82826,8
+Illes Balears,Sudáfrica,0.69611,9
+Illes Balears,Estados Unidos,117.18691,10
+Illes Balears,Canadá,1.62157,10
+Illes Balears,México,151.00549,11
+Illes Balears,Chile,72.05,11
+Illes Balears,Guatemala,63.82178,11
+Illes Balears,Perú,51.8649,11
+Illes Balears,República Dominicana,39.17418,11
+Illes Balears,El Salvador,38.71992,11
+Illes Balears,Panamá,11.60976,11
+Illes Balears,Bolivia,6.8712,11
+Illes Balears,Uruguay,5.89974,11
+Illes Balears,Costa Rica,2.96135,11
+Illes Balears,Colombia,0.05778,11
+Illes Balears,Australia,20.24392,12
+Illes Balears,Nueva Zelanda,6.67368,12
+Illes Balears,Sin clasificar,13.47189,14
+Francia,No,0,0
+Italia,No,0,0
+Portugal,No,0,0
+Alemania,No,0,0
+Malta,No,0,0
+Turquía,No,0,0
+Suiza,No,0,0
+Reino Unido,No,0,0
+Rusia,No,0,0
+Azerbaiján,No,0,0
+Gibraltar,No,0,0
+Noruega,No,0,0
+Montenegro,No,0,0
+Andorra,No,0,0
+Macedonia,No,0,0
+Israel,No,0,0
+Arabia Saudí,No,0,0
+Emiratos Árabes Unidos,No,0,0
+Kazajstán,No,0,0
+India,No,0,0
+Hong-Kong,No,0,0
+Japón,No,0,0
+China,No,0,0
+Corea del Sur,No,0,0
+Taiwán,No,0,0
+Singapur,No,0,0
+Indonesia,No,0,0
+Egipto,No,0,0
+Libia,No,0,0
+Marruecos,No,0,0
+Sudáfrica,No,0,0
+Estados Unidos,No,0,0
+Canadá,No,0,0
+México,No,0,0
+Chile,No,0,0
+Guatemala,No,0,0
+Perú,No,0,0
+República Dominicana,No,0,0
+El Salvador,No,0,0
+Panamá,No,0,0
+Bolivia,No,0,0
+Uruguay,No,0,0
+Costa Rica,No,0,0
+Colombia,No,0,0
+Australia,No,0,0
+Nueva Zelanda,No,0,0
+Sin clasificar,No,0,0

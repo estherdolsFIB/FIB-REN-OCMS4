@@ -1,0 +1,73 @@
+columns:
+    id:
+        label: id
+        type: number
+    complet_name:
+        label: 'Nombre y apellidos'
+        type: text
+    educational_institution:
+        label: 'Institución educativa'
+        type: text
+    degree:
+        label: Grado
+        type: text
+    course:
+        label: Curso
+        type: text
+    email:
+        label: email
+        type: text
+    phone:
+        label: teléfono
+        type: text
+    rrpp_contact:
+        label: 'Contacto RRPP'
+        type: text
+    complet_name2:
+        label: 'Nombre y apellidos 2º'
+        type: text
+    educational_institution2:
+        label: 'Institución educativa 2º'
+        type: text
+    degree2:
+        label: 'Grado 2º'
+        type: text
+    course2:
+        label: 'Curso 2º'
+        type: text
+    complet_name3:
+        label: 'Nombre y apellidos 3º'
+        type: text
+    educational_institution3:
+        label: 'Institución educativa 3º'
+        type: text
+    degree3:
+        label: 'Grado 3º'
+        type: text
+    course3:
+        label: 'Curso 3º'
+        type: text
+    complet_name4:
+        label: 'Nombre y apellidos 4º'
+        type: text
+    educational_institution4:
+        label: 'Institución educativa 4º'
+        type: text
+    degree4:
+        label: 'Grado 4º'
+        type: text
+    course4:
+        label: 'Curso 4º'
+        type: text
+    complet_name5:
+        label: 'Nombre y apellidos 5º'
+        type: text
+    educational_institution5:
+        label: 'Institución educativa 5º'
+        type: text
+    degree5:
+        label: 'Grado 5º'
+        type: text
+    course5:
+        label: 'Curso 5º'
+        type: text

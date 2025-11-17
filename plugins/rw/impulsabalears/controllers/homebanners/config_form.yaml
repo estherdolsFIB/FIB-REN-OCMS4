@@ -1,0 +1,10 @@
+name: HomeBanners
+form: $/rw/impulsabalears/models/homerbanner/fields.yaml
+modelClass: Rw\Impulsabalears\Models\HomerBanner
+defaultRedirect: rw/impulsabalears/homebanners
+create:
+    redirect: 'rw/impulsabalears/homebanners/update/:id'
+    redirectClose: rw/impulsabalears/homebanners
+update:
+    redirect: rw/impulsabalears/homebanners
+    redirectClose: rw/impulsabalears/homebanners

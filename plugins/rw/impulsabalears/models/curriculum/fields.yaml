@@ -1,0 +1,37 @@
+fields:
+    member:
+        label: 'rw.impulsabalears::lang.impulsabalears.governance_member'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    introduction:
+        label: 'rw.impulsabalears::lang.fields.introduction'
+        size: small
+        span: full
+        type: textarea
+    content:
+        label: 'rw.impulsabalears::lang.impulsabalears.content'
+        size: huge
+        span: full
+        type: richeditor
+        toolbarButtons: fullscreen|bold|italic|underline|color|align|formatOL|formatUL|quote|insertHR-insertLink|insertTable|undo|redo|clearFormatting|selectAll|html
+        comment: 'rw.impulsabalears::lang.comment.color_primary'
+    email:
+        label: 'rw.impulsabalears::lang.fields.email'
+        span: auto
+        type: text
+    linkedin:
+        label: 'rw.impulsabalears::lang.fields.linkedin'
+        span: auto
+        type: text
+#    pdf:
+#        label: 'rw.impulsabalears::lang.fields.file'
+#        mode: file
+#        useCaption: true
+#        thumbOptions:
+#            mode: crop
+#            extension: auto
+#        span: auto
+#        type: fileupload

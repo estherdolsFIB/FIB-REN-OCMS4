@@ -1,0 +1,9 @@
+columns:
+    id:
+        label: id
+        type: number
+        sortable: true
+    description:
+        label: Contenido
+        type: text
+        sortable: true

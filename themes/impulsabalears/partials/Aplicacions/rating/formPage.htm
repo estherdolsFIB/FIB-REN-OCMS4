@@ -1,0 +1,1387 @@
+<div id="formComplet">
+<div class="o-wrapper o-wrapper--l u-pdv-l c-contact-form" id="formTemplates" style="display:none;">
+    {% partial 'Aplicacions/rating/templates'   %}
+</div>
+<div class="o-wrapper o-wrapper--l u-pdv-l c-contact-form" id="formRating">
+    {% partial 'Aplicacions/rating/form'   %}
+</div>
+</div>
+<div class="c-modal" data-toggle-class-item="modal-temp" data-clickoutside-target>
+    <div class="c-modal__container" data-clickoutside id="containerTemp" style="width:40vw"><!--<a href="#close" title="Close" class="close">X</a><p style="color:#ffffff#444; font-weight:bold; font-size:15px; padding:10px; margin-bottom:10px"></p>-->
+        <a class="c-modal__close c-modal__close--fit" data-toggle="modal" data-toggle-class="is-active" data-toggle-class-item="modal-temp" data-toggle-class-not-this href="#">
+            <i class="fal fa-times"></i>
+        </a>
+        <div class="o-layout o-layout--gutter-m">
+            <div class="o-layout__item u-3/3@s" id="nameTemp1" style="padding-bottom: 0px;">
+                <div class="c-carousel__item" style="padding: var(--space-xs)">
+                    <div class="c-carousel__content" style="color:var(--color-text); line-height: var(--line-height);" id="modalErrors"> 
+                    </div>
+                </div>  
+            </div>
+        </div>
+    </div>
+</div>
+<a class="bold u-flex u-flex-middle u-color-white c-line-animation c-line-animation--white modal-link" id="modalLink"
+href="#" data-toggle-class="is-active" data-toggle-class-item="modal-temp" data-toggle-class-not-this style="display: none !important;">{{'Revisa la evolución temporal' |_}}</a>
+{% put styles  %}
+<style>
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type="number"] {
+        -moz-appearance: textfield;
+    }
+
+    /**searchbox**/
+    .searchBoxElement{
+    background-color: white;
+    border: 1px solid #aaa;
+    position: absolute;
+    max-height: 150px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    line-height: 23px;
+    list-style: none;
+    z-index: 1;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    }
+
+    .searchBoxElement span{
+    padding: 0 5px;
+    }
+
+
+    .searchBoxElement li{
+    background-color: white;
+    color: black;
+    }
+
+    .searchBoxElement li:hover{
+    background-color: #50a0ff;
+    color: white;
+    }
+
+    .searchBoxElement li.selected{
+    background-color: #50a0ff;
+    color: white;
+    }
+</style>
+{% endput %}
+
+{% put scripts %}
+<script type="text/javascript">
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('input[type=text]').forEach( node => node.addEventListener('keypress', e => {
+        if(e.keyCode == 13) {
+          e.preventDefault();
+        }
+      }))
+    });
+
+    function loadCondition() {
+        if (($('#rating-idForm').val()!="" && $('#rating-idForm').val()!=null) || $('#num-templates').val() == 0) {
+            //form iniciat o en blanc
+            $('#formRating').show();
+            $('#formTemplates').hide();
+        }else{
+            //plantilles
+            $('#formRating').hide();
+            $('#formTemplates').show();
+        }
+
+
+    }
+
+    function form_blanc() {
+        $('#formRating').show();
+        $('#formTemplates').hide();
+    }
+
+    function openPlantilles() {
+        $('#formRating').hide();
+        $('#formTemplates').show();
+
+        $('html, body').animate({
+        scrollTop: $("#formTemplates").offset().top-150
+    }, 0);
+    }
+
+    $('.js-searchBox').searchBox({ elementWidth: '100%'});
+
+    function comprova_formulari() {
+
+        $(".floatNumberField").removeAttr( 'style' );
+        $(".floatNumberField0").removeAttr( 'style' );
+
+        var cnae_id = document.getElementById("cnae_id").value;
+		var island_id = document.getElementById("island_id").value;
+		var unit_id = document.getElementById("unit_id").value;
+		var treballadors_1 = (document.getElementById("treballadors_1").value).split(".").join("").split(",").join(".");
+		var actiu_corr_1 = (document.getElementById("actiu_corr_1").value).split(".").join("").split(",").join(".");
+		var actiu_no_corr_1 = (document.getElementById("actiu_no_corr_1").value).split(".").join("").split(",").join(".");
+		var deutors_com_1 = (document.getElementById("deutors_com_1").value).split(".").join("").split(",").join(".");
+		var patrimoni_net_1 = (document.getElementById("patrimoni_net_1").value).split(".").join("").split(",").join(".");
+		var passiu_no_corr_1 = (document.getElementById("passiu_no_corr_1").value).split(".").join("").split(",").join(".");
+		var deutes_llarg_1 = (document.getElementById("deutes_llarg_1").value).split(".").join("").split(",").join(".");
+		var deutes_llarg_emp_1 = (document.getElementById("deutes_llarg_emp_1").value).split(".").join("").split(",").join(".");
+		var passiu_corr_1 = (document.getElementById("passiu_corr_1").value).split(".").join("").split(",").join(".");
+		var deutes_curt_1 = (document.getElementById("deutes_curt_1").value).split(".").join("").split(",").join(".");
+		var deutes_curt_emp_1 = (document.getElementById("deutes_curt_emp_1").value).split(".").join("").split(",").join(".");
+		var import_net_1 = (document.getElementById("import_net_1").value).split(".").join("").split(",").join(".");
+		var altres_ingresos_1 = (document.getElementById("altres_ingresos_1").value).split(".").join("").split(",").join(".");
+		var despeses_personal_1 = (document.getElementById("despeses_personal_1").value).split(".").join("").split(",").join(".");
+		var amort_immo_1 = (document.getElementById("amort_immo_1").value).split(".").join("").split(",").join(".");
+		var despeses_finan_1 = (document.getElementById("despeses_finan_1").value).split(".").join("").split(",").join(".");
+		var res_abans_imp_1 = (document.getElementById("res_abans_imp_1").value).split(".").join("").split(",").join(".");
+		var resultat_exercici_1 = (document.getElementById("resultat_exercici_1").value).split(".").join("").split(",").join(".");
+        var errors = 0;
+
+        var total_passiu_1 = parseFloat(passiu_corr_1) + parseFloat(passiu_no_corr_1) + parseFloat(patrimoni_net_1);
+        var total_actiu_1 = parseFloat(actiu_corr_1) + parseFloat(actiu_no_corr_1);
+
+        if (cnae_id == "" || island_id == "" || unit_id == "" || treballadors_1 == null || treballadors_1 == "" || actiu_corr_1 == null || actiu_corr_1 == "" || 
+            actiu_no_corr_1 == null || actiu_no_corr_1 == "" || deutors_com_1 == null || deutors_com_1 == "" || patrimoni_net_1 == null || patrimoni_net_1 == "" || 
+            passiu_no_corr_1 == null || passiu_no_corr_1 == "" || deutes_llarg_1 == null || deutes_llarg_1 == "" || deutes_llarg_emp_1 == null || deutes_llarg_emp_1 == "" || 
+            passiu_corr_1 == null || passiu_corr_1 == "" || deutes_curt_1 == null || deutes_curt_1 == "" || deutes_curt_emp_1 == null || deutes_curt_emp_1 == "" || 
+            import_net_1 == null || import_net_1 == "" || altres_ingresos_1 == null || altres_ingresos_1 == "" || despeses_personal_1 == null || despeses_personal_1 == "" || 
+            amort_immo_1 == null || amort_immo_1 == "" || despeses_finan_1 == null  || despeses_finan_1 == "" || res_abans_imp_1 == null || res_abans_imp_1 == "" || 
+            resultat_exercici_1 == null || resultat_exercici_1 == "" ) {
+               //alert("{{'Complete los datos relativos al ejercicio 2022' |_}}");
+               $('#modalErrors').html("{{'Complete los datos relativos al ejercicio' |_}} 2023") ;
+               // $('#modalErrors').addClass("is-active");
+               $(document).ready(function(){  
+                $('#modalLink')[0].click();
+               });
+               errors ++;
+               if (cnae_id == "") document.getElementById("cnae_id").style.border = "2px solid red";
+               else document.getElementById("cnae_id").style.border = "";
+               if (island_id == "") document.getElementById("island_id").style.border = "2px solid red";
+               else document.getElementById("island_id").style.border = "";
+               if (island_id == "") document.getElementById("unit_id").style.border = "2px solid red";
+               else document.getElementById("unit_id").style.border = "";
+               if (treballadors_1 == "") document.getElementById("treballadors_1").style.border = "2px solid red";
+               else $("#treballadors_1").removeAttr( 'style' );
+               if (actiu_corr_1 == "") document.getElementById("actiu_corr_1").style.border = "2px solid red";
+               else $("#actiu_corr_1").removeAttr( 'style' );
+               if (actiu_no_corr_1 == "") document.getElementById("actiu_no_corr_1").style.border = "2px solid red";
+               else $("#actiu_no_corr_1").removeAttr( 'style' );
+               if (deutors_com_1 == "") document.getElementById("deutors_com_1").style.border = "2px solid red";
+               else $("#deutors_com_1").removeAttr( 'style' );
+               if (patrimoni_net_1 == "") document.getElementById("patrimoni_net_1").style.border = "2px solid red";
+               else $("#patrimoni_net_1").removeAttr( 'style' );
+               if (passiu_no_corr_1 == "") document.getElementById("passiu_no_corr_1").style.border = "2px solid red";
+               else $("#passiu_no_corr_1").removeAttr( 'style' );
+               if (deutes_llarg_1 == "") document.getElementById("deutes_llarg_1").style.border = "2px solid red";
+               else $("#deutes_llarg_1").removeAttr( 'style' );
+               if (deutes_llarg_emp_1 == "") document.getElementById("deutes_llarg_emp_1").style.border = "2px solid red";
+               else $("#deutes_llarg_emp_1").removeAttr( 'style' );
+
+
+               if (passiu_corr_1 == "") document.getElementById("passiu_corr_1").style.border = "2px solid red";
+               else $("#passiu_corr_1").removeAttr( 'style' );
+               if (deutes_curt_1 == "") document.getElementById("deutes_curt_1").style.border = "2px solid red";
+               else $("#deutes_curt_1").removeAttr( 'style' );
+               if (deutes_curt_emp_1 == "") document.getElementById("deutes_curt_emp_1").style.border = "2px solid red";
+               else $("#deutes_curt_emp_1").removeAttr( 'style' );
+
+               
+               if (import_net_1 == "") document.getElementById("import_net_1").style.border = "2px solid red";
+               else $("#import_net_1").removeAttr( 'style' );
+               if (altres_ingresos_1 == "") document.getElementById("altres_ingresos_1").style.border = "2px solid red";
+               else $("#altres_ingresos_1").removeAttr( 'style' );
+               if (despeses_personal_1 == "") document.getElementById("despeses_personal_1").style.border = "2px solid red";
+               else $("#despeses_personal_1").removeAttr( 'style' );
+               if (amort_immo_1 == "") document.getElementById("amort_immo_1").style.border = "2px solid red";
+               else $("#amort_immo_1").removeAttr( 'style' );
+               if (despeses_finan_1 == "") document.getElementById("despeses_finan_1").style.border = "2px solid red";
+               else $("#despeses_finan_1").removeAttr( 'style' );
+               if (res_abans_imp_1 == "") document.getElementById("res_abans_imp_1").style.border = "2px solid red";
+               else $("#res_abans_imp_1").removeAttr( 'style' );
+               if (resultat_exercici_1 == "") document.getElementById("resultat_exercici_1").style.border = "2px solid red";
+               else $("#resultat_exercici_1").removeAttr( 'style' );
+               return false;
+        }
+
+        
+        if (cnae_id=="-1" || island_id == "-1" || unit_id=="-1"){
+            $('#modalErrors').html("{{'Complete el apartado de \'Datos básicos\'' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+            errors ++;
+            return false;
+        }
+
+        if (actiu_corr_1<0) {
+            document.getElementById("actiu_corr_1").focus();
+            document.getElementById("actiu_corr_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Activo corriente\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+            $('#modalLink')[0].click();
+            });
+            errors ++;
+
+            return false;
+        }else{
+            $("#actiu_corr_1").removeAttr( 'style' );
+        }
+
+        if (actiu_no_corr_1<0) {
+            document.getElementById("actiu_no_corr_1").focus();
+            document.getElementById("actiu_no_corr_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Activo no corriente\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+            errors ++;
+        return false;
+        }else{
+            $("#actiu_no_corr_1").removeAttr( 'style' );
+        }
+
+        if (deutors_com_1<0) {
+            document.getElementById("deutors_com_1").focus();
+            document.getElementById("deutors_com_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Deudores y otras cuentas a cobrar\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+            errors ++;
+        return false;
+        }else{
+            $("#deutors_com_1").removeAttr( 'style' );
+        }
+
+        if (passiu_no_corr_1<0) {
+            document.getElementById("passiu_no_corr_1").focus();
+            document.getElementById("passiu_no_corr_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Pasivo no corriente\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+            errors ++;
+        return false;
+        }else{
+            $("#passiu_no_corr_1").removeAttr( 'style' );
+        }
+
+        if (deutes_llarg_1<0) {
+            document.getElementById("deutes_llarg_1").focus();
+            document.getElementById("deutes_llarg_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Deudas a largo plazo\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+            errors ++;
+        return false;
+        }else{
+            $("#deutes_llarg_1").removeAttr( 'style' );
+        }
+
+        if (deutes_llarg_emp_1<0) {
+            document.getElementById("deutes_llarg_emp_1").focus();
+            document.getElementById("deutes_llarg_emp_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Deudas a l/p con empresas del grupo\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+        errors ++;
+        return false;
+        }else{
+            $("#deutes_llarg_emp_1").removeAttr( 'style' );
+        }
+
+        if (passiu_corr_1<0) {
+            document.getElementById("passiu_corr_1").focus();
+            document.getElementById("passiu_corr_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Pasivo corriente\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+        errors ++;
+        return false;
+        }else{
+            $("#passiu_corr_1").removeAttr( 'style' );
+        }
+
+        if (deutes_curt_1<0) {
+            document.getElementById("deutes_curt_1").focus();
+            document.getElementById("deutes_curt_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Deudas a corto plazo\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+        errors ++;
+        return false;
+        }else{
+            $("#deutes_curt_1").removeAttr( 'style' );
+        }
+
+        if (deutes_curt_emp_1<0) {
+            document.getElementById("deutes_curt_emp_1").focus();
+            document.getElementById("deutes_curt_emp_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Deudas a c/p con empresas del grupo\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+        errors ++;
+        return false;
+        }else{
+            $("#deutes_curt_emp_1").removeAttr( 'style' );
+        }
+
+        if (import_net_1<0) {
+            document.getElementById("import_net_1").focus();
+            document.getElementById("import_net_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Importe neto de la cifra de negocios\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+        errors ++;
+        return false;
+        }else{
+            $("#import_net_1").removeAttr( 'style' );
+        }
+
+        if (altres_ingresos_1<0) {
+            document.getElementById("altres_ingresos_1").focus();
+            document.getElementById("altres_ingresos_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Otros ingresos de explotación\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+        errors ++;
+        return false;
+        }else{
+            $("#altres_ingresos_1").removeAttr( 'style' );
+        }
+
+        if (despeses_personal_1<0) {
+            document.getElementById("despeses_personal_1").focus();
+            document.getElementById("despeses_personal_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Gastos de personal\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+        errors ++;
+        return false;
+        }else{
+            $("#despeses_personal_1").removeAttr( 'style' );
+        }
+
+        if (amort_immo_1<0) {
+            document.getElementById("amort_immo_1").focus();
+            document.getElementById("amort_immo_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Amortización del inmovilizado\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+        errors ++;
+        return false;
+        }else{
+            $("#amort_immo_1").removeAttr( 'style' );
+        }
+
+        if (despeses_finan_1<0) {
+            document.getElementById("despeses_finan_1").focus();
+            document.getElementById("despeses_finan_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'El campo \'Gastos financieros\' tiene que ser positivo' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+        errors ++;
+        return false;
+        }else{
+            $("#despeses_finan_1").removeAttr( 'style' );
+        }
+
+        if (total_actiu_1 != total_passiu_1) { 
+            document.getElementById("actiu_no_corr_1").focus();
+            document.getElementById("actiu_no_corr_1").style.border = "2px solid red";
+            document.getElementById("actiu_corr_1").style.border = "2px solid red";
+            document.getElementById("patrimoni_net_1").style.border = "2px solid red";
+            document.getElementById("passiu_corr_1").style.border = "2px solid red";
+            document.getElementById("passiu_no_corr_1").style.border = "2px solid red";
+            $('#modalErrors').html("{{'La suma de los campos \'Activo no corriente\' y \'Activo corriente\' no es igual a la suma de los campos \'Patrimonio neto\', \'Pasivo no corriente\' y \'Pasivo corriente\'' |_}}");
+            $(document).ready(function(){  
+                $('#modalLink')[0].click();
+            });
+        errors ++;
+        return false;
+        }else{
+            $("#actiu_no_corr_1").removeAttr( 'style' );
+            $("#actiu_corr_1").removeAttr( 'style' );
+            $("#patrimoni_net_1").removeAttr( 'style' );
+            $("#passiu_corr_1").removeAttr( 'style' );
+            $("#passiu_no_corr_1").removeAttr( 'style' );
+        }
+
+        /**anys anteriors **/
+        var treballadors_2 = (document.getElementById("treballadors_2").value).split(".").join("").split(",").join(".");
+		var actiu_corr_2 = (document.getElementById("actiu_corr_2").value).split(".").join("").split(",").join(".");
+		var actiu_no_corr_2 = (document.getElementById("actiu_no_corr_2").value).split(".").join("").split(",").join(".");
+		var deutors_com_2 = (document.getElementById("deutors_com_2").value).split(".").join("").split(",").join(".");
+		var patrimoni_net_2 = (document.getElementById("patrimoni_net_2").value).split(".").join("").split(",").join(".");
+		var passiu_no_corr_2 = (document.getElementById("passiu_no_corr_2").value).split(".").join("").split(",").join(".");
+		var deutes_llarg_2 = (document.getElementById("deutes_llarg_2").value).split(".").join("").split(",").join(".");
+		var deutes_llarg_emp_2 = (document.getElementById("deutes_llarg_emp_2").value).split(".").join("").split(",").join(".");
+		var passiu_corr_2 = (document.getElementById("passiu_corr_2").value).split(".").join("").split(",").join(".");
+		var deutes_curt_2 = (document.getElementById("deutes_curt_2").value).split(".").join("").split(",").join(".");
+		var deutes_curt_emp_2 = (document.getElementById("deutes_curt_emp_2").value).split(".").join("").split(",").join(".");
+		var import_net_2 = (document.getElementById("import_net_2").value).split(".").join("").split(",").join(".");
+		var altres_ingresos_2 = (document.getElementById("altres_ingresos_2").value).split(".").join("").split(",").join(".");
+		var despeses_personal_2 = (document.getElementById("despeses_personal_2").value).split(".").join("").split(",").join(".");
+		var amort_immo_2 = (document.getElementById("amort_immo_2").value).split(".").join("").split(",").join(".");
+		var despeses_finan_2 = (document.getElementById("despeses_finan_2").value).split(".").join("").split(",").join(".");
+		var res_abans_imp_2 = (document.getElementById("res_abans_imp_2").value).split(".").join("").split(",").join(".");
+		var resultat_exercici_2 = (document.getElementById("resultat_exercici_2").value).split(".").join("").split(",").join(".");
+
+        var total_passiu_2 = parseFloat(passiu_corr_2) + parseFloat(passiu_no_corr_2) + parseFloat(patrimoni_net_2);
+        var total_actiu_2 = parseFloat(actiu_corr_2) + parseFloat(actiu_no_corr_2);
+
+        /*if (treballadors_2 !=null && treballadors_2 !="" && actiu_corr_2 !=null && actiu_corr_2 !="" && 
+            actiu_no_corr_2 !=null && actiu_no_corr_2 !="" && deutors_com_2 !=null && deutors_com_2 !="" && patrimoni_net_2 !=null && patrimoni_net_2 !="" && 
+            passiu_no_corr_2 !=null && passiu_no_corr_2 !="" && deutes_llarg_2 !=null && deutes_llarg_2 !="" && deutes_llarg_emp_2 !=null && deutes_llarg_emp_2 !="" && 
+            passiu_corr_2 !=null && passiu_corr_2 !="" && deutes_curt_2 !=null && deutes_curt_2 !="" && deutes_curt_emp_2 !=null && deutes_curt_emp_2 !="" && 
+            import_net_2 !=null && import_net_2 !="" && altres_ingresos_2 !=null && altres_ingresos_2 !="" && despeses_personal_2 !=null && despeses_personal_2 !="" && 
+            amort_immo_2 !=null && amort_immo_2 !="" && despeses_finan_2 !=null  && despeses_finan_2 !="" && res_abans_imp_2 !=null && res_abans_imp_2 !="" && 
+            resultat_exercici_2 !=null && resultat_exercici_2 !="" ) {*/
+                if (actiu_corr_2<0) {
+                    document.getElementById("actiu_corr_2").focus();
+                    document.getElementById("actiu_corr_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Activo corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                    $('#modalLink')[0].click();
+                    });
+                    errors ++;
+
+                    return false;
+                }else{
+                    $("#actiu_corr_2").removeAttr( 'style' );
+                }
+
+                if (actiu_no_corr_2<0) {
+                    document.getElementById("actiu_no_corr_2").focus();
+                    document.getElementById("actiu_no_corr_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Activo no corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#actiu_no_corr_2").removeAttr( 'style' );
+                }
+
+                if (deutors_com_2<0) {
+                    document.getElementById("deutors_com_2").focus();
+                    document.getElementById("deutors_com_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudores y otras cuentas a cobrar\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#deutors_com_2").removeAttr( 'style' );
+                }
+
+                if (passiu_no_corr_2<0) {
+                    document.getElementById("passiu_no_corr_2").focus();
+                    document.getElementById("passiu_no_corr_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Pasivo no corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#passiu_no_corr_2").removeAttr( 'style' );
+                }
+
+                if (deutes_llarg_2<0) {
+                    document.getElementById("deutes_llarg_2").focus();
+                    document.getElementById("deutes_llarg_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a largo plazo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#deutes_llarg_2").removeAttr( 'style' );
+                }
+
+                if (deutes_llarg_emp_2<0) {
+                    document.getElementById("deutes_llarg_emp_2").focus();
+                    document.getElementById("deutes_llarg_emp_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a l/p con empresas del grupo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#deutes_llarg_emp_2").removeAttr( 'style' );
+                }
+
+                if (passiu_corr_2<0) {
+                    document.getElementById("passiu_corr_2").focus();
+                    document.getElementById("passiu_corr_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Pasivo corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#passiu_corr_2").removeAttr( 'style' );
+                }
+
+                if (deutes_curt_2<0) {
+                    document.getElementById("deutes_curt_2").focus();
+                    document.getElementById("deutes_curt_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a corto plazo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#deutes_curt_2").removeAttr( 'style' );
+                }
+
+                if (deutes_curt_emp_2<0) {
+                    document.getElementById("deutes_curt_emp_2").focus();
+                    document.getElementById("deutes_curt_emp_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a c/p con empresas del grupo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#deutes_curt_emp_2").removeAttr( 'style' );
+                }
+
+                if (import_net_2<0) {
+                    document.getElementById("import_net_2").focus();
+                    document.getElementById("import_net_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Importe noeto de la cifra de negocios\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#import_net_2").removeAttr( 'style' );
+                }
+
+                if (altres_ingresos_2<0) {
+                    document.getElementById("altres_ingresos_2").focus();
+                    document.getElementById("altres_ingresos_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Otros ingresos de explotación\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#altres_ingresos_2").removeAttr( 'style' );
+                }
+
+                if (despeses_personal_2<0) {
+                    document.getElementById("despeses_personal_2").focus();
+                    document.getElementById("despeses_personal_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Gastos de personal\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#despeses_personal_2").removeAttr( 'style' );
+                }
+
+                if (amort_immo_2<0) {
+                    document.getElementById("amort_immo_2").focus();
+                    document.getElementById("amort_immo_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Amortización del inmovilizado\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#amort_immo_2").removeAttr( 'style' );
+                }
+
+                if (despeses_finan_2<0) {
+                    document.getElementById("despeses_finan_2").focus();
+                    document.getElementById("despeses_finan_2").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Gastos financieros\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#despeses_finan_2").removeAttr( 'style' );
+                }
+                
+                if (parseFloat(total_actiu_2).toFixed(2) != parseFloat(total_passiu_2).toFixed(2)
+                    && actiu_corr_2 != null && actiu_corr_2 != "" 
+                    && actiu_no_corr_2 != null && actiu_no_corr_2 != "" 
+                    && patrimoni_net_2 != null && patrimoni_net_2 != "" 
+                    && passiu_corr_2 != null && passiu_corr_2 != ""
+                    && passiu_no_corr_2 != null && passiu_no_corr_2 != "") { 
+                    document.getElementById("actiu_no_corr_2").focus();
+                    document.getElementById("actiu_no_corr_2").style.border = "2px solid red";
+                    document.getElementById("actiu_corr_2").style.border = "2px solid red";
+                    document.getElementById("patrimoni_net_2").style.border = "2px solid red";
+                    document.getElementById("passiu_corr_2").style.border = "2px solid red";
+                    document.getElementById("passiu_no_corr_2").style.border = "2px solid red";
+                   // alert(actiu_corr_2 + " - " + patrimoni_net_2);
+                    $('#modalErrors').html("{{'La suma de los campos \'Activo no corriente\' y \'Activo corriente\' no es igual a la suma de los campos \'Patrimonio neto\', \'Pasivo no corriente\' y \'Pasivo corriente\'' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#actiu_no_corr_2").removeAttr( 'style' );
+                    $("#actiu_corr_2").removeAttr( 'style' );
+                    $("#patrimoni_net_2").removeAttr( 'style' );
+                    $("#passiu_corr_2").removeAttr( 'style' );
+                    $("#passiu_no_corr_2").removeAttr( 'style' );
+                }            
+            //}
+
+            var treballadors_3 = (document.getElementById("treballadors_3").value).split(".").join("").split(",").join(".");
+            var actiu_corr_3 = (document.getElementById("actiu_corr_3").value).split(".").join("").split(",").join(".");
+            var actiu_no_corr_3 = (document.getElementById("actiu_no_corr_3").value).split(".").join("").split(",").join(".");
+            var deutors_com_3 = (document.getElementById("deutors_com_3").value).split(".").join("").split(",").join(".");
+            var patrimoni_net_3 = (document.getElementById("patrimoni_net_3").value).split(".").join("").split(",").join(".");
+            var passiu_no_corr_3 = (document.getElementById("passiu_no_corr_3").value).split(".").join("").split(",").join(".");
+            var deutes_llarg_3 = (document.getElementById("deutes_llarg_3").value).split(".").join("").split(",").join(".");
+            var deutes_llarg_emp_3 = (document.getElementById("deutes_llarg_emp_3").value).split(".").join("").split(",").join(".");
+            var passiu_corr_3 = (document.getElementById("passiu_corr_3").value).split(".").join("").split(",").join(".");
+            var deutes_curt_3 = (document.getElementById("deutes_curt_3").value).split(".").join("").split(",").join(".");
+            var deutes_curt_emp_3 = (document.getElementById("deutes_curt_emp_3").value).split(".").join("").split(",").join(".");
+            var import_net_3 = (document.getElementById("import_net_3").value).split(".").join("").split(",").join(".");
+            var altres_ingresos_3 = (document.getElementById("altres_ingresos_3").value).split(".").join("").split(",").join(".");
+            var despeses_personal_3 = (document.getElementById("despeses_personal_3").value).split(".").join("").split(",").join(".");
+            var amort_immo_3 = (document.getElementById("amort_immo_3").value).split(".").join("").split(",").join(".");
+            var despeses_finan_3 = (document.getElementById("despeses_finan_3").value).split(".").join("").split(",").join(".");
+            var res_abans_imp_3 = (document.getElementById("res_abans_imp_3").value).split(".").join("").split(",").join(".");
+            var resultat_exercici_3 = (document.getElementById("resultat_exercici_3").value).split(".").join("").split(",").join(".");
+
+            var total_passiu_3 = parseFloat(passiu_corr_3) + parseFloat(passiu_no_corr_3) + parseFloat(patrimoni_net_3);
+            var total_actiu_3 = parseFloat(actiu_corr_3) + parseFloat(actiu_no_corr_3);          
+
+        /*if (treballadors_3 !=null && treballadors_3 !="" && actiu_corr_3 !=null && actiu_corr_3 !="" && 
+            actiu_no_corr_3 !=null && actiu_no_corr_3 !="" && deutors_com_3 !=null && deutors_com_3 !="" && patrimoni_net_3 !=null && patrimoni_net_3 !="" && 
+            passiu_no_corr_3 !=null && passiu_no_corr_3 !="" && deutes_llarg_3 !=null && deutes_llarg_3 !="" && deutes_llarg_emp_3 !=null && deutes_llarg_emp_3 !="" && 
+            passiu_corr_3 !=null && passiu_corr_3 !="" && deutes_curt_3 !=null && deutes_curt_3 !="" && deutes_curt_emp_3 !=null && deutes_curt_emp_3 !="" && 
+            import_net_3 !=null && import_net_3 !="" && altres_ingresos_3 !=null && altres_ingresos_3 !="" && despeses_personal_3 !=null && despeses_personal_3 !="" && 
+            amort_immo_3 !=null && amort_immo_3 !="" && despeses_finan_3 !=null  && despeses_finan_3 !="" && res_abans_imp_3 !=null && res_abans_imp_3 !="" && 
+            resultat_exercici_3 !=null && resultat_exercici_3 !="" ) {*/
+                if (actiu_corr_3<0) {
+                    document.getElementById("actiu_corr_3").focus();
+                    document.getElementById("actiu_corr_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Activo corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                    $('#modalLink')[0].click();
+                    });
+                    errors ++;
+
+                    return false;
+                }else{
+                    $("#actiu_corr_3").removeAttr( 'style' );
+                }
+
+                if (actiu_no_corr_3<0) {
+                    document.getElementById("actiu_no_corr_3").focus();
+                    document.getElementById("actiu_no_corr_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Activo no corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#actiu_no_corr_3").removeAttr( 'style' );
+                }
+
+                if (deutors_com_3<0) {
+                    document.getElementById("deutors_com_3").focus();
+                    document.getElementById("deutors_com_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudores y otras cuentas a cobrar\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#deutors_com_3").removeAttr( 'style' );
+                }
+
+                if (passiu_no_corr_3<0) {
+                    document.getElementById("passiu_no_corr_3").focus();
+                    document.getElementById("passiu_no_corr_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Pasivo no corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#passiu_no_corr_3").removeAttr( 'style' );
+                }
+
+                if (deutes_llarg_3<0) {
+                    document.getElementById("deutes_llarg_3").focus();
+                    document.getElementById("deutes_llarg_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a largo plazo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#deutes_llarg_3").removeAttr( 'style' );
+                }
+
+                if (deutes_llarg_emp_3<0) {
+                    document.getElementById("deutes_llarg_emp_3").focus();
+                    document.getElementById("deutes_llarg_emp_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a l/p con empresas del grupo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#deutes_llarg_emp_3").removeAttr( 'style' );
+                }
+
+                if (passiu_corr_3<0) {
+                    document.getElementById("passiu_corr_3").focus();
+                    document.getElementById("passiu_corr_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Pasivo corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#passiu_corr_3").removeAttr( 'style' );
+                }
+
+                if (deutes_curt_3<0) {
+                    document.getElementById("deutes_curt_3").focus();
+                    document.getElementById("deutes_curt_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a corto plazo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#deutes_curt_3").removeAttr( 'style' );
+                }
+
+                if (deutes_curt_emp_3<0) {
+                    document.getElementById("deutes_curt_emp_3").focus();
+                    document.getElementById("deutes_curt_emp_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a c/p con empresas del grupo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#deutes_curt_emp_3").removeAttr( 'style' );
+                }
+
+                if (import_net_3<0) {
+                    document.getElementById("import_net_3").focus();
+                    document.getElementById("import_net_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Importe noeto de la cifra de negocios\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#import_net_3").removeAttr( 'style' );
+                }
+
+                if (altres_ingresos_3<0) {
+                    document.getElementById("altres_ingresos_3").focus();
+                    document.getElementById("altres_ingresos_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Otros ingresos de explotación\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#altres_ingresos_3").removeAttr( 'style' );
+                }
+
+                if (despeses_personal_3<0) {
+                    document.getElementById("despeses_personal_3").focus();
+                    document.getElementById("despeses_personal_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Gastos de personal\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#despeses_personal_3").removeAttr( 'style' );
+                }
+
+                if (amort_immo_3<0) {
+                    document.getElementById("amort_immo_3").focus();
+                    document.getElementById("amort_immo_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Amortización del inmovilizado\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#amort_immo_3").removeAttr( 'style' );
+                }
+
+                if (despeses_finan_3<0) {
+                    document.getElementById("despeses_finan_3").focus();
+                    document.getElementById("despeses_finan_3").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Gastos financieros\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#despeses_finan_3").removeAttr( 'style' );
+                }
+
+                if (parseFloat(total_actiu_3).toFixed(2) != parseFloat(total_passiu_3).toFixed(2)
+                    && actiu_corr_3 != null && actiu_corr_3 != "" 
+                    && actiu_no_corr_3 != null && actiu_no_corr_3 != "" 
+                    && patrimoni_net_3 != null && patrimoni_net_3 != "" 
+                    && passiu_corr_3 != null && passiu_corr_3 != ""
+                    && passiu_no_corr_3 != null && passiu_no_corr_3 != "") { 
+                    document.getElementById("actiu_no_corr_3").focus();
+                    document.getElementById("actiu_no_corr_3").style.border = "2px solid red";
+                    document.getElementById("actiu_corr_3").style.border = "2px solid red";
+                    document.getElementById("patrimoni_net_3").style.border = "2px solid red";
+                    document.getElementById("passiu_corr_3").style.border = "2px solid red";
+                    document.getElementById("passiu_no_corr_3").style.border = "2px solid red";
+                    //alert(parseFloat(total_actiu_3).toFixed(2) + " - " + parseFloat(total_passiu_3).toFixed(2));
+                    $('#modalErrors').html("{{'La suma de los campos \'Activo no corriente\' y \'Activo corriente\' no es igual a la suma de los campos \'Patrimonio neto\', \'Pasivo no corriente\' y \'Pasivo corriente\'' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#actiu_no_corr_3").removeAttr( 'style' );
+                    $("#actiu_corr_3").removeAttr( 'style' );
+                    $("#patrimoni_net_3").removeAttr( 'style' );
+                    $("#passiu_corr_3").removeAttr( 'style' );
+                    $("#passiu_no_corr_3").removeAttr( 'style' );
+                }            
+           // } 
+
+        var treballadors_4 = (document.getElementById("treballadors_4").value).split(".").join("").split(",").join(".");
+		var actiu_corr_4 = (document.getElementById("actiu_corr_4").value).split(".").join("").split(",").join(".");
+		var actiu_no_corr_4 = (document.getElementById("actiu_no_corr_4").value).split(".").join("").split(",").join(".");
+		var deutors_com_4 = (document.getElementById("deutors_com_4").value).split(".").join("").split(",").join(".");
+		var patrimoni_net_4 = (document.getElementById("patrimoni_net_4").value).split(".").join("").split(",").join(".");
+		var passiu_no_corr_4 = (document.getElementById("passiu_no_corr_4").value).split(".").join("").split(",").join(".");
+		var deutes_llarg_4 = (document.getElementById("deutes_llarg_4").value).split(".").join("").split(",").join(".");
+		var deutes_llarg_emp_4 = (document.getElementById("deutes_llarg_emp_4").value).split(".").join("").split(",").join(".");
+		var passiu_corr_4 = (document.getElementById("passiu_corr_4").value).split(".").join("").split(",").join(".");
+		var deutes_curt_4 = (document.getElementById("deutes_curt_4").value).split(".").join("").split(",").join(".");
+		var deutes_curt_emp_4 = (document.getElementById("deutes_curt_emp_4").value).split(".").join("").split(",").join(".");
+		var import_net_4 = (document.getElementById("import_net_4").value).split(".").join("").split(",").join(".");
+		var altres_ingresos_4 = (document.getElementById("altres_ingresos_4").value).split(".").join("").split(",").join(".");
+		var despeses_personal_4 = (document.getElementById("despeses_personal_4").value).split(".").join("").split(",").join(".");
+		var amort_immo_4 = (document.getElementById("amort_immo_4").value).split(".").join("").split(",").join(".");
+		var despeses_finan_4 = (document.getElementById("despeses_finan_4").value).split(".").join("").split(",").join(".");
+		var res_abans_imp_4 = (document.getElementById("res_abans_imp_4").value).split(".").join("").split(",").join(".");
+		var resultat_exercici_4 = (document.getElementById("resultat_exercici_4").value).split(".").join("").split(",").join(".");
+
+        var total_passiu_4 = parseFloat(passiu_corr_4) + parseFloat(passiu_no_corr_4) + parseFloat(patrimoni_net_4);
+        var total_actiu_4 = parseFloat(actiu_corr_4) + parseFloat(actiu_no_corr_4);  
+
+       /* if (treballadors_4 !=null && treballadors_4 !="" && actiu_corr_4 !=null && actiu_corr_4 !="" && 
+            actiu_no_corr_4 !=null && actiu_no_corr_4 !="" && deutors_com_4 !=null && deutors_com_4 !="" && patrimoni_net_4 !=null && patrimoni_net_4 !="" && 
+            passiu_no_corr_4 !=null && passiu_no_corr_4 !="" && deutes_llarg_4 !=null && deutes_llarg_4 !="" && deutes_llarg_emp_4 !=null && deutes_llarg_emp_4 !="" && 
+            passiu_corr_4 !=null && passiu_corr_4 !="" && deutes_curt_4 !=null && deutes_curt_4 !="" && deutes_curt_emp_4 !=null && deutes_curt_emp_4 !="" && 
+            import_net_4 !=null && import_net_4 !="" && altres_ingresos_4 !=null && altres_ingresos_4 !="" && despeses_personal_4 !=null && despeses_personal_4 !="" && 
+            amort_immo_4 !=null && amort_immo_4 !="" && despeses_finan_4 !=null  && despeses_finan_4 !="" && res_abans_imp_4 !=null && res_abans_imp_4 !="" && 
+            resultat_exercici_4 !=null && resultat_exercici_4 !="" ) {*/
+                if (actiu_corr_4<0 && actiu_corr_4 != null) {
+                    document.getElementById("actiu_corr_4").focus();
+                    document.getElementById("actiu_corr_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Activo corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                    $('#modalLink')[0].click();
+                    });
+                    errors ++;
+
+                    return false;
+                }else{
+                    $("#actiu_corr_4").removeAttr( 'style' );
+                }
+
+                if (actiu_no_corr_4<0 && actiu_no_corr_4 != null) {
+                    document.getElementById("actiu_no_corr_4").focus();
+                    document.getElementById("actiu_no_corr_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Activo no corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#actiu_no_corr_4").removeAttr( 'style' );
+                }
+
+                if (deutors_com_4<0) {
+                    document.getElementById("deutors_com_4").focus();
+                    document.getElementById("deutors_com_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudores y otras cuentas a cobrar\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#deutors_com_4").removeAttr( 'style' );
+                }
+
+                if (passiu_no_corr_4<0) {
+                    document.getElementById("passiu_no_corr_4").focus();
+                    document.getElementById("passiu_no_corr_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Pasivo no corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#passiu_no_corr_4").removeAttr( 'style' );
+                }
+
+                if (deutes_llarg_4<0) {
+                    document.getElementById("deutes_llarg_4").focus();
+                    document.getElementById("deutes_llarg_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a largo plazo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#deutes_llarg_4").removeAttr( 'style' );
+                }
+
+                if (deutes_llarg_emp_4<0) {
+                    document.getElementById("deutes_llarg_emp_4").focus();
+                    document.getElementById("deutes_llarg_emp_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a l/p con empresas del grupo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#deutes_llarg_emp_4").removeAttr( 'style' );
+                }
+
+                if (passiu_corr_4<0) {
+                    document.getElementById("passiu_corr_4").focus();
+                    document.getElementById("passiu_corr_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Pasivo corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#passiu_corr_4").removeAttr( 'style' );
+                }
+
+                if (deutes_curt_4<0) {
+                    document.getElementById("deutes_curt_4").focus();
+                    document.getElementById("deutes_curt_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a corto plazo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#deutes_curt_4").removeAttr( 'style' );
+                }
+
+                if (deutes_curt_emp_4<0) {
+                    document.getElementById("deutes_curt_emp_4").focus();
+                    document.getElementById("deutes_curt_emp_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a c/p con empresas del grupo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#deutes_curt_emp_4").removeAttr( 'style' );
+                }
+
+                if (import_net_4<0) {
+                    document.getElementById("import_net_4").focus();
+                    document.getElementById("import_net_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Importe noeto de la cifra de negocios\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#import_net_4").removeAttr( 'style' );
+                }
+
+                if (altres_ingresos_4<0) {
+                    document.getElementById("altres_ingresos_4").focus();
+                    document.getElementById("altres_ingresos_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Otros ingresos de explotación\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#altres_ingresos_4").removeAttr( 'style' );
+                }
+
+                if (despeses_personal_4<0) {
+                    document.getElementById("despeses_personal_4").focus();
+                    document.getElementById("despeses_personal_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Gastos de personal\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#despeses_personal_4").removeAttr( 'style' );
+                }
+
+                if (amort_immo_4<0) {
+                    document.getElementById("amort_immo_4").focus();
+                    document.getElementById("amort_immo_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Amortización del inmovilizado\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#amort_immo_4").removeAttr( 'style' );
+                }
+
+                if (despeses_finan_4<0) {
+                    document.getElementById("despeses_finan_4").focus();
+                    document.getElementById("despeses_finan_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Gastos financieros\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#despeses_finan_4").removeAttr( 'style' );
+                }
+
+                if (parseFloat(total_actiu_4).toFixed(2) != parseFloat(total_passiu_4).toFixed(2)
+                    && actiu_corr_4 != null && actiu_corr_4 != "" 
+                    && actiu_no_corr_4 != null && actiu_no_corr_4 != "" 
+                    && patrimoni_net_4 != null && patrimoni_net_4 != "" 
+                    && passiu_corr_4 != null && passiu_corr_4 != ""
+                    && passiu_no_corr_4 != null && passiu_no_corr_4 != "") { 
+                    document.getElementById("actiu_no_corr_4").focus();
+                    document.getElementById("actiu_no_corr_4").style.border = "2px solid red";
+                    document.getElementById("actiu_corr_4").style.border = "2px solid red";
+                    document.getElementById("patrimoni_net_4").style.border = "2px solid red";
+                    document.getElementById("passiu_corr_4").style.border = "2px solid red";
+                    document.getElementById("passiu_no_corr_4").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'La suma de los campos \'Activo no corriente\' y \'Activo corriente\' no es igual a la suma de los campos \'Patrimonio neto\', \'Pasivo no corriente\' y \'Pasivo corriente\'' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#actiu_no_corr_4").removeAttr( 'style' );
+                    $("#actiu_corr_4").removeAttr( 'style' );
+                    $("#patrimoni_net_4").removeAttr( 'style' );
+                    $("#passiu_corr_4").removeAttr( 'style' );
+                    $("#passiu_no_corr_4").removeAttr( 'style' );
+                }            
+           // }
+
+        var treballadors_5 = (document.getElementById("treballadors_5").value).split(".").join("").split(",").join(".");
+		var actiu_corr_5 = (document.getElementById("actiu_corr_5").value).split(".").join("").split(",").join(".");
+		var actiu_no_corr_5 = (document.getElementById("actiu_no_corr_5").value).split(".").join("").split(",").join(".");
+		var deutors_com_5 = (document.getElementById("deutors_com_5").value).split(".").join("").split(",").join(".");
+		var patrimoni_net_5 = (document.getElementById("patrimoni_net_5").value).split(".").join("").split(",").join(".");
+		var passiu_no_corr_5 = (document.getElementById("passiu_no_corr_5").value).split(".").join("").split(",").join(".");
+		var deutes_llarg_5 = (document.getElementById("deutes_llarg_5").value).split(".").join("").split(",").join(".");
+		var deutes_llarg_emp_5 = (document.getElementById("deutes_llarg_emp_5").value).split(".").join("").split(",").join(".");
+		var passiu_corr_5 = (document.getElementById("passiu_corr_5").value).split(".").join("").split(",").join(".");
+		var deutes_curt_5 = (document.getElementById("deutes_curt_5").value).split(".").join("").split(",").join(".");
+		var deutes_curt_emp_5 = (document.getElementById("deutes_curt_emp_5").value).split(".").join("").split(",").join(".");
+		var import_net_5 = (document.getElementById("import_net_5").value).split(".").join("").split(",").join(".");
+		var altres_ingresos_5 = (document.getElementById("altres_ingresos_5").value).split(".").join("").split(",").join(".");
+		var despeses_personal_5 = (document.getElementById("despeses_personal_5").value).split(".").join("").split(",").join(".");
+		var amort_immo_5 = (document.getElementById("amort_immo_5").value).split(".").join("").split(",").join(".");
+		var despeses_finan_5 = (document.getElementById("despeses_finan_5").value).split(".").join("").split(",").join(".");
+		var res_abans_imp_5 = (document.getElementById("res_abans_imp_5").value).split(".").join("").split(",").join(".");
+		var resultat_exercici_5 = (document.getElementById("resultat_exercici_5").value).split(".").join("").split(",").join(".");
+
+        var total_passiu_5 = parseFloat(passiu_corr_5) + parseFloat(passiu_no_corr_5) + parseFloat(patrimoni_net_5);
+        var total_actiu_5 = parseFloat(actiu_corr_5) + parseFloat(actiu_no_corr_5);
+
+       /* if (treballadors_5 !=null && treballadors_5 !="" && actiu_corr_5 !=null && actiu_corr_5 !="" && 
+            actiu_no_corr_5 !=null && actiu_no_corr_5 !="" && deutors_com_5 !=null && deutors_com_5 !="" && patrimoni_net_5 !=null && patrimoni_net_5 !="" && 
+            passiu_no_corr_5 !=null && passiu_no_corr_5 !="" && deutes_llarg_5 !=null && deutes_llarg_5 !="" && deutes_llarg_emp_5 !=null && deutes_llarg_emp_5 !="" && 
+            passiu_corr_5 !=null && passiu_corr_5 !="" && deutes_curt_5 !=null && deutes_curt_5 !="" && deutes_curt_emp_5 !=null && deutes_curt_emp_5 !="" && 
+            import_net_5 !=null && import_net_5 !="" && altres_ingresos_5 !=null && altres_ingresos_5 !="" && despeses_personal_5 !=null && despeses_personal_5 !="" && 
+            amort_immo_5 !=null && amort_immo_5 !="" && despeses_finan_5 !=null  && despeses_finan_5 !="" && res_abans_imp_5 !=null && res_abans_imp_5 !="" && 
+            resultat_exercici_5 !=null && resultat_exercici_5 !="" ) {*/
+                if (actiu_corr_5<0) {
+                    document.getElementById("actiu_corr_5").focus();
+                    document.getElementById("actiu_corr_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Activo corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                    $('#modalLink')[0].click();
+                    });
+                    errors ++;
+
+                    return false;
+                }else{
+                    $("#actiu_corr_5").removeAttr( 'style' );
+                }
+
+                if (actiu_no_corr_5<0) {
+                    document.getElementById("actiu_no_corr_5").focus();
+                    document.getElementById("actiu_no_corr_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Activo no corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#actiu_no_corr_5").removeAttr( 'style' );
+                }
+
+                if (deutors_com_5<0) {
+                    document.getElementById("deutors_com_5").focus();
+                    document.getElementById("deutors_com_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudores y otras cuentas a cobrar\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#deutors_com_5").removeAttr( 'style' );
+                }
+
+                if (passiu_no_corr_5<0) {
+                    document.getElementById("passiu_no_corr_5").focus();
+                    document.getElementById("passiu_no_corr_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Pasivo no corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#passiu_no_corr_5").removeAttr( 'style' );
+                }
+
+                if (deutes_llarg_5<0) {
+                    document.getElementById("deutes_llarg_5").focus();
+                    document.getElementById("deutes_llarg_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a largo plazo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                    errors ++;
+                return false;
+                }else{
+                    $("#deutes_llarg_5").removeAttr( 'style' );
+                }
+
+                if (deutes_llarg_emp_5<0) {
+                    document.getElementById("deutes_llarg_emp_5").focus();
+                    document.getElementById("deutes_llarg_emp_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a l/p con empresas del grupo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#deutes_llarg_emp_5").removeAttr( 'style' );
+                }
+
+                if (passiu_corr_5<0) {
+                    document.getElementById("passiu_corr_5").focus();
+                    document.getElementById("passiu_corr_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Pasivo corriente\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#passiu_corr_5").removeAttr( 'style' );
+                }
+
+                if (deutes_curt_5<0) {
+                    document.getElementById("deutes_curt_5").focus();
+                    document.getElementById("deutes_curt_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a corto plazo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#deutes_curt_5").removeAttr( 'style' );
+                }
+
+                if (deutes_curt_emp_5<0) {
+                    document.getElementById("deutes_curt_emp_5").focus();
+                    document.getElementById("deutes_curt_emp_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Deudas a c/p con empresas del grupo\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#deutes_curt_emp_5").removeAttr( 'style' );
+                }
+
+                if (import_net_5<0) {
+                    document.getElementById("import_net_5").focus();
+                    document.getElementById("import_net_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Importe noeto de la cifra de negocios\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#import_net_5").removeAttr( 'style' );
+                }
+
+                if (altres_ingresos_5<0) {
+                    document.getElementById("altres_ingresos_5").focus();
+                    document.getElementById("altres_ingresos_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Otros ingresos de explotación\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#altres_ingresos_5").removeAttr( 'style' );
+                }
+
+                if (despeses_personal_5<0) {
+                    document.getElementById("despeses_personal_5").focus();
+                    document.getElementById("despeses_personal_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Gastos de personal\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#despeses_personal_5").removeAttr( 'style' );
+                }
+
+                if (amort_immo_5<0) {
+                    document.getElementById("amort_immo_5").focus();
+                    document.getElementById("amort_immo_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Amortización del inmovilizado\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#amort_immo_5").removeAttr( 'style' );
+                }
+
+                if (despeses_finan_5<0) {
+                    document.getElementById("despeses_finan_5").focus();
+                    document.getElementById("despeses_finan_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'El campo \'Gastos financieros\' tiene que ser positivo' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#despeses_finan_5").removeAttr( 'style' );
+                }
+
+                if (parseFloat(total_actiu_5).toFixed(2) != parseFloat(total_passiu_5).toFixed(2) 
+                    && actiu_corr_5 != null && actiu_corr_5 != "" 
+                    && actiu_no_corr_5 != null && actiu_no_corr_5 != "" 
+                    && patrimoni_net_5 != null && patrimoni_net_5 != "" 
+                    && passiu_corr_5 != null && passiu_corr_5 != ""
+                    && passiu_no_corr_5 != null && passiu_no_corr_5 != "") { 
+                    document.getElementById("actiu_no_corr_5").focus();
+                    document.getElementById("actiu_no_corr_5").style.border = "2px solid red";
+                    document.getElementById("actiu_corr_5").style.border = "2px solid red";
+                    document.getElementById("patrimoni_net_5").style.border = "2px solid red";
+                    document.getElementById("passiu_corr_5").style.border = "2px solid red";
+                    document.getElementById("passiu_no_corr_5").style.border = "2px solid red";
+                    $('#modalErrors').html("{{'La suma de los campos \'Activo no corriente\' y \'Activo corriente\' no es igual a la suma de los campos \'Patrimonio neto\', \'Pasivo no corriente\' y \'Pasivo corriente\'' |_}}");
+                    $(document).ready(function(){  
+                        $('#modalLink')[0].click();
+                    });
+                errors ++;
+                return false;
+                }else{
+                    $("#actiu_no_corr_5").removeAttr( 'style' );
+                    $("#actiu_corr_5").removeAttr( 'style' );
+                    $("#patrimoni_net_5").removeAttr( 'style' );
+                    $("#passiu_corr_5").removeAttr( 'style' );
+                    $("#passiu_no_corr_5").removeAttr( 'style' );
+                }            
+           // }
+        if (errors==0) return true;
+    }
+</script>
+{% endput %}

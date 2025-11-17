@@ -1,0 +1,10 @@
+name: Dynamics
+form: $/rw/impulsabalears/models/dynamic/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Dynamic
+defaultRedirect: rw/impulsabalears/dynamics
+create:
+    redirect: 'rw/impulsabalears/dynamics/update/:id'
+    redirectClose: rw/impulsabalears/dynamics
+update:
+    redirect: rw/impulsabalears/dynamics
+    redirectClose: rw/impulsabalears/dynamics

@@ -1,0 +1,48 @@
+columns:
+    serie_id:
+        label: 'rw.impulsabalears::lang.fields.serie'
+        type: text
+        relation: serie
+        select: name
+        searchable: true
+        sortable: true
+    number:
+        label: 'rw.impulsabalears::lang.fields.session_number'
+        type: text
+        searchable: true
+        sortable: true
+    date:
+        label: 'rw.impulsabalears::lang.fields.date'
+        type: text
+        searchable: true
+        sortable: true
+    goal:
+        label: 'rw.impulsabalears::lang.fields.goal'
+        type: text
+        searchable: true
+        sortable: true
+        displayFrom: goal_label
+    initiative_id:
+        label: 'rw.impulsabalears::lang.fields.strategic_initiative'
+        type: text
+        relation: initiative
+        select: name
+        searchable: true
+        sortable: true
+    intervention_id:
+        label: 'rw.impulsabalears::lang.fields.intervention'
+        type: text
+        relation: intervention
+        select: name
+        searchable: true
+        sortable: true
+    main_aspects:
+        label: 'rw.impulsabalears::lang.fields.main_aspects'
+        type: text
+        searchable: true
+        sortable: true
+    duration:
+        label: 'rw.impulsabalears::lang.fields.duration'
+        type: text
+        searchable: true
+        sortable: true

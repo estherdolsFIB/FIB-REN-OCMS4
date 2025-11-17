@@ -1,0 +1,77 @@
+<div id="tapadera_calc2_pos" style="width:100%; height: 100%; background-color:#fff; position:absolute; top:0; left:0; display: none; text-align: center;z-index:9">
+    <img src="//i.imgur.com/QnRSWrr.gif" style="width:500px; margin-top:30%;"><br><div style="margin-top:-70px; text-align: center;">{{'Generando informe...'|_}}</div>
+</div> 
+<div class="o-layout">
+    <div class="o-layout__item u-1/6@m" style="padding:0px; text-align: center; display: inline-block;">
+        
+    </div>
+    <div class="o-layout__item u-5/6@m">
+        <div class="o-layout">
+            <div class="o-layout__item u-1/4@m c-rating-res c-rating-res--left">{{'Cuartil'|_}} 1</div>
+            <div class="o-layout__item u-1/4@m c-rating-res"><span style="margin-left:-25px;">{{'Cuartil'|_}} 2</span></div>
+            <div class="o-layout__item u-1/4@m c-rating-res"><span style="margin-left:-25px;">{{'Cuartil'|_}} 3</span></div>
+            <div class="o-layout__item u-1/4@m c-rating-res c-rating-res--right">{{'Cuartil'|_}} 4</div>
+        </div>
+    </div>
+    {% set ratingRatiosp = ratingRatiospc2 %}
+    {% set lastRatio = ratingRatiosp|last %}
+    {% for ratio in ratingRatiosp %}
+        {% set bordercalc1 = "" %}
+        {% if (ratio.name == lastRatio.name) %}
+            {% set bordercalc1 = "border-bottom:1px solid var(--color-text);" %}
+        {% endif %}
+        {% if ratio.format == 1 %}
+                {% set user_val = ratio.user_val|number_format(2,',','.') %}
+                {% set category_val = ratio.category_val|number_format(2,',','.') %}
+                {% set measure_val = ratio.measure_val|number_format(2,',','.') %}
+                {% set island_val = ratio.island_val|number_format(2,',','.') %}
+                {% set balears_val = ratio.balears|number_format(2,',','.') %}
+            {% elseif ratio.format == 2 %}
+                {% set user_val = ratio.user_val|number_format(1,',','.')%}
+                {% set category_val = ratio.category_val|number_format(1,',','.') %}
+                {% set measure_val = ratio.measure_val|number_format(1,',','.') %}
+                {% set island_val = ratio.island_val|number_format(1,',','.') %}
+                {% set balears_val = ratio.balears|number_format(1,',','.') %}
+        {% else %}
+            {% set user_val = ratio.user_val|number_format(0,',','.')  %}
+            {% set category_val = ratio.category_val|number_format(0,',','.') %}
+            {% set measure_val = ratio.measure_val|number_format(0,',','.') %}
+            {% set island_val = ratio.island_val|number_format(0,',','.') %}
+            {% set balears_val = ratio.balears|number_format(0,',','.') %}
+        {% endif %}
+
+        <!-- tooltips posició 
+        <div class="hover c-tooltip-icg c-tooltip-icg__primary" id="c1pos{{ratio.ratio_id}}" style="z-index:10">
+            <p class="c-tooltip-icg__title" style="font-size:var(--font-size-m)">{{ ratio.name }}</p>
+            <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{'Anotas un valor'|_ }} {% if ratio.missatge == 0 %} {{'inferior al'|_}} {% else %} {{'superior al'|_}} {% endif %} {{ ratio.valor_tooltip }}% {{'de las unidades de tu tramo empresarial'|_ }}</p>
+        </div>-->
+
+    <div class="o-layout__item u-1/6@m c-rating-ratio" style="line-height: var(--line-height); padding-left: 0px; font-size: var(--font-size-s);">
+        <span style=" cursor: pointer;" onmouseover="mostra_tooltip('c2defr{{ratio.ratio_id}}');" onmouseout="amaga_tooltip('c2defr{{ratio.ratio_id}}');" > {{ ratio.name }} <img class="js-tooltip hover_distance" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" style="width:8%; cursor:pointer;"/></span>
+    </div>
+    <div class="o-layout__item u-5/6@m c-rating-res-table" style="{{ bordercalc1 }}; border-bottom:1px solid var(--color-text);">
+        <div class="o-layout o-layout--gutter-m u-align-left" style="height: 100%; z-index:0;">
+            <div class="o-layout__item u-1/4@m " style="border-right:1px solid var(--color-text); padding-bottom:0px; ">
+                <div class="c-rating-circle  {% if (ratio.user_val<0) %} c-rating-circle--negorange {%else%} c-rating-circle--orange {% endif %}" data-aos="fade-right" data-aos-duration="1000" style="cursor:pointer; position:relative; z-index:7; text-align:center; width: {{ratio.user_width}}px; height: {{ratio.user_width}}px; padding-top:{{ratio.user_width/2-5}}px;margin-top:{{(180 - ratio.user_width)/2}}px; margin-left:{{ ratio.circle_margin }}" onmouseover="mostra_tooltip('c2pos{{position}}{{ratio.ratio_id}}');" onmouseout="amaga_tooltip('c2pos{{position}}{{ratio.ratio_id}}');" >{{user_val}}{% if ratio.format==2 %}%{% endif %}</div>
+            </div>
+            <div class="o-layout__item u-1/4@m" style="border-right:1px solid var(--color-text); padding-bottom:0px;">
+            </div>
+            <div class="o-layout__item u-1/4@m" style="border-right:1px solid var(--color-text); padding-bottom:0px;">
+            </div>
+            <div class="o-layout__item u-1/4@m" style=" padding-bottom:0px;">
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    
+    <div class="o-layout__item u-1/6@m" style="padding:0px; text-align: center; display: inline-block;">
+        
+    </div>
+    <div class="o-layout__item u-5/6@m">
+        <div class="o-layout">
+            <div class="o-layout__item u-1/3@m c-rating-res c-rating-res--left" style="text-align: left; border-top: 0px !important;">{{'Mínimos'|_}}</div>
+            <div class="o-layout__item u-1/3@m c-rating-res" style="border-top: 0px;">{{'Distribución valores'|_}}</div>
+            <div class="o-layout__item u-1/3@m c-rating-res c-rating-res--right" style="text-align: right; border-top: 0px !important;">{{'Máximos'|_}}</div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+name: RenVoiceQuestions
+form: $/rw/impulsabalears/models/renvoicequestion/fields.yaml
+modelClass: Rw\Impulsabalears\Models\RenVoiceQuestion
+defaultRedirect: rw/impulsabalears/renvoicequestions
+create:
+    redirect: 'rw/impulsabalears/renvoicequestions/update/:id'
+    redirectClose: rw/impulsabalears/renvoicequestions
+update:
+    redirect: rw/impulsabalears/renvoicequestions
+    redirectClose: rw/impulsabalears/renvoicequestions

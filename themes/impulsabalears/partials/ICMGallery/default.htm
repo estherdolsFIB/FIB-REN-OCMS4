@@ -1,0 +1,21 @@
+<div class="o-layout o-layout--gutter-l">
+    {% for image in photos %}
+    <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m">
+        <div class="c-image-card__item">
+            <div class="c-image-card__bg">
+                <a href="{{ image.eventPhoto.path }}" download target="_blank"><i class="fas fa-download"></i></a>
+            </div>
+            <picture class="u-images u-images--60">
+                <img src="{{ image.eventPhoto.thumb(auto,auto) }}" alt="{{ image.name }}" />
+            </picture>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<div class="c-images__pagination u-flex u-flex-center u-pdh-l u-pdv-xl" data-aos="fade-up" data-aos-duration="1000">
+    {% if photos.hasPages %}
+    {% for page in range(1, photos.lastPage) %}
+    <a class="{{ photos.currentPage == page ? 'active' : '' }}"  href="{{ photos.url(page) }}">{{ page }}</a>
+    {% endfor %}
+    {% endif %}
+</div>

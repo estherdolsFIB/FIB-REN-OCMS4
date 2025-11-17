@@ -1,0 +1,65 @@
+﻿debtor,creditor,amount,risk
+Illes Balears,Italia,299.7703,1
+Illes Balears,Francia,6.26398,1
+Illes Balears,Alemania,0.65175,1
+Illes Balears,Suecia,0.156,2
+Illes Balears,Croacia,0.055,2
+Illes Balears,Andorra,24.8222,3
+Illes Balears,Turquía,3.11383,3
+Illes Balears,Rusia,1.49313,3
+Illes Balears,Suiza,0.6607,3
+Illes Balears,Ucrania,0.39019,3
+Illes Balears,Gibraltar,0.22236,3
+Illes Balears,Noruega,0.06,3
+Illes Balears,Líbano,10.8,4
+Illes Balears,China,0.708,6
+Illes Balears,Hong-Kong,0.55355,6
+Illes Balears,Taiwán,0.18216,6
+Illes Balears,Corea del Sur,0.16116,6
+Illes Balears,Vietnam,0.97578,7
+Illes Balears,Malasia,0.06698,7
+Illes Balears,Singapur,0.06198,7
+Illes Balears,Marruecos,12.73494,8
+Illes Balears,Senegal,3.9254,9
+Illes Balears,Estados Unidos,49.24343,10
+Illes Balears,República Dominicana,110.26411,11
+Illes Balears,Jamaica,12.37517,11
+Illes Balears,Perú,1.45075,11
+Illes Balears,México,0.31995,11
+Illes Balears,Guatemala,0.2382,11
+Illes Balears,Trinidad y Tobago,0.02893,11
+Illes Balears,Australia,0.34879,12
+Illes Balears,Nueva Zelanda,0.24,12
+Illes Balears,Sin clasificar,0.585,14
+Italia,No,0,0
+Francia,No,0,0
+Alemania,No,0,0
+Suecia,No,0,0
+Croacia,No,0,0
+Andorra,No,0,0
+Turquía,No,0,0
+Rusia,No,0,0
+Suiza,No,0,0
+Ucrania,No,0,0
+Gibraltar,No,0,0
+Noruega,No,0,0
+Líbano,No,0,0
+China,No,0,0
+Hong-Kong,No,0,0
+Taiwán,No,0,0
+Corea del Sur,No,0,0
+Vietnam,No,0,0
+Malasia,No,0,0
+Singapur,No,0,0
+Marruecos,No,0,0
+Senegal,No,0,0
+Estados Unidos,No,0,0
+República Dominicana,No,0,0
+Jamaica,No,0,0
+Perú,No,0,0
+México,No,0,0
+Guatemala,No,0,0
+Trinidad y Tobago,No,0,0
+Australia,No,0,0
+Nueva Zelanda,No,0,0
+Sin clasificar,No,0,0

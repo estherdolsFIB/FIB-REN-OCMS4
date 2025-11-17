@@ -1,0 +1,53 @@
+fields:
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        size: ''
+        span: auto
+        required: 1
+        type: textarea
+    is_active:
+        label: 'rw.impulsabalears::lang.impulsabalears.is_active'
+        span: auto
+        type: switch
+    link_name:
+        label: 'rw.impulsabalears::lang.fields.link_name'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        required: 1
+        type: relation
+    page:
+        label: 'rw.impulsabalears::lang.impulsabalears.page_link'
+        span: auto
+        type: dropdown
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+        comment: 'rw.impulsabalears::lang.comment.page_link'
+    pdf:
+        label: 'rw.impulsabalears::lang.fields.pdf_id'
+        nameFrom: key
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+        comment: 'rw.impulsabalears::lang.comment.link'
+        trigger:
+            action: enable
+            field: page
+            condition: 'value[]'
+    link:
+        label: 'rw.impulsabalears::lang.impulsabalears.link'
+        span: auto
+        type: text
+        trigger:
+            action: show
+            field: page
+            condition: 'value[]'
+    background:
+        label: 'rw.impulsabalears::lang.fields.background'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload

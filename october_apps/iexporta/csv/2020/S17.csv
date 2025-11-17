@@ -1,0 +1,169 @@
+﻿debtor,creditor,amount,risk
+Illes Balears,Francia,236888.8791,1
+Illes Balears,Alemania,16810.82898,1
+Illes Balears,B‚lgica,16801.58173,1
+Illes Balears,Italia,13579.82482,1
+Illes Balears,Pa¡ses Bajos,9153.71147,1
+Illes Balears,Malta,8913.49985,1
+Illes Balears,Portugal,2701.31975,1
+Illes Balears,Austria,956.55581,1
+Illes Balears,Luxemburgo,112.2,1
+Illes Balears,Grecia,42.96459,1
+Illes Balears,Eslovaquia,7.02788,1
+Illes Balears,Lituania,5.09897,1
+Illes Balears,Irlanda,3.55851,1
+Illes Balears,Chipre,1.3241,1
+Illes Balears,Finlandia,0.5555,1
+Illes Balears,Estonia,0.53432,1
+Illes Balears,Eslovenia,0.42017,1
+Illes Balears,Croacia,1747.91462,2
+Illes Balears,Rep£blica Checa,224.31264,2
+Illes Balears,Ruman¡a,147.73535,2
+Illes Balears,Polonia,115.096,2
+Illes Balears,Bulgaria,72.629,2
+Illes Balears,Dinamarca,25.65966,2
+Illes Balears,Hungr¡a,5.13672,2
+Illes Balears,Suecia,3.85193,2
+Illes Balears,Reino Unido,149674.5046,3
+Illes Balears,Turqu¡a,709.72557,3
+Illes Balears,Suiza,587.31766,3
+Illes Balears,Andorra,211.83076,3
+Illes Balears,Rusia,2.93669,3
+Illes Balears,Serbia,1.675,3
+Illes Balears,Gibraltar,1.221,3
+Illes Balears,Noruega,0.50951,3
+Illes Balears,Israel,193.53399,4
+Illes Balears,Emiratos µrabes Unidos,76.92797,4
+Illes Balears,Ir n,4.50938,4
+Illes Balears,Jordania,0.13495,4
+Illes Balears,Pakist n,0.31176,5
+Illes Balears,India,0.16699,5
+Illes Balears,Jap¢n,265.05705,6
+Illes Balears,Taiw n,191.34218,6
+Illes Balears,Mongolia,3.23887,6
+Illes Balears,Hong-Kong,2.51526,6
+Illes Balears,China,1.05312,6
+Illes Balears,Corea del Sur,0.55213,6
+Illes Balears,Filipinas,3.48257,7
+Illes Balears,Tailandia,2.24095,7
+Illes Balears,Singapur,0.92181,7
+Illes Balears,Islas Maldivas,0.83801,7
+Illes Balears,Libia,37.455,8
+Illes Balears,Marruecos,32.312,8
+Illes Balears,T£nez,13.3,8
+Illes Balears,Kenia,4503.6703,9
+Illes Balears,Nigeria,230.31265,9
+Illes Balears,Senegal,94.7594,9
+Illes Balears,Guinea,33.72,9
+Illes Balears,Mali,16.605,9
+Illes Balears,Sud frica,15.49084,9
+Illes Balears,Togo,11.6,9
+Illes Balears,Camer£n,5.05,9
+Illes Balears,Guinea Ecuatorial,4.74,9
+Illes Balears,Gambia,2.15,9
+Illes Balears,Rep£blica Democr tica del Congo,1.51668,9
+Illes Balears,Cabo Verde,1.08916,9
+Illes Balears,Sierra Leona,0.6,9
+Illes Balears,Estados Unidos,44325.21271,10
+Illes Balears,Canad ,6764.79548,10
+Illes Balears,Islas Caim n,544.15846,11
+Illes Balears,Rep£blica Dominicana,67.85558,11
+Illes Balears,Paraguay,40.15,11
+Illes Balears,M‚xico,24.37511,11
+Illes Balears,Per£,23.8,11
+Illes Balears,Ecuador,23.58548,11
+Illes Balears,Uruguay,20.17958,11
+Illes Balears,Jamaica,14.27875,11
+Illes Balears,Saint Martin,13,11
+Illes Balears,Costa Rica,8.07972,11
+Illes Balears,Cuba,5.75966,11
+Illes Balears,Bolivia,2.3,11
+Illes Balears,Brasil,0.35334,11
+Illes Balears,Colombia,0.19054,11
+Illes Balears,Argentina,0.1786,11
+Illes Balears,Australia,0.488,12
+Illes Balears,Polinesia Francesa,0.24776,12
+Francia,No,0,0
+Alemania,No,0,0
+B‚lgica,No,0,0
+Italia,No,0,0
+Pa¡ses Bajos,No,0,0
+Malta,No,0,0
+Portugal,No,0,0
+Austria,No,0,0
+Luxemburgo,No,0,0
+Grecia,No,0,0
+Eslovaquia,No,0,0
+Lituania,No,0,0
+Irlanda,No,0,0
+Chipre,No,0,0
+Finlandia,No,0,0
+Estonia,No,0,0
+Eslovenia,No,0,0
+Croacia,No,0,0
+Rep£blica Checa,No,0,0
+Ruman¡a,No,0,0
+Polonia,No,0,0
+Bulgaria,No,0,0
+Dinamarca,No,0,0
+Hungr¡a,No,0,0
+Suecia,No,0,0
+Reino Unido,No,0,0
+Turqu¡a,No,0,0
+Suiza,No,0,0
+Andorra,No,0,0
+Rusia,No,0,0
+Serbia,No,0,0
+Gibraltar,No,0,0
+Noruega,No,0,0
+Israel,No,0,0
+Emiratos µrabes Unidos,No,0,0
+Ir n,No,0,0
+Jordania,No,0,0
+Pakist n,No,0,0
+India,No,0,0
+Jap¢n,No,0,0
+Taiw n,No,0,0
+Mongolia,No,0,0
+Hong-Kong,No,0,0
+China,No,0,0
+Corea del Sur,No,0,0
+Filipinas,No,0,0
+Tailandia,No,0,0
+Singapur,No,0,0
+Islas Maldivas,No,0,0
+Libia,No,0,0
+Marruecos,No,0,0
+T£nez,No,0,0
+Kenia,No,0,0
+Nigeria,No,0,0
+Senegal,No,0,0
+Guinea,No,0,0
+Mali,No,0,0
+Sud frica,No,0,0
+Togo,No,0,0
+Camer£n,No,0,0
+Guinea Ecuatorial,No,0,0
+Gambia,No,0,0
+Rep£blica Democr tica del Congo,No,0,0
+Cabo Verde,No,0,0
+Sierra Leona,No,0,0
+Estados Unidos,No,0,0
+Canad ,No,0,0
+Islas Caim n,No,0,0
+Rep£blica Dominicana,No,0,0
+Paraguay,No,0,0
+M‚xico,No,0,0
+Per£,No,0,0
+Ecuador,No,0,0
+Uruguay,No,0,0
+Jamaica,No,0,0
+Saint Martin,No,0,0
+Costa Rica,No,0,0
+Cuba,No,0,0
+Bolivia,No,0,0
+Brasil,No,0,0
+Colombia,No,0,0
+Argentina,No,0,0
+Australia,No,0,0
+Polinesia Francesa,No,0,0

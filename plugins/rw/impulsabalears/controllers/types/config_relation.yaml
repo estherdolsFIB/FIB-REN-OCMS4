@@ -1,0 +1,10 @@
+companyClassifications:
+    label: 'rw.impulsabalears::lang.fields.company_classification'
+    view:
+        list: $/rw/impulsabalears/models/companyclassification/columns.yaml
+        toolbarButtons: create|delete
+    manage:
+        list: $/rw/impulsabalears/models/companyclassification/columns.yaml
+        form: $/rw/impulsabalears/models/companyclassification/fields.yaml
+        recordsPerPage: 10
+        showSearch: true

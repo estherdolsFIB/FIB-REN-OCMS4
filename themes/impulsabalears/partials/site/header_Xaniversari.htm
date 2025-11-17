@@ -1,0 +1,56 @@
+<div class="c-header header-orange">
+    <div class="o-wrapper o-wrapper--l">
+            <div class="o-layout o-layout--gutter-left-s u-flex-middle">
+                <div class="o-layout__item u-2/5 u-1/5@m">
+                    <a href="{{ 'index'|page }}">
+                        <picture class="c-header__logo" style="width:200px;">
+                            <img class="svg" src="{{ 'assets/images/FIB_10ANYS_blanc_total.svg'|theme }}" alt="Impulsa Balears" />
+                        </picture>
+                    </a>
+                </div>
+                <div class="o-layout__item u-3/5 u-4/5@m u-flex u-flex-middle u-flex-right u-relative u-pdr-xl u-pdr-none@m">
+                    <div class="c-header__menu js-toggle-nav">
+                        <ul class="c-header__menu-items-orange">
+                            <li >
+                                 <a href="#{{ 'videopromo'|_ }}">{{'video promocional'|_}}</a>
+                             </li>
+                             <li >
+                                 <a href="#{{ 'galeria'|_ }}">{{'Galería'|_}}</a>
+                             </li>
+                             <li >
+                                 <a href="#{{ 'videos'|_ }}">{{'Felicidades'|_}}</a>
+                             </li>
+                             <li >
+                                 <a href="#{{ 'fotos'|_ }}">{{'10 años, 10 imágenes'|_}}</a>
+                             </li>
+                             <li >
+                                 <a href="#{{ 'ponents'|_ }}">{{'Ponentes'|_}}</a>
+                             </li>
+                            <li >
+                                <a href="#{{ 'programa'|_ }}">{{'programa'|_}}</a>
+                            </li>
+                            <li >
+                                <a href="#{{ 'noticies'|_ }}">
+                                    {% for text in texts %}
+                                        {% if text.key == 'prensa-noticias-title' %}
+                                            {{ text.content|raw }}
+                                        {% endif %}
+                                    {% endfor %}</a>
+                            </li>
+                            <!--<li >
+                                <a href="#{{ 'galeria'|_ }}">{{'Galeria'|_}}</a>
+                            </li>-->
+                        </ul>
+                        </ul>
+                    </div>
+                   {% component 'sitePicker' %}
+                   <a href="{{ 'index'|page }}" class="c-header__register c-btn--white">impulsabalears.org</a>
+                </div>
+            </div>
+            <div class="c-header__menu-mb js-toggle-button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>

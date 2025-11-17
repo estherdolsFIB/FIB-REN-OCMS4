@@ -1,0 +1,10 @@
+name: PublicationTabs
+form: $/rw/impulsabalears/models/publicationtab/fields.yaml
+modelClass: Rw\Impulsabalears\Models\PublicationTab
+defaultRedirect: rw/impulsabalears/publicationtabs
+create:
+    redirect: 'rw/impulsabalears/publicationtabs/update/:id'
+    redirectClose: rw/impulsabalears/publicationtabs
+update:
+    redirect: rw/impulsabalears/publicationtabs
+    redirectClose: rw/impulsabalears/publicationtabs

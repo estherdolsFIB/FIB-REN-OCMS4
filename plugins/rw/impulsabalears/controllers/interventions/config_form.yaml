@@ -1,0 +1,10 @@
+name: Interventions
+form: $/rw/impulsabalears/models/intervention/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Intervention
+defaultRedirect: rw/impulsabalears/interventions
+create:
+    redirect: 'rw/impulsabalears/interventions/update/:id'
+    redirectClose: rw/impulsabalears/interventions
+update:
+    redirect: rw/impulsabalears/interventions
+    redirectClose: rw/impulsabalears/interventions

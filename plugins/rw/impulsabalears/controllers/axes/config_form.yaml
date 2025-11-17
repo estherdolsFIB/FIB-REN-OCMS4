@@ -1,0 +1,10 @@
+name: Axes
+form: $/rw/impulsabalears/models/axis/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Axis
+defaultRedirect: rw/impulsabalears/axes
+create:
+    redirect: 'rw/impulsabalears/axes/update/:id'
+    redirectClose: rw/impulsabalears/axes
+update:
+    redirect: rw/impulsabalears/axes
+    redirectClose: rw/impulsabalears/axes

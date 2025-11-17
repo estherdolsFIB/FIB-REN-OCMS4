@@ -1,0 +1,115 @@
+<div style="position:relative; {% if (isMobile) %} margin-bottom: 150px; {% endif %}">
+<div  class=" u-pdv-xs c-description--v1" style="font-weight: 600 !important; text-transform: uppercase;">
+    <p>{{ 'Ámbitos prioritarios de acción' | _ }}</p>
+</div>
+
+<div id="filtre_apas" class=" u-pdv-xs" style="padding-top: 0px !important;" >
+ {% for apa in apas %}
+    {% if loop.index == 1 %}
+    {% endif %}
+    <div class="apa-filtre apa-color">
+        
+        <label> <!--$('.control-list').listWidget('getChecked')-->
+        <input type="checkbox" name="apas_list" id="{{ apa.id}}"
+                onclick="$(this).data('request-data', {
+                    checked: getApasEjesValues()
+                    })"
+                data-request="EscaparateCasesList::onChangeFilters"
+                data-trigger=".apas_list input[type=checkbox]"
+                data-trigger-condition="checked"
+                data-request-update="EscaparateCasesList/list: '#js-content'"
+                value="{{ apa.id |raw }}"><span>{{ apa.description | raw }}</span>
+        </label><!--
+            data-request-update="EscaparateCasesList/list: '#js-content'"  -->
+    </div>       
+ {% endfor %}
+</div>
+</div>
+<div style="position:relative; margin-bottom: 100px;">
+<div id="filtre_eixos" class="u-pdv-xs c-description--v1" style="font-weight: 600 !important; text-transform: uppercase; margin-top: 60px; ">
+    <p>{{ 'Ejes estratégicos' | _ }}</p>
+</div>
+
+<div class="u-pdv-xs " style="padding-top: 0px !important;" >
+ {% for eje in axes %}
+    <div class="apa-filtre eje-color">
+        <label>
+        <input type="checkbox" name="axes_list" 
+                onclick="$(this).data('request-data', {
+                    checked: getApasEjesValues()
+                    })"
+                data-request="EscaparateCasesList::onChangeFilters"
+                data-trigger=".axes_list input[type=checkbox]"
+                data-trigger-condition="checked"
+                data-request-update="EscaparateCasesList/list: '#js-content'"
+                value="{{ eje.id |raw }}"><span>{{ eje.description|raw }}</span>
+        </label>
+    </div>       
+ {% endfor %}
+</div>
+</div>
+<!---->
+
+    <div class="u-pdv-xl" style="margin-top: 30px;">
+        <div id="js-content">
+            {% partial '@list' %}
+        </div>
+    </div>
+    <div id="div_results">
+        {{ casesresult }}
+    </div>
+
+    {% put scripts %}
+    <script>
+        function getApasEjesValues() {
+            var apas = [];
+            var ejes = [];
+            $.each($("input[name='apas_list']:checked"), function(){            
+                apas.push($(this).val());
+            });
+
+            $.each($("input[name='axes_list']:checked"), function(){            
+                ejes.push($(this).val());
+            });
+
+            return apas.toString() + "///" + ejes.toString();
+            
+        }
+
+
+        $('body').on('click', '.c-accordion__pagination a', function (event) {
+            var page = $(this).text();
+            //let year = $('.js-years-list').find('.is-active').text();
+
+            var apas = [];
+            var ejes = [];
+            $.each($("input[name='apas_list']:checked"), function(){            
+                apas.push($(this).val());
+            });
+
+            $.each($("input[name='axes_list']:checked"), function(){            
+                ejes.push($(this).val());
+            });
+
+            event.preventDefault();
+
+            if ($(this).attr('href') != '#') {
+                $.request('EscaparateCasesList::onChangeFilters', {
+                    data: {
+                        page: page,
+                        apas: apas.toString(),
+                        ejes: ejes.toString()
+                    },
+                    update: { 'EscaparateCasesList/list': '#js-content'},
+                });
+
+                setTimeout(function () {
+                        let offset = $('.c-newsletter__years').offset().top - 100;
+                        $("html, body").animate({
+                            scrollTop: offset
+                        }, 500);
+                }, 200);
+            }
+        });
+    </script>
+    {% endput %}

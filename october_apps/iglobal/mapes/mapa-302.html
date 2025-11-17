@@ -1,0 +1,175 @@
+<!doctype html>
+<html style="height: 100%;">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="//code.jquery.com/ui/1.11.0/jquery-ui.js"></script>
+<title>Documento sin título</title>
+<style type="text/css">
+	body{
+		font-family: Inter,Arial,sans-serif;
+		color:#eee;
+        height: 98% !important;
+        margin: 0px !important;
+	}
+
+ .indicador {
+    position: absolute;
+    bottom: 2px;
+    right: 5px;
+    width: 200px;
+    max-width: 215px;
+    background: white;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    padding: 10px;
+    font-family: sans-serif;
+    font-size: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 1000;
+    }
+
+    .titol {
+    color: #888;
+    margin: 0 0 8px;
+    }
+
+    .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    }
+
+    .simbol {
+    font-size: 15px;
+    font-weight: bold;
+    color: #666;
+    }
+
+    .barra {
+    display: flex;
+    flex: 1;
+    margin: 0 10px;
+    height: 20px;
+    border-radius: 3px;
+    overflow: hidden;
+    }
+
+    .tram {
+    flex: 1;
+    }
+
+    .tram1 { background-color: #3e3e3e; }
+    .tram2 { background-color: #777; }
+    .tram3 { background-color: #e8c14a; }
+    .tram4 { background-color: #e0961c; }
+    .tram5 { background-color: #cb4f2b; }
+
+    .percentatge {
+    margin-top: 8px;
+    color: #555;
+    }
+
+
+    label {
+  font-family: sans-serif;
+  font-size: 12px;
+  margin-bottom: 15px;
+  display: block;
+  color: #444;
+  z-index: 1000;
+}
+
+   .select-wrapper {
+  position: absolute;
+  display: inline-block;
+   font-size: 12px;
+  width: 200px;
+  bottom: 2px;
+}
+
+select {
+  width: 100%;
+  padding: 8px 32px 8px 10px;
+  border: 1px solid #ffa101;
+  background-color: #ffa101;
+  appearance: none; /* elimina l'estil nadiu del navegador */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+ color:#fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  cursor: pointer;
+  font-size:12px;
+}
+
+/* Fletxa del desplegable */
+.select-wrapper::after {
+  content: '▼';
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #fff;
+  font-size: 10px;
+}
+</style>
+<script type="text/javascript">
+	/*per col·locar el popup devora el ratolí*/
+	$(document).ready(function(){
+	  /*$(document).mousemove(function(e){
+			var y = e.pageY-30;
+			var x = e.pageX+50;
+			if (x>800){
+				x=e.pageX-300;
+			}
+			if (y>500){
+				y = e.pagey-300;
+			}
+			$('.info').css('top', y).css('left', x);
+
+	  });*/
+	
+		$( ".central" ).mouseover(function() {
+			 $( "#hover_central" ).show();
+		}).mouseout(function() {
+			 $( "#hover_central" ).hide();
+		});
+	});
+
+  function canviarMapa() {
+    var selectedValue = document.getElementById("entorno").value;
+    document.getElementById("mapa").src = selectedValue;
+  }
+</script>
+</head>
+
+<body style="width: 100%; height: 100%;">   
+    <!--Content-->
+    <iframe id="mapa" width="100%" height="90%" src="mapes_r/accessibilitat_habitatge/mapa_esforc_es.html" frameborder="0" scrolling="no" allowfullscreen="allowfullscreen"></iframe>
+    <div class="indicador">
+        <div class="controls">
+            <span class="simbol">-</span>
+            <div class="barra">
+            <div class="tram tram1"></div>
+            <div class="tram tram2"></div>
+            <div class="tram tram3"></div>
+            <div class="tram tram4"></div>
+            <div class="tram tram5"></div>
+            </div>
+            <span class="simbol">+</span>
+        </div>
+    </div>
+
+<label for="entorno" style="position: relative;   bottom: 5px !important;">Indicador</label>
+   <div class="select-wrapper">
+  <select id="entorno" name="entorno" onchange="canviarMapa()">
+    <option value="mapes_r/accessibilitat_habitatge/mapa_esforc_es.html">Esfuerzo bruto</option>
+    <option value="mapes_r/accessibilitat_habitatge/mapa_hipoteca_es.html">Carga hipotecaria mensual</option>
+  </select>
+</div>
+</body>
+</html>

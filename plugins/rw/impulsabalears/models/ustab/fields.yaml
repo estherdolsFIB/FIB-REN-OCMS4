@@ -1,0 +1,41 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.fields.name'
+        span: auto
+        required: 1
+        type: text
+    content:
+        label: 'rw.impulsabalears::lang.fields.content'
+        size: huge
+        span: full
+        required: 1
+        type: richeditor
+        toolbarButtons: fullscreen|bold|italic|underline|color|align|formatOL|formatUL|quote|insertHR-insertLink|insertTable|undo|redo|clearFormatting|selectAll|html
+        comment: 'rw.impulsabalears::lang.comment.color_primary'
+    image_es:
+        label: 'rw.impulsabalears::lang.fields.image_es'
+        mode: image
+        fileTypes: 'jpeg,svg,png'
+        mimeTypes: 'jpeg,svg,png'
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    video:
+        label: 'rw.impulsabalears::lang.fields.video'
+        span: auto
+        type: text
+        comment: 'rw.impulsabalears::lang.comment.tab_video'
+    image_ca:
+        label: 'rw.impulsabalears::lang.fields.image_ca'
+        mode: image
+        fileTypes: 'jpeg,svg,png'
+        mimeTypes: 'jpeg,svg,png'
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload

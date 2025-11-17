@@ -1,0 +1,61 @@
+﻿debtor,creditor,amount,risk
+Illes Balears,Alemania,690.65,1
+Illes Balears,Bélgica,258.32,1
+Illes Balears,Francia,109.73,1
+Illes Balears,Países Bajos,78.29,1
+Illes Balears,Portugal,8.23,1
+Illes Balears,Estonia,3.27,1
+Illes Balears,Austria,2.29,1
+Illes Balears,Malta,0.10,1
+Illes Balears,Luxemburgo,0.07,1
+Illes Balears,República Checa,34.13,2
+Illes Balears,Reino Unido,404.93,3
+Illes Balears,Islas Feroe,288.11,3
+Illes Balears,Suiza,29.00,3
+Illes Balears,Gibraltar,1.38,3
+Illes Balears,Turquía,0.43,3
+Illes Balears,Japón,24.30,6
+Illes Balears,Taiwán,3.46,6
+Illes Balears,Marruecos,27.41,8
+Illes Balears,Senegal,3.96,9
+Illes Balears,Costa de Marfil,2.68,9
+Illes Balears,Cabo Verde,0.46,9
+Illes Balears,Tanzania,0.07,9
+Illes Balears,Estados Unidos,62.53,10
+Illes Balears,Jamaica,32.42,11
+Illes Balears,República Dominicana,2.05,11
+Illes Balears,Cuba,1.23,11
+Illes Balears,Perú,1.14,11
+Illes Balears,México,0.49,11
+Illes Balears,Colombia,0.06,11
+Illes Balears,Sin clasificar,350460.91,14
+Alemania,No,0,0
+Bélgica,No,0,0
+Francia,No,0,0
+Países Bajos,No,0,0
+Portugal,No,0,0
+Estonia,No,0,0
+Austria,No,0,0
+Malta,No,0,0
+Luxemburgo,No,0,0
+República Checa,No,0,0
+Reino Unido,No,0,0
+Islas Feroe,No,0,0
+Suiza,No,0,0
+Gibraltar,No,0,0
+Turquía,No,0,0
+Japón,No,0,0
+Taiwán,No,0,0
+Marruecos,No,0,0
+Senegal,No,0,0
+Costa de Marfil,No,0,0
+Cabo Verde,No,0,0
+Tanzania,No,0,0
+Estados Unidos,No,0,0
+Jamaica,No,0,0
+República Dominicana,No,0,0
+Cuba,No,0,0
+Perú,No,0,0
+México,No,0,0
+Colombia,No,0,0
+Sin clasificar,No,0,0

@@ -1,0 +1,55 @@
+fields:
+    apa_id:
+        label: APA
+        span: auto
+        options:
+            - '-'
+            - Agua
+            - Energía
+            - Alimentos
+            - Materiales
+            - Movilidad
+            - Territorio-mar
+        showSearch: true
+        type: dropdown
+    last_update:
+        label: 'Última actualización'
+        span: auto
+        type: text
+    direction:
+        label: Dirección
+        options:
+            - n.d.
+            - 'No adecuada'
+            - Neutra
+            - adecuada
+        showSearch: true
+        span: auto
+        type: dropdown
+    speed:
+        label: Velocidad
+        options:
+            - n.d.
+            - 'No adecuada'
+            - Neutra
+            - Adecuada
+        showSearch: true
+        span: auto
+        type: dropdown
+    dashboard:
+        label: 'Dashboard Power BI'
+        size: large
+        span: full
+        type: textarea
+    status:
+        label: Activo
+        span: auto
+        type: checkbox
+    in_list:
+        label: '¿Debe aparecer en la lista?'
+        span: auto
+        type: checkbox
+    subtitle:
+        label: 'Subtítulo [ID para ocultos]'
+        span: full
+        type: text

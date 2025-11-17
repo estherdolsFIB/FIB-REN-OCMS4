@@ -1,0 +1,42 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        span: auto
+        type: text
+    surname:
+        label: 'rw.impulsabalears::lang.impulsabalears.surname'
+        span: auto
+        type: text
+    position:
+        label: 'rw.impulsabalears::lang.impulsabalears.position'
+        span: full
+        type: text
+        comment: 'rw.impulsabalears::lang.comment.position_member'
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    email:
+        label: 'rw.impulsabalears::lang.fields.email'
+        span: auto
+        type: text
+    treatment:
+        label: 'rw.impulsabalears::lang.impulsabalears.treatment'
+        span: auto
+        type: relation
+    profile:
+        label: 'rw.impulsabalears::lang.impulsabalears.profile'
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    functions:
+        span: auto
+        path: field_functions
+        type: partial

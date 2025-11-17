@@ -1,0 +1,685 @@
+<div style="width: 100%;">
+  <div style="width: 100%; margin-bottom: 1rem;">
+    <div style="display: flex; flex-direction: row; gap: 2rem; align-items: flex-start;">
+
+      <!-- Columna izquierda -->
+      <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+
+        <!-- Botones Unidades / Ocupación -->
+        <div style="display: flex; gap: 0.75rem;">
+          {% for view in views %}
+          <div class="c-icg-filters c-icg-filters__orange">
+            <label style="cursor: pointer;">
+              <input type="radio" name="viewSwitch" class="view-radio" value="{{ view.id }}"
+                data-request="onChangeView"
+                data-request-data="view: '{{ view.id }}'"
+                data-request-success="handleViewChange(data)"
+                {% if loop.first %}checked{% endif %}>
+              <span>{{ view.name|capitalize }}</span>
+            </label>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Botones Estructura / Variación -->
+        <div style="display: flex; gap: 0.75rem;">
+          <div class="c-icg-filters c-icg-filters__black">
+            <label style="cursor: pointer;">
+              <input type="radio" name="modeSwitch" class="mode-radio" value="estructura" checked
+                onclick="switchMode('estructura')">
+              <span>{{'Composición'|_}}</span>
+            </label>
+          </div>
+
+          <div class="c-icg-filters c-icg-filters__black">
+            <label style="cursor: pointer;">
+              <input type="radio" name="modeSwitch" class="mode-radio" value="variacion"
+                onclick="switchMode('variacion')">
+              <span>{{ 'Variación'|_ }}</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha (inputs) alineados con los botones inferiores) -->
+      <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 3.1rem;">
+        <input type="text" id="sector-search" placeholder="{{ 'Buscar sector...'|_ }}"
+          style="padding: 10px; border: 1px solid #ccc; border-radius: 4px; width: 300px; font-family: var(--font-family-primary);" />
+        <select id="company-filter"
+          style="display: none; padding: 10px; border: 1px solid #ccc; border-radius: 4px; width: 300px; font-family: var(--font-family-primary);">
+          {% for company in companies %}
+          <option value="{{ company.id }}" {% if company.name=='Microempresa' %}selected{% endif %}>
+            {{ company.name }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="empresa-estructura-info"
+    style="display: flex; gap: 2rem; flex-wrap: nowrap; width: 100%; align-items: flex-start; overflow: visible; position: relative;">
+
+    <!-- IZQUIERDA -->
+    <div class="left-resumen"
+      style="flex: 0 0 320px; max-width: 320px; margin-top: 1rem; font-family: var(--font-family-primary);"></div>
+
+    <!-- CENTRO -->
+    <div class="chart-container" style="flex: 1; max-width: 60%; overflow: visible; position: relative;">
+      <div id="grafico-burbujas" style="width: 100%; height: 700px;"></div>
+    </div>
+  </div>
+</div>
+
+{% put scripts %}
+
+<script src="https://code.highcharts.com/highcharts-more.js"></script>
+<script src="https://code.highcharts.com/modules/packed-bubble.js"></script>
+<script src="https://code.highcharts.com/modules/bar.js"></script>
+<script>
+  const initialData = {{ companiesData| json_encode | raw }};
+  const colorMap = {{ colorMap| json_encode | raw }};
+  const companyNames = {{ companyNames| json_encode | raw }};
+  let currentData = initialData;
+  let visibleTramos = new Set(Object.keys(initialData));
+  let chartInstance = null;
+  let tooltipVisibleSectors = new Set();
+  let currentMode = 'estructura';
+  let lastMode = null;
+
+  function detectValueType(companiesData) {
+    for (const k in companiesData) {
+      const arr = companiesData[k];
+      if (Array.isArray(arr) && arr.length) {
+        const s = arr[0] || {};
+        if ('value_ocup' in s) return 'value_ocup';
+        if ('value_unit' in s) return 'value_unit';
+      }
+    }
+    return null;
+  }
+
+  let currentValueType = detectValueType({{ companiesData| json_encode | raw }}) || 'value_unit';
+
+  function getCssVar(name, fallback = '#ccc') {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return value || fallback;
+  }
+
+  window.handleViewChange = function (data) {
+    currentData = data.companiesDataJson;
+    visibleTramos = new Set(Object.keys(currentData));
+    currentValueType = detectValueType(currentData) || currentValueType;
+    renderResumen(currentData, currentValueType);
+    switchMode(currentMode);
+  };
+
+  const translatedCompanyNames = {
+    'microempresa': "{{ 'Microempresa'|_ }}",
+    'pequeña-empresa': "{{ 'Pequeña empresa'|_ }}",
+    'mediana-empresa': "{{ 'Mediana empresa'|_ }}",
+    'gran-empresa': "{{ 'Gran empresa'|_ }}"
+  };
+
+  function renderChart(companiesData, valueType = 'value_unit') {
+    const chartContainer = document.getElementById('grafico-burbujas');
+    const fontFamilyPrimary = getCssVar('--font-family-primary', 'Inter, Arial, sans-serif');
+
+    const totalGlobal = Object.values(companiesData).flatMap(v => v)
+      .reduce((sum, s) => sum + (typeof s[valueType] === 'number' ? s[valueType] : 0), 0);
+
+    const seriesTotals = Object.entries(companiesData).reduce((acc, [name, sectors]) => {
+      acc[name] = sectors.reduce((sum, s) => sum + (typeof s[valueType] === 'number' ? s[valueType] : 0), 0);
+      return acc;
+    }, {});
+
+    const series = Object.entries(companiesData)
+      .map(([id, sectors]) => {
+        const companyId = sectors[0]?.companies_id;
+        if (!visibleTramos.has(String(companyId))) return null;
+        const originalName = companyNames[companyId] || id;
+        const normalizedName = normalizeCompanyName(originalName);
+        return {
+          name: translatedCompanyNames[normalizedName] || originalName,
+          color: resolveCssColor(colorMap[companyId]) || '#ccc',
+          data: sectors
+            .filter(sector => {
+              const sectorName = sector.sector_name;
+              return (
+                typeof sector[valueType] === 'number' &&
+                sector[valueType] > 0 &&
+                sectorName &&
+                typeof sectorName === 'string' &&
+                sectorName.trim() !== '' &&
+                sectorName.trim().toLowerCase() !== 'undefined' &&
+                sectorName.trim().toLowerCase() !== 'null'
+              );
+            })
+            .map(sector => ({
+              name: sector.sector_name,
+              value: sector[valueType],
+              customValue: sector[valueType],
+              sector_name: sector.sector_name
+            }))
+        };
+      })
+      .filter(Boolean);
+
+    const allPoints = series.flatMap(s => s.data);
+    const globalMax = allPoints.length === 1
+      ? allPoints[0].value * 3
+      : Math.max(...allPoints.map(d => d.value || 0));
+
+    const totalPoints = series.reduce((sum, s) => sum + s.data.length, 0);
+    const adjustedMaxSize = (totalPoints <= 1) ? '50%' : (totalPoints <= 3) ? '80%' : (totalPoints <= 10) ? '120%' : '160%';
+
+    if (Highcharts.charts) {
+      Highcharts.charts.forEach(c => {
+        if (c && c.renderTo && (c.renderTo.id === 'grafico-burbujas' || c.renderTo.id === 'popupChartContainer')) {
+          c.destroy();
+        }
+      });
+      chartInstance = Highcharts.chart('grafico-burbujas', {
+        chart: {
+          type: 'packedbubble',
+          height: 700,
+          spacing: [0, 0, 0, 0],
+          animation: false,
+          style: { fontFamily: fontFamilyPrimary },
+          events: {
+            render() {
+              const circles = this.container.querySelectorAll('circle');
+              circles.forEach(circle => {
+                const stroke = circle.getAttribute('stroke');
+                const strokeWidth = parseFloat(circle.getAttribute('stroke-width') || '0');
+                const radius = parseFloat(circle.getAttribute('r') || '0');
+                if (radius > 100 && stroke && stroke !== 'none' && strokeWidth > 0) {
+                  circle.setAttribute('stroke-width', '0');
+                  circle.setAttribute('stroke', 'transparent');
+                }
+              });
+            }
+          }
+        },
+        credits: { enabled: false },
+        title: { text: null },
+        legend: { enabled: false },
+        tooltip: {
+          useHTML: true,
+          style: { fontFamily: fontFamilyPrimary },
+          formatter: function () {
+            const point = this.point;
+            if (tooltipVisibleSectors.size > 0 && !tooltipVisibleSectors.has(point.name)) return false;
+            if (point.isParentNode || !point.name || point.name.trim().toLowerCase() === 'undefined') return false;
+
+            const seriesName = this.series.name;
+            const value = Number(point.customValue) || 0;
+            const pointCompanyId = Object.entries(companyNames).find(([id, name]) => {
+              const normalizedOriginal = normalizeCompanyName(name);
+              const normalizedSeries = normalizeCompanyName(this.series.name);
+              return normalizedOriginal === normalizedSeries;
+            })?.[0];
+
+            const totalTramo = pointCompanyId && seriesTotals[pointCompanyId]
+              ? seriesTotals[pointCompanyId]
+              : value;
+
+            const pctGlobal = totalGlobal ? (value / totalGlobal * 100) : 0;
+            const pctTramo = totalTramo ? (value / totalTramo * 100) : 0;
+            const allSectors = Object.values(currentData).flat();
+            const sameSectorTotal = allSectors
+              .filter(s => s.sector_name === point.name)
+              .reduce((sum, s) => sum + (typeof s[valueType] === 'number' ? s[valueType] : 0), 0);
+            const pctSector = sameSectorTotal > 0 ? (value / sameSectorTotal * 100) : 0;
+
+            const formattedPctSector = pctSector < 0.01 ? '<0,01%' : `${pctSector.toFixed(2).replace('.', ',')}%`;
+            const formattedPctGlobal = pctGlobal < 0.01 ? '<0,01%' : `${pctGlobal.toFixed(2).replace('.', ',')}%`;
+            const formattedPctTramo = pctTramo < 0.01 ? '<0,01%' : `${pctTramo.toFixed(2).replace('.', ',')}%`;
+
+            const labelTitle = valueType === 'value_ocup' ? "{{ 'Ocupados'|_ }}" : "{{ 'Empresas'|_ }}";
+            const headerColor = this.series.color || '#000';
+
+            return `
+          <div style="padding: 10px; font-family: ${fontFamilyPrimary}; box-shadow: none; border: none; min-width: 260px; max-width: 260px;">
+            <div style="background-color: ${headerColor}; color: white; font-weight: bold; text-align: center; padding: 6px 10px; font-size: 13px; margin-bottom: 8px;">
+              ${seriesName.toUpperCase()}
+            </div>
+            <div style="color: 'var(--color-text)'; font-weight: bold; margin-bottom: 14px; word-wrap: break-word; white-space: normal; text-align: center;">
+              ${point.name}
+            </div>
+            <table style="width: 100%; font-size: 13px; color: 'var(--color-text)';">
+              <tr><td><strong>${labelTitle}</strong></td><td style="text-align:right;"><strong>${Highcharts.numberFormat(value, 0, ',', '.')}</strong></td></tr>
+              <tr><td colspan="2"><hr style="margin: 6px 0;"></td></tr>
+              <tr style="height: 24px;">
+                <td>${valueType === 'value_ocup' ? "% {{'Empleo total'|_}}" : "% {{'Tejido total'|_}}"}</td>
+                <td style="text-align:right;">${formattedPctGlobal}</td>
+              </tr>
+              <tr style="height: 24px;"><td>% Sector</td><td style="text-align:right;">${formattedPctSector}</td></tr>
+              <tr style="height: 24px;"><td>% {{'Tramo'|_}}</td><td style="text-align:right;">${formattedPctTramo}</td></tr>
+            </table>
+          </div>`;
+          }
+        },
+        plotOptions: {
+          packedbubble: {
+            minSize: '10%',
+            maxSize: adjustedMaxSize,
+            zMin: 1,
+            zMax: globalMax,
+            layoutAlgorithm: {
+              gravitationalConstant: 0.01,
+              splitSeries: true,
+              seriesInteraction: false,
+              dragBetweenSeries: false,
+              parentNodeLimit: false,
+              parentNodePadding: 5,
+              bubblePadding: 5,
+              maxIterations: 3000
+            },
+            marker: {
+              lineWidth: 0,
+              lineColor: 'transparent',
+              fillOpacity: 1,
+              states: { hover: { brightness: 0, enabled: false } }
+            },
+            parentNodeOptions: {
+              marker: { lineWidth: 0, lineColor: 'transparent', fillOpacity: 1 },
+              states: { hover: { enabled: false } }
+            },
+            dataLabels: {
+              enabled: false,
+              style: { fontFamily: fontFamilyPrimary }
+            }
+          }
+        },
+        series
+      });
+    }
+  }
+
+  function toggleInputsByMode(mode) {
+    const sectorInput = document.getElementById('sector-search');
+    const companySelect = document.getElementById('company-filter');
+
+    if (mode === 'estructura') {
+      document.getElementById('sector-search').value = '';
+      tooltipVisibleSectors.clear();
+
+      sectorInput.style.display = 'block';
+      companySelect.style.display = 'none';
+    } else if (mode === 'variacion') {
+      sectorInput.style.display = 'none';
+      companySelect.style.display = 'block';
+    }
+  }
+
+  document.getElementById('sector-search').addEventListener('input', function () {
+    const query = this.value.trim().toLowerCase();
+    if (!chartInstance) return;
+    tooltipVisibleSectors = new Set();
+    chartInstance.series.forEach(series => {
+      series.points.forEach(point => {
+        const match = point.name.toLowerCase().includes(query);
+        const baseColor = series.color;
+        const transparentColor = Highcharts.color(baseColor).setOpacity(0.15).get();
+        if (match || query === '') {
+          tooltipVisibleSectors.add(point.name);
+        }
+        point.update({
+          marker: {
+            fillColor: match || query === '' ? baseColor : transparentColor
+          }
+        }, false);
+      });
+    });
+    chartInstance.redraw();
+  });
+
+  function switchMode(mode) {
+    const companyFilter = document.getElementById('company-filter');
+
+    if (lastMode === 'estructura' && mode === 'variacion') {
+      const microOption = [...companyFilter.options].find(opt => opt.textContent.trim() === 'Microempresa');
+      if (microOption) {
+        companyFilter.value = microOption.value;
+      }
+    }
+
+    currentMode = mode;
+    lastMode = mode;
+
+    toggleInputsByMode(mode);
+    document.querySelector('.left-resumen').style.display = mode === 'variacion' ? 'none' : 'block';
+
+    const chartContainer = document.querySelector('.chart-container');
+    if (mode === 'variacion') {
+      chartContainer.style.maxWidth = '100%';
+      chartContainer.style.margin = '0 auto';
+      chartContainer.style.flex = '1 1 100%';
+      chartContainer.innerHTML = '<div id="popupChartContainer" style="width: 100%; height: 700px; margin-top: 40px;"></div>';
+      const metricKey = currentValueType === 'value_unit' ? 'var_unit' : 'var_ocup';
+      renderTop10Chart(metricKey, null, 'popupChartContainer');
+    } else {
+      chartContainer.style.maxWidth = '60%';
+      chartContainer.style.margin = '0';
+      chartContainer.style.flex = '1';
+      chartContainer.innerHTML = '<div id="grafico-burbujas" style="width: 100%; height: 700px;"></div>';
+      visibleTramos = new Set(Object.keys(currentData));
+      renderChart(currentData, currentValueType);
+    }
+  }
+
+  function resolveCssColor(varName) {
+    if (!varName.startsWith('var(')) return varName;
+    const dummy = document.createElement('div');
+    dummy.style.color = varName;
+    document.body.appendChild(dummy);
+    const computed = getComputedStyle(dummy).color;
+    dummy.remove();
+    return computed;
+  }
+
+  function normalizeCompanyName(name) {
+    return name.toLowerCase().replace(/\s+/g, '-');
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // Detectar cuando se abre el tab correcto
+    document.querySelectorAll('[data-tab-toggle="true"]').forEach(tab => {
+      tab.addEventListener('click', function () {
+        const targetId = this.getAttribute('data-target');
+
+        if (targetId === 'content-31') { // id actualizado
+          setTimeout(() => {
+            const container = document.getElementById('grafico-burbujas');
+            if (container && container.offsetParent !== null) {
+              currentValueType = detectValueType(currentData) || currentValueType;
+              visibleTramos = new Set(Object.keys(currentData));
+              currentMode = 'estructura';
+              switchMode('estructura');
+              renderResumen(currentData, currentValueType);
+            }
+          }, 100);
+        }
+      });
+    });
+
+    toggleInputsByMode(currentMode);
+  });
+
+  function renderResumen(companiesData, valueType = 'value_unit') {
+    const unitLabelGlobal = valueType === 'value_ocup' ? "{{'ocupados'|_|lower}}" : "{{'unidades empresariales'|_|lower}}";
+    const unitLabelTramo = valueType === 'value_ocup' ? "{{'ocupados'|_|lower}}" : "{{'unidades'|_|lower}}";
+    const percentLabel = valueType === 'value_ocup' ? "{{'del empleo total'|_}}" : "{{'del tejido empresarial'|_}}";
+
+    const colorKeys = Object.keys(colorMap);
+    const leftResumen = document.querySelector('.left-resumen');
+    if (!leftResumen) return;
+
+    let total = 0;
+    let totalBurbujas = 0;
+
+    const totalesPorTipo = {};
+    Object.entries(companiesData).forEach(([id, sectors]) => {
+      const subtotal = sectors.reduce((sum, s) => sum + (s[valueType] || 0), 0);
+      totalesPorTipo[id] = subtotal;
+      total += subtotal;
+      totalBurbujas += sectors.filter(s => typeof s[valueType] === 'number' && s[valueType] > 0).length;
+    });
+
+    let html = `
+    <div style="border: 1px solid black; padding: 12px; margin-bottom: 2rem;">
+      <div style="font-weight: bold; font-size: 18px; margin-bottom: 4px;">
+        ${Highcharts.numberFormat(total, 0, ',', '.')} ${unitLabelGlobal}
+      </div>
+      <div style="color: #555;">
+        ${totalBurbujas} {{'segmentos'|_}}<br><span style="font-size: 13px;">{{'(por tamaño y sector)'|_}}</span>
+      </div>
+    </div>
+    <ul style="list-style: none; padding: 0; margin-top: 1rem; margin-bottom: 2rem;">
+  `;
+
+    let i = 0;
+    Object.entries(companiesData).forEach(([id, sectors]) => {
+      const subtotal = totalesPorTipo[id];
+      const companyId = sectors[0]?.companies_id;
+      const color = colorMap[companyId] || Object.values(colorMap)[i % colorKeys.length];
+      const pct = total > 0 ? ((subtotal / total) * 100).toFixed(1).replace('.', ',') : '0,0';
+      const originalName = companyNames[companyId] || id;
+      const normalizedName = normalizeCompanyName(originalName);
+      const name = translatedCompanyNames[normalizedName] || originalName;
+
+      // <li> SOLO INFORMATIVO (cursor normal)
+      html += `
+      <li style="margin-bottom: 24px; font-size: 14px; cursor: default;" class="tramo-toggle" data-tramo="${companyId}">
+        <div style="display: flex; align-items: center; margin-bottom: 4px;">
+          <span style="display: inline-block; width: 14px; height: 14px; background-color: ${color}; margin-right: 6px; border-radius: 2px;"></span>
+          <strong style="text-transform: uppercase; color: ${color};">${name}</strong>
+        </div>
+        <div style="margin-left: 20px; line-height: 1.5;">
+          ${Highcharts.numberFormat(subtotal, 0, ',', '.')} ${unitLabelTramo}
+        </div>
+        <div style="margin-left: 20px; color: #999; line-height: 1.6;">
+          ${pct}% ${percentLabel}
+        </div>
+      </li>
+    `;
+      i++;
+    });
+
+    html += '</ul>';
+    leftResumen.innerHTML = html;
+
+    // *** IMPORTANTE: SIN LISTENERS DE CLICK ***
+    // (Si prefieres bloquear eventos desde CSS, descomenta la regla en el bloque <style>)
+  }
+
+  function renderTop10Chart(metricKey, _unusedTitle, containerId) {
+    const selectedCompanyId = document.getElementById('company-filter').value;
+    const companyName = document.getElementById('company-filter').selectedOptions[0].textContent.trim();
+    const barColor = colorMap[String(selectedCompanyId)] || '#3366cc';
+
+    const fontFamilyPrimary = getCssVar('--font-family-primary', 'Inter, Arial, sans-serif');
+
+    const allSectors = Object.values(currentData).flat();
+    const filtered = allSectors.filter(s =>
+      String(s.companies_id) === selectedCompanyId &&
+      s[metricKey] !== null &&
+      !isNaN(s[metricKey])
+    );
+
+    const top10 = filtered
+      .filter(s => parseFloat(s[metricKey]) > 0)
+      .sort((a, b) => (b[metricKey] || 0) - (a[metricKey] || 0))
+      .slice(0, 10);
+
+    const topCount = top10.length;
+    const titleText = `
+  <div style="font-weight: bold; font-size: 18px; line-height: 1.4;">
+    {{'Top'|_}} ${topCount} - {{'Variación acumulada'|_}}
+  </div>
+  <div style="color: #999; font-size: 15px; font-weight: normal; margin-top: 4px;">
+    {{'Periodo 2013 - 2023'|_}}
+  </div>
+`;
+
+    const data = top10.map(s => ({ y: parseFloat(s[metricKey]) || 0, name: s.sector_name }));
+
+    Highcharts.chart(containerId, {
+      chart: { type: 'bar', height: 600, marginRight: 100, style: { fontFamily: fontFamilyPrimary } },
+      title: { useHTML: true, text: titleText, align: 'left', style: { fontFamily: fontFamilyPrimary } },
+      xAxis: {
+        categories: data.map(d => d.name),
+        title: { text: null },
+        lineWidth: 1,
+        lineColor: '#ccc',
+        labels: { style: { fontSize: '14px', fontFamily: fontFamilyPrimary } }
+      },
+      yAxis: { visible: false },
+      legend: { enabled: false },
+      tooltip: {
+        useHTML: true,
+        followPointer: false,
+        backgroundColor: 'transparent',
+        borderWidth: 0,
+        shadow: false,
+        zIndex: 9999,
+        style: { padding: 0, margin: 0, fontFamily: fontFamilyPrimary, background: 'transparent' },
+        positioner: function (labelWidth, labelHeight, point) {
+          const chart = this.chart;
+          const chartWidth = chart.chartWidth;
+          const chartLeft = chart.plotLeft;
+          const chartTop = chart.plotTop;
+          const chartHeight = chart.plotHeight;
+
+          const xRight = point.plotX + chartLeft + 20;
+          const xLeft = point.plotX + chartLeft - labelWidth - 20;
+          let x = xRight + labelWidth > chartWidth ? Math.max(xLeft, 10) : xRight;
+
+          let y = point.plotY + chartTop - labelHeight / 2;
+
+          const tooltipBottom = y + labelHeight;
+          const chartBottom = chartTop + chartHeight;
+
+          if (tooltipBottom > chartBottom) y = chartBottom - labelHeight - 10;
+          if (y < 10) y = 10;
+
+          return { x, y };
+        },
+        formatter: function () {
+          const point = this.point;
+          const sectorName = point.name;
+          const companyName = document.getElementById('company-filter').selectedOptions[0]?.textContent.trim() || '';
+          const colorHeader = this.series.color || '#3a3a3a';
+          const isEmpleo = currentValueType === 'value_ocup';
+          const labelTitle = isEmpleo ? "{{'Ocupados'|_}}" : "{{'Empresas'|_}}";
+
+          const selectedCompanyId = document.getElementById('company-filter')?.value || '';
+          const allSectors = Object.values(currentData).flat();
+
+          const original = allSectors.find(s =>
+            s.sector_name === sectorName &&
+            String(s.companies_id) === selectedCompanyId
+          ) || {};
+
+          const valorReal = isEmpleo ? original.value_ocup : original.value_unit;
+          const valorMostrado = isNaN(valorReal) ? '—' : Highcharts.numberFormat(valorReal, 0, ',', '.');
+
+          const variacion = isEmpleo ? original.var_ocup : original.var_unit;
+          const variacionFormateada = isNaN(variacion) ? '—' : `${Highcharts.numberFormat(variacion, 1, ',', '.')}%`;
+
+          return `
+    <div style="padding: 10px; font-family: ${fontFamilyPrimary}; background: white; box-shadow: 0 8px 20px rgba(0,0,0,0.35); border-radius: 3px; min-width: 260px; max-width: 260px;">
+      <div style="background-color: ${colorHeader}; color: white; font-weight: bold; text-align: center; padding: 6px 10px; font-size: 13px; margin-bottom: 8px;">
+        ${companyName.toUpperCase()}
+      </div>
+      <div style="color: 'var(--color-text)'; font-weight: bold; margin-bottom: 14px; text-align: center; word-wrap: break-word; white-space: normal; overflow-wrap: break-word; line-height: 1.3; font-size: 13px;">
+        ${sectorName}
+      </div>
+      <table style="width: 100%; font-size: 13px; color: 'var(--color-text)';">
+        <tr><td><strong>${labelTitle}</strong></td><td style="text-align:right;"><strong>${valorMostrado}</strong></td></tr>
+        <tr><td colspan="2"><hr style="margin: 6px 0;"></td></tr>
+        <tr><td>% var. 2013/2023</td><td style="text-align:right;">${variacionFormateada}</td></tr>
+      </table>
+    </div>
+  `;
+        }
+      },
+      plotOptions: {
+        bar: {
+          borderRadius: 28,
+          groupPadding: 0.2,
+          pointPadding: 0.05,
+          minPointLength: 3,
+          dataLabels: {
+            enabled: true,
+            useHTML: true,
+            inside: false,
+            align: 'left',
+            x: 10,
+            padding: 6,
+            allowOverlap: true,
+            crop: false,
+            overflow: 'none',
+            formatter: function () {
+              return `<span style="color: 'var(--color-text)';">${Highcharts.numberFormat(this.y, 1, ',', '.')}%</span>`;
+            },
+            style: {
+              fontSize: '14px',
+              fontWeight: 'normal',
+              fontFamily: fontFamilyPrimary,
+              color: 'var(--color-text)',
+              textOutline: 'none'
+            }
+          }
+        }
+      },
+      credits: { enabled: false },
+      series: [{ data: data, color: barColor }]
+    });
+  }
+
+  document.getElementById('company-filter').addEventListener('change', function () {
+    if (currentMode === 'variacion') {
+      switchMode('variacion');
+    } else {
+      const selectedCompanyId = this.value;
+      const filtered = {};
+      Object.entries(initialData).forEach(([tramo, sectores]) => {
+        const coincidentes = sectores.filter(s => String(s.companies_id) === selectedCompanyId);
+        if (coincidentes.length > 0) filtered[tramo] = coincidentes;
+      });
+      currentData = filtered;
+      visibleTramos = new Set(Object.keys(currentData));
+      switchMode('estructura');
+    }
+  });
+</script>
+{% endput %}
+
+{% put styles %}
+<style>
+  .view-button.active {
+    background-color: #b74c11 !important;
+    font-weight: bold;
+    box-shadow: inset 0 0 0 2px white;
+  }
+
+  .mode-button {
+    padding: 6px 16px;
+    background-color: #646464;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 9999px;
+    cursor: pointer;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    height: 38px;
+  }
+
+  .mode-button.active { background-color: #2e2e2e; }
+
+  :root { --color-prueba: #d58331; }
+
+  /* Elimina el "doble fondo" del wrapper SVG de Highcharts */
+  .highcharts-tooltip > span {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    z-index: 9999 !important;
+  }
+
+  .highcharts-series-hover { stroke-width: 0 !important; }
+
+     .tramo-toggle { pointer-events: none; }
+  
+</style>
+{% endput %}

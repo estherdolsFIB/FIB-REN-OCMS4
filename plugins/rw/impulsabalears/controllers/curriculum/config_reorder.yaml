@@ -1,0 +1,4 @@
+title: Curriculum
+modelClass: Rw\Impulsabalears\Models\Curriculum
+toolbar:
+    buttons: reorder_toolbar

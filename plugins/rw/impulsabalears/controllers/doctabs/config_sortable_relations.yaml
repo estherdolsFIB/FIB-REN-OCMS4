@@ -1,0 +1,4 @@
+parentClass: Rw\Impulsabalears\Models\DocTab
+sessions:
+    modelClass: Rw\Impulsabalears\Models\DocSession
+    pivot: false

@@ -1,0 +1,10 @@
+name: GovernanceCompanies
+form: $/rw/impulsabalears/models/governancecompany/fields.yaml
+modelClass: Rw\Impulsabalears\Models\GovernanceCompany
+defaultRedirect: rw/impulsabalears/governancecompanies
+create:
+    redirect: 'rw/impulsabalears/governancecompanies/update/:id'
+    redirectClose: rw/impulsabalears/governancecompanies
+update:
+    redirect: rw/impulsabalears/governancecompanies
+    redirectClose: rw/impulsabalears/governancecompanies

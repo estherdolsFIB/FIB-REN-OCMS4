@@ -1,0 +1,56 @@
+fields:
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        span: auto
+        type: text
+    aplication:
+        label: 'rw.impulsabalears::lang.fields.aplication'
+        nameFrom: title
+        span: left
+        type: relation
+    category_id:
+        label: 'rw.impulsabalears::lang.fields.category'
+        emptyOption: Ninguna
+        default: 0
+        nameFrom: title
+        span: auto
+        type: dropdown
+        dependsOn: aplication
+    component:
+        label: Component
+        span: full
+        type: text
+    iframe:
+        label: Iframe
+        size: huge
+        span: full
+        type: textarea
+    description:
+        label: 'rw.impulsabalears::lang.impulsabalears.description'
+        size: huge
+        span: full
+        type: richeditor
+        toolbarButtons:
+            - bold
+            - italic
+            - underline
+            - html
+    icon:
+        label: 'rw.impulsabalears::lang.fields.icon'
+        span: auto
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        fileTypes: 'svg,png'
+        mimeTypes: 'svg,png'
+        type: fileupload
+    anchor:
+        label: 'rw.impulsabalears::lang.fields.anchor'
+        span: auto
+        preset:
+            field: title
+            type: camel
+        type: text
+        comment: 'Formato: camelCase (sin espacios, la primera palabra minúscula y las siguientes con la inicial en mayúscula)'

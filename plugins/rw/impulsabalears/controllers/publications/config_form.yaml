@@ -1,0 +1,10 @@
+name: Publications
+form: $/rw/impulsabalears/models/publication/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Publication
+defaultRedirect: rw/impulsabalears/publications
+create:
+    redirect: 'rw/impulsabalears/publications/update/:id'
+    redirectClose: rw/impulsabalears/publications
+update:
+    redirect: rw/impulsabalears/publications
+    redirectClose: rw/impulsabalears/publications

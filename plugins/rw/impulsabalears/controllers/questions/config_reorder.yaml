@@ -1,0 +1,5 @@
+title: Questions
+modelClass: Rw\Impulsabalears\Models\Question
+nameFrom: question
+toolbar:
+    buttons: reorder_toolbar

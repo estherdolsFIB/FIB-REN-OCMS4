@@ -1,0 +1,10 @@
+columns:
+    id:
+        label: id
+        type: number
+    name:
+        label: 'rw.impulsabalears::lang.fields.video_name'
+        type: text
+    video_url:
+        label: 'rw.impulsabalears::lang.fields.video_url'
+        type: text

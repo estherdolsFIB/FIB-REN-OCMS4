@@ -1,0 +1,25 @@
+fields:
+    hackathon:
+        label: Hackathon
+        nameFrom: id
+        descriptionFrom: title
+        span: auto
+        type: relation
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        span: auto
+        type: text
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        span: auto
+        type: text
+        comment: 'Referencia interna'
+    photo:
+        label: 'rw.impulsabalears::lang.Photo'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload

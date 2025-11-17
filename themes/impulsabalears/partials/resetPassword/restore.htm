@@ -1,0 +1,20 @@
+<a class="c-modal__close" href="#" data-toggle-class-item="password" data-toggle-class-not-this data-toggle-class="is-active">
+    <i class="fal fa-times"></i>
+</a>
+<div class="c-login__title u-align-center">{{'Restablecer contraseña'|_}}</div>
+
+
+<form data-request="onRestorePassword" class="u-mrt-xl" data-request-flash>
+    <input class="c-login__input u-mrb-m" type="text" name="email" id="userRestoreEmail" placeholder="{{'Correo electrónico'|_}}" />
+    <div class="u-align-right u-mrb-m">
+        {% component 'captcha' %}
+    </div>
+    <div class="u-align-center u-mrt-s">
+        <input class="c-btn--text c-btn--big" type="submit" value="{{'Confirmar'|_}}" />
+    </div>
+    <div class="c-login__links u-mrt-l">
+        <a data-toggle-class-item="login" data-toggle-class="is-active" data-toggle-close-all="true"
+           href="#">{{ 'Volver'|_ }}</a>
+    </div>
+    </div>
+</form>

@@ -1,0 +1,36 @@
+<div class="c-slide js-slider">
+    {% for slide in slides %}
+    <div class="c-slide__item">
+        <picture class="u-images u-images--45">
+            <source srcset="{{ slide.slide.thumb(auto,auto) }}"
+                    media="(min-width: 478px)">
+            <img src="{{ slide.slideMobile.getPath() ?? slide.slide.thumb(auto,auto) }}" class="c-slide__image" alt="">
+        </picture>
+        <div class="c-slide__content">
+            <div class="o-wrapper o-wrapper--l">
+                {% if loop.index == 2 %}
+                <div class="u-1/1@l">
+                {% else %}
+                <div class="u-4/5@l">
+                {% endif %}
+                    <div class="c-slide__title">
+                        {% if loop.index == 1 %} <h1>{{ slide.title }}</h1> {% else %} {{ slide.title }} {% endif %}
+                    </div>
+                    <div class="c-slide__subtitle u-mrt-m {% if not slide.page and not slide.link %} u-mrb-xxh {% endif %}">
+                        {{ slide.description|raw }}
+                    </div>
+                    {% if slide.page %}
+                    <div class="u-align-center u-align-left@m">
+                        <a class="c-btn--primary c-btn--big u-uppercase u-mrt-s u-mrt-xxxl@m" href="{{ slide.page|page }}">{{ 'Leer más'|_ }}</a>
+                    </div>
+                    {% elseif slide.link %}
+                    <div class="u-align-center u-align-left@m">
+                        <a class="c-btn--primary c-btn--big u-uppercase u-mrt-s u-mrt-xxxl@m" href="{{ slide.link }}">{{ 'Leer más'|_ }}</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>

@@ -1,0 +1,335 @@
+<div class="o-layout o-layout--gutter-l">
+    <div class="o-layout__item u-2/2@s">
+        <div id="filtresIDT" class="u-pdv-xs o-layout o-layout--gutter-l" style="padding-top: 0px;">
+            <div class="o-layout__item u-2/2@s" style="padding-bottom: 0px; margin-bottom:-50px;">
+              <div class=" u-pdv-xs c-description--v1" style="font-weight: 600 !important; margin-left: 8px; margin-bottom: calc(var(--space-m)*-1);">
+                  <p>{{idt[0].idtdefinition.desc}}</p>
+              </div>
+                <div style="position:relative; margin-bottom: 50px;">
+                    <div id="filtre_eixos" class="u-pdt-xs c-description--v1" style="font-weight: 600 !important; margin-left: 4px;">
+                        <p style="margin-bottom: 0px;">{{ idt[0].desc }}</p>
+                    </div>
+                    <div class="c-icg-filters c-icg-filters__orange">
+                        <label>
+                        <input type="hidden" id="IDT-desc" value="{{ idt[0].idtdefinition.desc|raw }}"/>
+                        <input type="checkbox" name="idt_filters"  class="update-data" data-id="IDT"
+                                value="IDT" checked
+                                ><span style=" cursor: pointer;">IDT</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="o-layout__item u-1/2@s">
+                <div style="position:relative; margin-bottom: 50px;">
+                    <div id="filtre_eixos" class="u-pdt-xs c-description--v1" style="font-weight: 600 !important; margin-top: 50px; margin-left: 4px; ">
+                        <p style="margin-bottom: 0px;">{{ dimensions[0].idtdefinition.desc }}</p>
+                    </div>
+                    {% for i in 0..3 %}
+                        <input type="hidden" id="{{pilars[i].code}}-desc" value="{{ pilars[i].idtdefinition.desc|raw }}"/>
+                    <div class="c-icg-filters c-icg-filters__secondary">
+                        <label>
+                        <input type="checkbox" name="idt_filters" class="update-data" data-id="{{pilars[i].code}}"
+                                value="{{pilars[i].code}}"
+                                ><span style=" cursor: pointer;">{{'Pilar'|_}} {{loop.index}}</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div style="position:relative; margin-bottom: 50px;">
+                    <div id="filtre_eixos" class="u-pdt-xs c-description--v1" style="font-weight: 600 !important; margin-top: 50px; margin-left: 4px; ">
+                        <p style="margin-bottom: 0px;">{{ dimensions[2].idtdefinition.desc }}</p>
+                    </div>
+                    {% for i in 6..8 %}
+                        <input type="hidden" id="{{pilars[i].code}}-desc" value="{{ pilars[i].idtdefinition.desc|raw }}"/>
+                    <div class="c-icg-filters c-icg-filters__secondary">
+                        <label>
+                        <input type="checkbox" name="idt_filters" class="update-data" data-id="{{pilars[i].code}}"
+                                value="{{pilars[i].code}}"
+                                ><span style=" cursor: pointer;">{{'Pilar'|_}} {{i+1}}</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div style="position:relative; margin-bottom: 50px;">
+                    <div id="filtre_eixos" class="u-pdt-xs c-description--v1" style="font-weight: 600 !important; margin-top: 50px; margin-left: 4px; ">
+                        <p style="margin-bottom: 0px;">{{ dimensions[4].idtdefinition.desc }}</p>
+                    </div>
+                    {% for i in 12..14 %}
+                        <input type="hidden" id="{{pilars[i].code}}-desc" value="{{ pilars[i].idtdefinition.desc|raw }}"/>
+                    <div class="c-icg-filters c-icg-filters__secondary">
+                        <label>
+                        <input type="checkbox" name="idt_filters" class="update-data" data-id="{{pilars[i].code}}"
+                                value="{{pilars[i].code}}"
+                                ><span style=" cursor: pointer;">{{'Pilar'|_}} {{i+1}}</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="o-layout__item u-1/2@s">
+                <div style="position:relative; margin-bottom: 50px;">
+                    <div id="filtre_eixos" class="u-pdt-xs c-description--v1" style="font-weight: 600 !important; margin-top: 50px; margin-left: 4px; ">
+                        <p style="margin-bottom: 0px;">{{ dimensions[1].idtdefinition.desc }}</p>
+                    </div>
+                    {% for i in 4..5 %}
+                        <input type="hidden" id="{{pilars[i].code}}-desc" value="{{ pilars[i].idtdefinition.desc|raw }}"/>
+                    <div class="c-icg-filters c-icg-filters__secondary">
+                        <label>
+                        <input type="checkbox" name="idt_filters" class="update-data" data-id="{{pilars[i].code}}"
+                                value="{{pilars[i].code}}"
+                                ><span style=" cursor: pointer;">{{'Pilar'|_}} {{i+1}}</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div style="position:relative; margin-bottom: 50px;">
+                    <div id="filtre_eixos" class="u-pdt-xs c-description--v1" style="font-weight: 600 !important; margin-top: 50px; margin-left: 4px; ">
+                        <p style="margin-bottom: 0px;">{{ dimensions[3].idtdefinition.desc }}</p>
+                    </div>
+                    {% for i in 9..11 %}
+                        <input type="hidden" id="{{pilars[i].code}}-desc" value="{{ pilars[i].idtdefinition.desc|raw }}"/>
+                    <div class="c-icg-filters c-icg-filters__secondary">
+                        <label>
+                        <input type="checkbox" name="idt_filters" class="update-data" data-id="{{pilars[i].code}}"
+                                value="{{pilars[i].code}}"
+                                ><span style=" cursor: pointer;">{{'Pilar'|_}} {{i+1}}</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="map-wrapper" style="position: relative; width: 100%; max-width: 100%; overflow: hidden;">
+  <div id="map" style="height: 100vh; width: 100%; background: white;"></div>
+  <div class="llegenda-mapa">
+    <div class="titol" id="titol-llegenda">{{ idt[0].idtdefinition.desc|raw }}</div>
+    <div class="controls">
+      <div class="simbol">−</div>
+      <div class="barra">
+        <div class="tram tram1"></div>
+        <div class="tram tram2"></div>
+        <div class="tram tram3"></div>
+        <div class="tram tram4"></div>
+        <div class="tram tram5"></div>
+      </div>
+      <div class="simbol">+</div>
+    </div>
+  </div>
+
+</div>
+
+<div id="map-info" class="c-icg-tooltip2">
+  Passa per damunt d'una regió
+</div>
+
+
+{% put styles %}
+<style>
+  #map-wrapper {
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+    height: 120vh;
+  }
+
+  #map {
+    width: 100%;
+    height: 100% !important;
+    background: white;
+    z-index: 0;
+  }
+
+  .c-icg-tooltip2 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(10px, 10px); /* separació del cursor */
+  z-index: 9999;
+  background-color: rgba(40,40,40,0.7);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: #fff;
+  /*font-weight: 500;*/
+  line-height: var(--line-height-m);
+  pointer-events: none;
+  display: none; /* inicialment ocult */
+}
+
+ .llegenda-mapa {
+    position: absolute;
+    bottom: 0rem;
+    right: 0rem;
+    width: 280px;
+    min-height: 100px;
+    background: white;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+
+    .titol {
+    margin: 20px 0 15px;
+  font-weight: 500;
+    }
+
+    .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    }
+
+    .simbol {
+    font-size: 15px;
+    font-weight: bold;
+    color: #666;
+    }
+
+    .barra {
+    display: flex;
+    flex: 1;
+    margin: 10px 20px;
+    height: 25px;
+    border-radius: 3px;
+    overflow: hidden;
+    }
+
+    .tram {
+    flex: 1;
+    }
+
+    .tram1 { background-color: var(--color-text) }
+    .tram2 { background-color: var(--color-grey) }
+    .tram3 { background-color: var(--color-primary-light) }
+    .tram4 { background-color: var(--color-primary) }
+    .tram5 { background-color: var(--color-secondary) }
+
+</style>
+{% endput %}
+
+
+
+{% put scripts %}
+<script>
+let map;
+let geojsonLayer;
+let currentVariable = "IDT"; // variable per defecte
+
+const currentLocale = '{{ this.site.code }}';
+
+// colors CSS per categoria
+const colorByCategory = {
+  "E": "var(--color-text)",
+  "D": "var(--color-grey)",
+  "C": "var(--color-primary-light)",
+  "B": "var(--color-primary)",
+  "A": "var(--color-secondary)"
+};
+
+function pintarMapa(data, variable) {
+  if (geojsonLayer) {
+    map.removeLayer(geojsonLayer);
+  }
+
+  const catField = variable + "_cat";
+
+  geojsonLayer = L.geoJSON(data, {
+    style: function (feature) {
+      const cat = feature.properties?.[catField];
+      const fill = colorByCategory[cat] || "#ffffff";
+
+      return {
+        fillColor: fill,
+        color: "#333",
+        weight: 1,
+        fillOpacity: 1
+      };
+    },
+   onEachFeature: function (feature, layer) {
+      layer.on('mousemove', function (e) {
+        const variable = currentVariable;
+        const valor = feature.properties?.[variable];
+
+        // no aplicam tooltip a les regions sense informació
+        if (valor == null) {
+          document.getElementById('map-info').style.display = 'none';
+          return;
+        }
+
+        const nomRegio = currentLocale === 'ca'
+                        ? feature.properties?.nom_cat
+                        : feature.properties?.nom_cast || "n.d.";
+        const tooltip = document.getElementById('map-info');
+
+        tooltip.style.display = 'block';
+        tooltip.style.left = (e.originalEvent.clientX + 5) + 'px';
+        tooltip.style.top = (e.originalEvent.clientY + 5) + 'px';
+        tooltip.innerHTML = `
+          <strong>${nomRegio}</strong><br>
+          {{'Posición'|_}}: ${valor}<span style="font-size:var(--font-size-xxs)">/325</span>
+        `;
+      });
+
+      layer.on('mouseout', function () {
+        const tooltip = document.getElementById('map-info');
+        tooltip.style.display = 'none';
+      });
+    }
+  }).addTo(map);
+
+  //map.fitBounds(geojsonLayer.getBounds());
+}
+
+
+document.addEventListener('DOMContentLoaded', function () {
+  map = L.map('map', {
+    attributionControl: false,
+    zoomSnap:0.1
+  }).setView([60, 15], 3.5);
+
+  fetch("{{ 'assets/geojson/IDT_2024.geojson'|theme }}")
+    .then(response => response.json())
+    .then(data => {
+      pintarMapa(data, currentVariable);
+
+      // funció onchange per canviar el "pintat del mapa"
+      document.querySelectorAll('.update-data').forEach(input => {
+        input.addEventListener('change', function () {
+          document.querySelectorAll('.update-data').forEach(i => i.checked = false);
+          this.checked = true;
+
+          currentVariable = this.dataset.id;
+          pintarMapa(data, currentVariable);
+
+          const titol = document.getElementById('titol-llegenda');
+          const val = this.value;
+          if (titol) {
+            titol.innerText = document.getElementById(val+"-desc").value;
+          }
+        });
+      });
+
+
+      // hem de controlar quan està visible la secció de mapes
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && map) {
+            setTimeout(() => map.invalidateSize(), 300);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      observer.observe(document.getElementById('map'));
+    });
+});
+</script>
+{% endput %}

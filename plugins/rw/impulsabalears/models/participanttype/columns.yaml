@@ -1,0 +1,6 @@
+columns:
+    name:
+        label: 'rw.impulsabalears::lang.fields.participant_type'
+        type: text
+        searchable: true
+        sortable: true

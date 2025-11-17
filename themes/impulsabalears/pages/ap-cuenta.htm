@@ -1,0 +1,22 @@
+title = "Cuenta - Área Privada"
+layout = "area-privada"
+url = "/area-privada/cuenta"
+
+[session]
+security = "user"
+redirect = "home"
+
+[viewBag]
+localeUrl[ca] = "/area-privada/compte"
+localeTitle[ca] = "Compte - Àrea Privada"
+==
+<div class="o-wrapper o-wrapper--l u-pdt-xxxh u-mrt-s u-mrt-xxxh@s">
+    <div class="c-title--v7 u-mrb-xxxl" style="padding-top: 100px; margin-top: -100px;">
+        <h1>{{ 'Mi cuenta'|_ }}</h1>
+    </div>
+    <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+        <li><a href="{{ 'area-privada'|page }}">{{ 'Área privada'|_ }}</a></li>
+        <li class="active">{{ 'Mi cuenta'|_ }}</li>
+    </ul>
+</div>
+{% partial 'account/edit' %}

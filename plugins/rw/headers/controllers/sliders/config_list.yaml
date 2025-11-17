@@ -1,0 +1,12 @@
+list: $/rw/headers/models/slider/columns.yaml
+modelClass: RW\Headers\Models\Slider
+title: Sliders
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'rw/headers/sliders/update/:id'

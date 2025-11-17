@@ -1,0 +1,623 @@
+<div class="o-layout o-layout--gutter-l">
+  <div class="o-layout__item u-2/2@s">
+    <div id="filtresICG1" class="u-pdv-xs" style="padding-top: 0px;">
+      <div class="c-icg-filters c-icg-filters__orange">
+        <label id="FRankingICG">
+          <input type="checkbox" name="icg_filters" id="FRankingCBICG" checked class="update-data" value="ICG">
+          <span style="cursor: pointer;">ICG</span>
+        </label>
+      </div>
+      {% for i in 0..2 %}
+      <div class="c-icg-filters c-icg-filters__black">
+        <label id="FRankingS{{i}}">
+          <input type="checkbox" name="icg_filters" class="update-data" value="S{{ i + 1 }}">
+          <span style="cursor: pointer;">{{'Subíndice'|_}} {{selector_icg_s[i]|raw}}</span>
+        </label>
+      </div>
+      {% endfor %}
+      <div class="c-icg-filters c-icg-filters__orange">
+        <label id="FRankingICGS">
+          <input type="checkbox" name="icg_filters" class="update-data" value="icgs">
+          <span style="cursor: pointer;">ICG+S</span>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="map-wrapper" style="position: relative; width: 100%; max-width: 100%; overflow: hidden;">
+  <!-- Mapa principal -->
+  <div id="map" style="height: 100vh; width: 100%; background: white;"></div>
+
+  <!-- Contenedores de mini‐mapas (ultramar) -->
+  <!--<div id="overseas-maps">
+    <div id="mini-martinica" class="mini-map" data-region="Martinica"></div>
+    <div id="mini-guadalupe" class="mini-map" data-region="Guadalupe"></div>
+  </div>-->
+
+  <!-- Leyenda -->
+  <div class="llegenda-mapa">
+    <div class="titol" id="titol-llegenda">{{desc_icg[this.site.code][0]}}</div>
+    <div class="controls">
+      <div class="simbol">−</div>
+      <div class="barra">
+        <div class="tram tram1"></div>
+        <div class="tram tram2"></div>
+        <div class="tram tram3"></div>
+        <div class="tram tram4"></div>
+        <div class="tram tram5"></div>
+      </div>
+      <div class="simbol">+</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tooltip flotante por hover -->
+<div id="map-info" class="c-icg-tooltip2">
+  Passa per damunt d'una regió
+</div>
+
+<!-- Popup grande por click -->
+<div id="map-detail" class="c-icg-tooltip-click"></div>
+
+<input type="hidden" id="ICG-desc"   value="{{ desc_icg[this.site.code][0] }}">
+<input type="hidden" id="S1-desc"    value="{{ desc_s[this.site.code][0] }}">
+<input type="hidden" id="S2-desc"    value="{{ desc_s[this.site.code][1] }}">
+<input type="hidden" id="S3-desc"    value="{{ desc_s[this.site.code][2] }}">
+<input type="hidden" id="icgs-desc"  value="{{ desc_icgs[this.site.code][0] }}">
+
+
+{% put styles %}
+<style>
+  /* --------------------------------------- */
+  /* 1) Estilos del mapa principal (ya tenías) */
+  #map-wrapper {
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+    height: 120vh;
+  }
+
+  #map {
+    width: 100%;
+    height: 100% !important;
+    background: white;
+    z-index: 0;
+  }
+
+  .c-icg-tooltip2 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(10px, 10px);
+    z-index: 9999;
+    background-color: rgba(40, 40, 40, 0.7);
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: #fff;
+    line-height: var(--line-height-m);
+    pointer-events: none;
+    display: none;
+  }
+
+  .c-icg-tooltip-click {
+    position: fixed;
+    width: 400px;
+    top: 0;
+    left: 0;
+    transform: translate(10px, 10px);
+    z-index: 3;
+    background-color: #fff;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: #444;
+    line-height: var(--line-height-m);
+    display: none;
+    border: 1px solid #999;
+  }
+
+  /* Botón de cierre («✖») */
+  [class*='close-'] {
+    color: var(--color-primary);
+    font-size: 13px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+
+  .close-thik:after {
+    content: '✖';
+    font-weight: bold;
+  }
+
+  .llegenda-mapa {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 280px;
+    min-height: 100px;
+    background: white;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 3;
+  }
+
+  /* -------------------------------------------------------- */
+  /* 2) Estilos para los mini‐mapas (contenedores fijos    ) */
+  /*    fijos en 150×150 px, apilados en columna en la esquina */
+  #overseas-maps {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* separa 8px entre cada mini‐mapa */
+    z-index: 5;
+  }
+
+  .mini-map {
+    width: 150px;
+    height: 150px;
+    border: 1px solid #ccc;
+    background: white;
+    position: relative;
+    /* Leaflet necesita position relativa para dibujar */
+  }
+
+  /* -------------------------------------------------------- */
+  /* 3) Resto de estilos (leyenda, tram, etc.)                */
+  .titol {
+    margin: 20px 0 15px;
+    font-weight: 500;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .simbol {
+    font-size: 15px;
+    font-weight: bold;
+    color: #666;
+  }
+
+  .barra {
+    display: flex;
+    flex: 1;
+    margin: 10px 20px;
+    height: 25px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .tram {
+    flex: 1;
+  }
+
+  .tram1 {
+    background-color: var(--color-text);
+  }
+
+  .tram2 {
+    background-color: var(--color-grey);
+  }
+
+  .tram3 {
+    background-color: var(--color-primary-light);
+  }
+
+  .tram4 {
+    background-color: var(--color-primary);
+  }
+
+  .tram5 {
+    background-color: var(--color-secondary);
+  }
+</style>
+{% endput %}
+
+
+{% put scripts %}
+<script>
+  // ---------------------------------------------
+  // 1) Variables globales
+  // ---------------------------------------------
+  let map;                 // El mapa principal
+  let geojsonLayer;        // Capa GeoJSON del mapa principal
+  let currentVariable = "icg"; // Variable activa (“icg”, “s1”, “s2”, “s3”, “icgs”)
+
+  const currentLocale = '{{ this.site.code }}';
+
+  // Colores por categoría para estilo de polígonos
+  const colorByCategory = {
+    "E": "var(--color-text)",
+    "D": "var(--color-grey)",
+    "C": "var(--color-primary-light)",
+    "B": "var(--color-primary)",
+    "A": "var(--color-secondary)"
+  };
+
+  // Aquí almacenaremos los mini‐mapas tras inicializarlos:
+  // miniMaps["mini-martinica"] = L.map(...)
+  // miniMaps["mini-guadalupe"]  = L.map(...)
+  const miniMaps = {};
+
+
+  // ---------------------------------------------
+  // 2) Función para pintar el mapa principal
+  // ---------------------------------------------
+  function pintarMapaPrincipal(dataGeoJSON, variable) {
+    // Si ya hay una capa anterior, quitarla
+    if (geojsonLayer) {
+      map.removeLayer(geojsonLayer);
+    }
+    const catField = "cat_" + variable;
+
+    geojsonLayer = L.geoJSON(dataGeoJSON, {
+      style(feature) {
+        const cat = feature.properties?.[catField];
+        const fill = colorByCategory[cat] || "#ffffff";
+        return {
+          fillColor: fill,
+          color: "#333",
+          weight: 1,
+          fillOpacity: 1
+        };
+      },
+      onEachFeature(feature, layer) {
+        // Hover: tooltip flotante
+        layer.on('mousemove', function (e) {
+          const valor = feature.properties?.[variable];
+          if (valor == null) {
+            document.getElementById('map-info').style.display = 'none';
+            return;
+          }
+          const nomRegio = currentLocale === 'ca'
+            ? feature.properties?.nom_ca
+            : feature.properties?.nom_es || "n.d.";
+          const tooltip = document.getElementById('map-info');
+          tooltip.style.display = 'block';
+          tooltip.style.left = (e.originalEvent.clientX + 5) + 'px';
+          tooltip.style.top = (e.originalEvent.clientY + 5) + 'px';
+          tooltip.innerHTML = `
+            <strong>${nomRegio}</strong><br>
+            {{'Posición'|_}}: ${valor}<span style="font-size:var(--font-size-xxs)">/234</span>
+          `;
+        });
+        layer.on('mouseout', function () {
+          document.getElementById('map-info').style.display = 'none';
+        });
+
+        // Click: popup grande
+        layer.on('click', function (e) {
+          const valor = feature.properties?.[variable];
+          if (valor == null) {
+            document.getElementById('map-detail').style.display = 'none';
+            return;
+          }
+          const nomRegio = currentLocale === 'ca'
+            ? feature.properties?.nom_ca
+            : feature.properties?.nom_es || "n.d.";
+          const tooltip = document.getElementById('map-detail');
+          tooltip.style.display = 'block';
+          tooltip.style.left = (e.originalEvent.clientX + 5) + 'px';
+          tooltip.style.top = (e.originalEvent.clientY - 105) + 'px';
+
+          // Montamos el contenido HTML según la variable activa:
+          if (variable === "icg") {
+            tooltip.innerHTML = `
+              <button class="close-thik" onclick="document.getElementById('map-detail').style.display='none';"></button>
+              <table>
+                <tr>
+                  <td colspan="2" style="font-weight:bold; text-align:center; width:100%; color:#fff; background-color:var(--color-primary); padding:5px;">
+                    ${nomRegio}
+                  </td>
+                </tr>
+                <tr style="border-bottom:1px solid #ccc;">
+                  <td style="font-weight:bold; padding:10px 5px;">{{desc_icg[this.site.code][0]}}</td>
+                  <td style="font-weight:bold; padding:10px 5px; text-align:right;">${valor}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:5px;">{{desc_s[this.site.code][0]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.s1}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 5px;">{{desc_s[this.site.code][1]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.s2}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 5px;">{{desc_s[this.site.code][2]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.s3}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+              </table>
+            `;
+          }
+          else if (variable === "s1") {
+            tooltip.innerHTML = `
+              <button class="close-thik" onclick="document.getElementById('map-detail').style.display='none';"></button>
+              <table>
+                <tr>
+                  <td colspan="2" style="font-weight:bold; text-align:center; width:100%; color:#fff; background-color:var(--color-primary); padding:5px;">
+                    ${nomRegio}
+                  </td>
+                </tr>
+                <tr style="border-bottom:1px solid #ccc;">
+                  <td style="font-weight:bold; padding:10px 5px;">{{desc_s[this.site.code][0]}}</td>
+                  <td style="font-weight:bold; padding:10px 5px; text-align:right;">${valor}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:5px;">{{desc_p[this.site.code][0]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.p1}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 5px;">{{desc_p[this.site.code][1]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.p2}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 5px;">{{desc_p[this.site.code][2]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.p3}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 5px;">{{desc_p[this.site.code][3]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.p4}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 5px;">{{desc_p[this.site.code][4]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.p5}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+              </table>
+            `;
+          }
+          else if (variable === "s2") {
+            tooltip.innerHTML = `
+              <button class="close-thik" onclick="document.getElementById('map-detail').style.display='none';"></button>
+              <table>
+                <tr>
+                  <td colspan="2" style="font-weight:bold; text-align:center; width:100%; color:#fff; background-color:var(--color-primary); padding:5px;">
+                    ${nomRegio}
+                  </td>
+                </tr>
+                <tr style="border-bottom:1px solid #ccc;">
+                  <td style="font-weight:bold; padding:10px 5px;">{{desc_s[this.site.code][1]}}</td>
+                  <td style="font-weight:bold; padding:10px 5px; text-align:right;">${valor}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:5px;">{{desc_p[this.site.code][5]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.p6}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 5px;">{{desc_p[this.site.code][6]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.p7}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 5px;">{{desc_p[this.site.code][7]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.p8}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+              </table>
+            `;
+          }
+          else if (variable === "s3") {
+            tooltip.innerHTML = `
+              <button class="close-thik" onclick="document.getElementById('map-detail').style.display='none';"></button>
+              <table>
+                <tr>
+                  <td colspan="2" style="font-weight:bold; text-align:center; width:100%; color:#fff; background-color:var(--color-primary); padding:5px;">
+                    ${nomRegio}
+                  </td>
+                </tr>
+                <tr style="border-bottom:1px solid #ccc;">
+                  <td style="font-weight:bold; padding:10px 5px;">{{desc_s[this.site.code][2]}}</td>
+                  <td style="font-weight:bold; padding:10px 5px; text-align:right;">${valor}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:5px;">{{desc_p[this.site.code][8]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.p9}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 5px;">{{desc_p[this.site.code][9]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.p10}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 5px;">{{desc_p[this.site.code][10]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.p11}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+              </table>
+            `;
+          }
+          else if (variable === "icgs") {
+            tooltip.innerHTML = `
+            <button class="close-thik" onclick="document.getElementById('map-detail').style.display='none';"></button>
+              <table>
+                <tr>
+                  <td colspan="2" style="font-weight:bold; text-align:center; width:100%; color:#fff; background-color:var(--color-primary); padding:5px;">
+                    ${nomRegio}
+                  </td>
+                </tr>
+                <tr style="border-bottom:1px solid #ccc;">
+                  <td style="font-weight:bold; padding:10px 5px;">{{desc_icgs[this.site.code][0]}}</td>
+                  <td style="font-weight:bold; padding:10px 5px; text-align:right;">${valor}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:5px;">{{desc_ss[this.site.code][0]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.icgsa}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 5px;">{{desc_ss[this.site.code][1]}}</td>
+                  <td style="padding:10px 5px; text-align:right;">${feature.properties.icgss}<span style="font-size:var(--font-size-xxs)">/234</span></td>
+                </tr>
+              </table>
+            `;
+          }
+        });
+      }
+    }).addTo(map);
+  }
+
+
+  // ---------------------------------------------
+  // Inciam els minimapes
+  // ---------------------------------------------
+  function initMiniMapas(dataGeoJSON) {
+    document.querySelectorAll('.mini-map').forEach(div => {
+      const regionName = div.dataset.region;
+      const featuresFiltradas = dataGeoJSON.features.filter(f => {
+        return (
+          f.properties?.nom_ca?.toLowerCase() === regionName.toLowerCase() ||
+          f.properties?.nom_es?.toLowerCase() === regionName.toLowerCase()
+        );
+      });
+
+      if (!featuresFiltradas.length) {
+        div.innerHTML = `<small style="font-size:12px;color:#666;">
+        "${regionName}" no disponible
+      </small>`;
+        return;
+      }
+
+      const geojsonLocal = {
+        type: 'FeatureCollection',
+        features: featuresFiltradas
+      };
+
+      const miniMap = L.map(div.id, {
+        attributionControl: false,
+        zoomControl: false,
+        dragging: false,
+        scrollWheelZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false,
+        keyboard: false,
+        touchZoom: false
+      });
+
+      // Pintam la geometria filtrada, mantenint l'estil del mapa principal
+      const geoLayer = L.geoJSON(geojsonLocal, {
+        style(feature) {
+          const catKey = "cat_" + currentVariable;
+          const cat = feature.properties[catKey];
+          const fill = colorByCategory[cat] || "#ffffff";
+          return {
+            fillColor: fill,
+            color: "#333",
+            weight: 1,
+            fillOpacity: 1
+          };
+        }
+      }).addTo(miniMap);
+
+      // Ajustam el zoom automàtic del mini‐mapa
+      miniMap.fitBounds(geoLayer.getBounds(), { padding: [5, 5] });
+
+      // Guardamos la referencia para el IntersectionObserver
+      miniMaps[div.id] = miniMap;
+    });
+  }
+
+
+
+  // ---------------------------------------------
+  // 4) IntersectionObserver para invalidar tamaño
+  //    del mapa principal y cada mini‐mapa cuando aparezcan
+  // ---------------------------------------------
+  function crearObserverParaMapas() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        const id = entry.target.id;
+
+        // Si el id es 'map', invalidamos tamaño del mapa principal
+        if (id === 'map' && map) {
+          setTimeout(() => map.invalidateSize(), 300);
+        }
+        // Si el id es alguno de los mini‐mapas, invalidamos su tamaño y volvemos a fitBounds
+        else if (miniMaps[id]) {
+          setTimeout(() => {
+            const mm = miniMaps[id];
+            mm.invalidateSize();
+
+            // Buscamos la capa L.GeoJSON dentro de miniMaps[id]._layers
+            for (const key in mm._layers) {
+              const lyr = mm._layers[key];
+              if (lyr instanceof L.GeoJSON) {
+                mm.fitBounds(lyr.getBounds(), { padding: [5, 5] });
+                break;
+              }
+            }
+          }, 300);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    // Observam els mapes ja que hem de controlar quan el div està visible
+    observer.observe(document.getElementById('map'));
+   // observer.observe(document.getElementById('mini-martinica'));
+    //observer.observe(document.getElementById('mini-guadalupe'));
+  }
+
+
+  // ---------------------------------------------
+  // 5) Document ready: inicialización total
+  // ---------------------------------------------
+  document.addEventListener('DOMContentLoaded', () => {
+    // 5.1) Inicializar mapa principal sin datos
+    map = L.map('map', {
+      attributionControl: false,
+      zoomSnap: 0.1
+    }).setView([50, 15], 4.0);
+
+    // 5.2) Cargar GeoJSON completo
+    fetch("{{ 'assets/geojson/ICG_2024.geojson'|theme }}")
+      .then(resp => resp.json())
+      .then(dataGeoJSON => {
+        // Pintamos el mapa principal
+        pintarMapaPrincipal(dataGeoJSON, currentVariable);
+
+        // Creamos TODOS los mini‐mapas (Martinica, Guadalupe, …) con la variable actual
+        initMiniMapas(dataGeoJSON);
+
+        // Establecemos el observer para invalidar tamaños
+        crearObserverParaMapas();
+
+        // 5.3) Control de cambio de variable (ICG, S1, S2, S3, ICG+S)
+        document.querySelectorAll('.update-data').forEach(input => {
+          input.addEventListener('change', function () {
+            // 1) Cerrar popup abierto
+            document.getElementById('map-detail').style.display = 'none';
+
+            // 2) Desmarcar todos y marcar sólo el clicado
+            document.querySelectorAll('.update-data').forEach(i => i.checked = false);
+            this.checked = true;
+
+            // 3) Actualizar currentVariable (a minúsculas para que coincida con tu GeoJSON)
+            currentVariable = this.value.toLowerCase();
+            pintarMapaPrincipal(dataGeoJSON, currentVariable);
+
+            // 4) Actualizar el título de la leyenda
+            const descEl = document.getElementById(this.value + '-desc');
+            if (descEl) {
+              document.getElementById('titol-llegenda').innerText = descEl.value;
+            }
+
+            // 5) Destruir mini‐mapas antiguos y volver a crearlos con la nueva variable
+            Object.keys(miniMaps).forEach(key => {
+              miniMaps[key].remove();
+              delete miniMaps[key];
+            });
+            initMiniMapas(dataGeoJSON);
+          });
+        });
+
+      });
+  });
+</script>
+{% endput %}

@@ -1,0 +1,157 @@
+﻿debtor,creditor,amount,risk
+Illes Balears,Italia,64983.63958,1
+Illes Balears,Grecia,22410.90879,1
+Illes Balears,Países Bajos,19937.80459,1
+Illes Balears,Austria,6689.82887,1
+Illes Balears,Alemania,4935.05942,1
+Illes Balears,Irlanda,3264.42806,1
+Illes Balears,Francia,2759.52369,1
+Illes Balears,Finlandia,2701.44075,1
+Illes Balears,Estonia,580.58,1
+Illes Balears,Eslovaquia,504.08587,1
+Illes Balears,Bélgica,210.10011,1
+Illes Balears,Chipre,139.02338,1
+Illes Balears,Portugal,67.84335,1
+Illes Balears,Malta,9.18682,1
+Illes Balears,Letonia,2.58145,1
+Illes Balears,Eslovenia,0.11838,1
+Illes Balears,Reino Unido,25064.95435,2
+Illes Balears,Suecia,7725.35034,2
+Illes Balears,Polonia,6749.19778,2
+Illes Balears,República Checa,3955.88044,2
+Illes Balears,Hungría,2532.17444,2
+Illes Balears,Dinamarca,1890.77485,2
+Illes Balears,Rumanía,303.25885,2
+Illes Balears,Croacia,143.99,2
+Illes Balears,Bulgaria,39.7925,2
+Illes Balears,Suiza,70.26737,3
+Illes Balears,Andorra,20.25608,3
+Illes Balears,Serbia,4.89086,3
+Illes Balears,Noruega,0.99926,3
+Illes Balears,Turquía,0.52251,3
+Illes Balears,Armenia,0.31239,3
+Illes Balears,Rusia,0.28874,3
+Illes Balears,Gibraltar,0.172,3
+Illes Balears,Montenegro,0.04876,3
+Illes Balears,Azerbaiján,0.01595,3
+Illes Balears,Emiratos Árabes Unidos,8.47416,4
+Illes Balears,Israel,4.64879,4
+Illes Balears,Kuwait,0.045,4
+Illes Balears,Sri Lanka,22.59465,5
+Illes Balears,India,1.27621,5
+Illes Balears,Japón,2.60525,6
+Illes Balears,China,0.268,6
+Illes Balears,Hong-Kong,0.1529,6
+Illes Balears,Taiwán,0.05381,6
+Illes Balears,Tailandia,0.37764,7
+Illes Balears,Singapur,0.00307,7
+Illes Balears,Marruecos,26.51252,8
+Illes Balears,Argelia,9.8302,8
+Illes Balears,Túnez,6.02262,8
+Illes Balears,Benin,25.23923,9
+Illes Balears,Mauritania,15.229,9
+Illes Balears,Senegal,5.139,9
+Illes Balears,Mauricio,1.5971,9
+Illes Balears,Guinea,0.65,9
+Illes Balears,Cabo Verde,0.41273,9
+Illes Balears,Guinea Ecuatorial,0.0826,9
+Illes Balears,Mali,0.08,9
+Illes Balears,Estados Unidos,12.77287,10
+Illes Balears,Canadá,0.00022,10
+Illes Balears,Cuba,1083.68908,11
+Illes Balears,República Dominicana,299.82203,11
+Illes Balears,México,224.24447,11
+Illes Balears,Jamaica,191.80135,11
+Illes Balears,Panamá,21.63362,11
+Illes Balears,Aruba,10.59329,11
+Illes Balears,Paraguay,9.56836,11
+Illes Balears,Argentina,7.98711,11
+Illes Balears,Uruguay,6.42295,11
+Illes Balears,Perú,4.71828,11
+Illes Balears,Brasil,3.50453,11
+Illes Balears,Venezuela,3.10607,11
+Illes Balears,Bolivia,2.72715,11
+Illes Balears,Saint Martin,0.59834,11
+Illes Balears,Chile,0.52328,11
+Illes Balears,Curaçao,0.11318,11
+Illes Balears,Polinesia Francesa,0.5,12
+Illes Balears,Australia,0.32407,12
+Illes Balears,Sin clasificar,9.39167,14
+Italia,No,0,0
+Grecia,No,0,0
+Países Bajos,No,0,0
+Austria,No,0,0
+Alemania,No,0,0
+Irlanda,No,0,0
+Francia,No,0,0
+Finlandia,No,0,0
+Estonia,No,0,0
+Eslovaquia,No,0,0
+Bélgica,No,0,0
+Chipre,No,0,0
+Portugal,No,0,0
+Malta,No,0,0
+Letonia,No,0,0
+Eslovenia,No,0,0
+Reino Unido,No,0,0
+Suecia,No,0,0
+Polonia,No,0,0
+República Checa,No,0,0
+Hungría,No,0,0
+Dinamarca,No,0,0
+Rumanía,No,0,0
+Croacia,No,0,0
+Bulgaria,No,0,0
+Suiza,No,0,0
+Andorra,No,0,0
+Serbia,No,0,0
+Noruega,No,0,0
+Turquía,No,0,0
+Armenia,No,0,0
+Rusia,No,0,0
+Gibraltar,No,0,0
+Montenegro,No,0,0
+Azerbaiján,No,0,0
+Emiratos Árabes Unidos,No,0,0
+Israel,No,0,0
+Kuwait,No,0,0
+Sri Lanka,No,0,0
+India,No,0,0
+Japón,No,0,0
+China,No,0,0
+Hong-Kong,No,0,0
+Taiwán,No,0,0
+Tailandia,No,0,0
+Singapur,No,0,0
+Marruecos,No,0,0
+Argelia,No,0,0
+Túnez,No,0,0
+Benin,No,0,0
+Mauritania,No,0,0
+Senegal,No,0,0
+Mauricio,No,0,0
+Guinea,No,0,0
+Cabo Verde,No,0,0
+Guinea Ecuatorial,No,0,0
+Mali,No,0,0
+Estados Unidos,No,0,0
+Canadá,No,0,0
+Cuba,No,0,0
+República Dominicana,No,0,0
+México,No,0,0
+Jamaica,No,0,0
+Panamá,No,0,0
+Aruba,No,0,0
+Paraguay,No,0,0
+Argentina,No,0,0
+Uruguay,No,0,0
+Perú,No,0,0
+Brasil,No,0,0
+Venezuela,No,0,0
+Bolivia,No,0,0
+Saint Martin,No,0,0
+Chile,No,0,0
+Curaçao,No,0,0
+Polinesia Francesa,No,0,0
+Australia,No,0,0
+Sin clasificar,No,0,0

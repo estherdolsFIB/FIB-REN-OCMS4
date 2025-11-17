@@ -1,0 +1,41 @@
+<div class="o-wrapper o-wrapper--l">
+    <div class="c-title--v1 u-mrb-xl" data-aos="fade-up" data-aos-duration="1000"> {{ patrono.name }} </div>
+    <div class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+        {{ patrono.description|raw }}
+    </div>
+    <div class="o-layout o-layout--gutter-xxxh@m u-pdv-xxl">
+        {% if patrono.manager_image %}
+        <div class="o-layout__item u-1/4@m u-mrb-xl u-mrb-none@m" data-aos="fade-up" data-aos-duration="1000">
+            <picture class="u-align-center">
+                <img src="{{ patrono.manager_image.thumb(auto,auto) }}" alt="{{ patrono.manager_name }}">
+            </picture>
+        </div>
+
+        {% else %}
+        <div class="o-layout__item u-1/4@m u-mrb-xl u-mrb-none@m" data-aos="fade-up" data-aos-duration="1000">
+            <picture class="u-align-center">
+                <img src="{{ 'assets/images/profile.jpg'|theme }}" alt="{{ 'Foto por defecto'|_ }}">
+            </picture>
+        </div>
+        {% endif %}
+        <div class="o-layout__item u-3/4@m" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+            <div class="c-patronato__quote u-flex">
+                {{ patrono.manager_quote|raw }}
+            </div>
+            <div class="u-flex u-flex-between u-flex-middle u-mrt-xs">
+                <div class="c-description--v1">
+                    <p class="u-mrb-none"> {{ patrono.manager_name }}
+                        <br> {{ patrono.manager_position }}
+                    </p>
+                </div>
+                {% if patrono.image %}
+                <a href="{{ patrono.link }}" target="_blank">
+                    <picture>
+                        <img class="c-patronato__logo" src="{{ patrono.image.thumb(auto,auto) }}" alt="{{ patrono.name }}">
+                    </picture>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,4 @@
+title: StaticTexts
+modelClass: Rw\Impulsabalears\Models\StaticText
+toolbar:
+    buttons: reorder_toolbar

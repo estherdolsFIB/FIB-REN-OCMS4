@@ -1,0 +1,4 @@
+parentClass: Rw\Impulsabalears\Models\Intervention
+questions:
+    modelClass: Rw\Impulsabalears\Models\Question
+    pivot: true

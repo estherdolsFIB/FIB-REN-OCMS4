@@ -1,0 +1,4 @@
+title: Fotos (Título - Fecha)
+modelClass: Rw\Impulsabalears\Models\MeetingxPhoto
+toolbar:
+    buttons: reorder_toolbar

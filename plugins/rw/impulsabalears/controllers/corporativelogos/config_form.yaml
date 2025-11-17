@@ -1,0 +1,10 @@
+name: CorporativeLogos
+form: $/rw/impulsabalears/models/corporativelogo/fields.yaml
+modelClass: Rw\Impulsabalears\Models\CorporativeLogo
+defaultRedirect: rw/impulsabalears/corporativelogos
+create:
+    redirect: 'rw/impulsabalears/corporativelogos/update/:id'
+    redirectClose: rw/impulsabalears/corporativelogos
+update:
+    redirect: rw/impulsabalears/corporativelogos
+    redirectClose: rw/impulsabalears/corporativelogos

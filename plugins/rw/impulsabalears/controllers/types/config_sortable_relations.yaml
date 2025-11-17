@@ -1,0 +1,4 @@
+parentClass: Rw\Impulsabalears\Models\UsFunction
+companyClassifications:
+    modelClass: Rw\Impulsabalears\Models\CompanyClassification
+    pivot: false

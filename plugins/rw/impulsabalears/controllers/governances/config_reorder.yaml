@@ -1,0 +1,4 @@
+title: Governances
+modelClass: Rw\Impulsabalears\Models\Governance
+toolbar:
+    buttons: reorder_toolbar

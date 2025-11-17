@@ -1,0 +1,648 @@
+   <form id="formRating"
+    method="POST"
+    data-request="RatingFormInfo::onSubmit"
+    data-request-redirect="/area-privada/{{'aplicaciones'|_}}/rating-result#posicionadorDeRentabilidad"
+    class="o-layout o-layout--gutter-m">
+    
+        
+        <div class="o-layout__item u-2/2@m c-rating-form__subtitle" data-aos="fade-up" data-aos-duration="1000" style="padding: 20px; background-color: var(--color-secondary); color:white; text-transform: uppercase; text-align: center;">
+            {{'Datos básicos'|_}}
+        </div>
+        <div class="c-rating-form__item u-2/2@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="hidden" id="rating-idForm" name="id" value="{{ ratingForm.id }}">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Código'|_}} CNAE</label>
+        </div>
+        <div class="c-rating-form__item u-5/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <select id="cnae_id" name="cnae_id" style="width: 100%;" class="js-searchBox" tabindex="1">
+                <option value="-1">{{'Introduce palabra clave o código'|_}}</option>
+                {% for cnae in ratingCNAE %}
+                    <option value="{{ cnae.id }}" {{ cnae.id == ratingForm.cnae_id ? 'selected' : '' }}>{{ cnae.code }} {{ cnae.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla' |_}} 02001</label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Sede social' |_}}</label>
+        </div>
+        <div class="c-rating-form__item u-5/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <select name="island_id" id="island_id" tabindex="2">
+                <option value="-1">{{'Elige una opción'|_}}</option>
+                {% for island in ratingIslands %}
+                    <option value="{{ island.id }}" {{ island.id == ratingForm.island_id ? 'selected' : '' }}>{{ island.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Unidad de medida'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-5/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <select name="unit_id" id="unit_id" tabindex="3">
+                <option value="-1">{{'Elige una opción'|_}}</option>
+                {% for unit in ratingUnits %}
+                    <option value="{{ unit.id }}" {{ unit.id == ratingForm.unit_id ? 'selected' : '' }}>{{ unit.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="c-rating-form__item u-/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Según las casillas' |_}} 09001, 09002 ó 09003 <br/>[{{'No incluir puntos de miles'|_}}]</label>
+        </div>
+
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000" style="padding-bottom: 10px;">
+
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__years c-rating-form__years--orange"  data-aos="fade-up" data-aos-duration="1000" style="padding-bottom: 10px;">
+            <label>2023</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__years"  data-aos="fade-up" data-aos-duration="1000" style="padding-bottom: 10px;">
+            <label>2022</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__years"  data-aos="fade-up" data-aos-duration="1000" style="padding-bottom: 10px;">
+            <label>2021</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__years"  data-aos="fade-up" data-aos-duration="1000" style="padding-bottom: 10px;">
+            <label>2020</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__years"  data-aos="fade-up" data-aos-duration="1000" style="padding-bottom: 10px;">
+            <label>2019</label>
+        </div>
+
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Trabajadores en plantilla'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin0(this.id);"  onfocusout="focusout0(this.id);" class="floatNumberField0" name="treballadors_1" id="treballadors_1" value="{% if (ratingForm.treballadors_1 is not empty) %} {{ ratingForm.treballadors_1|number_format(0,',','.') }} {% endif %}" tabindex="4">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin0(this.id);"  onfocusout="focusout0(this.id);"  class="floatNumberField0" name="treballadors_2" id="treballadors_2" value="{% if (ratingForm.treballadors_2 is not empty) %} {{ ratingForm.treballadors_2|number_format(0,',','.') }} {% endif %}" tabindex="22">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin0(this.id);"  onfocusout="focusout0(this.id);"  class="floatNumberField0" name="treballadors_3" id="treballadors_3" value="{% if (ratingForm.treballadors_3 is not empty) %} {{ ratingForm.treballadors_3|number_format(0,',','.') }} {% endif %}" tabindex="41">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin0(this.id);"  onfocusout="focusout0(this.id);"  class="floatNumberField0" name="treballadors_4" id="treballadors_4" value="{% if (ratingForm.treballadors_4 is not empty) %} {{ ratingForm.treballadors_4|number_format(0,',','.') }} {% endif %}" tabindex="60">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin0(this.id);"  onfocusout="focusout0(this.id);"  class="floatNumberField0" name="treballadors_5" id="treballadors_5" value="{% if (ratingForm.treballadors_5 is not empty) %} {{ ratingForm.treballadors_5|number_format(0,',','.') }} {% endif %}" tabindex="79">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Suma de las casillas' |_}} 04001 {{'y'|_}} 04002</label>
+        </div>
+        <div class="c-rating-form__item u-2/2@m c-rating-form__subtitle" data-aos="fade-up" data-aos-duration="1000">
+            <br/>
+        </div>  
+        <div class="c-rating-form__item u-2/2@m c-rating-form__subtitle" data-aos="fade-up" data-aos-duration="1000" style="padding: 20px; background-color: var(--color-secondary); color:white; text-transform: uppercase; text-align: center;">
+            {{'Datos financieros'|_}}
+        </div>
+        <div class="c-rating-form__item u-2/2@m c-rating-form__subtitle" data-aos="fade-up" data-aos-duration="1000">
+            <br/><br/>{{'Del balance'|_}}
+        </div>      
+
+        <div class="c-rating-form__item u-2/9@m c-rating-form__subtitle2"  data-aos="fade-up" data-aos-duration="1000" style="padding-bottom: 10px;">
+
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__years c-rating-form__years--orange"  data-aos="fade-up" data-aos-duration="1000" style="padding-bottom: 10px;">
+            <label>2023</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__years"  data-aos="fade-up" data-aos-duration="1000" style="padding-bottom: 10px;">
+            <label>2022</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__years"  data-aos="fade-up" data-aos-duration="1000" style="padding-bottom: 10px;">
+            <label>2021</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__years"  data-aos="fade-up" data-aos-duration="1000" style="padding-bottom: 10px;">
+            <label>2020</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__years"  data-aos="fade-up" data-aos-duration="1000" style="padding-bottom: 10px;">
+            <label>2019</label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label></label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Activo no corriente'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="actiu_no_corr_1" id="actiu_no_corr_1" value="{% if (ratingForm.actiu_no_corr_1 is not empty) %} {{ ratingForm.actiu_no_corr_1|number_format(2,',','.') }}{% endif %}" request-data="{% if (ratingForm.actiu_no_corr_1 is not empty) %} {{ ratingForm.actiu_no_corr_1|number_format(2,',','.') }}{% endif %}" tabindex="5">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="actiu_no_corr_2" id="actiu_no_corr_2" value="{% if (ratingForm.actiu_no_corr_2 is not empty) %} {{ ratingForm.actiu_no_corr_2|number_format(2,',','.') }}{% endif %}" tabindex="23">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="actiu_no_corr_3" id="actiu_no_corr_3" value="{% if (ratingForm.actiu_no_corr_3 is not empty) %} {{ ratingForm.actiu_no_corr_3|number_format(2,',','.') }}{% endif %}" tabindex="42">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="actiu_no_corr_4" id="actiu_no_corr_4" value="{% if (ratingForm.actiu_no_corr_4 is not empty) %} {{ ratingForm.actiu_no_corr_4|number_format(2,',','.') }}{% endif %}" tabindex="61">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="actiu_no_corr_5" id="actiu_no_corr_5" value="{% if (ratingForm.actiu_no_corr_5 is not empty) %} {{ ratingForm.actiu_no_corr_5|number_format(2,',','.') }}{% endif %}" tabindex="80">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 11000</label>
+
+        </div><div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Activo corriente'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="actiu_corr_1" id="actiu_corr_1" value="{% if (ratingForm.actiu_corr_1 is not empty) %} {{ ratingForm.actiu_corr_1|number_format(2,',','.') }}{% endif %}" tabindex="6">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="actiu_corr_2" id="actiu_corr_2" value="{% if (ratingForm.actiu_corr_2 is not empty) %} {{ ratingForm.actiu_corr_2|number_format(2,',','.') }}{% endif %}" tabindex="24">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="actiu_corr_3" id="actiu_corr_3" value="{% if (ratingForm.actiu_corr_3 is not empty) %} {{ ratingForm.actiu_corr_3|number_format(2,',','.') }}{% endif %}" tabindex="43">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="actiu_corr_4" id="actiu_corr_4" value="{% if (ratingForm.actiu_corr_4 is not empty) %} {{ ratingForm.actiu_corr_4|number_format(2,',','.') }}{% endif %}" tabindex="62">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="actiu_corr_5" id="actiu_corr_5" value="{% if (ratingForm.actiu_corr_5 is not empty) %} {{ ratingForm.actiu_corr_5|number_format(2,',','.') }}{% endif %}" tabindex="81">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 12000</label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Deudores y otras cuentas a cobrar'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutors_com_1" id="deutors_com_1" value="{% if (ratingForm.deutors_com_1 is not empty) %} {{ ratingForm.deutors_com_1|number_format(2,',','.') }}{% endif %}" tabindex="7">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutors_com_2" id="deutors_com_2" value="{% if (ratingForm.deutors_com_2 is not empty) %} {{ ratingForm.deutors_com_2|number_format(2,',','.') }}{% endif %}" tabindex="25">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutors_com_3" id="deutors_com_3" value="{% if (ratingForm.deutors_com_3 is not empty) %} {{ ratingForm.deutors_com_3|number_format(2,',','.') }}{% endif %}" tabindex="44">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutors_com_4" id="deutors_com_4" value="{% if (ratingForm.deutors_com_4 is not empty) %} {{ ratingForm.deutors_com_4|number_format(2,',','.') }}{% endif %}" tabindex="63">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutors_com_5" id="deutors_com_5" value="{% if (ratingForm.deutors_com_5 is not empty) %} {{ ratingForm.deutors_com_5|number_format(2,',','.') }}{% endif %}" tabindex="82">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 12300</label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Patrimonio neto'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="patrimoni_net_1" id="patrimoni_net_1" value="{% if (ratingForm.patrimoni_net_1 is not empty) %} {{ ratingForm.patrimoni_net_1|number_format(2,',','.') }}{% endif %}" tabindex="8">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="patrimoni_net_2" id="patrimoni_net_2" value="{% if (ratingForm.patrimoni_net_2 is not empty) %} {{ ratingForm.patrimoni_net_2|number_format(2,',','.') }}{% endif %}" tabindex="26">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="patrimoni_net_3" id="patrimoni_net_3" value="{% if (ratingForm.patrimoni_net_3 is not empty) %} {{ ratingForm.patrimoni_net_3|number_format(2,',','.') }}{% endif %}" tabindex="45">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="patrimoni_net_4" id="patrimoni_net_4" value="{% if (ratingForm.patrimoni_net_4 is not empty) %} {{ ratingForm.patrimoni_net_4|number_format(2,',','.') }}{% endif %}" tabindex="64">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="patrimoni_net_5" id="patrimoni_net_5" value="{% if (ratingForm.patrimoni_net_5 is not empty) %} {{ ratingForm.patrimoni_net_5|number_format(2,',','.') }}{% endif %}" tabindex="83">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 20000</label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Pasivo no corriente'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="passiu_no_corr_1" id="passiu_no_corr_1" value="{% if (ratingForm.passiu_no_corr_1 is not empty) %} {{ ratingForm.passiu_no_corr_1|number_format(2,',','.') }}{% endif %}" tabindex="9">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="passiu_no_corr_2" id="passiu_no_corr_2" value="{% if (ratingForm.passiu_no_corr_2 is not empty) %} {{ ratingForm.passiu_no_corr_2|number_format(2,',','.') }}{% endif %}" tabindex="27">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="passiu_no_corr_3" id="passiu_no_corr_3" value="{% if (ratingForm.passiu_no_corr_3 is not empty) %} {{ ratingForm.passiu_no_corr_3|number_format(2,',','.') }}{% endif %}" tabindex="46">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="passiu_no_corr_4" id="passiu_no_corr_4" value="{% if (ratingForm.passiu_no_corr_4 is not empty) %} {{ ratingForm.passiu_no_corr_4|number_format(2,',','.') }}{% endif %}" tabindex="65">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="passiu_no_corr_5" id="passiu_no_corr_5" value="{% if (ratingForm.passiu_no_corr_5 is not empty) %} {{ ratingForm.passiu_no_corr_5|number_format(2,',','.') }}{% endif %}" tabindex="84">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 31000</label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Deudas a largo plazo'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_llarg_1" id="deutes_llarg_1" value="{% if (ratingForm.deutes_llarg_1 is not empty) %} {{ ratingForm.deutes_llarg_1|number_format(2,',','.') }}{% endif %}" tabindex="10">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_llarg_2" id="deutes_llarg_2" value="{% if (ratingForm.deutes_llarg_2 is not empty) %} {{ ratingForm.deutes_llarg_2|number_format(2,',','.') }}{% endif %}" tabindex="28">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_llarg_3" id="deutes_llarg_3" value="{% if (ratingForm.deutes_llarg_3 is not empty) %} {{ ratingForm.deutes_llarg_3|number_format(2,',','.') }}{% endif %}" tabindex="47">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_llarg_4" id="deutes_llarg_4" value="{% if (ratingForm.deutes_llarg_4 is not empty) %} {{ ratingForm.deutes_llarg_4|number_format(2,',','.') }}{% endif %}" tabindex="66">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_llarg_5" id="deutes_llarg_5" value="{% if (ratingForm.deutes_llarg_5 is not empty) %} {{ ratingForm.deutes_llarg_5|number_format(2,',','.') }}{% endif %}" tabindex="85">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 31200</label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Deudas a l/p con empresas del grupo'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_llarg_emp_1" id="deutes_llarg_emp_1" value="{% if (ratingForm.deutes_llarg_emp_1 is not empty) %} {{ ratingForm.deutes_llarg_emp_1|number_format(2,',','.') }}{% endif %}" tabindex="11">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_llarg_emp_2" id="deutes_llarg_emp_2" value="{% if (ratingForm.deutes_llarg_emp_2 is not empty) %} {{ ratingForm.deutes_llarg_emp_2|number_format(2,',','.') }}{% endif %}" tabindex="29">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_llarg_emp_3" id="deutes_llarg_emp_3" value="{% if (ratingForm.deutes_llarg_emp_3 is not empty) %} {{ ratingForm.deutes_llarg_emp_3|number_format(2,',','.') }}{% endif %}" tabindex="48">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_llarg_emp_4" id="deutes_llarg_emp_4" value="{% if (ratingForm.deutes_llarg_emp_4 is not empty) %} {{ ratingForm.deutes_llarg_emp_4|number_format(2,',','.') }}{% endif %}" tabindex="67">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_llarg_emp_5" id="deutes_llarg_emp_5" value="{% if (ratingForm.deutes_llarg_emp_5 is not empty) %} {{ ratingForm.deutes_llarg_emp_5|number_format(2,',','.') }}{% endif %}" tabindex="86">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 31300</label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Pasivo corriente'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="passiu_corr_1" id="passiu_corr_1" value="{% if (ratingForm.passiu_corr_1 is not empty) %} {{ ratingForm.passiu_corr_1|number_format(2,',','.') }}{% endif %}" tabindex="12">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="passiu_corr_2" id="passiu_corr_2" value="{% if (ratingForm.passiu_corr_2 is not empty) %} {{ ratingForm.passiu_corr_2|number_format(2,',','.') }}{% endif %}" tabindex="30">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="passiu_corr_3" id="passiu_corr_3" value="{% if (ratingForm.passiu_corr_3 is not empty) %} {{ ratingForm.passiu_corr_3|number_format(2,',','.') }}{% endif %}" tabindex="49">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="passiu_corr_4" id="passiu_corr_4" value="{% if (ratingForm.passiu_corr_4 is not empty) %} {{ ratingForm.passiu_corr_4|number_format(2,',','.') }}{% endif %}" tabindex="68">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="passiu_corr_5" id="passiu_corr_5" value="{% if (ratingForm.passiu_corr_5 is not empty) %} {{ ratingForm.passiu_corr_5|number_format(2,',','.') }}{% endif %}" tabindex="87">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 32000</label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Deudas a corto plazo'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_curt_1" id="deutes_curt_1" value="{% if (ratingForm.deutes_curt_1 is not empty) %} {{ ratingForm.deutes_curt_1|number_format(2,',','.') }}{% endif %}" tabindex="13">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_curt_2" id="deutes_curt_2" value="{% if (ratingForm.deutes_curt_2 is not empty) %} {{ ratingForm.deutes_curt_2|number_format(2,',','.') }}{% endif %}" tabindex="31">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_curt_3" id="deutes_curt_3" value="{% if (ratingForm.deutes_curt_3 is not empty) %} {{ ratingForm.deutes_curt_3|number_format(2,',','.') }}{% endif %}" tabindex="50">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_curt_4" id="deutes_curt_4" value="{% if (ratingForm.deutes_curt_4 is not empty) %} {{ ratingForm.deutes_curt_4|number_format(2,',','.') }}{% endif %}" tabindex="69">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_curt_5" id="deutes_curt_5" value="{% if (ratingForm.deutes_curt_5 is not empty) %} {{ ratingForm.deutes_curt_5|number_format(2,',','.') }}{% endif %}" tabindex="88">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 32300</label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Deudas a c/p con empresas del grupo'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_curt_emp_1" id="deutes_curt_emp_1" value="{% if (ratingForm.deutes_curt_emp_1 is not empty) %} {{ ratingForm.deutes_curt_emp_1|number_format(2,',','.') }}{% endif %}" tabindex="14">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_curt_emp_2" id="deutes_curt_emp_2" value="{% if (ratingForm.deutes_curt_emp_2 is not empty) %} {{ ratingForm.deutes_curt_emp_2|number_format(2,',','.') }}{% endif %}" tabindex="32">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_curt_emp_3" id="deutes_curt_emp_3" value="{% if (ratingForm.deutes_curt_emp_3 is not empty) %} {{ ratingForm.deutes_curt_emp_3|number_format(2,',','.') }}{% endif %}" tabindex="51">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_curt_emp_4" id="deutes_curt_emp_4" value="{% if (ratingForm.deutes_curt_emp_4 is not empty) %} {{ ratingForm.deutes_curt_emp_4|number_format(2,',','.') }}{% endif %}" tabindex="70">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="deutes_curt_emp_5" id="deutes_curt_emp_5" value="{% if (ratingForm.deutes_curt_emp_5 is not empty) %} {{ ratingForm.deutes_curt_emp_5|number_format(2,',','.') }}{% endif %}" tabindex="89">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 32400</label>
+        </div>
+        
+        <div class="c-rating-form__item u-2/2@m c-rating-form__subtitle" data-aos="fade-up" data-aos-duration="1000">
+            <br/><br/>{{'De la cuenta de pérdidas y ganancias'|_}}<br/><br/>
+        </div> 
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Importe neto de la cifra de negocios'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="import_net_1" id="import_net_1" value="{% if (ratingForm.import_net_1 is not empty) %} {{ ratingForm.import_net_1|number_format(2,',','.') }}{% endif %}" tabindex="15">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="import_net_2" id="import_net_2" value="{% if (ratingForm.import_net_2 is not empty) %} {{ ratingForm.import_net_2|number_format(2,',','.') }}{% endif %}" tabindex="33">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="import_net_3" id="import_net_3" value="{% if (ratingForm.import_net_3 is not empty) %} {{ ratingForm.import_net_3|number_format(2,',','.') }}{% endif %}" tabindex="52">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="import_net_4" id="import_net_4" value="{% if (ratingForm.import_net_4 is not empty) %} {{ ratingForm.import_net_4|number_format(2,',','.') }}{% endif %}" tabindex="71">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="import_net_5" id="import_net_5" value="{% if (ratingForm.import_net_5 is not empty) %} {{ ratingForm.import_net_5|number_format(2,',','.') }}{% endif %}" tabindex="90">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 40100</label>
+        </div> 
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Otros ingresos de explotación'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="altres_ingresos_1" id="altres_ingresos_1" value="{% if (ratingForm.altres_ingresos_1 is not empty) %} {{ ratingForm.altres_ingresos_1|number_format(2,',','.') }}{% endif %}" tabindex="16">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="altres_ingresos_2" id="altres_ingresos_2" value="{% if (ratingForm.altres_ingresos_2 is not empty) %} {{ ratingForm.altres_ingresos_2|number_format(2,',','.') }}{% endif %}" tabindex="34">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="altres_ingresos_3" id="altres_ingresos_3" value="{% if (ratingForm.altres_ingresos_3 is not empty) %} {{ ratingForm.altres_ingresos_3|number_format(2,',','.') }}{% endif %}" tabindex="53">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="altres_ingresos_4" id="altres_ingresos_4" value="{% if (ratingForm.altres_ingresos_4 is not empty) %} {{ ratingForm.altres_ingresos_4|number_format(2,',','.') }}{% endif %}" tabindex="72">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="altres_ingresos_5" id="altres_ingresos_5" value="{% if (ratingForm.altres_ingresos_5 is not empty) %} {{ ratingForm.altres_ingresos_5|number_format(2,',','.') }}{% endif %}" tabindex="91">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 40500</label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Gastos de personal'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="despeses_personal_1" id="despeses_personal_1" value="{% if (ratingForm.despeses_personal_1 is not empty) %} {{ ratingForm.despeses_personal_1|number_format(2,',','.') }}{% endif %}" tabindex="17">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="despeses_personal_2" id="despeses_personal_2" value="{% if (ratingForm.despeses_personal_2 is not empty) %} {{ ratingForm.despeses_personal_2|number_format(2,',','.') }}{% endif %}" tabindex="35">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="despeses_personal_3" id="despeses_personal_3" value="{% if (ratingForm.despeses_personal_3 is not empty) %} {{ ratingForm.despeses_personal_3|number_format(2,',','.') }}{% endif %}" tabindex="54">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="despeses_personal_4" id="despeses_personal_4" value="{% if (ratingForm.despeses_personal_4 is not empty) %} {{ ratingForm.despeses_personal_4|number_format(2,',','.') }}{% endif %}" tabindex="73">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="despeses_personal_5" id="despeses_personal_5" value="{% if (ratingForm.despeses_personal_5 is not empty) %} {{ ratingForm.despeses_personal_5|number_format(2,',','.') }}{% endif %}" tabindex="92">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 40600 </label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Amortización del inmovilizado'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="amort_immo_1" id="amort_immo_1" value="{% if (ratingForm.amort_immo_1 is not empty) %} {{ ratingForm.amort_immo_1|number_format(2,',','.') }}{% endif %}" tabindex="18">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="amort_immo_2" id="amort_immo_2" value="{% if (ratingForm.amort_immo_2 is not empty) %} {{ ratingForm.amort_immo_2|number_format(2,',','.') }}{% endif %}" tabindex="36">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="amort_immo_3" id="amort_immo_3" value="{% if (ratingForm.amort_immo_3 is not empty) %} {{ ratingForm.amort_immo_3|number_format(2,',','.') }}{% endif %}" tabindex="55">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="amort_immo_4" id="amort_immo_4" value="{% if (ratingForm.amort_immo_4 is not empty) %} {{ ratingForm.amort_immo_4|number_format(2,',','.') }}{% endif %}" tabindex="74">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="amort_immo_5" id="amort_immo_5" value="{% if (ratingForm.amort_immo_5 is not empty) %} {{ ratingForm.amort_immo_5|number_format(2,',','.') }}{% endif %}" tabindex="93">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 40800 </label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Gastos financieros'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="despeses_finan_1" id="despeses_finan_1" value="{% if (ratingForm.despeses_finan_1 is not empty) %} {{ ratingForm.despeses_finan_1|number_format(2,',','.') }}{% endif %}" tabindex="19">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="despeses_finan_2" id="despeses_finan_2" value="{% if (ratingForm.despeses_finan_2 is not empty) %} {{ ratingForm.despeses_finan_2|number_format(2,',','.') }}{% endif %}" tabindex="37">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="despeses_finan_3" id="despeses_finan_3" value="{% if (ratingForm.despeses_finan_3 is not empty) %} {{ ratingForm.despeses_finan_3|number_format(2,',','.') }}{% endif %}" tabindex="56">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="despeses_finan_4" id="despeses_finan_4" value="{% if (ratingForm.despeses_finan_4 is not empty) %} {{ ratingForm.despeses_finan_4|number_format(2,',','.') }}{% endif %}" tabindex="75">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="despeses_finan_5" id="despeses_finan_5" value="{% if (ratingForm.despeses_finan_5 is not empty) %} {{ ratingForm.despeses_finan_5|number_format(2,',','.') }}{% endif %}" tabindex="94">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 41500 </label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Resultados antes de impuestos'|_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="res_abans_imp_1" id="res_abans_imp_1" value="{% if (ratingForm.res_abans_imp_1 is not empty) %} {{ ratingForm.res_abans_imp_1|number_format(2,',','.') }}{% endif %}" tabindex="20">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="res_abans_imp_2" id="res_abans_imp_2" value="{% if (ratingForm.res_abans_imp_2 is not empty) %} {{ ratingForm.res_abans_imp_2|number_format(2,',','.') }}{% endif %}" tabindex="38">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="res_abans_imp_3" id="res_abans_imp_3" value="{% if (ratingForm.res_abans_imp_3 is not empty) %} {{ ratingForm.res_abans_imp_3|number_format(2,',','.') }}{% endif %}" tabindex="57">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="res_abans_imp_4" id="res_abans_imp_4" value="{% if (ratingForm.res_abans_imp_4 is not empty) %} {{ ratingForm.res_abans_imp_4|number_format(2,',','.') }}{% endif %}" tabindex="76">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="res_abans_imp_5" id="res_abans_imp_5" value="{% if (ratingForm.res_abans_imp_5 is not empty) %} {{ ratingForm.res_abans_imp_5|number_format(2,',','.') }}{% endif %}" tabindex="95">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 49300</label>
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Resultado del ejercicio' |_}}</label>
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="resultat_exercici_1" id="resultat_exercici_1" value="{% if (ratingForm.resultat_exercici_1 is not empty) %} {{ ratingForm.resultat_exercici_1|number_format(2,',','.') }}{% endif %}" tabindex="21">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="resultat_exercici_2" id="resultat_exercici_2" value="{% if (ratingForm.resultat_exercici_2 is not empty) %} {{ ratingForm.resultat_exercici_2|number_format(2,',','.') }}{% endif %}" tabindex="39">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="resultat_exercici_3" id="resultat_exercici_3" value="{% if (ratingForm.resultat_exercici_3 is not empty) %} {{ ratingForm.resultat_exercici_3|number_format(2,',','.') }}{% endif %}" tabindex="58">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="resultat_exercici_4" id="resultat_exercici_4" value="{% if (ratingForm.resultat_exercici_4 is not empty) %} {{ ratingForm.resultat_exercici_4|number_format(2,',','.') }}{% endif %}" tabindex="77">
+        </div>
+        <div class="c-rating-form__item u-1/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);"  class="floatNumberField" name="resultat_exercici_5" id="resultat_exercici_5" value="{% if (ratingForm.resultat_exercici_5 is not empty) %} {{ ratingForm.resultat_exercici_5|number_format(2,',','.') }}{% endif %}" tabindex="96">
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Casilla'|_}} 49500</label>
+        </div>
+        <div class="c-rating-form__item u-2/2@m c-rating-form__subtitle" data-aos="fade-up" data-aos-duration="1000">
+            <br/>
+        </div>
+        <div class="o-layout__item u-2/2@m c-contact-form__field u-align-right" data-aos="fade-up" data-aos-duration="1000">            
+            <a class="bold  u-align-right u-color-primary c-line-animation c-line-animation--primary" target="_blank" style="padding-top: 12px; margin-right: 10px; cursor: pointer;"
+            data-request-data="form_id: {{ ratingForm.id }}" 
+            data-request="RatingFormInfo::onDeleteStartedTemp" 
+            data-request-confirm="{{'¿Estás seguro de vaciar la información introducida?'|_}}"
+            data-request-complete="form_blanc();" >{{'Vaciar formulario'|_}}</a>
+            <button class="c-btn c-btn--text" 
+                data-request="RatingFormInfo::onSave" 
+                data-request-update="Aplicacions/rating/formPage:'#formRating'" 
+                style="margin-right: 10px;">{{ 'Seguir más tarde'|_ }}</button>
+        </div>
+        <div class="o-layout__item u-2/2@m c-rating-form__subtitle" data-aos="fade-up" data-aos-duration="1000" style="padding: 20px; background-color: var(--color-secondary); color:white; text-transform: uppercase; text-align: center;">
+            {{'Gestión de plantillas [opcional]'|_}}
+        </div>
+        <div class="c-rating-form__item u-2/2@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text"  data-aos="fade-up" data-aos-duration="1000">
+            <label>{{'Título de la plantilla'|_}}</label>
+        </div>
+        {% set bloqueja = "" %} 
+        {% if ratingTemps|length > 9 %} {% set bloqueja = "disabled" %} {% endif %}
+        <div class="c-rating-form__item u-5/9@m c-rating-form__field"  data-aos="fade-up" data-aos-duration="1000">
+            <input type="text" onfocusin="focusin(this.id);"  onfocusout="focusout(this.id);" name="template_name" {{ bloqueja }}>
+            {% if ratingTemps|length > 9 %}
+            <span class="c-rating-form__casilla" style="color:red;">* {{'Límite de plantillas alcanzado. Es necesario eliminar alguna antes de generar una nueva.'|_}}</span>
+            {% endif %}
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__text u-align-center"  data-aos="fade-up" data-aos-duration="1000" style="padding-top: 0px;">
+            
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla" data-aos="fade-up" data-aos-duration="1000">
+
+        </div>
+        <div class="c-rating-form__item u-5/9@m c-rating-form__casilla" data-aos="fade-up" data-aos-duration="1000">
+            {% for text in texts %}
+                    {% if text.key == 'rating-limit-plantilles' %}
+                        {{ text.content|striptags }}
+                    {% endif %}
+                {% endfor %}
+        </div>
+        <div class="c-rating-form__item u-2/9@m c-rating-form__casilla" data-aos="fade-up" data-aos-duration="1000">
+
+        </div>
+        <div class="c-rating-form__item u-2/2@m c-rating-form__casilla" data-aos="fade-up" data-aos-duration="1000">
+            <br/>
+        </div>
+        <div class="o-layout__item u-2/2@m c-rating-form__subtitle" data-aos="fade-up" data-aos-duration="1000" style="padding: 0.5px; background-color: var(--color-text); color:white; text-transform: uppercase; text-align: center;">
+        </div>
+        <div class="c-rating-form__item u-2/2@m c-rating-form__casilla"  data-aos="fade-up" data-aos-duration="1000">
+            
+        </div>
+        
+        <div class="o-layout__item u-2/2@m c-contact-form__field u-align-right" data-aos="fade-up" data-aos-duration="1000">            
+            <a class="bold  u-align-right u-color-primary c-line-animation c-line-animation--primary" target="_blank" style="padding-top: 12px; margin-right: 10px; cursor: pointer;" onclick="openPlantilles();">{{'Gestionar plantillas'|_}}</a>
+            <button class="c-btn c-btn--primary" type="submit" onclick="return comprova_formulari();">{{ 'Generar resultados'|_ }}</button>
+        </div>
+    </form>
+{% put scripts %}
+
+<script>
+    
+
+    function punts_milers2(x) {
+        return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function focusin0(id) {
+        if($("#"+id).val().length > 0 && $("#"+id).val() != "NaN"){
+            $("#"+id).val(parseFloat($("#"+id).val().split('.').join('').replace(',','.')));
+        }
+    }
+
+    function focusout0(id) {
+        if($("#"+id).val().length > 0 && $("#"+id).val() != "NaN"){
+            var num = parseFloat($("#"+id).val().replace(',','.'));
+            var new_num = $("#"+id).val(punts_milers2(num.toFixed(0).toString().replace('.',',')));
+        }else $("#"+id).val(0);
+    }
+
+    function focusin(id) {
+        if($("#"+id).val().length > 0 && $("#"+id).val() != "NaN"){
+            $("#"+id).val(parseFloat($("#"+id).val().split('.').join('').replace(',','.')));
+        }
+    }
+
+    function focusout(id) {
+        if($("#"+id).val().length > 0 && $("#"+id).val() != "NaN"){
+            var num = parseFloat($("#"+id).val().replace(',','.'));
+            var new_num = $("#"+id).val(punts_milers2(num.toFixed(2).toString().replace('.',',')));
+        }else $("#"+id).val(0);
+    }
+
+     $(document).ready(function () {
+            $(".floatNumberField").change(function() {
+                $(this).val(parseFloat($(this).val()).toFixed(2));
+            });
+            $(".floatNumberField0").change(function() {
+                $(this).val(parseFloat($(this).val()).toFixed(0));
+            });
+
+        //  1 --> SI TE FORMULARI INICIAT CARREGAM FORMULARI
+        //  2 --> TE PLANTILLES, CARREGAM GRAELLA MANTENIMENT
+        //  3 --> FORMULARI EN BLANC
+
+        
+        if (($('#rating-idForm').val()!="" && $('#rating-idForm').val()!=null) || $('#num-templates').val() == 0) {
+            //form iniciat o en blanc
+            $('#formRating').show();
+            $('#formTemplates').hide();
+        }else{
+            //plantilles
+            $('#formRating').hide();
+            $('#formTemplates').show();
+        }
+
+        /*function punts_milers(x) {
+            return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+    
+        $(".floatNumberField").focusout(function() {
+            if($(this).val().length > 0 && $(this).val() != "NaN"){
+                var num = parseFloat($(this).val().replace(',','.'));
+                var new_num = $(this).val(punts_milers(num.toFixed(2).toString().replace('.',',')));
+            }else $(this).val(0);
+        });
+    
+        $(".floatNumberField").focusin(function() {
+            if($(this).val().length > 0 && $(this).val() != "NaN"){
+                $(this).val(parseFloat($(this).val().split('.').join('').replace(',','.')));
+            }
+        });
+
+        $(".floatNumberField0").focusout(function() {
+            if($(this).val().length > 0 && $(this).val() != "NaN"){
+                var num = parseFloat($(this).val().replace(',','.'));
+                var new_num = $(this).val(punts_milers(num.toFixed(0).toString().replace('.',',')));
+            }else $(this).val(0);
+        });
+
+        $(".floatNumberField0").focusin(function() {
+            if($(this).val().length > 0 && $(this).val() != "NaN"){
+                $(this).val(parseFloat($(this).val().split('.').join('').replace(',','.')));
+            }else $(this).val(0);
+        });
+
+       /* $.request('onLoadTemp', {
+            update: { '@Aplicacions/rating/form': '#formRating' }
+        });*/
+
+    });
+</script>
+{% endput %}

@@ -1,0 +1,23 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        span: auto
+        type: text
+    event_id:
+        label: Evento
+        options:
+            1: 'ICM 2025'
+            2: 'Sabadell 2025'
+        showSearch: true
+        span: auto
+        default: '1'
+        type: dropdown
+    eventPhoto:
+        label: 'rw.impulsabalears::lang.Photo'
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload

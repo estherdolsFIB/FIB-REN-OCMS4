@@ -1,0 +1,10 @@
+name: HomeCards
+form: $/rw/impulsabalears/models/homecard/fields.yaml
+modelClass: Rw\Impulsabalears\Models\HomeCard
+defaultRedirect: rw/impulsabalears/homecards
+create:
+    redirect: 'rw/impulsabalears/homecards/update/:id'
+    redirectClose: rw/impulsabalears/homecards
+update:
+    redirect: rw/impulsabalears/homecards
+    redirectClose: rw/impulsabalears/homecards

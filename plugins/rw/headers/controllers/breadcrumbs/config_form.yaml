@@ -1,0 +1,10 @@
+name: Breadcrumbs
+form: $/rw/headers/models/breadcrumb/fields.yaml
+modelClass: RW\Headers\Models\Breadcrumb
+defaultRedirect: rw/headers/breadcrumbs
+create:
+    redirect: 'rw/headers/breadcrumbs/update/:id'
+    redirectClose: rw/headers/breadcrumbs
+update:
+    redirect: rw/headers/breadcrumbs
+    redirectClose: rw/headers/breadcrumbs

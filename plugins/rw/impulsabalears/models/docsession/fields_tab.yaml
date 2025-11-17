@@ -1,0 +1,9 @@
+fields:
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        span: auto
+        type: text
+    date:
+        label: 'rw.impulsabalears::lang.impulsabalears.date'
+        span: auto
+        type: text

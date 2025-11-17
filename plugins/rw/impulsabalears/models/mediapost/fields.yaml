@@ -1,0 +1,57 @@
+fields:
+    classification:
+        label: 'rw.impulsabalears::lang.fields.classification_id'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    type:
+        label: 'rw.impulsabalears::lang.fields.media_type_id'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    media:
+        label: 'rw.impulsabalears::lang.fields.media_id'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        span: auto
+        type: text
+    author:
+        label: 'rw.impulsabalears::lang.fields.author'
+        span: auto
+        type: text
+    content:
+        label: 'rw.impulsabalears::lang.fields.content'
+        size: ''
+        span: auto
+        type: textarea
+    timing:
+        label: 'rw.impulsabalears::lang.fields.timing'
+        span: auto
+        type: text
+    link:
+        label: 'rw.impulsabalears::lang.impulsabalears.link'
+        span: auto
+        type: text
+    published_at:
+        label: 'rw.impulsabalears::lang.fields.published_at'
+        mode: datetime
+        span: auto
+        type: datepicker
+    fileupload1:
+        label: 'PDF Medio'
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload

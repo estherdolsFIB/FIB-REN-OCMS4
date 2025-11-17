@@ -1,0 +1,10 @@
+name: CircularLas
+form: $/rw/impulsabalears/models/circularla/fields.yaml
+modelClass: Rw\Impulsabalears\Models\CircularLA
+defaultRedirect: rw/impulsabalears/circularlas
+create:
+    redirect: 'rw/impulsabalears/circularlas/update/:id'
+    redirectClose: rw/impulsabalears/circularlas
+update:
+    redirect: rw/impulsabalears/circularlas
+    redirectClose: rw/impulsabalears/circularlas

@@ -1,0 +1,19 @@
+columns:
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        type: text
+        searchable: true
+        sortable: true
+    short_description:
+        label: 'rw.impulsabalears::lang.fields.short_description'
+        type: text
+        searchable: true
+        sortable: true
+    sort_order:
+        label: 'rw.impulsabalears::lang.impulsabalears.sort_order'
+        type: number
+        sortable: true
+    is_orange:
+        label: 'rw.impulsabalears::lang.fields.is_orange'
+        type: switch
+        sortable: true

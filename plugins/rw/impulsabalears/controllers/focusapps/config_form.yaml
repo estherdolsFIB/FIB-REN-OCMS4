@@ -1,0 +1,10 @@
+name: FocusApps
+form: $/rw/impulsabalears/models/focusapp/fields.yaml
+modelClass: Rw\Impulsabalears\Models\FocusApp
+defaultRedirect: rw/impulsabalears/focusapps
+create:
+    redirect: 'rw/impulsabalears/focusapps/update/:id'
+    redirectClose: rw/impulsabalears/focusapps
+update:
+    redirect: rw/impulsabalears/focusapps
+    redirectClose: rw/impulsabalears/focusapps

@@ -1,0 +1,4 @@
+title: Medias
+modelClass: Rw\Impulsabalears\Models\Media
+toolbar:
+    buttons: reorder_toolbar

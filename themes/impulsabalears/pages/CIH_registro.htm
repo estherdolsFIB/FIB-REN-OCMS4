@@ -1,0 +1,895 @@
+url = "/CIH"
+layout = "default"
+title = "II Circular Innovation Hackathon"
+
+[CIHRegistrationForm]
+==
+
+<div class="u-position-relative c-banner-heading u-flex u-flex-middle">
+    {% component 'pageHeaderDetails' %}
+    <div class="o-wrapper o-wrapper--l u-pdv-xxh">
+        <div class="u-color-shade-0 c-banner-heading__title u-mrb-l" style="font-size: 40px;">II CIRCULAR INNOVATION HACKATHON</div>
+        <div class="u-flex u-flex-column u-flex-row@m c-banner-heading__subitems">
+            <a href="#{{ 'info-clave'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdh-m">
+                {{'Competición' |_ }}
+            </a>
+            <a href="#{{ 'empresas'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdh-m">
+                {{'Empresas' |_ }}
+            </a>
+            <a href="#{{ 'form'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdh-m">
+                {{'Inscríbete' |_ }}
+            </a>
+            <a href="#{{ 'programa'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdh-m">
+                {{'Programa' |_ }}
+            </a>
+            <a href="#{{ 'anterior'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdh-m">
+                {{'Edición anterior' |_ }}
+            </a>
+            <a href="#{{ 'faqs'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdh-m">
+                {{'FAQs' |_ }}
+            </a>
+        </div>
+    </div>
+</div>
+<div class="o-wrapper o-wrapper--l u-pdv-l ">
+    <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+        <li><a href="{{ 'index'|page }}">{{ 'Home'|_ }}</a></li>
+        <li class="active">{{ 'II Circular Innovation Hackathon'|_ }}</li>
+    </ul>
+</div>
+<div id="{{ 'info-clave'|_ }}" style="padding-top: 50px; margin-top: -100px;"></div>
+<div class="o-wrapper o-wrapper--l u-pdt-xxh u-pdb-l" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-title--v1 u-mrb-m">
+        {{'II Circular Innovation Hackathon'|_}}
+    </div>
+    <div class="c-description--v4">
+        <p>
+            {% for text in texts %}
+                    {% if text.key == 'CIH-introduction-content2' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+
+        </p>
+    </div>
+    <div class="o-layout u-mrb-m aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-description--v1 o-layout__item  u-7/7@m ">
+            <p>
+                {% for text in texts %}
+                    {% if text.key == 'CIH-introduction-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </p>
+        </div>
+        <div class="o-layout__item u-3/4@m u-align-center">
+            <iframe style="height:100%; width:99%; min-height: 450px; " allowfullscreen src="https://www.youtube.com/embed/ljO-qaaIPvA?si=eSKMoEbH4wUnOKeQ" frameBorder="0" autoplay=0>
+            </iframe>
+        </div>
+        <div class="u-pdl-s o-layout__item u-1/4@m u-align-center">
+            <div class="c-grid-blocks__item u-pd-xl u-align-center u-font-size-xl" style=" display: block; align-content:center;">
+                <b>II {{'EDICIÓN'|_}}</b>
+            </div><br/>
+            <div class="c-grid-blocks__item" style="background: var(--color-text); display: block; align-content: center;">
+                <img type="svg" src="{{ 'assets/images/hackathon/CIH.svg'|theme }}">
+
+            </div><br/>
+            <div class="c-grid-blocks__item u-pd-xl" style="background: var(--color-shade-200); display: block; align-content: center;">
+                <img type="svg" src="{{ 'assets/images/logo_svg.svg'|theme }}">
+            </div>
+            <!--<div class="o-layout__item "><img style="max-width: 95%;" src="{{ 'assets/images/hackathon/CIH.png'|theme }}"></div>
+            <div class="c-image-card__card o-layout__item u-align-center" style="display: block; align-content: center;">
+                <p>&nbsp;</p>
+                <p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p>
+            </div>
+            <div class="o-layout__item ">
+                <p class="c-image-card__item--title" style="line-height: var(--line-height-l); text-align: left; margin-bottom: 10px;">Organizado por<br/></p>
+                <img style="max-width: 65%;" src="{{ 'assets/images/logo_svg.svg'|theme }}" alt="Impulsa Balears" /><br/><br/>
+                <img style="max-width: 50%;" src="https://impulsabalears.org/storage/app/uploads/public/655/31f/e39/65531fe39ff5b453262411.svg">
+            </div>-->
+        </div>
+    </div>
+
+    <div class="c-grid-blocks">
+        <a class="c-grid-blocks__item">
+            <div class="c-grid-blocks__item-title hyphenated" lang="{{ this.site.code }}"><div><span>15 {{'y'|_}} 16 <br/>de {{'noviembre'|_}}</span></div></div>
+            <div class="c-grid-blocks__item-subtitle" style="font-size:18px;">{{'en Palma (Mallorca)' |_}}</div>
+        </a>
+        <a class="c-grid-blocks__item">
+            <div class="c-grid-blocks__item-title hyphenated" lang="{{ this.site.code }}"><div><span>6.000 €</span></div></div>
+            <div class="c-grid-blocks__item-subtitle" style="font-size:18px;">{{'en premios'|_}}</div>
+        </a>
+        <a class="c-grid-blocks__item">
+            <div class="c-grid-blocks__item-title hyphenated" lang="{{ this.site.code }}"><div><span>150 {{'estudiantes'|_}}</span></div></div>
+            <div class="c-grid-blocks__item-subtitle" style="font-size:18px;">{{'organizados en 30 equipos'|_}}</div>
+        </a>
+        <a class="c-grid-blocks__item">
+            <div class="c-grid-blocks__item-title hyphenated" lang="{{ this.site.code }}"><div><span>6 {{'retos circulares'|_}}</span></div></div>
+            <div class="c-grid-blocks__item-subtitle" style="font-size:18px;">{{'en Agua, Energía, Alimentos, Materiales, Movilidad y Territorio-mar'|_}}</div>
+        </a>
+        <a class="c-grid-blocks__item">
+            <div class="c-grid-blocks__item-title hyphenated" lang="{{ this.site.code }}"><div><span>{% if this.site.code == 'es' %} Estudiantes {% else %} Estudiants {% endif %}</span></div></div>
+            <div class="c-grid-blocks__item-subtitle" style="font-size:18px; min-width: 260px;">{{'de formación profesional superior, grado o posgrado universitario'|_}}</div>
+        </a>
+        <a class="c-grid-blocks__item">
+            <div class="c-grid-blocks__item-title hyphenated" lang="{{ this.site.code }}"><div><span>24 {{'horas'|_}}</span></div></div>
+            <div class="c-grid-blocks__item-subtitle" style="font-size:18px;">{{'para transformar Balears'|_}}</div>
+        </a>
+
+    </div>
+</div>
+<div class="u-bg-color-shade-200" style=" padding-bottom: 50px;">
+    <div id="{{ 'empresas'|_ }}"></div>
+
+    <div class="o-wrapper o-wrapper--l u-pdt-xxh u-pdb-l" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m" style="margin-top: -20px; padding-bottom: 50px;">
+            {{'Trabajarás con estas empresas líderes'|_}}
+        </div>
+        <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
+            <div class="c-image-card__card o-layout__item u-1/4@l u-2/2@m u-align-center" style="display: block; align-content: center; border-right: 1px solid #444;">
+                <p class="c-image-card__item--title" style="font-size: var(--font-size-xl); line-height: var(--line-height-l);">INNOVATION<br/>PARTNERS</p>
+            </div>
+            <div class="c-image-card__card o-layout__item u-3/4@l u-2/2@m u-align-center" style="display: block; align-content: center;">
+                <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
+                    <div class="c-image-card__card o-layout__item u-1/3@l u-2/2@m u-align-center" style="padding-left: 0px;">
+                        <a target="_blank" href="https://www.adalmo.es/inicio/"><img style="width: 70%; padding-top: 15px;" src="https://impulsabalears.org/storage/app/uploads/public/672/32f/f9e/67232ff9ef831676576750.svg"></a>
+                    </div>
+                    <div class="c-image-card__card o-layout__item u-1/3@l u-2/2@m u-align-center" style="padding-left: 0px;">
+                        <a target="_blank" href="https://bongrup.es/"><img style="width: 65%;" src="https://impulsabalears.org/storage/app/uploads/public/61b/1af/f47/61b1aff47d5eb840401567.svg"></a>
+                    </div>
+                    <div class="c-image-card__card o-layout__item u-1/3@l u-2/2@m u-align-center" style="padding-left: 0px;">
+                        <a target="_blank" href="https://www.polarier.com/"><img  style="max-width: 75%; padding-top: 15px;" src="https://impulsabalears.org/storage/app/uploads/public/63a/301/085/63a3010851e1a660607465.svg"></a>
+                    </div>
+                    <div class="c-image-card__card o-layout__item u-1/3@l u-2/2@m u-align-center" style="padding-left: 0px;">
+                        <a target="_blank" href="https://www.sampol.com/"><img style="max-width: 80%;" src="https://impulsabalears.org/storage/app/uploads/public/61b/1ac/761/61b1ac7617fa0785295207.svg"></a>
+                    </div>
+                    <div class="c-image-card__card o-layout__item u-1/3@l u-2/2@m u-align-center" style="padding-left: 0px;">
+                        <a target="_blank" href="https://tirme.com/es"><img  style="max-width: 70%;" src="https://impulsabalears.org/storage/app/uploads/public/61b/1ac/3b7/61b1ac3b7fed6279259282.svg"></a>
+                    </div>
+                    <div class="c-image-card__card o-layout__item u-1/3@l u-2/2@m u-align-center" style="padding-left: 0px;">
+                        <a target="_blank" href="https://www.urbiaservices.com/"><img  style="max-width: 80%;" src="https://impulsabalears.org/storage/app/uploads/public/61b/b41/76a/61bb4176a42bb019815889.svg"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="{{ 'form'|_ }}" style="padding-top: 50px; "></div>
+{% component 'CIHRegistrationForm' %}
+
+
+<div class="u-bg-color-shade-200"  style="padding-bottom: 100px;">
+<div class="o-wrapper o-wrapper--l u-pdv-xl" id="{{ 'programa'|_ }}">
+    <div class="c-title--v1 u-mrv-m" data-aos="fade-up" data-aos-duration="1000">
+        Programa
+    </div>
+    <div class="c-description--v1" data-aos="fade-up" data-aos-duration="1000">
+        <p style="font-weight: bold;">{{'Viernes 15 de noviembre'|_}}</p>
+    </div>
+    <div class=" c-carousel o-layout o-layout--gutter-m u-align-center u-pdv-s u-pdb-xl">
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>10:00h-11:00h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-tertiary u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Ceremonia de bienvenida'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>11:00h-12:30h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-primary-light u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Presentación del reto a los equipos'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-500 u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Pausa café'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>12:30h-14:30h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-primary u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">Working time</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>14:30h-16:00h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-text u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Comida'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>16:00h-19:00h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-primary u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">Working time</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-500 u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Pausa café'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>19:00h-21:00h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-secondary u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Sesiones de feedback' |_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>21:00h-22:30h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-text u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Cena'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>22:30h-</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-primary u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Working time' |_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+    </div>
+
+    <div class="c-description--v1 u-mrt-xxl" data-aos="fade-up" data-aos-duration="1000">
+        <p style="font-weight: bold;">{{'Sábado 16 de noviembre'|_}}</p>
+    </div>
+    <div class=" c-carousel o-layout o-layout--gutter-m u-align-center u-pdv-s">
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>7:15h-8:15h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-text u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Desayuno'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>8:15h-11:00h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-primary u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Working time'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-500 u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Pausa café'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>11:00h-12:30h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-primary u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Presentación de soluciones'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>12:30h-13:00h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-secondary u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Decisión del equipo ganador'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>13:00h-14:00h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-primary-light u-align-left u-pd-s" style="display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Clausura y entrega de premios'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-200 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<div>
+    <div id="{{ 'sponsors'|_ }}"></div>
+
+    <div class="o-wrapper o-wrapper--l u-pdt-xxh u-pdb-l" data-aos="fade-up" data-aos-duration="1000" style="padding-bottom: 80px !important;">
+        <div class="c-title--v1 u-mrb-m" style="margin-top: -20px; padding-bottom: 50px;">
+            {{'Con el apoyo de '|_}}
+        </div>
+        <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
+            <!--<div class="c-image-card__card o-layout__item u-1/3@l u-2/2@m u-align-center" >
+                    <p class="c-image-card__item--title">MAIN PARTNER</p>
+            </div>-->
+            <div class="c-image-card__card o-layout__item u-1/4@l u-2/2@m u-align-center"  >
+                <div class="c-image-card__item" style="line-height: var(--line-height-l);">
+                    <p class="c-image-card__item--title">MAIN PARTNER</p>
+                </div>
+            </div>
+            <div class="c-image-card__card o-layout__item u-1/4@l u-2/2@m u-align-center"  >
+                <div class="c-image-card__item" style="line-height: var(--line-height-l);">
+                    <p class="c-image-card__item--title">MAIN SPONSOR</p>
+                </div>
+            </div>
+            <div class="c-image-card__card o-layout__item u-1/4@l u-2/2@m u-align-center"  >
+                <div class="c-image-card__item" style="line-height: var(--line-height-l);">
+                    <p class="c-image-card__item--title">ECOSYSTEM PARTNER</p>
+                </div>
+            </div>
+            <div class="c-image-card__card o-layout__item u-1/4@l u-2/2@m u-align-center"  >
+                <div class="c-image-card__item" style="line-height: var(--line-height-l);">
+                    <p class="c-image-card__item--title">BOOST PARTNER</p>
+                </div>
+            </div>
+            <!--<div class="c-image-card__card o-layout__item u-1/3@l u-2/2@m u-align-center" style="display: block; align-content: center;" >
+                <div class="c-image-card__item" style="line-height: var(--line-height-l);">
+                    <a target="_blank" href="https://www.hbxgroup.com/"><img style="max-width: 40%;" src="https://impulsabalears.org/storage/app/uploads/public/655/31f/c87/65531fc875597194309226.svg"></a>
+                </div>
+            </div>-->
+
+            <div class="c-image-card__card o-layout__item u-1/4@l u-2/2@m u-align-center" style="display: block; align-content: center;">
+                <div class="c-image-card__item" style="line-height: var(--line-height-l);">
+                    <a target="_blank" href="https://www.hbxgroup.com/"><img style="max-width: 40%; margin-top:-25px;" src="https://impulsabalears.org/storage/app/uploads/public/655/31f/c87/65531fc875597194309226.svg"></a>
+                </div>
+            </div>
+
+            <div class="c-image-card__card o-layout__item u-1/4@l u-2/2@m u-align-center" style="display: block; align-content: center;">
+                <div class="c-image-card__item" style="line-height: var(--line-height-l);">
+                    <a target="_blank" href="https://www.caib.es/webgoib/es/"><img style="max-width: 45%; margin-top:-25px;" src="https://impulsabalears.org/storage/app/uploads/public/666/995/f3e/666995f3e0e71596783836.svg"></a>
+                </div>
+            </div>
+            <div class="c-image-card__card o-layout__item u-1/4@l u-2/2@m u-align-center" style="display: block; align-content: center;" >
+                <div class="c-image-card__item" style="line-height: var(--line-height-l);">
+                    <a target="_blank" href="https://www.uib.cat/"><img style="max-width: 70%;" src="https://impulsabalears.org/storage/app/uploads/public/61b/1ac/227/61b1ac227241b755940964.svg"></a>
+                </div>
+            </div>
+            <div class="c-image-card__card o-layout__item u-1/4@l u-2/2@m u-align-center" style="display: block; align-content: center;">
+                <div class="c-image-card__item" style="line-height: var(--line-height-l);">
+                    <a target="_blank" href="https://www.bancosantander.es/"><img style="max-width: 100%;" src="https://impulsabalears.org/storage/app/uploads/public/61b/1b0/189/61b1b01898102853676449.svg"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="u-bg-color-shade-200"  style="padding-bottom: 100px;">
+    <div id="{{ 'anterior'|_ }}"></div>
+
+    <div class="o-wrapper o-wrapper--l u-pdt-xxh u-pdb-l" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m" style="margin-top: -20px; padding-bottom: 30px;">
+            {{'Conoce las claves de la edición anterior'|_}}
+        </div>
+        <div class="c-description--v4">
+        <p>
+        {% for text in texts %}
+            {% if text.key == 'CIH-anterior-content' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+        </p>
+        </div><br/><br/><br/>
+        <div class="o-layout o-layout--gutter-l">
+            <!--RETO1-->
+            <div class="c-resources__card o-layout__item u-1/4@l u-2/2@m c-flip-card">
+                <div class="c-resources__item c-resources__space c-flip-card__inner" style="background-color: var(--color-light-grey) ;padding:100px 20px;">
+                    <div class="c-flip-card__front">
+                        <div style="position:absolute; margin-left: 0px; margin-right: 30px; margin-top: -70px; color: var(--color-text); font-size: var(--font-size-m);line-height: var(--line-height-s);">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'RETO'|_}}1</strong></span><br/><br/>
+                            {% for text in texts %}
+                            {% if text.key == 'CIH-Reto1-text' %}
+                                    {{ text.content|raw }}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div style="padding: 30% 40% 0 30%; ">
+                            <img src="https://impulsabalears.org/storage/app/uploads/public/61a/f75/a61/61af75a61a2d2866789326.svg">
+                        </div>
+                    </div>
+                    <div class="c-flip-card__back">
+                        <div style="position:absolute; margin-right:15px; margin-left: 15px; text-align:center; margin-top:20px; color: var(--color-text); font-size: var(--font-size-m);  line-height: var(--line-height-s); z-index:1">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'SOLUCIÓN'|_}}</strong></span>
+                            <p style="margin-top: 10px;">
+                                {% for text in texts %}
+                                {% if text.key == 'CIH-Reto1-sol' %}
+                                        {{ text.content|raw }}
+                                    {% endif %}
+                                {% endfor %}
+                                </p>
+                        </div>
+                        <div style="position:absolute; bottom:0; right: 0; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                            <span>UIB</span>
+                        </div>
+                        <div style="position:absolute; bottom:0; height: 40% !important; width:100%; background-color: var(--color-light-grey); opacity: 0.6; background: url({{'assets/images/hackathon/foto1.jpg'|theme}}); background-size: cover; background-position: center;">
+                            &nbsp;&nbsp;&nbsp;</div>
+                        <div style="padding: 13% 9% 0 10%; opacity: 0.5; z-index:-1">
+                            <img src="{{'assets/images/apas/blanc/apa1.svg'|theme}}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--RETO2-->
+            <div class="c-resources__card o-layout__item u-1/4@l u-2/2@m c-flip-card">
+                <div class="c-resources__item c-resources__space c-flip-card__inner" style="background-color: var(--color-tertiary) ;padding:100px 20px;">
+                    <div class="c-flip-card__front">
+                        <div style="position:absolute; margin-left: 0px; margin-right: 30px; margin-top: -70px; color: var(--color-text); font-size: var(--font-size-m);line-height: var(--line-height-s);">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'RETO'|_}}2</strong></span><br/><br/>
+                            {% for text in texts %}
+                            {% if text.key == 'CIH-Reto2-text' %}
+                                    {{ text.content|raw }}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div style="padding: 40% 30% 0 15%">
+                            <img src="https://impulsabalears.org/storage/app/uploads/public/61b/b3e/92f/61bb3e92f2213971329729.svg">
+                        </div>
+                    </div>
+                    <div class="c-flip-card__back">
+                        <div style="position:absolute; margin-right:15px; margin-left: 15px; text-align:center; margin-top:20px; color: var(--color-text); font-size: var(--font-size-m);  line-height: var(--line-height-s); z-index:1">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'SOLUCIÓN'|_}}</strong></span>
+                            <p style="margin-top: 10px;">
+                                {% for text in texts %}
+                                {% if text.key == 'CIH-Reto2-sol' %}
+                                        {{ text.content|raw }}
+                                    {% endif %}
+                                {% endfor %}
+                            </p>
+                        </div>
+                        <div style="position:absolute; bottom:0; right: 0; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                            <span>UIB, UPM, UB, URJC</span>
+                        </div>
+                        <div style="position:absolute; bottom:0; height: 40% !important; width:100%; background-color: var(--color-light-grey); opacity: 0.6; background: url({{'assets/images/hackathon/foto2.jpg'|theme}}); background-size: cover; background-position: center;">
+                            &nbsp;&nbsp;&nbsp;</div>
+                        <div style="padding: 13% 9% 0 10%; opacity: 0.5; z-index:-1">
+                            <img src="{{'assets/images/apas/blanc/apa2.svg'|theme}}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--RETO3-->
+            <div class="c-resources__card o-layout__item u-1/4@l u-2/2@m c-flip-card">
+                <div class="c-resources__item c-resources__space c-flip-card__inner" style="background-color: var(--color-shade-400) ;padding:100px 20px;">
+                    <div class="c-flip-card__front">
+                        <div style="position:absolute; margin-left: 0px; margin-right: 30px; margin-top: -70px; color: var(--color-text); font-size: var(--font-size-m);line-height: var(--line-height-s);">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'RETO'|_}}3</strong></span><br/><br/>
+                            {% for text in texts %}
+                            {% if text.key == 'CIH-Reto3-text' %}
+                                    {{ text.content|raw }}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div style="padding: 40% 30% 0 15%">
+                            <img src="https://impulsabalears.org/storage/app/uploads/public/61a/f78/39e/61af7839eb975698959155.svg">
+                        </div>
+                    </div>
+                    <div class="c-flip-card__back">
+                        <div style="position:absolute; margin-right:15px; margin-left: 15px; text-align:center; margin-top:20px; color: var(--color-text); font-size: var(--font-size-m);  line-height: var(--line-height-s); z-index:1">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'SOLUCIÓN'|_}}</strong></span>
+                            <p style="margin-top: 10px;">
+                                {% for text in texts %}
+                                {% if text.key == 'CIH-Reto3-sol' %}
+                                        {{ text.content|raw }}
+                                    {% endif %}
+                                {% endfor %}</p>
+                        </div>
+                        <div style="position:absolute; bottom:0; right: 0; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                            <span>UIB</span>
+                        </div>
+                        <div style="position:absolute; bottom:0; height: 40% !important; width:100%; background-color: var(--color-light-grey); opacity: 0.6; background: url({{'assets/images/hackathon/foto3.jpg'|theme}}); background-size: cover; background-position: center;">
+                            &nbsp;&nbsp;&nbsp;</div>
+                        <div style="padding: 13% 9% 0 10%; opacity: 0.5; z-index:-1">
+                            <img src="{{'assets/images/apas/blanc/apa2.svg'|theme}}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--RETO4-->
+            <div class="c-resources__card o-layout__item u-1/4@l u-2/2@m c-flip-card">
+                <div class="c-resources__item c-resources__space c-flip-card__inner" style="background-color: var(--color-primary-light) ;padding:100px 20px;">
+                    <div class="c-flip-card__front">
+                        <div style="position:absolute; margin-left: 0px; margin-right: 30px; margin-top: -70px; color: var(--color-text); font-size: var(--font-size-m);line-height: var(--line-height-s);">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'RETO'|_}}4</strong></span><br/><br/>
+                            {% for text in texts %}
+                            {% if text.key == 'CIH-Reto4-text' %}
+                                    {{ text.content|raw }}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div style="padding: 30% 35% 0 20%">
+                            <img src="https://impulsabalears.org/storage/app/uploads/public/61a/f78/13a/61af7813a433b356080430.svg">
+                        </div>
+                    </div>
+                    <div class="c-flip-card__back">
+                        <div style="position:absolute; margin-right:15px; margin-left: 15px; text-align:center; margin-top:20px; color: var(--color-text); font-size: var(--font-size-m);  line-height: var(--line-height-s); z-index:1">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'SOLUCIÓN'|_}}</strong></span>
+                            <p style="margin-top: 10px;">
+                                {% for text in texts %}
+                                {% if text.key == 'CIH-Reto4-sol' %}
+                                        {{ text.content|raw }}
+                                    {% endif %}
+                                {% endfor %}
+                            </p>
+                        </div>
+                        <div style="position:absolute; bottom:0; right: 0; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                            <span>UIB</span>
+                        </div>
+                        <div style="position:absolute; bottom:0; height: 40% !important; width:100%; background-color: var(--color-light-grey); opacity: 0.6; background: url({{'assets/images/hackathon/foto4.jpg'|theme}}); background-size: cover; background-position: center;">
+                            &nbsp;&nbsp;&nbsp;</div>
+                        <div style="padding: 13% 9% 0 10%; opacity: 0.5; z-index:-1">
+                            <img src="{{'assets/images/apas/blanc/apa4.svg'|theme}}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--RETO5-->
+            <div class="c-resources__card o-layout__item u-1/4@l u-2/2@m c-flip-card">
+                <div class="c-resources__item c-resources__space c-flip-card__inner" style="background-color: var(--color-primary-light) ;padding:100px 20px;">
+                    <div class="c-flip-card__front">
+                        <div style="position:absolute; margin-left: 0px; margin-right: 30px; margin-top: -70px; color: var(--color-text); font-size: var(--font-size-m);line-height: var(--line-height-s);">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'RETO'|_}}5</strong></span><br/><br/>
+                            {% for text in texts %}
+                            {% if text.key == 'CIH-Reto5-text' %}
+                                    {{ text.content|raw }}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div style="padding: 40% 25% 0 10%">
+                            <img src="https://impulsabalears.org/storage/app/uploads/public/61a/f77/474/61af77474238f191288026.svg">
+                        </div>
+                    </div>
+                    <div class="c-flip-card__back">
+                        <div style="position:absolute; margin-right:15px; margin-left: 15px; text-align:center; margin-top:20px; color: var(--color-text); font-size: var(--font-size-m);  line-height: var(--line-height-s); z-index:1">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'SOLUCIÓN'|_}}</strong></span>
+                            <p style="margin-top: 10px;">
+                                {% for text in texts %}
+                                {% if text.key == 'CIH-Reto5-sol' %}
+                                        {{ text.content|raw }}
+                                    {% endif %}
+                                {% endfor %}</p>
+                        </div>
+                        <div style="position:absolute; bottom:0; right: 0; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                            <span>UC3M</span>
+                        </div>
+                        <div style="position:absolute; bottom:0; height: 40% !important; width:100%; background-color: var(--color-light-grey); opacity: 0.6; background: url({{'assets/images/hackathon/foto5.jpg'|theme}}); background-size: cover; background-position: center;">
+                            &nbsp;&nbsp;&nbsp;</div>
+                        <div style="padding: 13% 9% 0 10%; opacity: 0.5; z-index:-1">
+                            <img src="{{'assets/images/apas/blanc/apa3.svg'|theme}}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--RETO6-->
+            <div class="c-resources__card o-layout__item u-1/4@l u-2/2@m c-flip-card">
+                <div class="c-resources__item c-resources__space c-flip-card__inner" style="background-color: var(--color-shade-400) ;padding:100px 20px;">
+                    <div class="c-flip-card__front">
+                        <div style="position:absolute; margin-left: 0px; margin-right: 30px; margin-top: -70px; color: var(--color-text); font-size: var(--font-size-m);line-height: var(--line-height-s);">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'RETO'|_}}6</strong></span><br/><br/>
+                            {% for text in texts %}
+                            {% if text.key == 'CIH-Reto6-text' %}
+                                    {{ text.content|raw }}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div style="padding: 40% 25% 0 10%">
+                            <img src="https://impulsabalears.org/storage/app/uploads/public/61b/c5f/34e/61bc5f34e81b9768601335.svg">
+                        </div>
+                    </div>
+                    <div class="c-flip-card__back">
+                        <div style="position:absolute; margin-right:15px; margin-left: 15px; text-align:center; margin-top:20px; color: var(--color-text); font-size: var(--font-size-m);  line-height: var(--line-height-s); z-index:1">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'SOLUCIÓN'|_}}</strong></span>
+                            <p style="margin-top: 10px;">
+                                {% for text in texts %}
+                                {% if text.key == 'CIH-Reto6-sol' %}
+                                        {{ text.content|raw }}
+                                    {% endif %}
+                                {% endfor %}
+                            </p>
+                        </div>
+                        <div style="position:absolute; bottom:0; right: 0; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                            <span>MU</span>
+                        </div>
+                        <div style="position:absolute; bottom:0; height: 40% !important; width:100%; background-color: var(--color-light-grey); opacity: 0.6; background: url({{'assets/images/hackathon/foto6.jpg'|theme}}); background-size: cover; background-position: center;">
+                            &nbsp;&nbsp;&nbsp;</div>
+                        <div style="padding: 13% 9% 0 10%; opacity: 0.5; z-index:-1">
+                            <img src="{{'assets/images/apas/blanc/apa5.svg'|theme}}">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--RETO7-->
+            <div class="c-resources__card o-layout__item u-1/4@l u-2/2@m c-flip-card">
+                <div class="c-resources__item c-resources__space c-flip-card__inner" style="background-color: var(--color-tertiary) ;padding:100px 20px;">
+                    <div class="c-flip-card__front">
+                        <div style="position:absolute; margin-left: 0px; margin-right: 30px; margin-top: -70px; color: var(--color-text); font-size: var(--font-size-m);line-height: var(--line-height-s);">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'RETO'|_}}7</strong></span><br/><br/>
+                            {% for text in texts %}
+                            {% if text.key == 'CIH-Reto7-text' %}
+                                    {{ text.content|raw }}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div style="padding: 22% 30% 0 15%;">
+                            <img src="https://impulsabalears.org/storage/app/uploads/public/65b/cb0/265/65bcb02654f30494416492.svg">
+                        </div>
+                    </div>
+                    <div class="c-flip-card__back">
+                        <div style="position:absolute; margin-right:15px; margin-left: 15px; text-align:center; margin-top:20px; color: var(--color-text); font-size: var(--font-size-m);  line-height: var(--line-height-s); z-index:1">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'SOLUCIÓN'|_}}</strong></span>
+                            <p style="margin-top: 10px;">
+                                {% for text in texts %}
+                                {% if text.key == 'CIH-Reto7-sol' %}
+                                        {{ text.content|raw }}
+                                    {% endif %}
+                                {% endfor %}
+                            </p>
+                        </div>
+                        <div style="position:absolute; bottom:0; right: 0; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                            <span>UPCT, US, ULL</span>
+                        </div>
+                        <div style="position:absolute; bottom:0; height: 40% !important; width:100%; background-color: var(--color-light-grey); opacity: 0.6; background: url({{'assets/images/hackathon/foto7.jpg'|theme}}); background-size: cover; background-position: center;">
+                            &nbsp;&nbsp;&nbsp;</div>
+                        <div style="padding: 13% 9% 0 10%; opacity: 0.5; z-index:-1">
+                            <img src="{{'assets/images/apas/blanc/apa6.svg'|theme}}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--RETO8-->
+            <div class="c-resources__card o-layout__item u-1/4@l u-2/2@m c-flip-card">
+                <div class="c-resources__item c-resources__space c-flip-card__inner" style="background-color: var(--color-light-grey) ;padding:100px 20px;">
+                    <div class="c-flip-card__front">
+                        <div style="position:absolute; margin-left: 0px; margin-right: 30px; margin-top: -70px; color: var(--color-text); font-size: var(--font-size-m);line-height: var(--line-height-s);">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'RETO'|_}}8</strong></span><br/><br/>
+                            {% for text in texts %}
+                            {% if text.key == 'CIH-Reto8-text' %}
+                                    {{ text.content|raw }}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div style="padding: 35% 40% 0 25%">
+                            <img src="https://impulsabalears.org/storage/app/uploads/public/655/31f/e39/65531fe39ff5b453262411.svg">
+                        </div>
+                    </div>
+                    <div class="c-flip-card__back">
+                        <div style="position:absolute; margin-right:15px; margin-left: 15px; text-align:center; margin-top:20px; color: var(--color-text); font-size: var(--font-size-m);  line-height: var(--line-height-s); z-index:1">
+                            <span style="color:#fff; font-size: var(--font-size-l);"><strong>#{{'SOLUCIÓN'|_}}</strong></span>
+                            <p style="margin-top: 10px;">
+                            {% for text in texts %}
+                                {% if text.key == 'CIH-Reto8-sol' %}
+                                    {{ text.content|raw }}
+                                {% endif %}
+                            {% endfor %}
+                            </p>
+                        </div>
+                        <div style="position:absolute; bottom:0; right: 0; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                            <span>UE, UCA, US</span>
+                        </div>
+                        <div style="position:absolute; bottom:0; height: 40% !important; width:100%; background-color: var(--color-light-grey); opacity: 0.6; background: url({{'assets/images/hackathon/foto8.jpg'|theme}}); background-size: cover; background-position: center;">
+                            &nbsp;&nbsp;&nbsp;</div>
+                        <div style="padding: 13% 9% 0 10%; opacity: 0.5; z-index:-1">
+                            <img src="{{'assets/images/apas/blanc/apa6.svg'|theme}}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+    </div>
+</div>
+<!--FAQS-->
+<div style="padding-bottom: 100px;">
+    <div id="{{ 'faqs'|_ }}"></div>
+
+    <div class="o-wrapper o-wrapper--l u-pdt-xxh u-pdb-l" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m" style="margin-top: -20px; padding-bottom: 30px;">
+            FAQs
+        </div>
+        <div class="o-wrapper c-accordion">
+            <div class="c-accordion__item js-accordion js-accordion-gobernanza">
+                {% for text in texts %}
+                    {% if text.key == 'CIH-FAQ2-title' %}
+                        {{ text.content|striptags }}
+                    {% endif %}
+                {% endfor %}
+                 <span>+</span>
+            </div>
+            <div class="c-accordion__content ">
+                <div class="c-description--v1">
+                {% for text in texts %}
+                    {% if text.key == 'CIH-FAQ2-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="o-wrapper c-accordion">
+            <div class="c-accordion__item js-accordion js-accordion-gobernanza">
+                {% for text in texts %}
+                    {% if text.key == 'CIH-FAQ3-title' %}
+                        {{ text.content|striptags }}
+                    {% endif %}
+                {% endfor %}
+                 <span>+</span>
+            </div>
+            <div class="c-accordion__content ">
+                <div class="c-description--v1">
+                {% for text in texts %}
+                    {% if text.key == 'CIH-FAQ3-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="o-wrapper c-accordion">
+            <div class="c-accordion__item js-accordion js-accordion-gobernanza">
+                {% for text in texts %}
+                    {% if text.key == 'CIH-FAQ4-title' %}
+                        {{ text.content|striptags }}
+                    {% endif %}
+                {% endfor %}
+                 <span>+</span>
+            </div>
+            <div class="c-accordion__content ">
+                <div class="c-description--v1">
+                {% for text in texts %}
+                    {% if text.key == 'CIH-FAQ4-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="o-wrapper c-accordion">
+            <div class="c-accordion__item js-accordion js-accordion-gobernanza">
+                {% for text in texts %}
+                    {% if text.key == 'CIH-FAQ5-title' %}
+                        {{ text.content|striptags }}
+                    {% endif %}
+                {% endfor %}
+                 <span>+</span>
+            </div>
+            <div class="c-accordion__content ">
+                <div class="c-description--v1">
+                {% for text in texts %}
+                    {% if text.key == 'CIH-FAQ5-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="c-contact-banner--no-margin">
+    {% partial 'components/contactBanner' %}
+    </div>

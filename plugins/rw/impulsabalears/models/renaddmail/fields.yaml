@@ -1,0 +1,64 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.plugin.name'
+        span: auto
+        type: text
+    surnames:
+        label: 'rw.impulsabalears::lang.impulsabalears.surname'
+        span: auto
+        type: text
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        span: auto
+        type: text
+    position:
+        label: 'rw.impulsabalears::lang.impulsabalears.position'
+        span: auto
+        type: text
+    email:
+        label: 'rw.impulsabalears::lang.fields.email'
+        span: auto
+        type: text
+    phone:
+        label: 'rw.impulsabalears::lang.impulsabalears.phone'
+        span: auto
+        type: text
+    text_iniciatives:
+        label: 'rw.impulsabalears::lang.TextIniciatives'
+        size: large
+        span: full
+        type: textarea
+    text_participate:
+        label: 'rw.impulsabalears::lang.TextParticipate'
+        size: large
+        span: full
+        type: textarea
+    text_interest:
+        label: 'rw.impulsabalears::lang.TextInterests'
+        size: large
+        span: full
+        type: textarea
+    is_water:
+        label: 'rw.impulsabalears::lang.Water'
+        span: auto
+        type: checkbox
+    is_energy:
+        label: 'rw.impulsabalears::lang.Energy'
+        span: auto
+        type: checkbox
+    is_food:
+        label: 'rw.impulsabalears::lang.Food'
+        span: auto
+        type: checkbox
+    is_materials:
+        label: 'rw.impulsabalears::lang.Materials'
+        span: auto
+        type: checkbox
+    is_mobility:
+        label: 'rw.impulsabalears::lang.Mobility'
+        span: auto
+        type: checkbox
+    is_territory_sea:
+        label: 'rw.impulsabalears::lang.TerritorySea'
+        span: auto
+        type: checkbox

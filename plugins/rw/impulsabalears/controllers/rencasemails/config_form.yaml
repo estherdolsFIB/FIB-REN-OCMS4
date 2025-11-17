@@ -1,0 +1,10 @@
+name: RencaseMails
+form: $/rw/impulsabalears/models/rencasemail/fields.yaml
+modelClass: Rw\Impulsabalears\Models\RencaseMail
+defaultRedirect: rw/impulsabalears/rencasemails
+create:
+    redirect: 'rw/impulsabalears/rencasemails/update/:id'
+    redirectClose: rw/impulsabalears/rencasemails
+update:
+    redirect: rw/impulsabalears/rencasemails
+    redirectClose: rw/impulsabalears/rencasemails

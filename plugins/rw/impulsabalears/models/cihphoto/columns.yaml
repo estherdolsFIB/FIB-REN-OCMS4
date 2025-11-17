@@ -1,0 +1,15 @@
+columns:
+    id:
+        label: id
+        type: number
+    hackathon_id:
+        label: hackathon_id
+        type: number
+        select: title
+        relation: hackathon
+    title:
+        label: Título
+        type: text
+    name:
+        label: Nombre
+        type: text

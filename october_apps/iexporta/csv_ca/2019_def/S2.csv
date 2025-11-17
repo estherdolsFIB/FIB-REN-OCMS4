@@ -1,0 +1,91 @@
+debtor,creditor,amount,risk
+Illes Balears,França,26689.72072,1
+Illes Balears,Alemanya,5609.18733,1
+Illes Balears,Països Baixos,3597.65414,1
+Illes Balears,Itàlia,2548.54351,1
+Illes Balears,Portugal,1057.70089,1
+Illes Balears,Bèlgica,504.11854,1
+Illes Balears,Finlàndia,186.34672,1
+Illes Balears,Àustria,58.39111,1
+Illes Balears,Lituània,44.19336,1
+Illes Balears,Grècia ,30.96282,1
+Illes Balears,Luxemburg,8.64333,1
+Illes Balears,Eslovènia,3.57588,1
+Illes Balears,Dinamarca,8426.31068,2
+Illes Balears,Regne Unit,3527.44405,2
+Illes Balears,Polònia,3250.33084,2
+Illes Balears,República Txeca,765.0845,2
+Illes Balears,Turquia,175.2,3
+Illes Balears,Suïssa,111.64492,3
+Illes Balears,Gibraltar,7.08247,3
+Illes Balears,Andorra,6.17837,3
+Illes Balears,Israel,209.87158,4
+Illes Balears,Líban,94.617,4
+Illes Balears,Iraq,18.75,4
+Illes Balears,Sri Lanka,3.93713,5
+Illes Balears,Japó,2648.07406,6
+Illes Balears,Taiwan,330.675,6
+Illes Balears,Xina,43.09741,6
+Illes Balears,Indonèsia,63.85888,7
+Illes Balears,Illes Maldives,6.02352,7
+Illes Balears,Tunísia,141.11787,8
+Illes Balears,Marroc,55.9427,8
+Illes Balears,Cap Verd,403.44122,9
+Illes Balears,Sud-àfrica,0.261,9
+Illes Balears,Estats Units,4765.92218,10
+Illes Balears,Mèxic,894.78429,11
+Illes Balears,Cuba,589.35216,11
+Illes Balears,República Dominicana,202.74914,11
+Illes Balears,Xile,71.67648,11
+Illes Balears,Colòmbia,66.67572,11
+Illes Balears,Brasil,49.8,11
+Illes Balears,Uruguai,2.1114,11
+Illes Balears,Argentina,0.18011,11
+Illes Balears,Austràlia,959.7,12
+Illes Balears,Illes Fiji,0.05,12
+Illes Balears,Sense classificar,12.02326,14
+França,No,0,0
+Alemanya,No,0,0
+Països Baixos,No,0,0
+Itàlia,No,0,0
+Portugal,No,0,0
+Bèlgica,No,0,0
+Finlàndia,No,0,0
+Àustria,No,0,0
+Lituània,No,0,0
+Grècia ,No,0,0
+Luxemburg,No,0,0
+Eslovènia,No,0,0
+Dinamarca,No,0,0
+Regne Unit,No,0,0
+Polònia,No,0,0
+República Txeca,No,0,0
+Turquia,No,0,0
+Suïssa,No,0,0
+Gibraltar,No,0,0
+Andorra,No,0,0
+Israel,No,0,0
+Líban,No,0,0
+Iraq,No,0,0
+Sri Lanka,No,0,0
+Japó,No,0,0
+Taiwan,No,0,0
+Xina,No,0,0
+Indonèsia,No,0,0
+Illes Maldives,No,0,0
+Tunísia,No,0,0
+Marroc,No,0,0
+Cap Verd,No,0,0
+Sud-àfrica,No,0,0
+Estats Units,No,0,0
+Mèxic,No,0,0
+Cuba,No,0,0
+República Dominicana,No,0,0
+Xile,No,0,0
+Colòmbia,No,0,0
+Brasil,No,0,0
+Uruguai,No,0,0
+Argentina,No,0,0
+Austràlia,No,0,0
+Illes Fiji,No,0,0
+Sense classificar,No,0,0

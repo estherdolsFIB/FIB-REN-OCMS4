@@ -1,0 +1,44 @@
+
+<div class="o-wrapper o-wrapper--l u-pdv-l">
+    <div class="js-tab-container u-font-size-m">
+        <div class="u-pdv-xl">
+            <div class="{% if loop.index == 1 %}is-active{% endif %}" id="js-content">
+                {% partial '@list' %}
+            </div>
+        </div>
+    </div>
+</div>
+<div class="
+    c-grid-items__patron
+    c-grid-items__patron--gray
+    c-grid-items__patron--left
+    c-prensa__patron
+"></div>
+
+{% put scripts %}
+    <script>
+        $('body').on('click', '.c-accordion__pagination a', function (event) {
+            var page = $(this).text();
+            let year = $('.js-years-list').find('.is-active').text();
+            console.log(year);
+            event.preventDefault();
+
+            if ($(this).attr('href') != '#') {
+                $.request('onPartialPagination', {
+                    data: {
+                        page: page,
+                        year: year
+                    },
+                    update: { 'VoicesList/list': '#js-content'},
+                });
+
+                setTimeout(function () {
+                        let offset = $('.c-newsletter__years').offset().top - 100;
+                        $("html, body").animate({
+                            scrollTop: offset
+                        }, 500);
+                }, 200);
+            }
+        });
+    </script>
+{% endput %}

@@ -1,0 +1,4 @@
+title: CIHCompanies
+modelClass: Rw\Impulsabalears\Models\CIHCompany
+toolbar:
+    buttons: reorder_toolbar

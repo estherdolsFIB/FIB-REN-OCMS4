@@ -1,0 +1,4 @@
+title: PDFs
+modelClass: Rw\Impulsabalears\Models\PDF
+toolbar:
+    buttons: reorder_toolbar

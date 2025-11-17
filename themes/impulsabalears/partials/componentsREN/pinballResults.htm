@@ -1,0 +1,82 @@
+
+
+<p class=" u-uppercase" style="font-weight: normal; color:#ffa101; font-family:'Oswald';">{{ 'Principales actores'|_ }}</p>
+<table class="pinballDetail_table">
+    <tr>
+        <td width="100" style="border-bottom:none; "></td>
+        <td width="300" style="color:#ffa101; font-family:'Oswald'; border-bottom:none;">{{ 'Empresas'|_ }}</td>
+        <td width="300" style="color:#ffa101; font-family:'Oswald'; border-bottom:none;">{{ 'Trabajadores'|_ }}</td>
+        <td width="300" style="border-bottom:none; "></td>
+    </tr>
+    <tr>
+        <td style="border-bottom:none; "><img src="{{ 'assets/images/pinball/roda1.svg'|theme }}" style="max-width: 50px; text-align: center;"></td>
+        <td style="border-bottom:none;" align="center">
+            <div class="pinballDetail_table__marcador1">
+                <div class="pinballDetail_table__bg">
+                    <span class="pinballDetail_table__text">{{ selected_branch.companies |raw }}</span>
+                </div>
+            </div>
+        </td>
+        <td style="border-bottom:none; " align="center">
+            <div class="pinballDetail_table__marcador1">
+                <div class="pinballDetail_table__bg">
+                    <span class="pinballDetail_table__text">{{ selected_branch.workers |raw }}</span>
+                </div>
+            </div>
+        </td>
+        <td style="border-bottom:none;"></td>
+    </tr>
+</table>
+<br/><br/>
+<p class="u-uppercase" style="font-weight: normal; color:#ffa101; font-family:'Oswald';">{{ '%Producción'|_ }}</p>
+<table class="pinballDetail_table">
+    <tr>
+        <td style="border-bottom:none;" width="100"></td>
+        <td style="border-bottom:none;" width="300"></td>
+        <td style="border-bottom:none;" width="300"></td>
+        <td style="border-bottom:none;" width="300"></td>
+    </tr>
+    <tr>
+        <td style="border-bottom:none;"><img src="{{ 'assets/images/pinball/roda2.svg'|theme }}" style="max-width: 50px; text-align: center;"></td>
+        <td align="center" style="align-items: center; padding-bottom: 10px; border-bottom:none;">
+            <div class="pinballDetail_table__marcador1">
+                <div class="pinballDetail_table__bg2">
+                    <span class="pinballDetail_table__text">{{ selected_branch.level1 |raw }}</span>
+                </div>
+                <div class="pinballDetail_table__perc">%</div>
+            </div>
+        </td> 
+        <td align="center" style="align-items: center; padding-bottom: 10px; border-bottom:none;">
+            <div class="pinballDetail_table__marcador1">
+                <div class="pinballDetail_table__bg2">
+                    <span class="pinballDetail_table__text">{{ selected_branch.level2 |raw }}</span>
+                </div>
+                <div class="pinballDetail_table__perc">%</div>
+            </div>
+        </td> 
+        <td align="center" style="align-items: center; padding-bottom: 10px;  border-bottom:none;">
+            <div class="pinballDetail_table__marcador1">
+                <div class="pinballDetail_table__bg2">
+                    <span class="pinballDetail_table__text">{{ selected_branch.level3 |raw }}</span>
+                </div>
+                <div class="pinballDetail_table__perc">%</div>
+            </div>
+        </td> 
+    </tr>
+    <tr>
+        <td style="border-bottom:none;"></td>
+        <td style="align-items: center; color:#ffa101; font-family:'Oswald'; border-bottom:none; ">
+            {{ 'Nivel'|_ }} 1<br/>
+            {{ 'Impacto directo'|_ }}
+        </td> 
+        <td style="align-items: center; color:#ffa101; font-family:'Oswald'; border-bottom:none; ">
+            {{ 'Nivel'|_ }} 2<br/>
+            {{ 'Impacto indirecto'|_ }}
+        </td> 
+        <td style="align-items: center; color:#ffa101; font-family:'Oswald'; border-bottom:none; ">
+            {{ 'Nivel'|_ }} 3<br/>
+            {{ 'Impacto total'|_ }}
+        </td> 
+    </tr>
+</table>
+

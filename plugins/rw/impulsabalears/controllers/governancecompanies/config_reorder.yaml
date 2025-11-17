@@ -1,0 +1,5 @@
+title: Empresas de Gobernanza (Empresa - Rol)
+modelClass: Rw\Impulsabalears\Models\GovernanceCompany
+nameFrom: reorder
+toolbar:
+    buttons: reorder_toolbar

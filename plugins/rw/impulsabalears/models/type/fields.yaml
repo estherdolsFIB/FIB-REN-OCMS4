@@ -1,0 +1,13 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.types'
+        span: auto
+        type: text
+    companyClassifications:
+        label: 'rw.impulsabalears::lang.fields.company_classification'
+        span: auto
+        path: field_company_classifications
+        type: partial
+        context:
+            - update
+            - preview

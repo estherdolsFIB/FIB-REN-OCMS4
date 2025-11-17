@@ -1,0 +1,20 @@
+url = "/resultados"
+layout = "default"
+title = "Resultados busqueda"
+
+[viewBag]
+localeUrl[ca] = "/resultats"
+==
+<div class="u-position-relative c-banner-heading-small u-flex u-flex-middle">
+    {% component 'pageHeaderDetails' %}
+    <div class="o-wrapper o-wrapper--l u-pdv-xxh">
+        <div class="u-color-shade-0 c-banner-heading__title u-mrb-xl"> <h1>{{ 'Resultados de búsqueda'|_ }}</h1></div>
+    </div>
+</div>
+<div class="o-wrapper o-wrapper--l u-pdv-xl">
+    <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+        <li><a href="{{ 'index'|page }}">{{ 'Home'|_ }}</a></li>
+        <li class="active">{{ 'Resultados de búsqueda'|_ }}</li>
+    </ul>
+</div>
+{% partial 'SearchEngine/result' %}

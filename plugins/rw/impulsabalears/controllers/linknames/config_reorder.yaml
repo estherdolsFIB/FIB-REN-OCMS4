@@ -1,0 +1,4 @@
+title: LinkNames
+modelClass: Rw\Impulsabalears\Models\LinkName
+toolbar:
+    buttons: reorder_toolbar

@@ -1,0 +1,120 @@
+fields:
+    statement:
+        label: 'rw.impulsabalears::lang.Statement'
+        size: ''
+        span: full
+        type: richeditor
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        size: ''
+        span: auto
+        type: richeditor
+    slug:
+        label: Slug
+        span: auto
+        type: text
+    phrase:
+        label: 'rw.impulsabalears::lang.phrase'
+        size: ''
+        span: full
+        type: richeditor
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        nameFrom: name
+        descriptionFrom: description
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+        span: auto
+        type: relation
+    company_desc:
+        label: 'rw.impulsabalears::lang.fields.company'
+        size: ''
+        span: auto
+        type: richeditor
+    challenges:
+        label: 'rw.impulsabalears::lang.challenges'
+        size: large
+        span: full
+        stretch: 0
+        type: richeditor
+    solutions:
+        label: 'rw.impulsabalears::lang.renSolutions'
+        size: large
+        span: full
+        type: richeditor
+    results:
+        label: 'rw.impulsabalears::lang.renResults'
+        size: large
+        span: full
+        type: richeditor
+    is_frontpage:
+        label: 'rw.impulsabalears::lang.renPortada'
+        span: left
+        type: checkbox
+    url1:
+        label: 'Enlace relacionado 1'
+        span: left
+        type: text
+    photo:
+        label: 'rw.impulsabalears::lang.Photo'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    case_url:
+        label: 'Case url'
+        span: full
+        type: text
+    apas:
+        span: auto
+        path: field_apas
+        type: partial
+        context:
+            - update
+            - preview
+    axes:
+        span: auto
+        path: field_axes
+        type: partial
+    fileupload1:
+        label: 'Foto slider 1'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    fileupload2:
+        label: 'Foto slider 2'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    fileupload3:
+        label: 'Foto slider 3'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    fileupload4:
+        label: 'Foto slider 4'
+        span: auto
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        type: fileupload
+    template:
+        label: 'rw.impulsabalears::lang.template'
+        span: auto
+        type: number

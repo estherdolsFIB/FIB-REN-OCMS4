@@ -1,0 +1,11 @@
+columns:
+    question:
+        label: 'rw.impulsabalears::lang.fields.question'
+        type: text
+        searchable: true
+        sortable: true
+    answer:
+        label: 'rw.impulsabalears::lang.fields.answer'
+        type: text
+        searchable: true
+        sortable: true

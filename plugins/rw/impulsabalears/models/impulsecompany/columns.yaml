@@ -1,0 +1,11 @@
+columns:
+    name:
+        label: name
+        type: text
+        searchable: true
+        sortable: true
+    is_patrono:
+        label: 'rw.impulsabalears::lang.fields.is_patrono'
+        type: switch
+        searchable: false
+        sortable: true

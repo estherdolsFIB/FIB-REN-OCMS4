@@ -1,0 +1,48 @@
+title = "Voces circulares"
+layout = "default"
+url = "/reN/voces-circulares"
+
+[viewBag]
+localeUrl[ca] = "/reN/veus-circulars"
+
+[VoicesList]
+==
+
+<div class="u-position-relative c-banner-heading u-flex u-flex-middle">
+    {% component 'pageHeaderDetails' %}
+</div>
+
+<div class="u-bg-color-background u-pdb-xxh">
+    <div class="o-wrapper o-wrapper--l u-pdt-l u-pdb-xxh">
+        <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+            <li><a href="{{ 'index'|page }}">{{ 'Home'|_ }}</a></li>
+            <li><a href="{{ 'reN/reN'|page }}" style="text-transform: none;">{{ 're<sup>N</sup>'|_ }}</a></li>
+            <li class="active">{{ 'Voces circulares'|_ }}</li>
+        </ul>
+    </div>
+    <div class="o-wrapper o-wrapper--l " data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m">
+            {% for text in texts %}
+                {% if text.key == 'reN-voces-section-title' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-description--v1" data-aos-delay="300">
+            {% for text in texts %}
+                {% if text.key == 'reN-voces-content' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div  data-aos-delay="300">
+        {% component 'VoicesList' %}
+        </div>
+    </div>
+
+    </div>
+</div>
+
+<div class="c-contact-banner--no-margin">
+    {% partial 'componentsREN/contactBannerRENVoces' %}
+    </div>

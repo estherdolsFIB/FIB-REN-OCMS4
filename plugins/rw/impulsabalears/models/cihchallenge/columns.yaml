@@ -1,0 +1,38 @@
+columns:
+    id:
+        label: id
+        type: number
+    hackathon_id:
+        label: Hackathon
+        type: number
+        select: title
+        relation: hackathon
+    company_id:
+        label: 'rw.impulsabalears::lang.fields.company'
+        type: number
+        select: name
+        relation: company
+    apa_id:
+        label: APA
+        type: number
+    num:
+        label: 'Núm. Reto'
+        type: number
+    description:
+        label: 'rw.impulsabalears::lang.impulsabalears.description'
+        type: text
+    solution:
+        label: Solución
+        type: text
+    universities:
+        label: Universidades
+        type: text
+    color:
+        label: color
+        type: text
+    created_at:
+        label: created_at
+        type: datetime
+    updated_at:
+        label: updated_at
+        type: datetime

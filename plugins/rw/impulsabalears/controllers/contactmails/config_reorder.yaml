@@ -1,0 +1,4 @@
+title: ContactMails
+modelClass: Rw\Impulsabalears\Models\ContactMail
+toolbar:
+    buttons: reorder_toolbar

@@ -1,0 +1,16 @@
+fields:
+    question:
+        label: 'rw.impulsabalears::lang.fields.question'
+        size: tiny
+        span: full
+        type: richeditor
+        toolbarButtons: fullscreen|bold|italic|underline|undo|redo|clearFormatting|selectAll|html
+    answer:
+        label: 'rw.impulsabalears::lang.fields.answer'
+        size: large
+        span: full
+        type: richeditor
+    link:
+        label: 'rw.impulsabalears::lang.impulsabalears.link'
+        span: auto
+        type: text

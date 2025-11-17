@@ -1,0 +1,125 @@
+<div id="tableLA">
+    <div id="llegenda" class="c-circular-llegenda">
+        {{ 'Valoración: +' |_ }}
+        <div style="margin-left: 10px;" class="c-circular-legend c-circular-legend--taronja"></div>
+        <div style="margin-left: 10px;" class="c-circular-legend c-circular-legend--gris"></div>
+        <div style="margin-left: 10px; margin-right: 10px;" class="c-circular-legend c-circular-legend--negre"></div> 
+        -
+    </div>
+    <table class="c-circular-table">
+        <thead>
+            <tr>
+                <th colspan="2" class="u-align-left">
+                    <span data-tooltip="LACircular" class="c-tooltip-info js-tooltip u-uppercase">
+                        {{ 'Líneas de acción' |_ }}
+                        <img data-tooltip="LACircular" class="js-tooltip" style="width:20px;" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" />
+                    </span>
+                </th>
+                <th>
+                    <span data-tooltip="direccionCircular" class="c-tooltip-info js-tooltip u-uppercase">
+                        {{ 'Dirección' |_ }}
+                        <img data-tooltip="direccionCircular" class="js-tooltip" style="width:20px;" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" />
+                    </span>
+                </th>
+                <th>
+                    <span data-tooltip="velocidadCircular" class="c-tooltip-info js-tooltip u-uppercase">
+                        {{ 'Velocidad' |_ }}
+                        <img data-tooltip="velocidadCircular" class="js-tooltip" style="width:20px;" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" />
+                    </span>
+                </th>
+                <th>
+                    <span class="c-tooltip-info js-tooltip">{{ 'Última actualización' |_ }}</span>
+                    
+                </th>
+                <th style="width:50px;"></th>
+            </tr>
+            
+        </thead>
+        <tbody>
+            {% set apa_ant = 0 %}
+            {% for la in circularLAs %}
+                {% if la.in_list %}
+                    {% if apa_ant < la.apa_id %}
+                        {% set icon = 'assets/images/apas/apa' ~ la.apa_id ~'.svg' %}
+                        <tr class="APA-row">
+                            <td><img style="width:50px" src="{{ icon |theme }}" alt="" /></td>
+                            <td class="u-align-left" style="color:var(--color-primary); font-weight: 600;">
+                                <span>
+                                    {{ apas[la.apa_id-1].description }}
+                                </span>
+                            </td>
+                            <td colspan="4"></td>
+                        </tr>
+                        {% set apa_ant = la.apa_id %}
+                    {% endif %}
+                    {% set direction = '<div class="c-circular-marcador c-circular-marcador--taronja" onmouseover="show(\'tooltip_3\');" onmouseout="hide(\'tooltip_3\');"></div>' %}
+                {% if la.direction == 0 %}
+                        {% set direction = '<span style="cursor:default" onmouseover="show(\'tooltip_5\');" onmouseout="hide(\'tooltip_5\');">-</span>' %}
+                    {% elseif la.direction == '1' %}
+                        {% set direction = '<div class="c-circular-marcador c-circular-marcador--negre" onmouseover="show(\'tooltip_1\');" onmouseout="hide(\'tooltip_1\');"></div>' %}
+                    {%  elseif la.direction ==  '2' %}
+                        {% set direction = '<div class="c-circular-marcador c-circular-marcador--gris" onmouseover="show(\'tooltip_2\');" onmouseout="hide(\'tooltip_2\');"></div>' %}
+                    {% endif %}
+
+                    {% set speed = '<div class="c-circular-marcador c-circular-marcador--taronja" onmouseover="show(\'tooltip_3\');" onmouseout="hide(\'tooltip_3\');"></div>' %}
+                {% if la.speed == 0 %}
+                        {% set speed = '<span style="cursor:default" onmouseover="show(\'tooltip_5\');" onmouseout="hide(\'tooltip_5\');">-</span>' %}
+                    {% elseif la.speed == '1' %}
+                        {% set speed = '<div class="c-circular-marcador c-circular-marcador--negre" onmouseover="show(\'tooltip_1\');" onmouseout="hide(\'tooltip_1\');"></div>' %}
+                    {%  elseif la.speed ==  '2' %}
+                        {% set speed = '<div class="c-circular-marcador c-circular-marcador--gris" onmouseover="show(\'tooltip_2\');" onmouseout="hide(\'tooltip_2\');"></div>' %}
+                    {% endif %}
+
+                    <tr class="APA-rowDetail">
+                        <td style="width:70px;"></td>
+                        <td class="u-align-left">{{ la.title }}</td>
+                        <td>{{ direction |raw }}</td>
+                        <td>{{ speed |raw }}</td>
+                        <td>{{ la.last_update |raw }}</td>
+                        <td>
+                            <img onclick="changeDivLA('LA', '{{ la.dashboard }}')"
+                                style="width:30px; cursor:pointer;" 
+                                src="{{ 'assets/images/areaPrivada/go_in.svg'|theme }}" alt="" />
+                        </td>
+                    </tr>
+                {% endif %}
+            {%endfor%}
+            
+        </tbody>
+    </table>
+</div>
+<div id="frameLA" style="display:none;">
+    <div style="text-align: right; margin-top:15px; margin-bottom:15px;">
+        <a class="c-btn c-btn--LA c-btn--fw-mb u-mrb-xs u-mrb-none@s" style="font-size:var(--font-size-s)" onclick="changeDivLA('CA','')">
+            {{ 'Vuelve al cuadro de mandos' |_ }}
+        </a>
+    </div>
+    <iframe id="frame_powerBI_LA" width="1346" height="1171"  frameborder="0" allowFullScreen="true"></iframe>
+</div>
+<!--{% for la in circularLAs %}
+<div id="frameLA{{ la.id }}" style="display:none;">
+    {{ la.dashboard | raw }}
+    <div style="text-align: right; margin-top:15px; margin-bottom:15px;">
+        <a class="c-btn c-btn--primary c-btn--fw-mb u-mrb-xs u-mrb-none@s" style="font-size:var(--font-size-s)" onclick="changeDivLA('CA', '{{la.id}}')">
+            {{ 'Vuelve al cuadro de mandos' |_ }}
+        </a>
+    </div>
+</div>
+{%endfor %}-->
+
+{% put scripts %}
+<script>
+    function changeDivLA(tipo, url) {
+        if (tipo=='CA'){ 
+            $('#tableLA').show();
+            $('#frameLA').hide();
+            $('#frame_powerBI_LA').attr('src',''); 
+            document.getElementById("tableLA").scrollIntoView();
+        }else if(tipo==('LA')){  
+            $('#tableLA').hide();
+            $('#frame_powerBI_LA').attr('src',url);
+            $('#frameLA').show(); 
+        }     
+    }
+</script>
+{% endput %}

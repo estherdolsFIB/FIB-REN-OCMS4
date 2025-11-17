@@ -1,0 +1,4 @@
+title: StrategicInitiatives
+modelClass: Rw\Impulsabalears\Models\StrategicInitiative
+toolbar:
+    buttons: reorder_toolbar

@@ -1,0 +1,24 @@
+curriculum:
+    label: CV
+    view:
+        form: $/rw/impulsabalears/models/curriculum/fields.yaml
+        toolbarButtons: update|delete
+    manage:
+        form: $/rw/impulsabalears/models/curriculum/fields.yaml
+        list: $/rw/impulsabalears/models/curriculum/columns.yaml
+governances:
+    label: 'rw.impulsabalears::lang.impulsabalears.type_governance'
+    view:
+        list: $/rw/impulsabalears/models/governance/columns.yaml
+        toolbarButtons: add|remove
+    manage:
+        list: $/rw/impulsabalears/models/governance/columns.yaml
+        form: $/rw/impulsabalears/models/governance/fields.yaml
+functions:
+    label: 'rw.impulsabalears::lang.impulsabalears.type_function'
+    view:
+        list: $/rw/impulsabalears/models/usfunction/columns.yaml
+        toolbarButtons: add|remove
+    manage:
+        list: $/rw/impulsabalears/models/usfunction/columns.yaml
+        form: $/rw/impulsabalears/models/usfunction/fields.yaml

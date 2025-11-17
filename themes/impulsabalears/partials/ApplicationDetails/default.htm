@@ -1,0 +1,394 @@
+
+<div class="u-pdt-xxxl u-pdb-xl u-pdv-xxxl@m u-pdv-xxxh@l u-color-text" >
+    <div class="o-wrapper o-wrapper--l u-pdt-xl u-pdt-xxxh@xl">
+        <h1 class="c-title--v6">i|{{ solution.title }}</h1>
+        <div class="u-mrt-xl u-mrt-xxxl@m u-mrt-xxxh@xl">
+            <div class="o-layout o-layout--gutter-m">
+                <div class="o-layout__item u-1/2@m u-flex">
+                    <div class="c-box-icg c-box-icg--grey">
+                        <div class="c-box-icg__title">{{ '¿Qué es?'|_ }}</div>
+                        <div class="c-box-icg__description u-mrt-s u-mrb-xl@m">{{ solution.definition|raw }}</div>
+                    </div>
+                </div>
+                <div class="o-layout__item u-1/2@m u-flex">
+                    <div class="c-box-icg c-box-icg--primary">
+                        <div class="c-box-icg__title">{{ '¿Qué ofrece?'|_ }}</div>
+                        <div class="c-box-icg__description u-mrt-s u-mrb-xl@m">{{ solution.offering|raw }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if (solution.is_patrono and (not user or (user and 'patronos' not in user.groups|column('code') and 'empleado-patrono' not in user.groups|column('code')))) %}
+            <div class="u-pdh-xxxh@m u-mrt-xh">
+                <div class="u-flex u-flex-between u-flex-bottom">
+                    <div class="u-pdr-xxxh@m u-pdr-s">
+                        <div class="c-title c-title--v5 u-color-primary">{{ solution.comment ? solution.comment : 'Contenido solo visible para Patronos'|_ }}
+                        </div>
+                        <div class="c-description--v2 u-color-primary u-mrt-m">
+                            {% if solution.title == 'CIRCHOT' %}
+                            {% else %}
+                                {{ 'Esta aplicación es de uso exclusivo para nuestros patronos.'|_ }}<br>
+                                {{ 'Contacta con nosotros para que podamos ayudarte.'|_ }}
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="u-flex-shrink-0">
+                        {% if solution.title != 'CIRCHOT' %}
+                            <img src="{{ 'assets/images/usuario2.svg'|theme }}" alt=""/>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="u-align-right u-mrt-xl u-mrt-xxl@m u-mrt-xh@xl">
+                <a class="c-btn c-btn--primary c-btn--fw-mb u-mrb-xs u-mrb-none@s" href="{{ 'index'|page }}" >{{ 'Volver a
+                    web impulsa'|_ }}</a>
+                {% if not user %}
+                    <a class="c-btn c-btn--grey c-btn--fw-mb u-mrl-s@s" data-toggle-class="is-active" data-toggle-class-item="login" href="#">{{ 'Accede o regístrate como usuario'|_ }}</a>
+                {% endif %}
+            </div>
+        {% elseif not user and not solution.is_patrono %}
+            <div class="u-align-right u-mrt-xl u-mrt-xxl@m u-mrt-xh@xl">
+                <a class="c-btn c-btn--primary c-btn--fw-mb u-mrb-xs u-mrb-none@s" href="{{ 'index'|page }}" >{{ 'Volver a
+                    web impulsa'|_ }}</a>
+                <a class="c-btn c-btn--grey c-btn--fw-mb u-mrl-s@s" data-toggle-class="is-active" data-toggle-class-item="login" href="#">{{ 'Accede o regístrate como usuario'|_ }}</a>
+            </div>
+        {% else %}
+{#            {% if isMobile %}#}
+                <div class="u-pdh-xxxh@m u-mrt-xh u-display-none@l">
+                    <div class="u-flex u-flex-between u-flex-bottom">
+                        <div class="u-pdr-xxxh@m u-pdr-s">
+                            <div class="c-title c-title--v5 u-color-primary">{{ solution.comment ? solution.comment : 'Solo en versión escritorio'|_ }}</div>
+                            <div class="c-description--v2 u-color-primary u-mrt-m">
+                                {{ 'Este contenido solo es accesible en versión escritorio'|_ }}.
+                            </div>
+                        </div>
+                        {% if solution.is_patrono %}
+                            <div class="u-flex-shrink-0">
+                                <img src="{{ 'assets/images/usuario2.svg'|theme }}" alt=""/>
+                            </div>
+                        {% else %}
+                            <div class="u-flex-shrink-0">
+                                <span class="fa fa-3x fa-desktop u-color-primary"></span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="u-align-right u-mrt-xl u-mrt-xxl@m u-mrt-xh@xl u-display-none@l">
+                    <a class="c-btn c-btn--primary c-btn--fw-mb u-mrb-xs u-mrb-none@s" href="{{ 'index'|page }}" >
+                        {{ 'Volver a web impulsa'|_ }}
+                    </a>
+                </div>
+{#            {% else %}#}
+                <!--Si es i|circular carregam el partial amb la informació, no ha de carregar el contingut des de frame-->
+                {% if (solution.title=='circular') %}
+                    {% partial 'AreaPrivada/circular' %}
+                {% endif %}
+                <!--Si es i|ESG carregam el partial amb la informació, no ha de carregar el contingut des de frame-->
+                {% if (solution.title=='esg') %}
+                    {% partial 'Aplicacions/ESG/structure' %}
+                {% endif %}
+                {% if solution.iframe and solution.iframe is not same as("\r\n") %}
+                    <div class="u-mrt-h u-display-none#l">
+                        <div class="o-layout c-box-icg__tabs u-flex u-flex-center">
+                            <div class="c-box-icg__container c-box-icg--primary c-tabs__item is-active single-iframe {#u-1/1 u-mrh-none#}">
+                                <div class="c-box-icg__container-inside">
+                                    <div class="u-bg-color-shade-0 u-pd-l">
+                                        {% set es_patrono = false %}
+                                        {% if (user and 'patronos' in user.groups|column('code') or 'empleado-patrono' in user.groups|column('code')) %}
+                                            {% set es_patrono = true %}
+                                        {% endif %}
+                                        {{ solution.iframe|replace({'{{userId}}': user.id, "<?php echo $_GET['idDash'] ?>": idDash, '{{idDash}}': idDash, '{{esPatrono}}':es_patrono })|raw }}
+                                        {% if solution.component and solution.component is not same as("\r\n") %}
+                                        <div class="u-pd-l" style="padding-top: 0px !important;">
+                                            {% partial solution.component %}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {%if solution.contentCategories|length > 0 %}
+                    <div class="u-pdh-xxxh@m u-mrt-xxl u-display-none#l">
+                        <div class="u-align-right">
+                             <span data-tooltip="vigilancia" class="c-tooltip-info js-tooltip u-uppercase">{{ 'Niveles de vigilancia'|_ }}
+                                <img data-tooltip="vigilancia" class="js-tooltip"  width="22" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" />
+                            </span>
+
+                        </div>
+                        <div class="c-simple-tabs js-accordion-ap u-mrt-xs">
+                            {% for category in solution.contentCategories %}
+                                <h3 class="c-simple-tabs__head">{{ category.title }} <span class="c-simple-tabs__icon"></span></h3>
+                                <div class="c-simple-tabs__body">
+                                    <div class="u-align-center">
+                                        <span data-tooltip="canales" class="c-tooltip-info js-tooltip u-uppercase u-color-text">{{ 'Canales disponibles'|_ }}
+                                            <img data-tooltip="canales" class="js-tooltip"  width="22" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" />
+                                        </span>
+                                    </div>
+                                    <div class="o-layout o-layout--gutter-m c-grid-blocks-2cols c-grid-blocks-2cols--big u-mrt-xs js-tab-container">
+                                        {% for row in category.contents|batch(2) %}
+                                            {% for content in row %}
+                                                <div class="o-layout__item u-1/2@m c-grid-blocks-2cols__col js-tab-selector">
+                                                    <a {% if content.anchor %}id="{{ content.anchor }}"{% endif %} href="" class="c-grid-blocks-2cols__item" data-tab-toggle="true" data-target="content-{{ content.id }}">
+                                                        <div class="c-grid-blocks-2cols__item-title">{{ content.title }}</div>
+                                                        {% if content.icon %}
+                                                            <img src="{{ content.icon.getPath() }}" class="c-grid-blocks-2cols__item-icon" alt=""/>
+                                                        {% endif %}
+                                                    </a>
+                                                </div>
+                                            {% endfor %}
+                                            {% for content in row %}
+                                                {% set colors = ['c-box-icg--primary-gradient', 'c-box-icg--light-primary'] %}
+                                                {% set color = colors[loop.index0] %}
+                                                <span class="c-box-icg__container {{ color }} c-tabs__item" data-tab="content-{{ content.id }}" >
+                                                    <div class="c-box-icg__container-inside">
+                                                        <div class="u-bg-color-shade-0">
+                                                            {% if content.description %}
+                                                                <div class="u-pd-xl">{{ content.description|raw }}</div>
+                                                            {% endif %}
+                                                            {%if content.component %}
+                                                            <!-- Aplicacions migrades >> ho feim mitjançant components -->
+                                                                <div class="u-pd-l" style="padding-top: 0px !important;">
+                                                                   {% partial content.component %}</div>
+                                                            {% endif %}
+                                                            {% if content.iframe %}
+
+                                                                {{ content.iframe|replace({'{{userId}}': user.id, "<?php echo $_GET['idDash'] ?>": idDash, '{{idDash}}': idDash})|raw }}
+                                                            {% endif %}
+                                                        </div>
+                                                    </div>
+                                                </span>
+                                            {% endfor %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% elseif solution.contents|length > 0 and solution.contents|length is odd %}
+                    <div class="u-mrt-l u-mrt-xxxh@m u-display-none#l">
+                        <div class="o-layout o-layout--gutter-l js-tab-container c-box-icg__tabs">
+                            {% set colors = ['c-box-icg--primary', 'c-box-icg--light-grey', 'c-box-icg--light-primary', 'c-box-icg--light-grey-gradient', 'c-box-icg--primary-gradient'] %}
+                            {% for row in solution.contents|batch(5) %}
+                                {% for content in row|slice(0,3) %}
+                                    {% set colors = ['c-box-icg--primary', 'c-box-icg--light-grey', 'c-box-icg--light-primary'] %}
+                                    {% set color = colors[loop.index0] %}
+                                    <div class="o-layout__item u-1/3@s u-flex js-tab-selector">
+                                        <a {% if content.anchor %}id="{{ content.anchor }}"{% endif %} href="#" class="c-box-icg {{ color }} c-box-icg--containers" data-tab-toggle="true" data-target="content-{{ content.id }}">
+                                            <div class="c-box-icg__title u-mrb-xl">{{ content.title }}</div>
+                                            {% if content.icon %}
+                                                <img src="{{ content.icon.getPath() }}" class="c-grid-blocks-2cols__item-icon" alt=""/>
+                                            {% endif %}
+                                        </a>
+                                    </div>
+                                {% endfor %}
+                                {% for content in row|slice(0,3) %}
+                                    {% set colors = ['c-box-icg--primary', 'c-box-icg--light-grey', 'c-box-icg--light-primary'] %}
+                                    {% set color = colors[loop.index0] %}
+                                    <span class="c-box-icg__container {{ color }} c-tabs__item" data-tab="content-{{ content.id }}">
+                                        <div class="c-box-icg__container-inside">
+                                            <div class="u-bg-color-shade-0">
+                                                {% if content.description %}
+                                                    <div class="u-pd-l">{{ content.description|raw }}</div>
+                                                {% endif %}
+                                                {%if content.component %}
+                                                <!-- Aplicacions migrades >> ho feim mitjançant components -->
+                                                    <div class="u-pd-l" style="padding-top: 0px !important;">
+                                                       {% partial content.component %}</div>
+                                                {% endif %}
+                                                {% if content.iframe %}
+                                                    {{ content.iframe|replace({'{{userId}}': user.id, "<?php echo $_GET['idDash'] ?>": idDash, '{{idDash}}': idDash})|raw }}
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </span>
+                                {% endfor %}
+                                {% for content in row|slice(3,5) %}
+                                    {% set colors = ['c-box-icg--light-grey-gradient', 'c-box-icg--primary-gradient'] %}
+                                    {% set color = colors[loop.index0] %}
+                                    <div class="o-layout__item u-1/2@s u-flex js-tab-selector">
+                                        <a {% if content.anchor %}id="{{ content.anchor }}"{% endif %} href="#" class="c-box-icg {{ color }} c-box-icg--containers" data-tab-toggle="true" data-target="content-{{ content.id }}">
+                                            <div class="c-box-icg__title u-mrb-xl">{{ content.title }}</div>
+                                            {% if content.icon %}
+                                                <img src="{{ content.icon.getPath() }}" class="c-grid-blocks-2cols__item-icon" alt=""/>
+                                            {% endif %}
+                                        </a>
+                                    </div>
+                                {% endfor %}
+                                {% for content in row|slice(3,5) %}
+                                    {% set colors = ['c-box-icg--light-grey-gradient', 'c-box-icg--primary-gradient'] %}
+                                    {% set color = colors[loop.index0] %}
+                                    <span class="c-box-icg__container {{ color }} c-tabs__item" data-tab="content-{{ content.id }}">
+                                        <div class="c-box-icg__container-inside">
+                                            <div class="u-bg-color-shade-0">
+                                                {% if content.description %}
+                                                    <div class="u-pd-l">{{ content.description|raw }}</div>
+                                                {% endif %}
+                                                {%if content.component %}
+                                                <!-- Aplicacions migrades >> ho feim mitjançant components -->
+                                                    <div class="u-pd-l" style="padding-top: 0px !important;">
+                                                       {% partial content.component %}</div>
+                                                {% endif %}
+                                                {% if content.iframe %}
+                                                    {{ content.iframe|replace({'{{userId}}': user.id, "<?php echo $_GET['idDash'] ?>": idDash, '{{idDash}}': idDash})|raw }}
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </span>
+                                {% endfor %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% elseif solution.contents|length > 0 and solution.contents|length is even %}
+                    <div class="u-pdh-xxxh@m u-mrt-h u-display-none#l">
+                        <div class="o-layout o-layout--gutter-m js-tab-container c-box-icg__tabs c-box-icg__tabs--2cols">
+                            {% for row in solution.contents|batch(2) %}
+                                {% for content in row|slice(0,2) %}
+                                    <div class="o-layout__item u-1/2@s u-flex js-tab-selector">
+                                        <a {% if content.anchor %}id="{{ content.anchor }}"{% endif %} href="#" class="c-box-icg c-box-icg--containers" data-tab-toggle="true" data-target="content-{{ content.id }}">
+                                            <div class="c-box-icg__title u-mrb-xl">{{ content.title }}</div>
+                                            {% if content.icon %}
+                                                <img src="{{ content.icon.getPath() }}" class="c-box-icg__item-icon" alt=""/>
+                                            {% endif %}
+                                        </a>
+                                    </div>
+                                {% endfor %}
+                                {% for content in row|slice(0,2) %}
+                                    <span class="c-box-icg__container c-tabs__item" data-tab="content-{{ content.id }}">
+                                        <div class="c-box-icg__container-inside">
+                                            <div class="u-bg-color-shade-0">
+                                                {% if content.description %}
+                                                    <div class="u-pd-l">{{ content.description|raw }}</div>
+                                                {% endif %}
+                                                {%if content.component %}
+                                                <!-- Aplicacions migrades >> ho feim mitjançant components -->
+                                                    <div class="u-pd-l" style="padding-top: 0px !important;">
+                                                       {% partial content.component %}</div>
+                                                {% endif %}
+                                                {% if content.iframe %}
+                                                    {{ content.iframe|replace({'{{userId}}': user.id, "<?php echo $_GET['idDash'] ?>": idDash, '{{idDash}}': idDash})|raw }}
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </span>
+                                {% endfor %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                <div class="o-layout o-layout--l u-flex-bottom u-mrt-l u-mrt-xxl@m u-mrt-xxxh@xl u-display-none#l">
+                    <div class="o-layout__item u-1/2@s">
+                        {% if solution.resources|length > 0 %}
+                        <ul class="c-box-icg__list">
+                            <li class="u-mrb-xs c-title--resources">{{ 'Recursos'|_ }}</li>
+                            {% for resource in solution.resources %}
+                                <li class="u-mrb-xs c-doc--resources"><a href="{{ this.site.code == 'es' ? resource.pdf_es.getPath() : resource.pdf_ca.getPath() }}" target="_blank">{{ resource.title }}</a></li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+                    <div class="o-layout__item u-1/2@s u-align-right u-mrt-m u-mrt-none@s">
+                        <a class="c-btn c-btn--primary c-btn--fw-mb u-mrb-xs u-mrb-none@s" href="{{ 'index'|page }}">
+                            {{ 'Volver a web impulsa'|_ }}
+                        </a>
+                    </div>
+                </div>
+{#            {% endif %}#}
+        {% endif %}
+    </div>
+</div>
+{% put scripts %}
+    <script>
+
+        function reloadFrame (id_div){
+            alert(id_div);
+        }
+
+        $('document').ready( function () {
+            /*let anchor = document.activeElement.id;
+            let el = document.activeElement;
+            if ($('#' + anchor + '').length) {
+                el.classList.add('is-active');
+                let tab = $(el).attr('data-target');
+                $('.js-tab-container').find("span[data-tab='" + tab + "']").show().addClass('is-active');
+            }*/
+
+            let hash = document.location.hash;
+            if (hash.length) {
+                if (hash.includes('?')) {
+                    hash = hash.split('?')[0];
+                }
+                $(hash).addClass('is-active');
+                let tab = $(hash).attr('data-target');
+                $('a[data-target!=' + tab + ']').each(function () {
+                    let element = $(this);
+                    if (element.hasClass('is-active') && element.attr('id')!='content-APA') {
+                        element.removeClass('is-active');
+                        $('.js-tab-container').find("span[data-tab='" + element.attr('data-target') + "']").hide().removeClass('is-active');
+                    }
+
+                })
+                let divParent = $('.js-tab-container').find("a[data-target='" + tab + "']").parent().parent().parent();
+                $('#' + divParent.attr('aria-labelledby') + '').removeClass('ui-accordion-header-collapsed').addClass('ui-accordion-header-active ui-state-active');
+                divParent.addClass('ui-accordion-content-active').css('display', 'block');
+                $('.js-tab-container').find("span[data-tab='" + tab + "']").show().addClass('is-active');
+
+            }
+
+            //iframe height cuando hay anclas
+            Array.from($('.c-tabs__item .is-active iframe')).forEach(iframe => {
+                iframe.onload = function () {
+                    if (iframe.contentWindow.document.body.scrollHeight !== 0) {
+                        iframe.style.height = iframe.contentWindow.document.body.scrollHeight + 'px';
+
+
+                    }
+                }
+            })
+
+            /*let observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.attributeName === "class") {
+                        let attributeValue = $(mutation.target).prop(mutation.attributeName);
+                        if (attributeValue.includes('is-active')) {
+                            console.log($(mutation.target).find('iframe'));
+                            let iframe = $(mutation.target).find('iframe')
+                            iframe.style.height = iframe.contentWindow.document.body.scrollHeight + 'px';
+                            /!*$(mutation.target).find('iframe').onload = function () {
+                                let iframe = $(this)
+                                console.log(iframe);
+                                if (iframe.contentWindow.document.body.scrollHeight !== 0) {
+                                    iframe.style.height = iframe.contentWindow.document.body.scrollHeight + 'px';
+
+                                }
+                                console.log(iframe.style.height);
+                            }*!/
+                        }
+                    }
+                });
+            });
+
+            $('.c-tabs__item').each(function () {
+                let tab = $(this)
+                observer.observe(tab[0], {
+                    attributes: true,
+                    subtree: true,
+                    childList: true
+                });
+            })*/
+
+            $('.single-iframe iframe').onload = function () {
+                if ($(this).contentWindow.document.body.scrollHeight !== 0) {
+                    $(this).style.height = $(this).contentWindow.document.body.scrollHeight + 'px';
+                }
+            }
+
+            $('#iespframe').onload = function () {
+                if ($(this).contentWindow.document.body.scrollHeight !== 0) {
+                    $(this).style.height = $(this).contentWindow.document.body.scrollHeight + 'px';
+                }
+            }
+        });
+    </script>
+{% endput %}

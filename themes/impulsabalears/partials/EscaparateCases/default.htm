@@ -1,0 +1,70 @@
+{% set header = __SELF__.header %}
+<div class="u-position-relative c-banner-heading-small u-flex u-flex-middle">
+<picture class="u-images u-images--background">
+    <img src="{{ 'assets/images/reN-balears.jpg'|theme }}" alt="{{header.title}}">
+</picture>
+<div class="o-wrapper o-wrapper--l u-pdv-xxh">
+    <div class="u-color-shade-0 c-banner-heading__title u-mrb-l">&nbsp;</div>
+</div>
+</div>
+
+
+<div class="o-wrapper o-wrapper--l u-pdv-l">
+    <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+        <li><a href="{{ 'index'|page }}">{{ 'Home'|_ }}</a></li>
+        <li><a href="{{ 'reN/reN'|page }}" style="text-transform: none;">{{ 're<sup>N</sup>'|_ }}</a></li>
+        <li><a href="{{ 'reN/escaparate'|page }}" style="text-transform: none;">{{ 'ESCAPARATE re<sup>N</sup>'|_ }}</a></li>
+        <li class="active">{{ case.title|striptags('<strong><em><u>')|raw }}</li>
+    </ul>
+</div>
+
+<div class="o-wrapper o-wrapper--l u-pdv-l aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000">   
+    <div class="c-title--v1 u-mrb-m">
+        {{ case.title|striptags('<strong><em><u><br/><br>')|raw }}
+    </div>
+    <div class="c-title--small-v2 c-title__h2 u-mrb-m" style="color: var(--color-text); font-weight: 400 !important;">
+        {{ case.statement|striptags('<strong><em><u>')|raw }}
+    </div>
+    <div style="display: inline-grid; column-gap:15px; grid-template-columns: auto auto auto auto;  margin-bottom: 30px; opacity: 1;">
+        {% for apa in case.apas %}
+        <div style="background-color: var(--color-secondary); color:#fff; padding:10px; min-width: 170px; text-align: center; font-size: var(--font-size-m); border-radius:25px;">{{ apa.description | raw  }}</div>
+        {% endfor %}
+        {% if (isMobile) %} </div><div style="display: inline-grid; column-gap:15px; grid-template-columns: auto auto auto;  margin-bottom: 30px; opacity: 1;"> {% endif %}
+        {% for eje in case.axes %}
+        <div style="background-color: var(--color-shade-600); color:#fff; padding:10px; min-width: 170px; text-align: center; font-size: var(--font-size-m); border-radius:25px;">{{ eje.description | raw  }}</div>
+        {% endfor %}
+    </div>
+    <br/><br/>
+
+    {% if (isMobile) %}
+        {% partial '@MobileVersion' %}
+    {% else %}
+        {% partial '@contentGrid' %}
+    {% endif %}
+    <br/>
+    {% if (case.case_url!='') %}
+    <div class="c-description--v1" data-aos-delay="300">
+        <p>
+        <b>{% if not isMobile %} &nbsp;&nbsp;{% endif %} {{'Para saber más:' |_ }}</b> <a href="{{ case.case_url|raw }}" target="_blank">{{ case.case_url|striptags('<strong><em><u><ul><li>')|raw }}</a>
+        </p>
+    </div>
+    {% endif %}
+    <hr style="margin-top:30px; margin-bottom:30px;"/>
+    <div class="c-title--small-v2 c-title__h3 u-mrb-m">{{'Sobre '|_ }} {{ case.company.name|striptags('<strong><em><u>')|raw }}</div><br/>
+
+    <div class="c-description--v1" data-aos-delay="300">
+        <p>
+        {{ case.company_desc|striptags('<strong><em><u>')|raw }}
+        </p>
+    </div>
+</div>
+
+{% put scripts %}
+<script>
+    $('body').on('click', '.c-video__photo img', function (event) {
+        var id = $(this).attr('id');
+
+        $('#prensa__video-iframe').attr('src' , id) ;
+    });
+</script>
+{% endput %}

@@ -1,0 +1,735 @@
+title = "Interregional"
+url = "/interregional"
+
+[EspecializacionInterregionalInfo]
+==
+
+<div id="especializacion-ue-app">
+  <div class="mode-toggle" style="margin-bottom:26px;">
+    <h3 class="sectores__label" id="ue-title-label">{{'Selecciona la visualización de tu interés:'|_}}</h3>
+    <div class="mode-controls" style="display:flex;align-items:center;gap:14px;">
+      <label for="toggle-selector-ue" class="mode-label">{{'Sector de actividad'|_}}</label>
+      <label class="switch">
+        <input type="checkbox" id="toggle-selector-ue" onchange="cambiarModoInterregional()">
+        <span class="slider"></span>
+      </label>
+      <label for="toggle-selector-ue" class="mode-label">{{'Ecosistema industrial'|_}}</label>
+    </div>
+  </div>
+
+  <div class="sectores">
+    <h3 class="sectores__label" id="ue-chooser-label">{{'Elige un sector de actividad:'|_}}</h3>
+
+    <div id="ue-sector-buttons">
+      {% for sector in sectoresPrincipalesUE %}
+      <button class="ue-sector-button{{ sector.id_sector == 1 ? ' is-active' : '' }}"
+        data-sector="{{ sector.id_sector }}" data-mapa="{{ sector.id }}"
+        aria-pressed="{{ sector.id_sector == 1 ? 'true' : 'false' }}">
+        {{ sector.short_description }}
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Subsectores (solo modo Regiones) -->
+  <div id="ue-subsector-area"></div>
+</div>
+
+<div id="map-and-panel-ue" class="map-box">
+  {% partial 'Aplicacions/especializacion/mapsUE' %}
+  <div id="panel-datos-ue" class="esp-panel"></div>
+</div>
+
+<!-- Tooltip flotante (ecosistemas + subsectores) -->
+<div id="btn-tooltip-ue" aria-hidden="true" style="display:none;">
+  <div class="tt-card"><span id="btn-tt-text-ue"></span></div>
+</div>
+
+{% put scripts %}
+<script>
+  (function () {
+    /* ========= helpers ========= */
+    const fmt3 = v => (v == null ? '—' : Number(v).toLocaleString('es-ES', { minimumFractionDigits: 3, maximumFractionDigits: 3 }));
+    const fmtP1 = v => (v == null ? '—' : Number(v).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%');
+    const fmtP2 = v => (v == null ? '—' : Number(v).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%');
+    // NUEVO: mostrar <0,1% cuando 0 < valor < 0,1
+    const fmtP1_LT01 = v => {
+      if (v == null) return '—';
+      const n = Number(v);
+      if (!Number.isFinite(n)) return '—';
+      if (n > 0 && n < 0.1) return '<0,1%';
+      return n.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+    };
+
+    const fixAllCaps = s => { if (!s) return '—'; const t = String(s); const letters = t.replace(/[^A-Za-zÁÉÍÓÚÜÑÇáéíóúüñç]/g, ''); if (!letters || letters !== letters.toUpperCase()) return t; const l = t.toLowerCase(); return l.charAt(0).toUpperCase() + l.slice(1); };
+
+    let lastSel = null;
+
+    const appRoot = document.getElementById('especializacion-ue-app');
+    const sectorButtonsBox = document.getElementById('ue-sector-buttons');
+    const chooserLabel = document.getElementById('ue-chooser-label');
+    const originalSectorButtonsHTML = sectorButtonsBox ? sectorButtonsBox.innerHTML : '';
+    const ORIGINAL_CHOOSER_TEXT = "{{'Elige un sector de actividad:'|_}}";
+    const ECOS_CHOOSER_TEXT = "{{'Elige un ecosistema industrial:'|_}}";
+
+    function applyModoClass(isPaises) {
+      if (!appRoot) return;
+      appRoot.classList.toggle('is-paises', !!isPaises);
+    }
+
+    function fetchAndRenderPanel(modo, id, mapa) {
+      return $.request('EspecializacionInterregionalInfo::onGetPanel', { data: { modo, id, mapa } })
+        .done(res => {
+          renderPanelFront(res && (res.payload || res));
+          const panel = document.getElementById('panel-datos-ue');
+          if (panel) panel.style.display = 'block';
+        });
+    }
+
+    function renderPanelFront(p) {
+      const panel = document.getElementById('panel-datos-ue');
+      if (!panel) return;
+      if (!p || p.error) { panel.innerHTML = ''; panel.style.display = 'none'; return; }
+
+      const k = p.kpis || {};
+      const isPaises = p.modo === 'paises';
+      const nombre = (p.nombre || '').toString();
+      const idSel = (p.id || '').toString();
+      const isBalears = /balear/i.test(nombre) || /^ES53/i.test(idSel);
+      const vabLabel = '% VAB ' + (isPaises ? (isBalears ? 'regional' : 'nacional') : 'regional');
+
+      // Títulos
+      const T_IND_REG = "{{ 'Regiones con especialización similar'|_ }}";
+      const T_IND_PAI = "{{ 'Países con especialización similar'|_ }}";
+      const T_PES_REG = "{{ 'Regiones con peso sobre su estructura productiva similar'|_ }}";
+      const T_PES_PAI = "{{ 'Países con peso sobre su estructura productiva similar'|_ }}";
+      const titleInd = isPaises ? T_IND_PAI : T_IND_REG;
+      const titlePes = isPaises ? T_PES_PAI : T_PES_REG;
+
+      const filasInd = (p.similares_ind || []).slice().reverse().map(r => `
+        <tr class="${r.self ? 'is-self' : ''}">
+          <td>${r.self ? `<strong>${r.nombre}</strong>` : r.nombre}</td>
+          <td>${fmt3(r.ind)}</td>
+          <td>${fmt3(r.ind_2022)}</td>
+        </tr>`).join('');
+
+      // 2 decimales en este bloque (fmtP2)
+      const filasPes = (p.similares_pes || []).slice().reverse().map(r => `
+        <tr class="${r.self ? 'is-self' : ''}">
+          <td>${r.self ? `<strong>${r.nombre}</strong>` : r.nombre}</td>
+          <td>${fmtP2(r.pes)}</td>
+          <td>${fmtP2(r.pes_2022)}</td>
+        </tr>`).join('');
+
+      // KPIs (usa fmtP1_LT01 para el %VAB)
+      let kpisHTML;
+      if (isPaises && isBalears) {
+        kpisHTML = `
+          <div class="esp-kpis">
+            <div class="esp-kpis__row"><div class="esp-kpis__label">{{'Índice de especialización'|_}} (UE-27)</div><div class="esp-kpis__value">${fmt3(k.ind)}</div></div>
+            <div class="esp-kpis__row"><div class="esp-kpis__label">{{'Índice de especialización'|_}} (España)</div><div class="esp-kpis__value">${fmt3(k.ind_es)}</div></div>
+            <div class="esp-kpis__row"><div class="esp-kpis__label">${vabLabel}</div><div class="esp-kpis__value">${fmtP1_LT01(k.pes)}</div></div>
+          </div>`;
+      } else {
+        kpisHTML = `
+          <div class="esp-kpis">
+            <div class="esp-kpis__row"><div class="esp-kpis__label">{{'Índice de especialización'|_}}</div><div class="esp-kpis__value">${fmt3(k.ind)}</div></div>
+            <div class="esp-kpis__row"><div class="esp-kpis__label">${vabLabel}</div><div class="esp-kpis__value">${fmtP1_LT01(k.pes)}</div></div>
+          </div>`;
+      }
+
+      panel.innerHTML = `
+        <div class="esp-head">
+          <div class="esp-head__title">${p.nombre || '—'}</div>
+          <div class="esp-head__subtitle">${fixAllCaps(p.sector)}</div>
+        </div>
+        ${kpisHTML}
+        <div class="esp-block">
+          <div class="esp-block__title">${titleInd}</div>
+          <table class="esp-table"><thead><tr><th></th><th>2022</th><th>2021</th></tr></thead><tbody>${filasInd}</tbody></table>
+        </div>
+        <div class="esp-block">
+          <div class="esp-block__title">${titlePes}</div>
+          <table class="esp-table"><thead><tr><th></th><th>2022</th><th>2021</th></tr></thead><tbody>${filasPes}</tbody></table>
+        </div>`;
+    }
+
+    function hidePanel() {
+      const p = document.getElementById('panel-datos-ue'); if (!p) return;
+      p.style.display = 'none'; p.innerHTML = ''; lastSel = null;
+    }
+    window.__ESP_UE_HIDE_PANEL__ = hidePanel;
+
+    document.addEventListener('click', (e) => {
+      const w = document.getElementById('map-wrapper-ue');
+      const p = document.getElementById('panel-datos-ue');
+      if (!w || !p) return;
+      if (!w.contains(e.target) && !p.contains(e.target)) hidePanel();
+    }, { passive: true });
+    window.addEventListener('IESPUE:blankClick', () => hidePanel(), { passive: true });
+
+    /* ====== Tooltip HOVER para subsectores ====== */
+    function normalizeSubsectorButtonsUE() {
+      document.querySelectorAll('#ue-subsector-area button').forEach(btn => {
+        const t = btn.getAttribute('title');
+        if (t) { btn.setAttribute('data-name', t); btn.removeAttribute('title'); }
+      });
+    }
+
+    (function subsectorHoverUE() {
+      const area = document.getElementById('ue-subsector-area');
+      const tip = document.getElementById('btn-tooltip-ue');
+      const tx = document.getElementById('btn-tt-text-ue');
+      if (!area || !tip || !tx) return;
+
+      const GAP = 10;
+      const getLabel = btn => (btn.getAttribute('data-name') || '').trim();
+
+      function showFor(btn) {
+        const text = getLabel(btn);
+        if (!text) return;
+        tx.textContent = text;
+        tip.style.display = 'block';
+
+        const r = btn.getBoundingClientRect();
+        const tr = tip.getBoundingClientRect();
+
+        let left = r.left + (r.width - tr.width) / 2;
+        left = Math.max(8, Math.min(left, window.innerWidth - tr.width - 8));
+
+        let top = r.top - tr.height - GAP;
+        let below = false;
+        if (top < 8) { top = r.bottom + GAP; below = true; }
+
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+        tip.classList.toggle('is-below', below);
+      }
+
+      function hide() {
+        tip.style.display = 'none';
+        tip.classList.remove('is-below');
+      }
+
+      area.addEventListener('mouseover', e => {
+        const btn = e.target.closest('button.subsector-button,button[data-mapa]');
+        if (btn) showFor(btn);
+      });
+
+      area.addEventListener('mouseout', e => {
+        const btn = e.target.closest('button.subsector-button,button[data-mapa]');
+        if (!btn) return;
+        if (!e.relatedTarget || !e.relatedTarget.closest('button.subsector-button,button[data-mapa]')) hide();
+      });
+
+      window.addEventListener('scroll', hide, { passive: true });
+      window.addEventListener('resize', hide, { passive: true });
+    })();
+
+    /* ====== render de Ecosistemas (modo Países) -> SELECT ====== */
+    function renderEcosistemas(list) {
+      if (!sectorButtonsBox) return;
+
+      if (!Array.isArray(list) || !list.length) {
+        sectorButtonsBox.innerHTML = '';
+        return;
+      }
+
+      const opts = list.map(e => {
+        const id = Number(e.id) || 0;
+        const desc = (e.description || '').trim()
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        return `<option value="${id}">${desc || ('Ecosistema ' + id)}</option>`;
+      }).join('');
+
+      sectorButtonsBox.innerHTML = `
+        <div class="ecos-select-wrap">
+          <select id="ue-ecos-select" class="sector-select" aria-label="Selecciona un ecosistema">
+            ${opts}
+          </select>
+        </div>
+      `;
+
+      const sel = sectorButtonsBox.querySelector('#ue-ecos-select');
+      if (sel) {
+        const firstVal = parseInt(sel.value, 10);
+        if (!isNaN(firstVal)) {
+          window.espeUEMap?.setMapa?.(firstVal);
+          maybeRefreshPanelWithMapa(firstVal);
+        }
+      }
+
+      const area = document.getElementById('ue-subsector-area');
+      if (area) area.innerHTML = '';
+    }
+
+    /* ====== SUBSECTORES (modo Regiones) ====== */
+    function renderSubsectoresUE(list) {
+      const area = document.getElementById('ue-subsector-area');
+      if (!area) return;
+      if (!Array.isArray(list) || list.length === 0) { area.innerHTML = ''; return; }
+
+      const tLabel = "{{'Elige un subsector de actividad:'|_}}";
+      const tSeccion = "{{'Sección'|_}}";
+
+      const btns = list.map(sub => {
+        const sec = (sub.section || '').trim();
+        const label = `${tSeccion} ${sec !== '' ? sec : '—'}`;
+        const desc = (sub.description || '').trim()
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const id = Number(sub.id) || 0;
+        return `<button class="subsector-button has-tooltip"
+                id="map-btn-${id}"
+                data-mapa="${id}"
+                data-name="${desc}"
+                aria-pressed="false">${label}</button>`;
+      }).join('');
+
+      area.innerHTML = `<div class="subsectores"><h3 class="subsectores__label">${tLabel}</h3>${btns}</div>`;
+
+      normalizeSubsectorButtonsUE();
+    }
+
+    /* ====== cambio de modo ====== */
+    function cambiarModoInterregional() {
+      const isPaises = document.getElementById('toggle-selector-ue').checked;
+      const modo = isPaises ? 'paises' : 'regiones';
+
+      applyModoClass(isPaises);
+      if (chooserLabel) chooserLabel.textContent = isPaises ? ECOS_CHOOSER_TEXT : ORIGINAL_CHOOSER_TEXT;
+
+      lastSel = null;
+      hidePanel();
+
+      $.request('EspecializacionInterregionalInfo::onChangeModo', { data: { modo } })
+        .done(function () {
+          window.espeUEMap?.setModo?.(modo);
+
+          if (isPaises) {
+            $.request('EspecializacionInterregionalInfo::onGetEcosistemas').done((res) => {
+              const list = res && res.payload && res.payload.ecosistemas ? res.payload.ecosistemas : [];
+              renderEcosistemas(list);
+              applyModoClass(true);
+              const area = document.getElementById('ue-subsector-area');
+              if (area) area.style.minHeight = '140px';
+            });
+          } else {
+            if (sectorButtonsBox) sectorButtonsBox.innerHTML = originalSectorButtonsHTML;
+            const area = document.getElementById('ue-subsector-area'); if (area) area.innerHTML = '';
+            const first = document.querySelector('#ue-sector-buttons .ue-sector-button');
+            if (first) {
+              setActive(first, '#ue-sector-buttons .ue-sector-button');
+              const mapaId = parseInt(first.dataset.mapa, 10);
+              if (!isNaN(mapaId)) { window.espeUEMap?.setMapa?.(mapaId); maybeRefreshPanelWithMapa(mapaId); }
+            }
+            applyModoClass(false);
+          }
+        });
+    }
+
+    window.cambiarModoInterregional = cambiarModoInterregional;
+
+    /* ====== clicks ====== */
+    function setActive(btn, selector) {
+      document.querySelectorAll(selector).forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('is-active'); btn.setAttribute('aria-pressed', 'true');
+    }
+    function maybeRefreshPanelWithMapa(newMapaId) {
+      if (!lastSel) return;
+      const modo = document.getElementById('toggle-selector-ue').checked ? 'paises' : 'regiones';
+      fetchAndRenderPanel(modo, lastSel.id, newMapaId);
+    }
+
+    window.addEventListener('IESPUE:regionClick', function (ev) {
+      const d = ev.detail || {};
+      const modo = document.getElementById('toggle-selector-ue').checked ? 'paises' : 'regiones';
+      lastSel = { id: d.id_nuts, modo };
+      fetchAndRenderPanel(modo, d.id_nuts, d.mapa);
+    });
+
+    // Clicks en botones
+    document.addEventListener('click', function (e) {
+      const sectorBtn = e.target.closest('#ue-sector-buttons .ue-sector-button');
+      if (sectorBtn) {
+        const mapaId = parseInt(sectorBtn.dataset.mapa, 10);
+        if (!isNaN(mapaId)) { window.espeUEMap?.setMapa?.(mapaId); maybeRefreshPanelWithMapa(mapaId); }
+
+        const isPaises = document.getElementById('toggle-selector-ue').checked;
+        if (isPaises) {
+          setActive(sectorBtn, '#ue-sector-buttons .ue-sector-button');
+          const area = document.getElementById('ue-subsector-area'); if (area) area.innerHTML = '';
+          return;
+        }
+
+        const sectorId = parseInt(sectorBtn.dataset.sector, 10);
+        if (!isNaN(sectorId)) {
+          $.request('EspecializacionInterregionalInfo::onGetSubsectores', { data: { sector_id: sectorId } })
+            .done((res) => {
+              const list = (res && res.payload && res.payload.subsectores) ? res.payload.subsectores : [];
+              renderSubsectoresUE(list);
+              document.querySelectorAll('#ue-subsector-area button').forEach(b => {
+                b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false');
+              });
+            });
+        }
+        setActive(sectorBtn, '#ue-sector-buttons .ue-sector-button');
+        return;
+      }
+
+      // Subsector (solo modo regiones)
+      const subBtn = e.target.closest('#ue-subsector-area button.subsector-button, #ue-subsector-area button[data-mapa]');
+      if (subBtn) {
+        const mapaId = parseInt(subBtn.dataset.mapa || subBtn.value || subBtn.name || subBtn.id, 10);
+        if (!isNaN(mapaId)) { window.espeUEMap?.setMapa?.(mapaId); maybeRefreshPanelWithMapa(mapaId); }
+        setActive(subBtn, '#ue-subsector-area button');
+        return;
+      }
+    }, { passive: true });
+
+    document.addEventListener('change', function (e) {
+      const sel = e.target.closest('#ue-sector-buttons #ue-ecos-select');
+      if (!sel) return;
+
+      const mapaId = parseInt(sel.value, 10);
+      if (!isNaN(mapaId)) {
+        window.espeUEMap?.setMapa?.(mapaId);
+        maybeRefreshPanelWithMapa(mapaId);
+      }
+
+      const area = document.getElementById('ue-subsector-area');
+      if (area) area.innerHTML = '';
+    }, { passive: true });
+
+    new MutationObserver(() => {
+      normalizeSubsectorButtonsUE();
+    }).observe(document.getElementById('ue-subsector-area'), { childList: true, subtree: true });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const tgl = document.getElementById('toggle-selector-ue');
+      applyModoClass(tgl && tgl.checked);
+
+      const wrap = document.getElementById('map-wrapper-ue'), panel = document.getElementById('panel-datos-ue');
+      if (wrap && panel && !wrap.contains(panel)) wrap.appendChild(panel);
+    });
+  })();
+</script>
+{% endput %}
+
+<style>
+  html {
+    font-family: var(--font-family-primary);
+  }
+
+  .sectores__label,
+  #ue-subsector-area h3 {
+    font-weight: 600;
+    font-size: var(--font-size-m);
+    line-height: 1.2;
+    margin: 0 0 16px;
+  }
+
+  /* Botonera primer nivel (Regiones) */
+  #ue-sector-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  #ue-sector-buttons .ue-sector-button {
+    background: #888;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    margin: 0;
+    min-width: clamp(120px, 22vw, 140px);
+    text-align: center;
+  }
+
+  #ue-sector-buttons .ue-sector-button:hover,
+  #ue-sector-buttons .ue-sector-button.is-active,
+  #ue-sector-buttons .ue-sector-button[aria-pressed="true"] {
+    background: #4f4f4f;
+  }
+
+  /* Países (si quedaran botones legacy) */
+  #especializacion-ue-app.is-paises #ue-sector-buttons .ue-sector-button {
+    background: #d4844c !important;
+    color: #fff !important;
+  }
+
+  #especializacion-ue-app.is-paises #ue-sector-buttons .ue-sector-button:hover,
+  #especializacion-ue-app.is-paises #ue-sector-buttons .ue-sector-button.is-active,
+  #especializacion-ue-app.is-paises #ue-sector-buttons .ue-sector-button[aria-pressed="true"] {
+    background: var(--color-secondary) !important;
+    color: #fff !important;
+  }
+
+  /* Subsectores */
+  #ue-subsector-area .subsectores {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: 14px;
+  }
+
+  #ue-subsector-area .subsectores__label {
+    flex: 0 0 100%;
+  }
+
+  #ue-subsector-area .subsector-button {
+    background: #d4844c;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 0;
+    cursor: pointer;
+  }
+
+  #ue-subsector-area .subsector-button:hover,
+  #ue-subsector-area .subsector-button.is-active,
+  #ue-subsector-area .subsector-button[aria-pressed="true"] {
+    background: var(--color-secondary);
+  }
+
+  #ue-subsector-area {
+    margin-top: 22px;
+    min-height: 140px;
+    display: block;
+  }
+
+  /* Tooltip HOVER subsectores (sin border-radius explícito) */
+  #btn-tooltip-ue {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+  }
+
+  #btn-tooltip-ue .tt-card {
+    background: #d4844c;
+    color: #fff;
+    padding: 12px 16px;
+    font-size: var(--font-size-s);
+    font-weight: 600;
+    line-height: 1.2;
+    max-width: 260px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .15);
+  }
+
+  /* Panel lateral */
+  #panel-datos-ue {
+    display: none;
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    width: 430px;
+    z-index: 5;
+    background: #fff;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, .15);
+    padding: 16px;
+    max-height: none;
+  }
+
+  #panel-datos-ue .esp-head {
+    background: var(--color-secondary);
+    color: #fff;
+    padding: 18px 20px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  #panel-datos-ue .esp-head__title {
+    margin: 0 0 6px;
+    font-weight: 600;
+    font-size: var(--font-size-xl);
+    line-height: 1.1;
+  }
+
+  #panel-datos-ue .esp-head__subtitle {
+    margin: 0;
+    font-size: var(--font-size-l);
+    line-height: 1.2;
+  }
+
+  #panel-datos-ue .esp-kpis {
+    margin: 0 0 12px;
+  }
+
+  #panel-datos-ue .esp-kpis__row {
+    display: flex;
+    justify-content: space-between;
+    background: #3a3a3a;
+    color: #fff;
+    padding: 14px 16px;
+    margin: 0 0 12px 0;
+    font-size: var(--font-size-l);
+  }
+
+  #panel-datos-ue .esp-block {
+    background: #e0e0e0;
+    padding: 16px;
+    margin-top: 0;
+  }
+
+  #panel-datos-ue .esp-block+.esp-block {
+    margin-top: 12px;
+  }
+
+  #panel-datos-ue .esp-block__title {
+    margin: 6px 0 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: var(--font-size-l);
+    line-height: 1.35;
+  }
+
+  #panel-datos-ue table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-m);
+  }
+
+  #panel-datos-ue thead,
+  #panel-datos-ue thead tr,
+  #panel-datos-ue thead th {
+    background: #e0e0e0 !important;
+    color: #333 !important;
+    border-bottom: 1px solid #d0d0d0;
+  }
+
+  #panel-datos-ue thead th {
+    padding: 12px;
+    font-weight: 600;
+  }
+
+  #panel-datos-ue thead th:first-child {
+    width: 65%;
+  }
+
+  /* AÑADIDO: centrar los años */
+  #panel-datos-ue thead th:nth-child(2),
+  #panel-datos-ue thead th:nth-child(3) {
+    text-align: center;
+    font-size: var(--font-size-l);
+    letter-spacing: .2px;
+  }
+
+  #panel-datos-ue tbody td {
+    padding: 12px;
+    border-bottom: 1px solid #cfcfcf;
+  }
+
+  #panel-datos-ue tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  #panel-datos-ue tbody td:first-child {
+    width: 65%;
+  }
+
+  /* AÑADIDO: centrar valores bajo los años */
+  #panel-datos-ue tbody td:nth-child(2),
+  #panel-datos-ue tbody td:nth-child(3) {
+    text-align: center;
+  }
+
+  #panel-datos-ue .esp-table tbody tr.is-self td:nth-child(2),
+  #panel-datos-ue .esp-table tbody tr.is-self td:nth-child(3) {
+    font-weight: 600;
+  }
+
+  /* Leyenda del mapa */
+  #map-wrapper-ue .c-map__legend {
+    position: absolute;
+    right: 16px;
+    bottom: 12px;
+    width: 430px;
+    box-sizing: border-box;
+    padding: 8px 14px 6px;
+    pointer-events: none;
+    font-size: var(--font-size-m);
+  }
+
+  /* Contenedores del mapa (quedaron altos para bajar leyenda) */
+  #map-and-panel-ue.map-box {
+    min-height: 1280px;
+    height: auto;
+    overflow: visible;
+    margin-top: -56px;
+    /* SUBE EL MAPA. Ajusta -56px si quieres más/menos */
+  }
+
+  #map-wrapper-ue {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  #map-ue.c-map__canvas {
+    height: 1280px !important;
+    min-height: 640px !important;
+  }
+
+  /* Switch */
+  .mode-toggle .switch {
+    position: relative;
+    display: inline-block;
+    width: 64px;
+    height: 30px;
+  }
+
+  .mode-toggle .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .mode-toggle .slider {
+    position: absolute;
+    inset: 0;
+    background: #ccc;
+    transition: .25s;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+
+  .mode-toggle .slider:before {
+    content: "";
+    position: absolute;
+    height: 24px;
+    width: 24px;
+    left: 3px;
+    bottom: 3px;
+    background: #f3aa21;
+    border-radius: 50%;
+    transition: .25s;
+  }
+
+  .mode-toggle input:checked+.slider:before {
+    transform: translateX(34px);
+  }
+
+  /* Select (modo Países) */
+  #especializacion-ue-app .ecos-select-wrap {
+    position: relative;
+    display: inline-block;
+    width: min(640px, 100%);
+  }
+
+  #especializacion-ue-app .sector-select {
+    width: min(640px, 100%);
+    padding: 10px 14px;
+    border: 1px solid var(--color-text);
+    background: #fff;
+    color: #333;
+    font: inherit;
+    line-height: 1.25;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+  }
+</style>

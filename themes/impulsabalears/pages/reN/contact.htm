@@ -1,0 +1,24 @@
+url = "reN/contacto"
+layout = "default"
+title = "Contacto reN"
+
+[RencaseEmail]
+
+[viewBag]
+localeUrl[ca] = "reN/contacte"
+localeTitle[ca] = "Contacte reN"
+==
+<div class="u-position-relative c-banner-heading-small u-flex u-flex-middle">
+    {% component 'pageHeaderDetails' %}
+    <div class="o-wrapper o-wrapper--l u-pdv-xxh">
+        <div class="u-color-shade-0 c-banner-heading__title u-mrb-xl">&nbsp;&nbsp;&nbsp;</div>
+    </div>
+</div>
+<div class="o-wrapper o-wrapper--l u-pdv-l">
+    <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+        <li><a href="{{ 'index' | page }}">{{ 'Home'|_ }}</a></li>
+        <li><a href="{{ 'reN/reN'|page }}">{{ 're<sup>N</sup>'|_ }}</a></li>
+        <li class="active">{{ 'Contacto'|_ }}</li>
+    </ul>
+</div>
+{% component 'RencaseEmail' %}

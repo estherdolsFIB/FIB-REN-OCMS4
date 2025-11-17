@@ -1,0 +1,114 @@
+<div class=" c-carousel o-layout o-layout--gutter-m u-pdr-m" >
+
+    <div  class=" u-pdv-xs c-description--v1 o-layout__item" style="font-weight: 600 !important; ">
+        <p>{{'Elige un tema:' |_}}</p>
+    </div>
+    {% for topic in esgInfoE %}
+        <div class="u-pdr-xs o-layout__item u-1/4@l u-1/1@m u-flex">
+            <div class="c-carousel__item u-bg-color-secondary esgbotons temes" id="topic{{topic.id}}" onclick="mostra_subtemes({{topic.id}})" style="cursor:pointer; padding:10px; line-height: var(--line-height-s); display: block; align-content: center;">
+                <span>{{ topic.dimension }}<sub>{{ topic.topic_code }}</sub> · {{ topic.topic_title | raw }}</span>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+<br/><br/>
+{% for topic in esgInfoE %}
+    <div class="c-carousel o-layout o-layout--gutter-m subtemes u-pdr-m" id="subtopics{{topic.id}}">
+        <div  class=" u-pdv-xs c-description--v1 o-layout__item" style="font-weight: 600 !important; ">
+            <p>{{'Elige un subtema:' |_}}</p>
+        </div>
+        {% for subtopic in topic.subtopics %}
+        <div class="u-pdr-xs o-layout__item u-1/4@l u-1/1@m u-flex">
+            <div class="c-carousel__item u-bg-color-primary-light esgbotons esgbotons2" id="subtopic{{subtopic.id}}" onclick="mostra_detallSubtema({{subtopic.id}})" style="cursor:pointer; padding:10px; line-height: var(--line-height-s); display: block; align-content: center;">
+                <span>{{ topic.dimension }}<sub>{{ subtopic.subtopic_code }}</sub> · {{ subtopic.subtopic_title | raw }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endfor %}
+<br/><br/>
+{% for topic in esgInfoE %}
+    {% for subtopic in topic.subtopics %}
+    <div class=" c-carousel o-layout o-layout--gutter-m subtemesContent" id="subcontent{{subtopic.id}}">
+        <div  class=" u-pdv-xs u-pdh-m c-description--v1 o-layout__item subtopicContent{{subtopic.id}}">
+            <p style="font-weight: 600 !important; ">{{'Esfuerzos clave:' |_}}</p>
+            <p>{{ subtopic.subtopic_desc |raw }}</p>
+        </div>
+        <div class="c-carousel o-layout o-layout--gutter-m subtopicContent{{subtopic.id}}" style="width: 100% !important;">
+            <div class="o-layout__item u-1/12@l u-2/2@m u-flex subtopicContent{{subtopic.id}}">
+                <div class="u-pd-s c-carousel__item u-bg-color-text subtopicContent{{subtopic.id}}" style="align-content: center; display: block;">
+                    <img class="svg" src="{{ 'assets/images/areaPrivada/balears.svg'|theme }}" />
+                </div>
+            </div>
+            <div class="u-pdh-m o-layout__item u-8/12@l u-1/2@m u-flex subtopicContent{{subtopic.id}}" style="padding-left: var(--space-xs) !important;padding-right: var(--space-xs) !important; ">
+                <div class="c-carousel__item u-bg-color-primary subtopicContent{{subtopic.id}} u-align-left" style="display: block; align-content: center;" >
+                    <div class="c-description--v1">
+                        <p class="u-align-left" style="color:#fff">{{ subtopic.balears_text |raw }}</p>
+                        <p class="u-align-left" style="color:#fff; font-size: var(--font-size-s);"><br/>{{'Fuente'|_}}: {{ subtopic.font |raw }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="u-pdr-m o-layout__item u-3/12@m u-1/2@m u-flex subtopicContent{{subtopic.id}}" style="padding-left: 0px;" >
+                <div class="u-pd-xs u-align-center u-bg-color-shade-200 subtopicContent{{subtopic.id}}" style="display: block; align-content: center; width: 100%;" >
+                    <b>Agenda 2030</b><br/><br/>
+                    {% set ods = subtopic.ods|split(',') %}
+                    {% for o in ods %}
+                    {% set url = 'assets/images/ESG/ODS/'~this.site.code~'/'~ o ~'.jpg' %}
+                    <img style="max-width: 60px;" src="{{ url |theme }}" />
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div  class=" u-pdt-l u-pdb-xs c-description--v1 o-layout__item subtopicContent{{subtopic.id}}">
+            <p style="font-weight: 600 !important; ">{{'Normas y estándares:' |_}}</p>
+            <p>{{'Directiva europea:'|_}} {{ subtopic.csrd }}<br/>
+               GRI: {{ subtopic.gri }}</p>
+        </div>
+        <div  class=" u-pdh-s subtopicContent{{subtopic.id}}">
+            <div class="c-checkbox c-checkbox__orange">
+                <label id="FRankingICG">
+                    <input type="checkbox" name="esg_pdf[]" id="ESG_S{{subtopic.id}}"
+                        value="S{{subtopic.id}}"
+                        ><span style=" cursor: pointer;">{{'Lo sumo a mi estrategia'|_}}</span>
+                </label>
+            </div>
+        </div>
+        <!-- indicadors -->
+         <div  class=" u-pdh-m o-layout indicadorsContent" id="ind{{subtopic.id}}">
+            <div  class=" u-pdv-xs c-description--v1 o-layout__item" style="font-weight: 600 !important; ">
+                <p>{{'Elige tus métricas:' |_}}</p>
+            </div>
+         {% for ind in subtopic.indicadors %}
+
+         <div class="u-pdh-s u-pdv-m o-layout__item u-1/2@l u-1/1@m {{esgColors[(loop.index % 4)]}}">
+            <div class="u-pdh-s u-pdv-m u-align-left u-color-shade-0 u-flex@m u-flex-column@m u-flex-between@m" style="height: 100%;">
+                <div class="c-description--v1">
+                    <p class="u-color-shade-0" style="font-weight: 600 !important; text-transform: uppercase;">I<sub>{{ ind.ind_code }}</sub> · {{ ind.ind_title }}</p>
+                    <p>&nbsp;</p>
+                    <p class="u-color-shade-0">{{ ind.ind_desc }}</p>
+                </div>
+                <div>
+                    <div class="c-description--v1">
+                        <p>&nbsp;</p>
+                        <p class="u-color-shade-0"><b>{{'Unidades:' |_}}</b> {{ ind.units | raw}}</p>
+                        <p class="u-align-left u-color-shade-0"><b>{{'Normas y estándares:' |_}}</b><br/>{{'Directiva europea:'|_}} {{ ind.csrd}}<br/>GRI: {{ ind.gri }}</p>
+                    </div>
+                    <div class="c-checkbox c-checkbox__white">
+                        <label>
+                            <input type="checkbox" name="esg_pdf[]" id="ESG_I{{ind.id}}"
+                                value="I{{ind.id}}"
+                                ><span style=" cursor: pointer;">{{'Lo sumo a mi reporting'|_}}</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+         {%endfor %}
+        </div>
+        <div  class="u-pdt-xs u-pdb-xl u-pdh-s o-layout__item u-align-right">
+            <button class="c-btn c-btn--primary" id="btnInd{{ subtopic.id }}" onclick="mostra_indicadors({{ subtopic.id }});">+ {{ 'Monitorización'|_ }}</button>
+        </div>
+    </div>
+    {% endfor %}
+{% endfor %}

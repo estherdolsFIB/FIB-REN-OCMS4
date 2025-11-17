@@ -1,0 +1,10 @@
+name: PDFs
+form: $/rw/impulsabalears/models/pdf/fields.yaml
+modelClass: Rw\Impulsabalears\Models\PDF
+defaultRedirect: rw/impulsabalears/pdfs
+create:
+    redirect: 'rw/impulsabalears/pdfs/update/:id'
+    redirectClose: rw/impulsabalears/pdfs
+update:
+    redirect: rw/impulsabalears/pdfs
+    redirectClose: rw/impulsabalears/pdfs

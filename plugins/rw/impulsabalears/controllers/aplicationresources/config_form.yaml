@@ -1,0 +1,10 @@
+name: AplicationResources
+form: $/rw/impulsabalears/models/aplicationresource/fields.yaml
+modelClass: Rw\Impulsabalears\Models\AplicationResource
+defaultRedirect: rw/impulsabalears/aplicationresources
+create:
+    redirect: 'rw/impulsabalears/aplicationresources/update/:id'
+    redirectClose: rw/impulsabalears/aplicationresources
+update:
+    redirect: rw/impulsabalears/aplicationresources
+    redirectClose: rw/impulsabalears/aplicationresources

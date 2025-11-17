@@ -1,0 +1,59 @@
+﻿debtor,creditor,amount,risk
+Illes Balears,Países Bajos,56782.32255,1
+Illes Balears,Bélgica,10927.2208,1
+Illes Balears,Eslovaquia,7852.09154,1
+Illes Balears,Italia,2794.55315,1
+Illes Balears,Francia,652.0992,1
+Illes Balears,Alemania,296.16857,1
+Illes Balears,Portugal,56.92377,1
+Illes Balears,Finlandia,7.9036,1
+Illes Balears,Austria,4.6533,1
+Illes Balears,Luxemburgo,1.2562,1
+Illes Balears,Malta,0.09164,1
+Illes Balears,Reino Unido,2.12692,2
+Illes Balears,Suecia,0.3636,2
+Illes Balears,Rusia,773.90172,3
+Illes Balears,Islas Feroe,293.03876,3
+Illes Balears,Suiza,26.0271,3
+Illes Balears,Andorra,0.5508,3
+Illes Balears,Qatar,1.7532,4
+Illes Balears,Japón,5.75559,6
+Illes Balears,Taiwán,0.46371,6
+Illes Balears,Hong-Kong,0.0805,6
+Illes Balears,Argelia,4047.41348,8
+Illes Balears,Guinea Ecuatorial,0.45216,9
+Illes Balears,Congo,0.12,9
+Illes Balears,Canadá,10.5554,10
+Illes Balears,Estados Unidos,2.68934,10
+Illes Balears,Cuba,0.8928,11
+Illes Balears,Australia,1.4142,12
+Illes Balears,Sin clasificar,1020.3666,14
+Países Bajos,No,0,0
+Bélgica,No,0,0
+Eslovaquia,No,0,0
+Italia,No,0,0
+Francia,No,0,0
+Alemania,No,0,0
+Portugal,No,0,0
+Finlandia,No,0,0
+Austria,No,0,0
+Luxemburgo,No,0,0
+Malta,No,0,0
+Reino Unido,No,0,0
+Suecia,No,0,0
+Rusia,No,0,0
+Islas Feroe,No,0,0
+Suiza,No,0,0
+Andorra,No,0,0
+Qatar,No,0,0
+Japón,No,0,0
+Taiwán,No,0,0
+Hong-Kong,No,0,0
+Argelia,No,0,0
+Guinea Ecuatorial,No,0,0
+Congo,No,0,0
+Canadá,No,0,0
+Estados Unidos,No,0,0
+Cuba,No,0,0
+Australia,No,0,0
+Sin clasificar,No,0,0

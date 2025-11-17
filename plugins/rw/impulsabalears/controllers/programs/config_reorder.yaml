@@ -1,0 +1,4 @@
+title: Programs
+modelClass: Rw\Impulsabalears\Models\Program
+toolbar:
+    buttons: reorder_toolbar

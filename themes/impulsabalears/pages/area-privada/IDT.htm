@@ -1,0 +1,33 @@
+url = "/area-privada/aplicaciones/idt"
+layout = "area-privada"
+title = "Aplicación"
+
+[ApplicationDetails]
+slug='idt-info'
+
+[IdtInfo]
+[IdtRadarInfo]
+
+
+[viewBag]
+localeUrl[ca] = "/area-privada/aplicacions/idt"
+localeTitle[ca] = "Aplicació"
+
+==
+
+{% component 'ApplicationDetails' %}
+{% partial 'components/contactBannerAp' %}
+
+{% put scripts %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    $(document).ready(function(){
+        
+        $(".select2").select2({
+            placeholder: "{{'Selecciona la región de tu interés'|_}}", // Texto de sugerencia
+            allowClear: true, // Habilita el botón para limpiar la selección
+        });
+    });
+</script>
+{% endput %}

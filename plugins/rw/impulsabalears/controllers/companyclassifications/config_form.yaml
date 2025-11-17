@@ -1,0 +1,10 @@
+name: CompanyClassifications
+form: $/rw/impulsabalears/models/companyclassification/fields.yaml
+modelClass: Rw\Impulsabalears\Models\CompanyClassification
+defaultRedirect: rw/impulsabalears/companyclassifications
+create:
+    redirect: 'rw/impulsabalears/companyclassifications/update/:id'
+    redirectClose: rw/impulsabalears/companyclassifications
+update:
+    redirect: rw/impulsabalears/companyclassifications
+    redirectClose: rw/impulsabalears/companyclassifications

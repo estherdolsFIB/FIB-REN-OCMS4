@@ -1,0 +1,4 @@
+columns:
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        type: text

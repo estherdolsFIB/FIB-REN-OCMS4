@@ -1,0 +1,667 @@
+<div style="max-width: 1400px; margin: 0 auto; padding: 30px 10px; display: flex; gap: 20px; align-items: flex-start;">
+
+  <!-- Columna izquierda: selector + gráfico región -->
+  <div style="flex: 1; min-width: 400px;">
+    <label for="region-left" style="font-weight: bold; display: block; margin-bottom: 16px; font-family: var(--font-family-primary);">
+      {{ 'Selecciona el territorio de tu interés'|_ }}:
+    </label>
+
+    {# ===== Selector IZQUIERDO sin <optgroup> (encabezados simulados) ===== #}
+    <select id="region-left"
+            style="width: 100%; padding: 6px; font-family: var(--font-family-primary); font-size:16px; line-height:1.35;">
+      <option value="BALEARS" data-scope="regional" style="font-size:16px;">BALEARS</option>
+
+      {% if territories['Islas'] is not empty %}
+        <option value="__lbl_islas_left" class="group-label" data-label="1">{{'Islas'|_}}</option>
+        {% for isla in territories['Islas'] %}
+          <option value="{{ isla }}" data-scope="insular" style="font-size:16px;">{{ isla }}</option>
+        {% endfor %}
+      {% endif %}
+
+      {% if territories['Municipios'] is not empty %}
+        {% for isla, municipios in territories['Municipios'] %}
+          <option value="__lbl_mun_left_{{ loop.index }}" class="group-label" data-label="1">{{'Municipios de '|_}} {{ isla }}</option>
+          {% for municipio in municipios %}
+            <option value="{{ municipio }}" data-scope="municipal" style="font-size:16px;">{{ municipio }}</option>
+          {% endfor %}
+        {% endfor %}
+      {% endif %}
+    </select>
+
+    <div id="sunburst-left" style="height: 460px; margin-top: 15px;"></div>
+  </div>
+
+  <!-- Columna central: tabla -->
+  <div style="flex: 0.8; min-width: 280px; margin-top: 130px;">
+    <table
+      style="width: 100%; border-collapse: separate; border-spacing: 0 12px; table-layout: fixed; font-family: var(--font-family-primary);">
+      <colgroup>
+        <col style="width:33.33%"><col style="width:33.33%"><col style="width:33.33%">
+      </colgroup>
+      <thead id="comparison-header"></thead>
+      <tbody id="comparison-table"></tbody>
+    </table>
+  </div>
+
+  <!-- Columna derecha: selector comparador + gráfico -->
+  <div style="flex: 1; min-width: 400px;">
+    <label for="region-right" style="font-weight: bold; display: block; margin-bottom: 16px; font-family: var(--font-family-primary);">
+      {{ 'Elige tu '|_ }}<i>benchmark</i>:
+    </label>
+
+    {# ===== Selector DERECHO sin <optgroup> (encabezados simulados) ===== #}
+    <select id="region-right"
+            style="width: 100%; padding: 6px; font-family: var(--font-family-primary); font-size:16px; line-height:1.35;">
+      <option value="BALEARS" data-scope="regional" style="font-size:16px;">BALEARS</option>
+
+      {% if territories['Islas'] is not empty %}
+        <option value="__lbl_islas_right" class="group-label" data-label="1">{{'Islas'|_}}</option>
+        {% for isla in territories['Islas'] %}
+          <option value="{{ isla }}" data-scope="insular" style="font-size:16px;">{{ isla }}</option>
+        {% endfor %}
+      {% endif %}
+
+      {% if territories['Municipios'] is not empty %}
+        {% for isla, municipios in territories['Municipios'] %}
+          <option value="__lbl_mun_right_{{ loop.index }}" class="group-label" data-label="1">{{'Municipios de '|_}} {{ isla }}</option>
+          {% for municipio in municipios %}
+            <option value="{{ municipio }}" data-scope="municipal" style="font-size:16px;">{{ municipio }}</option>
+          {% endfor %}
+        {% endfor %}
+      {% endif %}
+    </select>
+
+    <div id="sunburst-right" style="height: 460px; margin-top: 15px;"></div>
+  </div>
+</div>
+{% put scripts %}
+<script src="https://code.highcharts.com/modules/sunburst.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // ==== Traducciones pre-escapadas para JS (evita "Invalid or unexpected token") ====
+  const i18n = {
+    abs: "{{ 'Valores absolutos'|_|e('js') }}",
+    rel: "{{ 'Valores relativos'|_|e('js') }}",
+    euros: "{{ 'millones de euros'|_|e('js') }}",
+    empleados: "{{ 'ocupados'|_|e('js') }}",
+    empresasTxt: "{{ 'empresas'|_|e('js') }}",
+    empleoHdr: "{{ 'Empleo'|_|e('js') }}",
+    empresasHdr: "{{ 'Empresas'|_|e('js') }}",
+    moreInfo: "{{ '* Más información haciendo clic'|_|e('js') }}"
+  };
+
+  const cssVars = getComputedStyle(document.documentElement);
+  const sectorColorsById = {
+    1: cssVars.getPropertyValue('--color-soft-grey').trim(),
+    2: cssVars.getPropertyValue('--color-secondary').trim(),
+    3: cssVars.getPropertyValue('--color-text').trim(),
+    4: cssVars.getPropertyValue('--color-primary').trim()
+  };
+
+  const tableBody = document.getElementById('comparison-table');
+  let currentSubsector = null;
+  let currentSide = null;
+  let currentBranchData = [];
+  let leftTableData = null;
+  let rightTableData = null;
+  let displayMode = 'absolute';  // 'absolute' | 'relative'
+
+  // 🔹 Selects
+  const selectLeft  = document.getElementById('region-left');
+  const selectRight = document.getElementById('region-right');
+
+  // 🔒 Bloquear selección de encabezados (manteniendo el estilo negro)
+  function blockHeaderSelection(selectEl, defaultValue='BALEARS') {
+    let lastValid = defaultValue;
+    selectEl.value = defaultValue;
+    selectEl.addEventListener('change', function () {
+      const opt = this.options[this.selectedIndex];
+      if (opt && opt.dataset && opt.dataset.label === '1') {
+        this.value = lastValid;
+        return;
+      }
+      lastValid = this.value;
+    }, true);
+  }
+  blockHeaderSelection(selectLeft, 'BALEARS');
+  const hasMallorcaRight = [...selectRight.options].some(o => o.value === 'Mallorca');
+  blockHeaderSelection(selectRight, hasMallorcaRight ? 'Mallorca' : 'BALEARS');
+
+  // 🔎 Ámbito (regional/insular/municipal) según selector
+  function scopeWordLower(selectEl){
+    const opt = selectEl.options[selectEl.selectedIndex];
+    const sc = opt?.dataset?.scope;
+    if (sc === 'insular') return 'insular';
+    if (sc === 'municipal') return 'municipal';
+    return 'regional';
+  }
+
+  // ---------- helpers de formato ----------
+  function toNumberES(value) {
+    if (typeof value === 'number') return value;
+    if (value == null) return null;
+    const normalized = String(value).replace(/[\u00A0\u202F\s]/g,'').replace(/\./g,'').replace(',', '.').trim();
+    const n = Number(normalized);
+    return Number.isFinite(n) ? n : null;
+  }
+  function formatES(value, opts = {}) {
+    const n = toNumberES(value);
+    if (n === null) return '—';
+    const o = { useGrouping: true };
+    if (Number.isInteger(opts.decimals)) { o.minimumFractionDigits = opts.decimals; o.maximumFractionDigits = opts.decimals; }
+    return new Intl.NumberFormat('es-ES', o).format(n);
+  }
+  function formatESInt(v){ return formatES(v,{decimals:0}); }
+  function formatES2(v){ return formatES(v,{decimals:2}); }
+
+  // ====== Regla "Resultats" ======
+  // abs == 0  -> "0,0%"
+  // abs > 0 y (p === 0  ||  (p > 0 && p < 0,05)) -> "<0,1%"
+  // resto -> p con 1 decimal
+  function percentLikeResultats(pct, absolute) {
+    const p = Number(pct);
+    const abs = toNumberES(absolute);
+
+    if (Number.isFinite(abs) && abs === 0) return '0,0%';
+    if (Number.isFinite(abs) && abs > 0) {
+      if (!Number.isFinite(p) || p === 0 || (p > 0 && p < 0.05)) return '&lt;0,1%';
+    }
+    if (!Number.isFinite(p)) return '—';
+    return p.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  }
+
+  const baseCellStyle = "text-align:center;font-weight:normal;padding:10px 5px;word-break:break-word;white-space:normal;box-sizing:border-box;font-family:var(--font-family-primary);";
+  const subLabelStyle = "font-weight:normal;font-size:12px;text-transform:none;font-family:var(--font-family-primary);";
+  const cell = (value, label = '') => {
+    const lab = (label ?? '').toString().toLowerCase();
+    return `
+      <td style="${baseCellStyle}">
+        ${value ?? '—'}<br><span style="${subLabelStyle}">${lab}</span>
+      </td>`;
+  };
+
+  function applyColorsToSunburstData(data) {
+    return data.map(p => {
+      if (!p || !p.id) return p;
+      if (p.id === 'root') {
+        return {
+          ...p,
+          color: 'transparent',
+          borderWidth: 0,
+          dataLabels: { enabled: false },
+          states: { hover: { enabled: false }, inactive: { opacity: 1 } }
+        };
+      }
+      if (p.id.startsWith('sector_')) {
+        const sectorId = parseInt(p.id.replace('sector_', ''), 10);
+        const col = sectorColorsById[sectorId];
+        return col ? { ...p, color: col } : p;
+      }
+      return p;
+    });
+  }
+
+  function centerTitleHtml(name){
+    const txt = (name ?? '').toString();
+    return `<div style="width:110px;display:block;text-align:center;white-space:normal;line-height:1.2;word-wrap:break-word;font-family:var(--font-family-primary);">${txt}</div>`;
+  }
+
+  // ---------- config del gráfico ----------
+  function buildSunburstConfig(data, title, side) {
+    return {
+      chart: {
+        height: 460,
+        backgroundColor: 'transparent',
+        events: {
+          load: function () {
+            this.setTitle({
+              text: centerTitleHtml(title),
+              useHTML: true,
+              align: 'center',
+              verticalAlign: 'middle',
+              style: { fontSize: '13px', fontFamily: 'var(--font-family-primary)', fontWeight: 'bold', color: '#333' }
+            });
+          }
+        }
+      },
+      title: { text: null },
+      plotOptions: {
+        sunburst: {
+          states: { inactive: { opacity: 1 } },
+          cursor: 'pointer',
+          point: {
+            events: {
+              mouseOver: function () {
+                if (this.id === 'root') {
+                  this.setState('');
+                  this.series.chart.tooltip.hide(0);
+                }
+              },
+              click: function () {
+                if (this.id === 'root') {
+                  currentSubsector = null;
+                  currentBranchData = [];
+                  currentSide = null;
+                  displayMode = 'absolute';
+                  fetchData();
+                  return false;
+                }
+                handleSunburstClick(this, side);
+              }
+            }
+          }
+        }
+      },
+      series: [{
+        type: 'sunburst',
+        data,
+        rootId: 'root',
+        allowDrillToNode: false,
+        levels: [{ level: 1 }, { level: 2 }],
+        dataLabels: { enabled: false }
+      }],
+      credits: { enabled: false },
+      tooltip: {
+        useHTML: true,
+        borderWidth: 0,
+        backgroundColor: 'transparent',
+        shadow: false,
+        style: { zIndex: 1000, fontFamily: 'var(--font-family-primary)' },
+        formatter: function () {
+          const p = this.point;
+          if (!p || p.id === 'root') return false;
+
+          const c = p.custom || {};
+          // --- VAB millones (3 vías)
+          let vabM = null;
+          if (typeof c.vab_millones === 'number') vabM = c.vab_millones;
+          else if (typeof c.vab === 'number') vabM = c.vab / 1e6;
+          else if (typeof c.vabFormatted === 'string') {
+            const euros = Number(c.vabFormatted.replace(/[^\d,.\-]/g, '').replace(/\./g, '').replace(',', '.'));
+            if (Number.isFinite(euros)) vabM = euros / 1e6;
+          }
+          const fmt2 = n => Number(n).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true });
+          const vabText = (vabM != null) ? `${fmt2(vabM)} M€` : '—';
+
+          // --- Porcentaje usando tu regla
+          let absEuros = NaN;
+          if (typeof c.vab === 'number') absEuros = c.vab;
+          else if (typeof c.vab_millones === 'number') absEuros = c.vab_millones * 1e6;
+          else if (vabM != null) absEuros = vabM * 1e6;
+
+          const percentText = percentLikeResultats(c.percentVabRegional, absEuros);
+
+          const name = p.name || '';
+          const pointColor = p.color || '#f8af2c';
+
+          // etiqueta dinámica (regional/insular/municipal) en minúscula
+          const scope = side === 'left' ? scopeWordLower(selectLeft) : scopeWordLower(selectRight);
+
+          return `
+<div style="background:white;padding:10px 14px;font-size:12px;color:#333;max-width:240px;box-shadow:0 1px 6px rgba(0,0,0,.15);font-family:var(--font-family-primary);">
+  <div style="background-color:${pointColor};color:white;padding:6px 10px;font-weight:bold;font-size:12.5px;width:200px;margin:0 auto 10px auto;text-align:center;white-space:normal;line-height:1.2;">
+    ${name}
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+    <span>VAB</span><span style="color:#555;">${vabText}</span>
+  </div>
+  <hr style="border:none;border-top:1px solid #ddd;margin:6px 0;">
+  <div style="display:flex;justify-content:space-between;">
+    <span>% VAB ${scope}</span>
+    <span style="color:#555;">${percentText}</span>
+  </div>
+  <hr style="border:none;border-top:1px solid #ddd;margin:10px 0 8px;">
+  <div style="font-size:11px;color:#aaa;text-align:left;">${i18n.moreInfo}</div>
+</div>`;
+        }
+      }
+    };
+  }
+
+  const leftData  = applyColorsToSunburstData({{ leftChart|json_encode|raw }});
+  const rightData = applyColorsToSunburstData({{ rightChart|json_encode|raw }});
+
+  const chartLeft  = Highcharts.chart('sunburst-left',  buildSunburstConfig(leftData,  selectLeft.value,  'left'));
+  const chartRight = Highcharts.chart('sunburst-right', buildSunburstConfig(rightData, selectRight.value, 'right'));
+
+  document.getElementById('region-left').addEventListener('change', fetchData);
+  document.getElementById('region-right').addEventListener('change', fetchData);
+
+  function fetchData() {
+    const regionLeft  = document.getElementById('region-left').value;
+    const regionRight = document.getElementById('region-right').value;
+
+    currentBranchData = [];
+
+    $.request('EspecializacionComparadorInfo::onCompareRegions', {
+      data: { regionLeft, regionRight },
+      success: function (response) {
+        const leftColored  = applyColorsToSunburstData(response.leftChart);
+        const rightColored = applyColorsToSunburstData(response.rightChart);
+
+        chartLeft.series[0].setData(leftColored);
+        chartRight.series[0].setData(rightColored);
+
+        chartLeft.setTitle({
+          text: centerTitleHtml(regionLeft), useHTML: true,
+          align: 'center', verticalAlign: 'middle',
+          style: { fontSize:'13px', fontWeight:'bold', fontFamily:'var(--font-family-primary)', color:'#333' }
+        });
+        chartRight.setTitle({
+          text: centerTitleHtml(regionRight), useHTML: true,
+          align: 'center', verticalAlign: 'middle',
+          style: { fontSize:'13px', fontWeight:'bold', fontFamily:'var(--font-family-primary)', color:'#333' }
+        });
+
+        // Totales
+        leftTableData = {
+          vab: formatES2(response.leftTotals.vab),
+          empleo: formatESInt(response.leftTotals.empleo),
+          empresas: formatESInt(response.leftTotals.empresas),
+          vabNum: toNumberES(response.leftTotals.vab),
+          empleoNum: toNumberES(response.leftTotals.empleo),
+          empresasNum: toNumberES(response.leftTotals.empresas),
+          isSubsector: false,
+          title: 'Total'
+        };
+        rightTableData = {
+          vab: formatES2(response.rightTotals.vab),
+          empleo: formatESInt(response.rightTotals.empleo),
+          empresas: formatESInt(response.rightTotals.empresas),
+          vabNum: toNumberES(response.rightTotals.vab),
+          empleoNum: toNumberES(response.rightTotals.empleo),
+          empresasNum: toNumberES(response.rightTotals.empresas),
+          isSubsector: false,
+          title: 'Total'
+        };
+
+        if (currentSubsector) {
+          const newNode = (currentSide === 'left' ? response.leftChart : response.rightChart)
+            .find(p => p.id === currentSubsector.id);
+          if (newNode) {
+            handleSunburstClick(newNode, currentSide);
+          } else {
+            currentSubsector = null; currentSide = null; currentBranchData = [];
+            renderFullTable();
+          }
+        } else {
+          renderFullTable();
+        }
+      }
+    });
+  }
+
+  // ---------- tabla estándar ----------
+  function renderFullTable() {
+    const tableHeader = document.getElementById('comparison-header');
+
+    const regionLeft  = document.getElementById('region-left').value;
+    const regionRight = document.getElementById('region-right').value;
+
+    const title = leftTableData?.title || 'Total';
+    const showButtons = !!currentSubsector;
+
+    const headFont = "font-family:var(--font-family-primary);";
+
+    tableHeader.innerHTML = `
+      <tr style="background-color:#d2511f;color:white;">
+        <th colspan="3" style="padding:12px;font-size:16px;text-align:center;${headFont}">${title}</th>
+      </tr>
+      ${showButtons ? `
+      <tr>
+        <td colspan="3" style="padding:0;">
+          <div style="display:flex;width:100%;gap:10px;">
+            <button data-tab="absolute" onclick="switchTab('absolute')"
+                    style="flex:1;padding:10px;font-weight:bold;background-color:${displayMode==='absolute' ? '#333' : '#777'};color:white;border:none;cursor:pointer;font-family:var(--font-family-primary);">
+              ${i18n.abs}
+            </button>
+            <button data-tab="relative" onclick="switchTab('relative')"
+                    style="flex:1;padding:10px;font-weight:bold;background-color:${displayMode==='relative' ? '#333' : '#777'};color:white;border:none;cursor:pointer;font-family:var(--font-family-primary);">
+              ${i18n.rel}
+            </button>
+          </div>
+        </td>
+      </tr>` : '' }
+      <tr style="background-color:#c1c1c1;font-weight:bold;">
+        <th style="padding:10px;text-align:center;${headFont}">${regionLeft}</th>
+        <th style="padding:10px;text-align:center;${headFont}"></th>
+        <th style="padding:10px;text-align:center;${headFont}">${regionRight}</th>
+      </tr>
+    `;
+
+    tableBody.innerHTML = '';
+
+    const rows = [];
+    if (displayMode === 'absolute') {
+      rows.push(`
+        <tr style="background-color:#e2e2e2;">
+          ${cell(formatES2(leftTableData?.vab), i18n.euros)}
+          <td style="text-align:center;font-weight:bold;${headFont}">VAB</td>
+          ${cell(formatES2(rightTableData?.vab), i18n.euros)}
+        </tr>
+        <tr style="background-color:#e2e2e2;">
+          ${cell(formatESInt(leftTableData?.empleo), i18n.empleados)}
+          <td style="text-align:center;font-weight:bold;${headFont}">${i18n.empleoHdr}</td>
+          ${cell(formatESInt(rightTableData?.empleo), i18n.empleados)}
+        </tr>
+        <tr style="background-color:#e2e2e2;">
+          ${cell(formatESInt(leftTableData?.empresas), i18n.empresasTxt)}
+          <td style="text-align:center;font-weight:bold;${headFont}">${i18n.empresasHdr}</td>
+          ${cell(formatESInt(rightTableData?.empresas), i18n.empresasTxt)}
+        </tr>`);
+    } else {
+      rows.push(`
+        <tr style="background-color:#e2e2e2;">
+          ${cell(percentLikeResultats(leftTableData?.percentages?.regional?.vab,      leftTableData?.vabNum ?? leftTableData?.vab))}
+          <td style="text-align:center;font-weight:bold;${headFont}">VAB</td>
+          ${cell(percentLikeResultats(rightTableData?.percentages?.regional?.vab,     rightTableData?.vabNum ?? rightTableData?.vab))}
+        </tr>
+        <tr style="background-color:#e2e2e2;">
+          ${cell(percentLikeResultats(leftTableData?.percentages?.regional?.empleo,   leftTableData?.empleoNum ?? leftTableData?.empleo))}
+          <td style="text-align:center;font-weight:bold;${headFont}">${i18n.empleoHdr}</td>
+          ${cell(percentLikeResultats(rightTableData?.percentages?.regional?.empleo,  rightTableData?.empleoNum ?? rightTableData?.empleo))}
+        </tr>
+        <tr style="background-color:#e2e2e2;">
+          ${cell(percentLikeResultats(leftTableData?.percentages?.regional?.empresas, leftTableData?.empresasNum ?? leftTableData?.empresas))}
+          <td style="text-align:center;font-weight:bold;${headFont}">${i18n.empresasHdr}</td>
+          ${cell(percentLikeResultats(rightTableData?.percentages?.regional?.empresas,rightTableData?.empresasNum ?? rightTableData?.empresas))}
+        </tr>`);
+    }
+
+    tableBody.innerHTML = rows.join('');
+  }
+
+  // ---------- tabla para ramas ----------
+  function renderBranches(branches) {
+    document.getElementById('comparison-header').innerHTML = '';
+    tableBody.innerHTML = '';
+
+    const regionLeft  = document.getElementById('region-left').value;
+    const regionRight = document.getElementById('region-right').value;
+    const title = currentSubsector?.name || 'Total';
+    const headFont = "font-family:var(--font-family-primary);";
+
+    const htmlHeader = `
+      <tr style="background-color:#d2511f;color:white;">
+        <th colspan="3" style="padding:12px;font-size:16px;text-align:center;${headFont}">${title}</th>
+      </tr>
+      <tr>
+        <td colspan="3" style="padding:0;">
+          <div style="display:flex;width:100%;gap:10px;">
+            <button data-tab="absolute" onclick="switchTab('absolute')"
+                    style="flex:1;padding:10px;font-weight:bold;background-color:${displayMode==='absolute' ? '#333' : '#777'};color:white;border:none;cursor:pointer;font-family:var(--font-family-primary);">
+              ${i18n.abs}
+            </button>
+            <button data-tab="relative" onclick="switchTab('relative')"
+                    style="flex:1;padding:10px;font-weight:bold;background-color:${displayMode==='relative' ? '#333' : '#777'};color:white;border:none;cursor:pointer;font-family:var(--font-family-primary);">
+              ${i18n.rel}
+            </button>
+          </div>
+        </td>
+      </tr>
+      <tr style="background-color:#c1c1c1;font-weight:bold;">
+        <td style="padding:10px;text-align:center;${headFont}">${regionLeft}</td>
+        <td style="padding:10px;text-align:center;${headFont}"></td>
+        <td style="padding:10px;text-align:center;${headFont}">${regionRight}</td>
+      </tr>`;
+
+    let htmlBody = '';
+
+    if (displayMode === 'absolute') {
+      const left  = { vab: formatES2(leftTableData?.vab), empleo: formatESInt(leftTableData?.empleo), empresas: formatESInt(leftTableData?.empresas) };
+      const right = { vab: formatES2(rightTableData?.vab), empleo: formatESInt(rightTableData?.empleo), empresas: formatESInt(rightTableData?.empresas) };
+      const formatValue = v => (typeof v === 'string' || typeof v === 'number') ? v : '—';
+
+      htmlBody = `
+        <tr style="background-color:#e2e2e2;">
+          ${cell(formatValue(left.vab), i18n.euros)}
+          <td style="text-align:center;font-weight:bold;${headFont}">VAB</td>
+          ${cell(formatValue(right.vab), i18n.euros)}
+        </tr>
+        <tr style="background-color:#e2e2e2;">
+          ${cell(formatValue(left.empleo), i18n.empleados)}
+          <td style="text-align:center;font-weight:bold;${headFont}">${i18n.empleoHdr}</td>
+          ${cell(formatValue(right.empleo), i18n.empleados)}
+        </tr>
+        <tr style="background-color:#e2e2e2;">
+          ${cell(formatValue(left.empresas), i18n.empresasTxt)}
+          <td style="text-align:center;font-weight:bold;${headFont}">${i18n.empresasHdr}</td>
+          ${cell(formatValue(right.empresas), i18n.empresasTxt)}
+        </tr>`;
+    } else {
+      const leftP  = leftTableData?.percentages?.regional || {};
+      const rightP = rightTableData?.percentages?.regional || {};
+
+      htmlBody = `
+        <tr style="background-color:#e2e2e2;">
+          ${cell(percentLikeResultats(leftP.vab,      leftTableData?.vabNum ?? leftTableData?.vab))}
+          <td style="text-align:center;font-weight:bold;${headFont}">VAB</td>
+          ${cell(percentLikeResultats(rightP.vab,     rightTableData?.vabNum ?? rightTableData?.vab))}
+        </tr>
+        <tr style="background-color:#e2e2e2;">
+          ${cell(percentLikeResultats(leftP.empleo,   leftTableData?.empleoNum ?? leftTableData?.empleo))}
+          <td style="text-align:center;font-weight:bold;${headFont}">${i18n.empleoHdr}</td>
+          ${cell(percentLikeResultats(rightP.empleo,  rightTableData?.empleoNum ?? rightTableData?.empleo))}
+        </tr>
+        <tr style="background-color:#e2e2e2;">
+          ${cell(percentLikeResultats(leftP.empresas, leftTableData?.empresasNum ?? leftTableData?.empresas))}
+          <td style="text-align:center;font-weight:bold;${headFont}">${i18n.empresasHdr}</td>
+          ${cell(percentLikeResultats(rightP.empresas,rightTableData?.empresasNum ?? rightTableData?.empresas))}
+        </tr>`;
+    }
+
+    document.getElementById('comparison-header').innerHTML = htmlHeader;
+    tableBody.innerHTML = htmlBody;
+  }
+
+  // ---------- click en nodo ----------
+  function handleSunburstClick(node, sideClicked) {
+    const regionLeft  = document.getElementById('region-left').value;
+    const regionRight = document.getElementById('region-right').value;
+
+    currentSubsector = node;
+    currentSide = sideClicked;
+    currentBranchData = [];
+
+    Promise.all([
+      $.request('EspecializacionComparadorInfo::onSelectSunburstNode', { data: { nodeId: node.id, region: regionLeft  } }),
+      $.request('EspecializacionComparadorInfo::onSelectSunburstNode', { data: { nodeId: node.id, region: regionRight } })
+    ]).then(([responseLeft, responseRight]) => {
+      renderDataToTable(responseLeft,  'left');
+      renderDataToTable(responseRight, 'right');
+
+      const branches = responseLeft.branches ?? [];
+      if (branches.length > 0) {
+        currentBranchData = branches;
+        renderBranches(currentBranchData);
+      } else {
+        currentBranchData = [];
+        renderFullTable();
+      }
+
+      [chartLeft, chartRight].forEach(chart => {
+        chart.series[0].points.forEach(point => {
+          point.setState(point.id === node.id ? 'hover' : '');
+        });
+      });
+    });
+  }
+
+  function renderDataToTable(data, side) {
+    const isSubsector = !!data.subsectorData;
+    const entityData  = isSubsector ? data.subsectorData : data.sectorData;
+
+    const vabNum      = toNumberES(entityData.vab);
+    const empleoNum   = toNumberES(entityData.empleo);
+    const empresasNum = toNumberES(entityData.empresas);
+
+    const formattedData = {
+      vab: formatES2(vabNum),
+      empleo: formatESInt(empleoNum),
+      empresas: formatESInt(empresasNum),
+      vabNum, empleoNum, empresasNum,
+      percentages: data.percentages,
+      isSubsector,
+      hasBranch: data.hasBranch,
+      sectorName: data.percentages?.sectorName,
+      branchData: data.branches || [],
+      title: currentSubsector?.name || 'Total'
+    };
+
+    if (side === 'left') leftTableData = formattedData; else rightTableData = formattedData;
+    if (!currentBranchData.length) renderFullTable();
+  }
+
+  window.switchTab = function (mode) {
+    displayMode = mode;
+    const buttons = document.querySelectorAll('#comparison-header [data-tab]');
+    buttons.forEach(btn => btn.style.backgroundColor = (btn.dataset.tab === mode ? '#333' : '#777'));
+    if (currentBranchData.length) renderBranches(currentBranchData); else renderFullTable();
+  };
+
+  // init tabla con totales
+  leftTableData = {
+    vab: '{{ leftTotals.vab|number_format(2, ',', '.') }}',
+    empleo: '{{ leftTotals.empleo|number_format(0, ',', '.') }}',
+    empresas: '{{ leftTotals.empresas|number_format(0, ',', '.') }}',
+    vabNum: {{ leftTotals.vab|default(0) }},
+    empleoNum: {{ leftTotals.empleo|default(0) }},
+    empresasNum: {{ leftTotals.empresas|default(0) }},
+    isSubsector: false,
+    title: 'Total'
+  };
+  rightTableData = {
+    vab: '{{ rightTotals.vab|number_format(2, ',', '.') }}',
+    empleo: '{{ rightTotals.empleo|number_format(0, ',', '.') }}',
+    empresas: '{{ rightTotals.empresas|number_format(0, ',', '.') }}',
+    vabNum: {{ rightTotals.vab|default(0) }},
+    empleoNum: {{ rightTotals.empleo|default(0) }},
+    empresasNum: {{ rightTotals.empresas|default(0) }},
+    isSubsector: false,
+    title: 'Total'
+  };
+  renderFullTable();
+});
+</script>
+{% endput %}
+
+{% put styles %}
+<style>
+  /* Alineación total a la izquierda (como en Resultados) */
+  #region-left, #region-right{
+    text-align:left; text-align-last:left; -moz-text-align-last:left; direction:ltr;
+    font-size:16px; line-height:1.35; font-family:var(--font-family-primary);
+  }
+  #region-left option, #region-right option{
+    text-align:left; text-indent:0; padding-inline-start:0;
+  }
+
+  /* Encabezados simulados en selects: negrita, negros, sin sangría */
+  #region-left  option.group-label,
+  #region-right option.group-label {
+    font-weight: 700;
+    color: #000;
+    background: #fff;
+  }
+</style>
+{% endput %}

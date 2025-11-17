@@ -1,0 +1,372 @@
+<HTML>
+   <HEAD>
+      <TITLE>Expandable and collapsible table - demo</TITLE>
+      <script type="text/javascript">
+         function toggle_visibility(tbid,lnkid) {
+         if (document.getElementsByTagName) {
+           var tables = document.getElementsByTagName('table');
+           for (var i = 0; i < tables.length; i++) {
+            if (tables[i].id == tbid){
+              var trs = tables[i].getElementsByTagName('tr');
+              for (var j = 2; j < trs.length; j+=1) {
+              trs[j].bgcolor = '#CCCCCC';
+                if(trs[j].style.display == 'none') 
+                   trs[j].style.display = '';
+                else 
+                   trs[j].style.display = 'none';
+             }
+            }
+           }
+          }
+            var x = document.getElementById(lnkid);
+            if (x.innerHTML == '[+] Expand ')
+               x.innerHTML = '[-] Collapse ';
+            else 
+               x.innerHTML = '[+] Expand ';
+         }
+      </script>
+      <style type="text/css">
+         td {FONT-SIZE: 17px;}
+         td {FONT-FAMILY: Inter,Arial,sans-serif;}
+         a {TEXT-DECORATION: none; color:#ffa101}
+      </style>
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+      <style type="text/css">
+         table td { 
+         border-bottom: 1px solid #ffa101;  
+         }
+      </style>
+      <!--<script src='https://api.tiles.mapbox.com/mapbox.js/v2.1.5/mapbox.js'></script>
+         <link href='https://api.tiles.mapbox.com/mapbox.js/v2.1.5/mapbox.css' rel='stylesheet' />
+      <script type="text/javascript" src="ordenar_taules.js"></script>-->
+      <script type="text/javascript">
+        // <!--
+         var TSort_Data = new Array ('table', 'i', 's', 's', 'i', 'i', 'i', 'i');
+         tsRegister();
+         // -->
+         
+         
+         function toggle_visibility(tbid,lnkid) {
+         if (document.getElementsByTagName) {
+           var tables = document.getElementsByTagName('table');
+           for (var i = 0; i < tables.length; i++) {
+            if (tables[i].id == tbid){
+              var trs = tables[i].getElementsByTagName('tr');
+              for (var j = 1; j < trs.length; j+=1) {
+              trs[j].bgcolor = '#CCCCCC';
+                if(trs[j].style.display == 'none') 
+                   trs[j].style.display = '';
+                else 
+                   trs[j].style.display = 'none';
+             }
+            }
+           }
+          }
+            var x = document.getElementById(lnkid);
+            if (x.innerHTML == '&#9660;')
+               x.innerHTML = '&#9650;';
+            else 
+               x.innerHTML = '&#9650;';
+         }
+      </script>
+      </script>
+      <style>
+         .graph {
+         width: 100%; /* width and height are arbitrary, just make sure the #bar styles are changed accordingly */
+         height: 30px;
+         border: 0px solid #888; 
+         background: rgb(168,168,168);
+         background: -moz-linear-gradient(top, rgba(168,168,168,1) 0%, rgba(204,204,204,1) 23%);
+         background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(168,168,168,1)), color-stop(23%,rgba(204,204,204,1)));
+         background: -webkit-linear-gradient(top, rgba(168,168,168,1) 0%,rgba(204,204,204,1) 23%);
+         background: -o-linear-gradient(top, rgba(168,168,168,1) 0%,rgba(204,204,204,1) 23%);
+         background: -ms-linear-gradient(top, rgba(168,168,168,1) 0%,rgba(204,204,204,1) 23%);
+         filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#a8a8a8', endColorstr='#cccccc',GradientType=0 );
+         background: linear-gradient(top, rgba(168,168,168,1) 0%,rgba(204,204,204,1) 23%);
+         position: relative;
+         }
+         #barra_taronja {
+         height: 30px; /* Not 30px because the 1px top-border brings it up to 30px to match #graph */
+         background: #ffa101;  
+         }
+         #barra_taronja p { position: absolute; text-align: left; width: 100%; margin: 0; line-height: 30px; padding-left:5px; color:#fff}
+         @media screen and (max-width: 640px) {
+         .graph {
+         width: 100%; /* width and height are arbitrary, just make sure the #bar styles are changed accordingly */
+         height: 30px;
+         border: 0px solid #888; 
+         background: rgb(168,168,168);
+         background: -moz-linear-gradient(top, rgba(168,168,168,1) 0%, rgba(204,204,204,1) 23%);
+         background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(168,168,168,1)), color-stop(23%,rgba(204,204,204,1)));
+         background: -webkit-linear-gradient(top, rgba(168,168,168,1) 0%,rgba(204,204,204,1) 23%);
+         background: -o-linear-gradient(top, rgba(168,168,168,1) 0%,rgba(204,204,204,1) 23%);
+         background: -ms-linear-gradient(top, rgba(168,168,168,1) 0%,rgba(204,204,204,1) 23%);
+         filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#a8a8a8', endColorstr='#cccccc',GradientType=0 );
+         background: linear-gradient(top, rgba(168,168,168,1) 0%,rgba(204,204,204,1) 23%);
+         position: relative;
+         }
+         #barra_taronja {
+         height: 30px; /* Not 30px because the 1px top-border brings it up to 30px to match #graph */
+         background: #ffa101;  
+         }
+         }
+         .bolla_grisa{
+         display: block;
+         border-radius: 100%;
+         border: 1px solid #444;
+         -webkit-1ox-sizing: border-box;
+         -moz-box-sizing: border-box;
+         box-sizing: border-box;
+         background-color:#444;
+         /*margin-left:650px;*/
+         width: 10px;
+         height: 10px;
+         margin-top:10px;
+         -webkit-transition: -webkit-transform 2s ease-in-out;
+         position: absolute;
+         z-index:1 !important;
+         }
+         .llegenda {
+         width: 100%; 
+		 font-size: 11px;
+         text-align: right !important;
+         margin-top: 15px;
+         font-size: 11px;
+         color: #444;
+         font-family: Inter,Arial,sans-serif;;
+         margin-left: 90%;
+         }
+      </style>
+   </head>
+   <body>
+      <table width="100%" border="0" align="center" style="text-align: center;" cellpadding="4" cellspacing="0">
+         <thead>
+            <tr>
+               <td style="width: 70%; background-color:#fff; padding:5px; color:#444; "></td>
+               <td style="width: 30%; background-color:#fff; padding:5px; color:#444;  font-weight: bold;">
+                  <div align="center">Balears <em>vs</em> regi&oacute; l&iacute;der (UE-27)</div>
+               </td>
+            </tr>
+         </thead>
+      </table>
+      <table width="100%" border="0" align="center" cellpadding="4" cellspacing="0" id="tbl0" name="tbl0">
+         <tr bgcolor="#fff">
+            <td height="15" colspan="2" style="width:70%; padding-bottom:20px">
+               <div align="left" style=" position:relative; left:0px; top:15px; padding-top:15px"></div>
+               <span style="color:#ffa101">i|ICG (&Iacute;ndex de Competitivitat Global)</span>
+            </td>
+            <td bgcolor="#fff" style="width:30%">
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 46.7%;">
+                  <p>46,7%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 49%;"></div>
+               </div>
+            </td>
+         </tr>
+      </table>
+      <table width="100%" border="0" align="center" cellpadding="4" cellspacing="0" id="tbl1" name="tbl1">
+         <tr bgcolor="#f4f4f4">
+            <td height="15" style="width:70%; padding-bottom:20px">
+               <a href="javascript:toggle_visibility('tbl1','lnk1');">
+                  <div align="left" id="lnk1" name="lnk1" style=" position:relative; left:0px; top:18px">&#9660;</div>
+               </a>
+               <span style="padding-left:20px">Sub&iacute;ndex I &middot; Requeriments b&agrave;sics</span>
+            </td> 
+            <td bgcolor="#f4f4f4" style="width:30%">
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 67.3%;">
+                  <p>67,3%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 69%;"></div>
+               </div>
+            </td>
+         </tr>
+         <tr style="display:none">
+            <td style="width:70%" style="vertical-align: center;">
+				<div style="float:left;"><img src="//impulsabalears.org/images/ICG/icones_30_30/p1_institucions.gif" style="margin-right: 10px; padding-left:20px;" /></div>
+				<div style="vertical-align: middle;padding-top: 6px;">Pilar 1 &middot; Institucions</div>
+			</td>
+            <td style="width:30%">
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 38.4%;">
+                  <p>38,4%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 35%;"></div>
+               </div>
+            </td>
+         </tr>
+         <tr style="display:none">
+            <td style="width:70%" style="vertical-align: center;">
+				<div style="float:left;"><img src="//impulsabalears.org/images/ICG/icones_30_30/p2_estabilitat.gif" style="margin-right: 10px; padding-left:20px;" /></div>
+				<div style="vertical-align: middle;padding-top: 6px;">Pilar 2 &middot; Estabilitat macroecon&ograve;mica</div>
+			</td>
+            <td>
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 37.6%;">
+                  <p>37,6%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 41%;"></div>
+               </div>
+            </td>
+         </tr>
+         <tr style="display:none">
+            <td style="width:70%" style="vertical-align: center;">
+				<div style="float:left;"><img src="//impulsabalears.org/images/ICG/icones_30_30/p3_infraestructures.gif" style="margin-right: 10px; padding-left:20px;" /></div>
+				<div style="vertical-align: middle;padding-top: 6px;">Pilar 3 &middot; Infraestructures</div>
+			</td>
+            <td>
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 78.1%;">
+                  <p>78,1%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 81%;"></div>
+               </div>
+            </td>
+         </tr>
+         <tr style="display:none">
+            <td style="width:70%" style="vertical-align: center;">
+				<div style="float:left;"><img src="//impulsabalears.org/images/ICG/icones_30_30/p4_salut.gif" style="margin-right: 10px; padding-left:20px;" /></div>
+				<div style="vertical-align: middle;padding-top: 6px;">Pilar 4 &middot; Salut</div>
+			</td>
+            <td>
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 83.1%;">
+                  <p>83,1%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 83%;"></div>
+               </div>
+            </td>
+         </tr>
+         <tr style="display:none">
+            <td style="width:70%" style="vertical-align: center;">
+				<div style="float:left;"><img src="//impulsabalears.org/images/ICG/icones_30_30/p5_educacio_basica.gif" style="margin-right: 10px; padding-left:20px;" /></div>
+				<div style="vertical-align: middle;padding-top: 6px;">Pilar 5 &middot; Educaci&oacute; b&agrave;sica</div>
+			</td>
+            <td>
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 69.7%;">
+                  <p>69,7%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 69%;"></div>
+               </div>
+            </td>
+         </tr>
+      </table>
+      <table width="100%" border="0" align="center" cellpadding="4" cellspacing="0" id="tbl2" name="tbl2">
+         <tr bgcolor="#f4f4f4">
+            <td height="15" style="width:70%; padding-bottom:20px">
+               <a href="javascript:toggle_visibility('tbl2','lnk2');">
+                  <div align="left" id="lnk2" name="lnk2" style=" position:relative; left:0px; top:18px">&#9660;</div>
+               </a>
+               <span style="padding-left:20px">Sub&iacute;ndex II &middot; Impulsors de l'efici&egrave;ncia</span>
+            </td>
+            <td bgcolor="#f4f4f4" style="width:30%">
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 52.6%;">
+                  <p>52,6%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 57%;"></div>
+               </div>
+            </td>
+         </tr>
+         <tr style="display:none">
+            <td style="width:70%" style="vertical-align: center;">
+				<div style="float:left;"><img src="//impulsabalears.org/images/ICG/icones_30_30/p6_educacio_superior.gif" style="margin-right: 10px; padding-left:20px;" /></div>
+				<div style="vertical-align: middle;padding-top: 6px;">Pilar 6 &middot; Educaci&oacute; superior</div>
+			</td>
+            <td>
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 30.5%;">
+                  <p>30,5%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 31%;"></div>
+               </div>
+            </td>
+         </tr>
+         <tr style="display:none">
+            <td style="width:70%" style="vertical-align: center;">
+				<div style="float:left;"><img src="//impulsabalears.org/images/ICG/icones_30_30/p7_eficiencia.gif" style="margin-right: 10px; padding-left:20px;" /></div>
+				<div style="vertical-align: middle;padding-top: 6px;">Pilar 7 &middot; Efici&egrave;ncia del mercat de treball</div>
+			</td>
+            <td>
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 42.8%;">
+                  <p>42,8%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 56%;"></div>
+               </div>
+            </td>
+         </tr>
+         <tr style="display:none">
+            <td style="width:70%" style="vertical-align: center;">
+				<div style="float:left;"><img src="//impulsabalears.org/images/ICG/icones_30_30/p8_mida_mercat.gif" style="margin-right: 10px; padding-left:20px;" /></div>
+				<div style="vertical-align: middle;padding-top: 6px;">Pilar 8 &middot; Mida del mercat</div>
+			</td>
+            <td>
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 51.6%;">
+                  <p>51,6%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 50%;"></div>
+               </div>
+            </td>
+         </tr>
+      </table>
+      <table width="100%" border="0" align="center" cellpadding="4" cellspacing="0" id="tbl3" name="tbl3">
+         <tr bgcolor="#f4f4f4">
+            <td height="15" style="width:70%; padding-bottom:20px">
+               <a href="javascript:toggle_visibility('tbl3','lnk3');">
+                  <div align="left" id="lnk3" name="lnk3" style=" position:relative; left:0px; top:18px">&#9660;</div>
+               </a>
+               <span style="padding-left:20px">Sub&iacute;ndex III &middot; Impulsors de la innovaci&oacute;</span>
+            </td>
+            <td bgcolor="#f4f4f4" style="width:30%">
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 53.1%;">
+                  <p>53,1%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 48%;"></div>
+               </div>
+            </td>
+         </tr>
+         <tr style="display:none">
+            <td style="width:70%" style="vertical-align: center;">
+				<div style="float:left;"><img src="//impulsabalears.org/images/ICG/icones_30_30/p9_tecnologia.gif" style="margin-right: 10px; padding-left:20px;" /></div>
+				<div style="vertical-align: middle;padding-top: 6px;">Pilar 9 &middot; Preparaci&oacute; tecnol&ograve;gica</div>
+			</td>
+            <td>
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 60.8%;">
+                  <p>60,8%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 59%;"></div>
+               </div>
+            </td>
+         </tr>
+         <tr style="display:none">
+            <td style="width:70%" style="vertical-align: center;">
+				<div style="float:left;"><img src="//impulsabalears.org/images/ICG/icones_30_30/p10_sofisticacio.gif" style="margin-right: 10px; padding-left:20px;" /></div>
+				<div style="vertical-align: middle;padding-top: 6px;">Pilar 10 &middot; Sofisticaci&oacute; empresarial</div>
+			</td>
+            <td>
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 51.9%;">
+                  <p>51,9%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 49%;"></div>
+               </div>
+            </td>
+         </tr>
+         <tr style="display:none">
+            <td style="width:70%" style="vertical-align: center;">
+				<div style="float:left;"><img src="//impulsabalears.org/images/ICG/icones_30_30/p11_innovadora.gif" style="margin-right: 10px; padding-left:20px;" /></div>
+				<div style="vertical-align: middle;padding-top: 6px;">Pilar 11 &middot; Capacitat innovadora</div>
+			</td>
+            <td>
+               <div id="progress" class="graph">
+               <div id="barra_taronja" style="width: 45.3%;">
+                  <p>45,3%</p>
+                  <div id="bolla_grisa" class="bolla_grisa" style="margin-left: 41%;"></div>
+               </div>
+            </td>
+         </tr>
+      </table>
+      <div class="llegenda">
+         <div>
+            <div id="barra_taronja" style="height: 10px; width: 10px; float:left; position: relative;margin-right: 5px; margin-top: 2px;"></div>
+            <span style="float: left; position: relative; margin-right: 15px;">2020</span>
+         </div>
+         <div>
+            <div id="bolla_grisa" class="bolla_grisa" style="margin-top: 0px; float: left; position: relative;margin-right: 5px; margin-top: 2px;"></div>
+            <span style="float: left;">2017</span>
+         </div>
+      </div>
+   </body>
+</html>

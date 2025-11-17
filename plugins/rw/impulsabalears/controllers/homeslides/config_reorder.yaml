@@ -1,0 +1,5 @@
+title: HomeSlides
+modelClass: Rw\Impulsabalears\Models\HomeSlide
+nameFrom: title
+toolbar:
+    buttons: reorder_toolbar

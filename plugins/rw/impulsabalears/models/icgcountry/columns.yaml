@@ -1,0 +1,7 @@
+columns:
+    country_code:
+        label: country_code
+        type: text
+    country_desc:
+        label: country_desc
+        type: text

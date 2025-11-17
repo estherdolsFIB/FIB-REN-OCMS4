@@ -1,0 +1,13 @@
+{% set header = __SELF__.header %}
+
+{% if header.image %}
+<picture class="u-images u-images--background">
+    <source srcset="{{header.image.getThumb(auto, auto, 'fit')}}"
+            media="(min-width: 478px)">
+    <img src="{{header.image.getThumb(auto, auto, 'fit')}}" alt="{{header.title}}">
+</picture>
+{% else %}
+<picture class="u-images u-images--background">
+    <img src="https://source.unsplash.com/1920x1080/?office" alt="cabecera">
+</picture>
+{% endif %}

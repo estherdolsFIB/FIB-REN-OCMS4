@@ -1,0 +1,22 @@
+columns:
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        type: text
+    surnames:
+        label: 'rw.impulsabalears::lang.impulsabalears.surname'
+        type: text
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        type: text
+    position:
+        label: 'rw.impulsabalears::lang.fields.position'
+        type: text
+    email:
+        label: 'rw.impulsabalears::lang.fields.email'
+        type: text
+    phone:
+        label: 'rw.impulsabalears::lang.fields.phone'
+        type: text
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        type: text

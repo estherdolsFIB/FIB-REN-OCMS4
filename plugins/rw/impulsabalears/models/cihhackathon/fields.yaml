@@ -1,0 +1,84 @@
+fields:
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        span: auto
+        type: text
+    slug:
+        label: Slug
+        span: auto
+        type: text
+    edition:
+        label: Edición
+        span: auto
+        type: text
+    date:
+        label: 'rw.impulsabalears::lang.impulsabalears.date'
+        span: auto
+        type: text
+    video_url:
+        label: 'Video url'
+        span: auto
+        type: text
+    students_num:
+        label: 'Núm. estudiantes'
+        span: auto
+        type: text
+    location:
+        label: 'rw.impulsabalears::lang.fields.location'
+        span: auto
+        type: text
+    challenges_num:
+        label: 'Núm. retos'
+        span: auto
+        type: text
+    competition_time:
+        label: 'rw.impulsabalears::lang.fields.duration'
+        span: auto
+        type: text
+    awards:
+        label: Premios
+        span: auto
+        type: text
+    active:
+        label: 'rw.impulsabalears::lang.impulsabalears.active'
+        span: auto
+        default: 1
+        type: checkbox
+    description:
+        label: 'rw.impulsabalears::lang.fields.introduction'
+        size: large
+        span: full
+        type: richeditor
+    photoHeader:
+        label: 'Foto header'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    photoMiniatura:
+        label: 'Foto miniatura'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    challenges_introduction:
+        label: 'Introducción Retos'
+        span: full
+        size: large
+        type: richeditor
+    have_gallery:
+        label: '¿Tiene galería?'
+        span: auto
+        default: 1
+        type: checkbox
+    have_videos:
+        label: '¿Tiene testimonios?'
+        span: auto
+        default: 1
+        type: checkbox

@@ -1,0 +1,51 @@
+debtor,creditor,amount,risk
+Illes Balears,Alemanya,416.99259,1
+Illes Balears,Àustria,10.63838,1
+Illes Balears,Luxemburg,1.56758,1
+Illes Balears,França,0.5561,1
+Illes Balears,Països Baixos,0.05441,1
+Illes Balears,Dinamarca,0.58902,2
+Illes Balears,Regne Unit,0.29595,2
+Illes Balears,Suïssa,77.6705,3
+Illes Balears,Noruega,10.57675,3
+Illes Balears,Andorra,1.88932,3
+Illes Balears,Gibraltar,0.27132,3
+Illes Balears,Emirats Àrabs Units,22.95,4
+Illes Balears,Kuwait,2.0987,4
+Illes Balears,Xina,165.95088,6
+Illes Balears,Japó,1.032,6
+Illes Balears,Singapur,13.7406,7
+Illes Balears,Tunísia,5.36063,8
+Illes Balears,Cap Verd,61.56902,9
+Illes Balears,Nigèria,8.4096,9
+Illes Balears,Brasil,150.6903,11
+Illes Balears,Cuba,53.32054,11
+Illes Balears,Mèxic,14.46624,11
+Illes Balears,República Dominicana,4.96151,11
+Illes Balears,Argentina,0.07909,11
+Illes Balears,Sense classificar,168.88262,14
+Alemanya,No,0,0
+Àustria,No,0,0
+Luxemburg,No,0,0
+França,No,0,0
+Països Baixos,No,0,0
+Dinamarca,No,0,0
+Regne Unit,No,0,0
+Suïssa,No,0,0
+Noruega,No,0,0
+Andorra,No,0,0
+Gibraltar,No,0,0
+Emirats Àrabs Units,No,0,0
+Kuwait,No,0,0
+Xina,No,0,0
+Japó,No,0,0
+Singapur,No,0,0
+Tunísia,No,0,0
+Cap Verd,No,0,0
+Nigèria,No,0,0
+Brasil,No,0,0
+Cuba,No,0,0
+Mèxic,No,0,0
+República Dominicana,No,0,0
+Argentina,No,0,0
+Sense classificar,No,0,0

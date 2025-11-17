@@ -1,0 +1,17 @@
+columns:
+    id:
+        label: id
+        type: number
+        sortable: true
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        type: text
+        sortable: true
+    date:
+        label: 'rw.impulsabalears::lang.impulsabalears.date'
+        type: text
+        sortable: true
+    content:
+        label: 'rw.impulsabalears::lang.plugin.contents'
+        type: text
+        sortable: true

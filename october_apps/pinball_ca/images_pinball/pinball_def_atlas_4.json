@@ -1,0 +1,51 @@
+﻿{"frames": {
+
+"CachedBmp_551":
+{
+	"frame": {"x":587,"y":786,"w":1375,"h":449},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1375,"h":449},
+	"sourceSize": {"w":1375,"h":449}
+},
+"CachedBmp_810":
+{
+	"frame": {"x":1553,"y":0,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_813":
+{
+	"frame": {"x":0,"y":786,"w":585,"h":1115},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":585,"h":1115},
+	"sourceSize": {"w":585,"h":1115}
+},
+"CachedBmp_907":
+{
+	"frame": {"x":0,"y":0,"w":1551,"h":784},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1551,"h":784},
+	"sourceSize": {"w":1551,"h":784}
+},
+"CachedBmp_911":
+{
+	"frame": {"x":587,"y":1237,"w":1287,"h":426},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1287,"h":426},
+	"sourceSize": {"w":1287,"h":426}
+}},
+"meta": {
+	"app": "Adobe Animate",
+	"version": "23.0.2.103",
+	"image": "pinball_def_atlas_4.png",
+	"format": "undefined",
+	"size": {"w":2048,"h":2048},
+	"scale": "1"
+}
+}

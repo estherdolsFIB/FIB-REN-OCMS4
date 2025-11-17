@@ -1,0 +1,88 @@
+
+{% set plantilla =  case.template>1 ? case.template: "" %}
+
+<div class="c-grid-case{{ plantilla }}" style="background: linear-gradient(rgba(99, 99, 99, 0.281), rgba(99,99,99,.3)), url({{case.fileupload1.path}}); background-size: cover;">
+    <div class="div-logo c-grid-case{{ plantilla }}__item-content">
+        <picture>
+            <img class="c-grid-case{{ plantilla }}__logo" src="{{case.company.banner_image.path}}" alt="GARDEN HOTELS">
+    </div>
+    <!--<div class="div-web c-grid-case{{ plantilla }}__item-content" ></div>-->
+    <div class="div-clasi c-grid-case{{ plantilla }}__item-content" style="background:url('{{ asset(case.fileupload2.path) }}'); background-size: cover; background-position: center; "> 
+        <!--{% for apa in case.apas %}
+        <div style="background-color: var(--color-secondary); color:#fff; padding:6px; min-width: 120px; text-align: center; font-size: var(--font-size-s); border-radius:25px; margin-bottom: 10px;">{{ apa.description }}</div>
+        {% endfor %}
+        {% for eje in case.axes %}
+        <div style="background-color: var(--color-shade-600); color:#fff; padding:6px; min-width: 120px; text-align: center; font-size: var(--font-size-s); border-radius:25px;">{{ eje.description }}</div>
+        {% endfor %}-->
+    </div>
+    <div class="div-reptes c-grid-case{{ plantilla }}__item-content" style="background-color: var(--color-primary);">
+        
+        <div class="c-grid-case{{ plantilla }}__title-v2">{{'Retos y oportunidades'|_ }}</div>
+        <div class="c-grid-case{{ plantilla }}__description" data-aos-delay="300">
+            {{ case.challenges|striptags('<strong><p><em><u><ul><li><sub>')|raw }}
+        </div>
+    </div>
+    <div class="div-frase c-grid-case{{ plantilla }}__item-content u-bg-color-text" style=" padding-left: 7%; ">
+        <div class="o-layout__item u-4/4@m aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" style="color:#fff;padding-top:10px; ">
+            <div class="c-patronato__quote u-flex" style="color:#fff">
+                <div class="c-grid-case{{ plantilla }}__title-v2" style="font-weight:500 !important;">{{ case.phrase|striptags('<strong><em><u>')|raw }}</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="div-icon" style="background-color:rgba(99, 99, 99, 0.3); border:5px solid #fff; padding-left: 55px; text-align:center;">
+        <picture>
+            {% if case.apas[0].id ==1 %}
+            <img style="width:90%; opacity:0.6" src="{{ 'assets/images/apas/apa1.svg'|theme }}">
+            {% elseif case.apas[0].id ==2 %}
+            <img style="width:90%; opacity:0.6" src="{{ 'assets/images/apas/apa2.svg'|theme }}">
+            {% elseif case.apas[0].id ==3 %}
+            <img style="width:90%; opacity:0.6" src="{{ 'assets/images/apas/apa3.svg'|theme }}">
+            {% elseif case.apas[0].id ==4 %}
+            <img style="width:90%; opacity:0.6" src="{{ 'assets/images/apas/apa4.svg'|theme }}">
+            {% elseif case.apas[0].id ==5 %}
+            <img style="width:90%; opacity:0.6" src="{{ 'assets/images/apas/apa5.svg'|theme }}">
+            {% elseif case.apas[0].id ==6 %}
+            <img style="width:90%; opacity:0.6" src="{{ 'assets/images/apas/apa6.svg'|theme }}">
+            {%endif%}
+        </picture>
+    </div>
+    <div class="div-linees c-grid-case{{ plantilla }}__item-content u-bg-color-secondary">
+        <div class="c-grid-case{{ plantilla }}__title-v2">{{'Líneas de actuación y soluciones'|_ }}</div>
+        <div class="c-grid-case{{ plantilla }}__description" data-aos-delay="300">
+            {{ case.solutions|striptags('<strong><em><u><ul><li><p><sub>')|raw }}
+        </div>
+    </div>
+   <!--<div class="div8 c-grid-case{{ plantilla }}__item-content">aaLorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, tenetur. </div>--> 
+    <div class="div-img2 c-grid-case{{ plantilla }}__item-content">
+        
+    </div>
+    <div class="div-solucions c-grid-case{{ plantilla }}__item-content">
+
+    
+        <div class="c-grid-case{{ plantilla }}__title-v2">{{'Ejecución y resultados'|_ }}</div>
+        <div class="c-grid-case{{ plantilla }}__description" data-aos-delay="300">
+            {{ case.results|striptags('<p><strong><em><u><ul><li><sub>')|raw }}
+        </div>
+    </div>
+    <div class="div12 c-grid-case{{ plantilla }}__item-content"> </div>
+    <div class="div13 c-grid-case{{ plantilla }}__item-content"> </div>
+    <div class="div14 c-grid-case{{ plantilla }}__item-content" style="padding: 0px; {% if case.url1 is empty and case.fileupload3.path is not empty %} background:url('{{ asset(case.fileupload4.path) }}'); background-size: cover; background-position: center;  {% endif %}">
+        {% if case.url1 is not empty %}
+        <div style="text-align: center; width:100%; height:100%;">
+            {% if 'themes/impulsabalears/assets/' in case.url1 %}
+            <video style="height:100%; width:100%; background-color:#444;"  controls>
+                <source src="{{ case.url1}}" type="video/mp4">
+            </video>
+            {% else %}
+            <iframe style="height:100%; width:100%; " allowfullscreen src="{{ case.url1}}" frameBorder="0" autoplay=0>
+            </iframe>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+    <div class="div15 c-grid-case{{ plantilla }}__item-content" style="background-color:var(--color-primary)"> </div>
+    
+    <div class="div-img-final c-grid-case{{ plantilla }}__item-content" style="background:url('{{ asset(case.fileupload3.path) }}'); background-size: cover; background-position:bottom"> </div>
+    <div class="div16 c-grid-case{{ plantilla }}__item-content" style="background-color:var(--color-primary)"> </div>
+</div>

@@ -1,0 +1,13 @@
+subject = "Restablecer la contraseña"
+==
+<p><strong>Hola {{ name }} {{ lastname }},</strong></p>
+</br>
+<p>Te remitimos este correo en respuesta a tu solicitud de cambio de contraseña.</p>
+</br>
+<p>Para continuar, accede a través del siguiente enlace:</p>
+
+{% partial 'button' url=link type='positive' body %}
+Cambiar contraseña
+{% endpartial %}
+
+<small>Ignora este correo electrónico si no eres tú quien ha solicitado el cambio.</small>

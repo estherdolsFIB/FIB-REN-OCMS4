@@ -1,0 +1,21 @@
+columns:
+    title:
+        label: 'rw.impulsabalears::lang.fields.title'
+        type: text
+        searchable: true
+        sortable: true
+    subtitle:
+        label: 'rw.impulsabalears::lang.fields.subtitle'
+        type: text
+        searchable: true
+        sortable: true
+    content:
+        label: 'rw.impulsabalears::lang.fields.content'
+        type: text
+        searchable: true
+        sortable: true
+    published_at:
+        label: 'rw.impulsabalears::lang.fields.published_at'
+        type: text
+        searchable: true
+        sortable: true

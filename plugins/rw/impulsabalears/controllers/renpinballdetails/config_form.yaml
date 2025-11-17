@@ -1,0 +1,10 @@
+name: RenPinballDetails
+form: $/rw/impulsabalears/models/renpinballdetail/fields.yaml
+modelClass: Rw\Impulsabalears\Models\RenPinballDetail
+defaultRedirect: rw/impulsabalears/renpinballdetails
+create:
+    redirect: 'rw/impulsabalears/renpinballdetails/update/:id'
+    redirectClose: rw/impulsabalears/renpinballdetails
+update:
+    redirect: rw/impulsabalears/renpinballdetails
+    redirectClose: rw/impulsabalears/renpinballdetails

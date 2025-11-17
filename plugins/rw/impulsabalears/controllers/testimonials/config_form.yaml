@@ -1,0 +1,10 @@
+name: Testimonials
+form: $/rw/impulsabalears/models/testimony/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Testimony
+defaultRedirect: rw/impulsabalears/testimonials
+create:
+    redirect: 'rw/impulsabalears/testimonials/update/:id'
+    redirectClose: rw/impulsabalears/testimonials
+update:
+    redirect: rw/impulsabalears/testimonials
+    redirectClose: rw/impulsabalears/testimonials

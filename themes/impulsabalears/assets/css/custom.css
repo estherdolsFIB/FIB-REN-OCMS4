@@ -1,0 +1,267 @@
+.c-title--v2 p{
+    font-size: 35px;
+    line-height:42px;
+}
+
+.c-curriculum--links a {
+    position: relative;
+    font-size:18px!important;color:var(--color-primary);padding:7px 10px;border-right:1px solid var(--color-primary);transition:all .5s ease
+}
+
+.c-curriculum--links a:first-child{
+    padding-left:0
+}
+
+.c-curriculum--links a:last-child{
+    border-right:none
+}
+
+
+.c-anfitrions__pagination a,.c-images__pagination a{
+    font-size: 15px!important;
+    color: grey;
+    padding: 6px 10px;
+    border-right: 1px solid #383A39;
+    transition:all .5s ease;
+}
+
+.c-anfitrions__pagination a:first-child,.c-images__pagination a:first-child{
+    padding-left:0;
+}
+
+.c-anfitrions__pagination a:last-child,.c-images__pagination a:last-child{
+    border-right:none;
+}
+
+.c-anfitrions__pagination a:hover {
+    color:var(--color-primary);
+}
+
+.c-images__pagination a:hover{
+    color:var(--color-secondary);
+    text-decoration: underline;
+}
+
+.c-anfitrions__pagination .active,.c-images__pagination .active{
+    color:var(--color-primary);
+}
+
+.c-memories__list li{
+    list-style-type: disc;
+    list-style-position: inside;
+}
+
+.c-memories__list a{
+    color: var(--color-primary);
+    transition: 0.4s all;
+}
+.c-memories__list li::marker{
+    color: var(--color-primary);
+}
+.c-memories__list a:hover{
+    text-decoration: underline;
+}
+.c-video__photo {
+    width: 380px !important;
+}
+
+.c-video__img {
+    cursor: pointer;
+}
+
+.c-events-info, .c-events-info p {
+    margin-bottom: 0px !important;
+    font-size: 18px;
+    line-height: 26px;
+}
+
+.c-activities__years{
+    line-height: 24px;
+}
+
+.c-activities__years a{
+    font-size:24px;
+    font-weight:500;
+    color:#8a8d89;
+    border-right: 1px solid #d3d3d3;
+    padding:0px 0px;
+}
+
+.c-activities__years a:first-child{
+    padding-left:0;
+}
+
+.c-activities__years a:last-child{
+    border-right:none;
+}
+
+.c-activities__years a:hover{
+    text-decoration:underline;
+}
+
+.c-activities__years .is-active{
+    color:#3c3e40!important;
+}
+
+.c-activities__years .is-active:hover{
+    text-decoration:none!important;
+}
+
+.c-activities__years a:focus-visible {
+    outline: none!important;
+}
+
+
+.c-testimonial-grey .slick-dots{bottom:-40px!important}
+.c-testimonial-grey .slick-slider .slick-list,
+.c-testimonial-grey .slick-slider .slick-track{display:flex;align-items:center}
+
+.fc-today-button {
+    font-size: 24px !important;
+}
+
+.c-banner-prensa__title p {
+    font-size: 22px !important;
+}
+@media screen and (max-width: 56.1875em) {
+    .c-banner-prensa__title p {
+        font-size: 20px !important;
+    }
+    #articleSearcher .c-contact-form__field input[type="text"],
+    #articleSearcher .c-contact-form__field select, #articleSearcher .c-contact-form__field textarea,
+    #interviewSearcher .c-contact-form__field input[type="text"],
+    #interviewSearcher .c-contact-form__field select, #interviewSearcher .c-contact-form__field textarea,
+    #mentionSearcher .c-contact-form__field input[type="text"],
+    #mentionSearcher .c-contact-form__field select, #interviewSearcher .c-contact-form__field textarea{
+        font-size: 16px !important;
+    }
+    #articleSearcher .c-contact-form__field input[type="text"]::placeholder,
+    #articleSearcher .c-contact-form__field textarea::placeholder,
+    #interviewSearcher .c-contact-form__field input[type="text"]::placeholder,
+    #interviewSearcher .c-contact-form__field textarea::placeholder,
+    #mentionSearcher .c-contact-form__field input[type="text"]::placeholder,
+    #mentionSearcher .c-contact-form__field textarea::placeholder{
+        font-size: 16px !important;
+    }
+    .c-curriculum--links a {
+        padding: 2px 6px;
+        font-size: 15px !important;
+    }
+}
+.c-banner-prensa__title a {
+    word-break: break-word;
+}
+.c-banner-prensa__link p {
+    font-size: 18px !important;
+}
+
+.c-logos-carousel__item svg {
+    min-height: 150px;
+    padding: 10px;
+}
+
+.js-accordion-selector {
+    margin-top: 40px;
+}
+
+.c-subdescription {
+    font-size: 12px;
+    color: #8a8d89;
+}
+#articleSearcher .c-contact-form__field input[type="text"],
+#articleSearcher .c-contact-form__field select,
+#articleSearcher .c-contact-form__field textarea,
+#interviewSearcher .c-contact-form__field input[type="text"],
+#interviewSearcher .c-contact-form__field select,
+#interviewSearcher .c-contact-form__field textarea,
+#mentionSearcher .c-contact-form__field input[type="text"],
+#mentionSearcher .c-contact-form__field select,
+#mentionSearcher .c-contact-form__field textarea{
+    font-size: 20px;
+}
+#articleSearcher .c-contact-form__field input[type="text"]::placeholder,
+#articleSearcher .c-contact-form__field textarea::placeholder,
+#interviewSearcher .c-contact-form__field input[type="text"]::placeholder,
+#interviewSearcher .c-contact-form__field textarea::placeholder,
+#mentionSearcher .c-contact-form__field input[type="text"]::placeholder,
+#mentionSearcher .c-contact-form__field textarea::placeholder{
+    font-size: 20px;
+}
+body>p.flash-message.success,
+body div.oc-flash-message.success {
+    background: var(--color-primary) !important;
+}
+body>p.flash-message.error,
+body div.oc-flash-message.error {
+    background: var(--color-secondary) !important;
+}
+.oc-progress-bar.is-ajax {
+    background: var(--color-primary) !important;
+}
+
+.c-title--resources {
+    color: #383A39;
+    font-size: 25px;
+}
+.c-doc--resources {
+    color: #383A39;
+    font-size: 20px;
+}
+
+
+
+/*** reN custom styles ***/
+
+
+
+.apa-filtre{
+  margin: 4px;
+  overflow: hidden;
+  float: left;
+}
+
+.apa-color{
+
+  background-color: #DFA788;
+  border-radius: 25px;
+}
+
+.eje-color{
+    background-color: #959796;
+    border-radius: 25px;
+}
+
+.apa-filtre label {
+  float: left; line-height: 2.0em;
+  width: 8.5em; height: 2em;
+}
+
+.apa-filtre label span {
+  text-align: center;
+  display: block;
+}
+
+
+
+.apa-filtre label input {
+  position: absolute;
+  display: none;
+  color: #fff !important;
+}
+/* selects all of the text within the input element and changes the color of the text */
+.apa-filtre label input + span{color: #fff;}
+
+
+/* This will declare how a selected input will look giving generic properties */
+.apa-color input:checked + span {
+    color: #ffffff;
+    background-color: var(--color-secondary);
+}
+
+.eje-color input:checked + span {
+    color: #ffffff;
+    background-color: var(--color-text);
+}
+
+/*** reN custom styles ***/
+

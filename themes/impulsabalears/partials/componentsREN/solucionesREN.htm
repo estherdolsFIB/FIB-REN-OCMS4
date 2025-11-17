@@ -1,0 +1,103 @@
+
+<div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
+
+	<div class="c-resources__card o-layout__item u-1/3@l u-2/2@m">
+        <div class="c-resources__item c-resources__space flip-card-inner" style="padding:50px 20px;aspect-ratio: 3/2;">
+                <div style="text-align:left; color: #fff; font-size: var(--font-size-m); width:90%; line-height: var(--line-height-s); z-index:1; opacity:1">
+                    {% for text in texts %}
+                        {% if text.key == 'reN-soluciones-roadmap-title' %}
+                            {{ text.content|raw }}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <div style="position:absolute; bottom:5px; left: 20px; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                    <span style="font-size: var(--font-size-xs);">[{{'Publicación'|_}}]</span>
+                </div>
+                <div style="position:absolute; bottom:0; right: 0; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                    <a href="{{ 'reN/roadmap-circular'|page }}" class="c-btn--primary c-button-flip  u-uppercase">{{ 'Acceder' | _}}</a>
+                </div>
+                <div style="position:absolute; top:0; left:0; height: 100% !important; width:100%; background: url({{ 'assets/images/reN-roadmap-sol.jpg'|theme }}); background-size: cover; z-index: -1; opacity: 0.8;">
+                    &nbsp;&nbsp;&nbsp;</div>
+        </div>
+    </div>
+
+	<div class="c-resources__card o-layout__item u-1/3@l u-2/2@m">
+        <div class="c-resources__item c-resources__space flip-card-inner" style="padding:50px 20px;aspect-ratio: 3/2;">
+                <div style="text-align:left; color: #fff; font-size: var(--font-size-m); width:90%; line-height: var(--line-height-s); z-index:1; opacity:1">
+                    {% for text in texts %}
+                        {% if text.key == 'reN-soluciones-circular-title' %}
+                            {{ text.content|raw }}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <div style="position:absolute; bottom:5px; left: 20px; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                    <span style="font-size: var(--font-size-xs);">[{{'Publicación'|_}}]</span>
+                </div>
+                <div style="position:absolute; bottom:0; right: 0; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                    <a href="https://impulsabalears.org/pdf/general/BALEARS%20CIRCULAR_EN.pdf" class="c-btn--primary c-button-flip  u-uppercase" target="_blank">{{ 'Inglés' | _}}</a>
+                    <a href="https://impulsabalears.org/pdf/general/BALEARS%20CIRCULAR_ES.pdf" class="c-btn--primary c-button-flip  u-uppercase" target="_blank">{{ 'Acceder' | _}}</a>
+                </div>
+                <div style="position:absolute; top:0; left:0; height: 100% !important; width:100%; background: url(https://impulsabalears.org/images/reN-balears-circular.jpg); background-size: cover; z-index: -1; opacity: 0.8;">
+                    &nbsp;&nbsp;&nbsp;</div>
+        </div>
+    </div>
+    <div class="c-resources__card o-layout__item u-1/3@l u-2/2@m">
+        <div class="c-resources__item c-resources__space flip-card-inner" style="padding:50px 20px;aspect-ratio: 3/2;">
+                <div style="text-align:left; color: #fff; font-size: var(--font-size-m); width:90%; line-height: var(--line-height-s); z-index:1; opacity:1">
+                    {% for text in texts %}
+                        {% if text.key == 'reN-soluciones-visio-title' %}
+                            {{ text.content|raw }}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <div style="position:absolute; bottom:5px; left: 20px; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                    <span style="font-size: var(--font-size-xs);">[{{'Publicación'|_}}]</span>
+                </div>
+                <div style="position:absolute; bottom:0; right: 0; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                    <a href="{% if this.site.code == 'es' %} https://impulsabalears.org/pdf/general/visio-region-2050-es.pdf {% else %} https://impulsabalears.org/pdf/general/visio-region-2050-ca.pdf {% endif %}" class="c-btn--primary c-button-flip  u-uppercase" target="_blank">{{ 'Acceder' | _}}</a>
+                </div>
+                <div style="position:absolute; top:0; left:0; height: 100% !important; width:100%; background: url(https://impulsabalears.org/images/reN-visio-regio-2050.jpg); background-size: cover; z-index: -1; opacity: 0.8;">
+                    &nbsp;&nbsp;&nbsp;</div>
+        </div>
+    </div>
+
+	<div class="c-resources__card o-layout__item u-1/3@l u-2/2@m">
+        <div class="c-resources__item c-resources__space flip-card-inner" style="padding:50px 20px;aspect-ratio: 3/2;">
+                <div style="text-align:left; color: #fff; font-size: var(--font-size-m); width:90%; line-height: var(--line-height-s); z-index:1; opacity:1">
+                    {% for text in texts %}
+                        {% if text.key == 'reN-soluciones-guia-title' %}
+                            {{ text.content|raw }}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <div style="position:absolute; bottom:5px; left: 20px; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                    <span style="font-size: var(--font-size-xs);">[{{'Publicación'|_}}]</span>
+                </div>
+                <div style="position:absolute; bottom:0; right: 0; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                    <a href="{% if this.site.code == 'es' %} https://impulsabalears.org/pdf/general/transit_circular_es.pdf {% else %} https://impulsabalears.org/pdf/general/transit_circular_ca.pdf {% endif %}" class="c-btn--primary c-button-flip  u-uppercase" target="_blank">{{ 'Acceder' | _}}</a>
+                </div>
+                <div style="position:absolute; top:0; left:0; height: 100% !important; width:100%; background: url(https://impulsabalears.org/images/guia_brujula.jpg); background-size: cover; z-index: -1; opacity: 0.8;">
+                    &nbsp;&nbsp;&nbsp;</div>
+        </div>
+    </div>
+
+    <div class="c-resources__card o-layout__item u-1/3@l u-2/2@m">
+        <div class="c-resources__item c-resources__space flip-card-inner" style="padding:50px 20px;aspect-ratio: 3/2;">
+			<div style="text-align:left; color: #fff; font-size: var(--font-size-m); width:90%; line-height: var(--line-height-s); z-index:1; opacity:1">
+				{% for text in texts %}
+                    {% if text.key == 'reN-soluciones-pintball-title' %}
+                        {{ text.content|striptags('<i>')|raw }}
+                    {% endif %}
+                {% endfor %}
+			</div>
+            <div style="position:absolute; bottom:5px; left: 20px; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                <span style="font-size: var(--font-size-xs);">[{{'Aplicación'|_}}]</span>
+            </div>
+                <div style="position:absolute; bottom:0; right: 0; z-index:1; margin-bottom:10px; margin-right: 10px;">
+                    <a href="{{ 'reN/pinball'|page }}" class="c-btn--primary c-button-flip  u-uppercase">{{ 'Acceder' | _}}</a>
+                </div>
+                <div style="position:absolute; top:0; left:0; height: 100% !important; width:100%; background: url(https://impulsabalears.org/images/pinball2.jpg); background-size: cover; z-index: -1; opacity: 0.8;">
+                    &nbsp;&nbsp;&nbsp;</div>
+        </div>
+    </div>
+</div>

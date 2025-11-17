@@ -1,0 +1,315 @@
+debtor,creditor,amount,risk
+Illes balears,Alemanya,290738.1956,1
+Illes balears,Països Baixos,281653.7941,1
+Illes balears,Itàlia,220884.1046,1
+Illes balears,França,218755.1534,1
+Illes balears,Bèlgica,118453.9248,1
+Illes balears,Portugal,82208.59071,1
+Illes balears,Grècia ,26719.67669,1
+Illes balears,Àustria,11964.88467,1
+Illes balears,Croàcia,10685.91546,1
+Illes balears,Finlàndia,6610.88393,1
+Illes balears,Irlanda,4128.40939,1
+Illes balears,Malta,1962.58576,1
+Illes balears,Lituània,1897.86365,1
+Illes balears,Eslovàquia,1495.50884,1
+Illes balears,Xipre,1003.32227,1
+Illes balears,Estònia,719.04058,1
+Illes balears,Eslovènia,485.44573,1
+Illes balears,Luxemburg,193.96884,1
+Illes balears,Letònia,174.94926,1
+Illes balears,Polònia,45825.92269,2
+Illes balears,República Txeca,28088.37857,2
+Illes balears,Hongria,18081.9487,2
+Illes balears,Dinamarca,16667.66372,2
+Illes balears,Suècia,11026.24247,2
+Illes balears,Romania,7148.01734,2
+Illes balears,Bulgària,1340.9484,2
+Illes balears,Noruega,245260.8838,3
+Illes balears,Regne Unit,43412.47671,3
+Illes balears,Suïssa,17940.81409,3
+Illes balears,Gibraltar,10814.57989,3
+Illes balears,Turquia,10566.56415,3
+Illes balears,Andorra,4666.72137,3
+Illes balears,Albània,519.42721,3
+Illes balears,Sèrbia,468.79962,3
+Illes balears,Montenegro,393.73432,3
+Illes balears,Armènia,348.95971,3
+Illes balears,Geòrgia,279.24673,3
+Illes balears,Ucraïna,241.44614,3
+Illes balears,San Marino,123.74114,3
+Illes balears,Rússia,104.95057,3
+Illes balears,Illes Fèroe,102.23167,3
+Illes balears,Bòsnia i Hercegovina,75.21187,3
+Illes balears,Moldàvia,57.19749,3
+Illes balears,Islàndia,41.71347,3
+Illes balears,Macedònia,37.1816,3
+Illes balears,Bielorússia,19.99169,3
+Illes balears,Liechtenstein,16.9,3
+Illes balears,Kosovo,9.8968,3
+Illes balears,Azerbaidjan,4.57353,3
+Illes balears,Aràbia Saudita,7974.78242,4
+Illes balears,Emirats Àrabs Units,5191.5224,4
+Illes balears,Israel,1816.38093,4
+Illes balears,Kuwait,361.28131,4
+Illes balears,Oman,174.63033,4
+Illes balears,Bahrain,33.62105,4
+Illes balears,Líban,32.33574,4
+Illes balears,Qatar,31.27794,4
+Illes balears,Jordània,23.5008,4
+Illes balears,Iran,6.07937,4
+Illes balears,Índia,588.43858,5
+Illes balears,Kazakhstan,569.44851,5
+Illes balears,Sri Lanka,78.37959,5
+Illes balears,Turkmenistan,60.95281,5
+Illes balears,Kirguizistan,56.5166,5
+Illes balears,Uzbekistan,30.62779,5
+Illes balears,Pakistan,0.68776,5
+Illes balears,Xina,9242.3858,6
+Illes balears,Hong Kong,5829.33903,6
+Illes balears,Japó,2494.30701,6
+Illes balears,Corea del Sud,1564.94029,6
+Illes balears,Taiwan,275.16056,6
+Illes balears,Mongòlia,58.01303,6
+Illes balears,Macau,3.25931,6
+Illes balears,Singapur,1400.36838,7
+Illes balears,Illes Maldives,745.01642,7
+Illes balears,Vietnam,463.67829,7
+Illes balears,Tailàndia,441.6196,7
+Illes balears,Malàisia,259.30656,7
+Illes balears,Indonèsia,241.1471,7
+Illes balears,Filipines,52.6211,7
+Illes balears,Brunei Darussalam,0.81175,7
+Illes balears,Algèria,10375.0646,8
+Illes balears,Egipte,2371.70084,8
+Illes balears,Marroc,2297.30549,8
+Illes balears,Tunísia,760.98385,8
+Illes balears,Líbia,37.59095,8
+Illes balears,Tanzània,10090.26254,9
+Illes balears,Maurici,7652.0616,9
+Illes balears,Cap Verd,5536.62348,9
+Illes balears,Guinea Equatorial,901.3486,9
+Illes balears,Senegal,817.90663,9
+Illes balears,Mauritània,794.99487,9
+Illes balears,Ghana,485.18541,9
+Illes balears,Sud-àfrica,257.55454,9
+Illes balears,Nigèria,178.98025,9
+Illes balears,Etiòpia,176.96609,9
+Illes balears,Uganda,150.72,9
+Illes balears,Guinea,100.0922,9
+Illes balears,Congo,67.6819,9
+Illes balears,Costa d'Ivori,67.24944,9
+Illes balears,Seychelles,51.22014,9
+Illes balears,Kenya,40.33203,9
+Illes balears,Gabon,24.65442,9
+Illes balears,Libèria,16.44,9
+Illes balears,Mali,13.47382,9
+Illes balears,Togo,11.50513,9
+Illes balears,Angola,9.29931,9
+Illes balears,Gàmbia,6.888,9
+Illes balears,Camerun,5.345,9
+Illes balears,Benín,5.199,9
+Illes balears,Burkina Faso,1.49086,9
+Illes balears,Madagascar,0.73259,9
+Illes balears,Namíbia,0.649,9
+Illes balears,Guinea Bissau,0.18,9
+Illes balears,Botswana,0.12584,9
+Illes balears,Moçambic,0.12531,9
+Illes balears,Estats Units,21236.33753,10
+Illes balears,Canadà,1388.01066,10
+Illes balears,Grenlàndia,0.42,10
+Illes balears,República Dominicana,74744.14435,11
+Illes balears,Mèxic,44326.95186,11
+Illes balears,Jamaica,34649.26427,11
+Illes balears,Cuba,15246.18873,11
+Illes balears,Aruba,6253.43755,11
+Illes balears,Costa Rica,3573.35033,11
+Illes balears,Brasil,1825.60182,11
+Illes balears,Xile,1333.43336,11
+Illes balears,Hondures,841.73392,11
+Illes balears,Barbados,831.9879,11
+Illes balears,Argentina,798.97251,11
+Illes balears,Guatemala,750.9458,11
+Illes balears,Colòmbia,715.92011,11
+Illes balears,Antigua i Barbuda,307.6967,11
+Illes balears,Perú,273.35902,11
+Illes balears,Saint Lucia,266.14841,11
+Illes balears,Paraguai,221.75649,11
+Illes balears,Panamà,211.80109,11
+Illes balears,Saint Vincent i les Grenadines,203.73456,11
+Illes balears,El Salvador,176.3803,11
+Illes balears,Equador,154.74657,11
+Illes balears,Uruguai,103.6498,11
+Illes balears,Sint Maarten,85.63942,11
+Illes balears,Granada,83.70978,11
+Illes balears,Illes Verges (EUA),74.27183,11
+Illes balears,Veneçuela,59.91755,11
+Illes balears,Bahames,32.23035,11
+Illes balears,Bolívia,30.95777,11
+Illes balears,Illes Caiman,15.68875,11
+Illes balears,Curaçao,10.16413,11
+Illes balears,Bermudes,2.91036,11
+Illes balears,Sant Bartomeu,2.39301,11
+Illes balears,Illes Verges Britàniques,0.15,11
+Illes balears,Austràlia,3403.08528,12
+Illes balears,Nova Zelanda,2236.24689,12
+Illes balears,Illes Fiji,15.10902,12
+Illes balears,Nova Caledònia i dependències,2.65306,12
+Illes balears,Sense classificar,474192.0826,14
+Alemanya,No,0,0
+Països Baixos,No,0,0
+Itàlia,No,0,0
+França,No,0,0
+Bèlgica,No,0,0
+Portugal,No,0,0
+Grècia ,No,0,0
+Àustria,No,0,0
+Croàcia,No,0,0
+Finlàndia,No,0,0
+Irlanda,No,0,0
+Malta,No,0,0
+Lituània,No,0,0
+Eslovàquia,No,0,0
+Xipre,No,0,0
+Estònia,No,0,0
+Eslovènia,No,0,0
+Luxemburg,No,0,0
+Letònia,No,0,0
+Polònia,No,0,0
+República Txeca,No,0,0
+Hongria,No,0,0
+Dinamarca,No,0,0
+Suècia,No,0,0
+Romania,No,0,0
+Bulgària,No,0,0
+Noruega,No,0,0
+Regne Unit,No,0,0
+Suïssa,No,0,0
+Gibraltar,No,0,0
+Turquia,No,0,0
+Andorra,No,0,0
+Albània,No,0,0
+Sèrbia,No,0,0
+Montenegro,No,0,0
+Armènia,No,0,0
+Geòrgia,No,0,0
+Ucraïna,No,0,0
+San Marino,No,0,0
+Rússia,No,0,0
+Illes Fèroe,No,0,0
+Bòsnia i Hercegovina,No,0,0
+Moldàvia,No,0,0
+Islàndia,No,0,0
+Macedònia,No,0,0
+Bielorússia,No,0,0
+Liechtenstein,No,0,0
+Kosovo,No,0,0
+Azerbaidjan,No,0,0
+Aràbia Saudita,No,0,0
+Emirats Àrabs Units,No,0,0
+Israel,No,0,0
+Kuwait,No,0,0
+Oman,No,0,0
+Bahrain,No,0,0
+Líban,No,0,0
+Qatar,No,0,0
+Jordània,No,0,0
+Iran,No,0,0
+Índia,No,0,0
+Kazakhstan,No,0,0
+Sri Lanka,No,0,0
+Turkmenistan,No,0,0
+Kirguizistan,No,0,0
+Uzbekistan,No,0,0
+Pakistan,No,0,0
+Xina,No,0,0
+Hong Kong,No,0,0
+Japó,No,0,0
+Corea del Sud,No,0,0
+Taiwan,No,0,0
+Mongòlia,No,0,0
+Macau,No,0,0
+Singapur,No,0,0
+Illes Maldives,No,0,0
+Vietnam,No,0,0
+Tailàndia,No,0,0
+Malàisia,No,0,0
+Indonèsia,No,0,0
+Filipines,No,0,0
+Brunei Darussalam,No,0,0
+Algèria,No,0,0
+Egipte,No,0,0
+Marroc,No,0,0
+Tunísia,No,0,0
+Líbia,No,0,0
+Tanzània,No,0,0
+Maurici,No,0,0
+Cap Verd,No,0,0
+Guinea Equatorial,No,0,0
+Senegal,No,0,0
+Mauritània,No,0,0
+Ghana,No,0,0
+Sud-àfrica,No,0,0
+Nigèria,No,0,0
+Etiòpia,No,0,0
+Uganda,No,0,0
+Guinea,No,0,0
+Congo,No,0,0
+Costa d'Ivori,No,0,0
+Seychelles,No,0,0
+Kenya,No,0,0
+Gabon,No,0,0
+Libèria,No,0,0
+Mali,No,0,0
+Togo,No,0,0
+Angola,No,0,0
+Gàmbia,No,0,0
+Camerun,No,0,0
+Benín,No,0,0
+Burkina Faso,No,0,0
+Madagascar,No,0,0
+Namíbia,No,0,0
+Guinea Bissau,No,0,0
+Botswana,No,0,0
+Moçambic,No,0,0
+Estats Units,No,0,0
+Canadà,No,0,0
+Grenlàndia,No,0,0
+República Dominicana,No,0,0
+Mèxic,No,0,0
+Jamaica,No,0,0
+Cuba,No,0,0
+Aruba,No,0,0
+Costa Rica,No,0,0
+Brasil,No,0,0
+Xile,No,0,0
+Hondures,No,0,0
+Barbados,No,0,0
+Argentina,No,0,0
+Guatemala,No,0,0
+Colòmbia,No,0,0
+Antigua i Barbuda,No,0,0
+Perú,No,0,0
+Saint Lucia,No,0,0
+Paraguai,No,0,0
+Panamà,No,0,0
+Saint Vincent i les Grenadines,No,0,0
+El Salvador,No,0,0
+Equador,No,0,0
+Uruguai,No,0,0
+Sint Maarten,No,0,0
+Granada,No,0,0
+Illes Verges (EUA),No,0,0
+Veneçuela,No,0,0
+Bahames,No,0,0
+Bolívia,No,0,0
+Illes Caiman,No,0,0
+Curaçao,No,0,0
+Bermudes,No,0,0
+Sant Bartomeu,No,0,0
+Illes Verges Britàniques,No,0,0
+Austràlia,No,0,0
+Nova Zelanda,No,0,0
+Illes Fiji,No,0,0
+Nova Caledònia i dependències,No,0,0
+Sense classificar,No,0,0

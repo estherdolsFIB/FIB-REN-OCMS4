@@ -1,0 +1,93 @@
+[StaticTexts]
+
+[pageHeaderDetails]
+
+[sitePicker]
+
+[account]
+paramCode = "code"
+forceSecure = 0
+requirePassword = 0
+
+[resetPassword]
+paramCode = "code"
+[session]
+[SearchEngine]
+[captcha]
+[scripts]
+
+[seoPage]
+
+[seoPage seoPage2]
+
+[seoPage seoPage3]
+
+[dynamicSeo]
+urlParam = "slug"
+modelField = "slug"
+==
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    {% component 'seoPage' %}
+    {% component 'dynamicSeo' %}
+    {% if seoContent.title %}
+    {% else %}
+        <title>{{ 'Impulsa Balears'|_ }}</title>
+    {% endif %}
+    <link rel="icon" type="image/png" href="{{ 'assets/images/faviconimpulsa.png'|theme }}">
+    <link href="{{ 'assets/css/app.css'|theme }}" rel="stylesheet">
+    <link href="{{ 'assets/css/custom.css'|theme }}" rel="stylesheet">
+    <link href="{{ 'assets/css/style.css'|theme }}" rel="stylesheet">
+    {% styles %}
+    {% placeholder analytics %}
+</head>
+
+<body>
+    {% placeholder noscripts %}
+    <div>
+        {% partial 'site/header_Xaniversari' %}
+    </div>
+    <div>
+        {% page %}
+    </div>
+    <div>
+        {% partial 'site/footer' %}
+    </div>
+
+    <script src="{{ [
+        'assets/js/app.js',
+        'assets/js/custom.js',
+        'assets/js/gdpr-rw-cookie-notice.min.js',
+    ]|theme }}"></script>
+
+    {% put scripts %}
+    <script>
+        $(window).on('load', function () {
+            $('.c-modal').css('display', 'flex');
+        })
+        {% if this.environment != 'local' %}
+        gdprCookieNotice({
+            locale: '{{this.site.code}}', // Idioma del aviso de cookies, default: es
+            localeStrings: { // * Opcional Sirve para sobreescribir strings del idioma que indiquemos o para generar uno nuevo.
+            },
+            timeout: 500, // Delay para que aparezca el aviso default: 500
+            expiration: 30, // expiración de la cookie, default: 30
+            domain: document.domain, // SIN ESTO NO FUNCIONA Dominio del aviso de cookies (tiene que empezar con ., por ejemplo .refineriaweb.com
+            statement:'{{"politica-de-cookies"|page}}', // Link a la página de cookies
+            performance: ['preferred_locale'], // Array con las cookies de rendimiento
+            analytics: ['ga'], // Array con las cookies de analítica
+            marketing: ['sharp_cookie'] // Array con las cookies de marketing
+        });
+        {% endif %}
+    </script>
+    {% endput %}
+
+    {% framework extras %}
+    {% scripts %}
+</body>
+
+</html>

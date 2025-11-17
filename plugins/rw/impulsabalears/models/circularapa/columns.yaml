@@ -1,0 +1,25 @@
+columns:
+    id:
+        label: id
+        type: number
+    apa_id:
+        label: APA
+        type: text
+        select: 'case when (apa_id = ''1'') then ''Agua'' when (apa_id = ''2'') then ''Energía'' when (apa_id = ''3'') then ''Alimentos'' when (apa_id = ''4'') then ''Materiales'' when (apa_id = ''5'') then ''Movilidad'' when (apa_id=''6'') then ''Territorio-mar'' else ''-'' END'
+    direction:
+        label: Dirección
+        type: number
+        select: 'case when (direction = ''0'') then ''-'' when (direction = ''1'') then ''No adecuada'' when (direction = ''2'') then ''Neutra'' else ''Adecuada'' END'
+    speed:
+        label: Velocidad
+        type: number
+        select: 'case when (speed = ''0'') then ''-'' when (speed = ''1'') then ''No adecuada'' when (speed = ''2'') then ''Neutra'' else ''Adecuada'' END'
+    last_update:
+        label: 'Última Actualización'
+        type: text
+    in_list:
+        label: Visible
+        type: text
+    subtitle:
+        label: subtítulo
+        type: text

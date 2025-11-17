@@ -1,0 +1,10 @@
+name: LinkNames
+form: $/rw/impulsabalears/models/linkname/fields.yaml
+modelClass: Rw\Impulsabalears\Models\LinkName
+defaultRedirect: rw/impulsabalears/linknames
+create:
+    redirect: 'rw/impulsabalears/linknames/update/:id'
+    redirectClose: rw/impulsabalears/linknames
+update:
+    redirect: rw/impulsabalears/linknames
+    redirectClose: rw/impulsabalears/linknames

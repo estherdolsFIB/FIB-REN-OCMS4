@@ -1,0 +1,16 @@
+<div class="c-logos-carousel u-pdv-xl u-pdv-h@m u-pdh-m">
+    <div class="c-title--v1 u-align-center u-color-shade-0" data-aos="fade-up" data-aos-duration="1000">
+        {{ 'Ellos ya nos impulsan ¿quieres sumarte?'|_ }}
+    </div>
+    <div class="o o-wrapper o-wrapper--xxl u-mrt-xl u-mrt-xxxh@m">
+        <div class="c-logos-carousel js-logos-carousel" data-aos="zoom-out" data-aos-duration="1000">
+            {% for banner in banners %}
+            <div class="c-logos-carousel__item">
+                <a href="{{ 'patronos'|page({ slug: banner.slug }) }}">
+                    <img class="svg" src="{{ banner.banner_image.thumb(auto, auto) }}" alt="{{ banner.name }}"/>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

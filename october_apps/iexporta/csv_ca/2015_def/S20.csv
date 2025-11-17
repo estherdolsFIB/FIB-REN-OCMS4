@@ -1,0 +1,53 @@
+﻿debtor,creditor,amount,risk
+Illes balears,Alemanya,18.96,1
+Illes balears,Suïssa,250.74482,3
+Illes balears,Turquia,1.4,3
+Illes balears,Noruega,0.751,3
+Illes balears,Azerbaidjan,0.5,3
+Illes balears,Kuwait,6.01,4
+Illes balears,Israel,4.5,4
+Illes balears,Emirats Àrabs Units,0.79,4
+Illes balears,Aràbia Saudita,0.63377,4
+Illes balears,Índia,8,5
+Illes balears,Hong Kong,144.42266,6
+Illes balears,Xina,14.2,6
+Illes balears,Japó,0.18,6
+Illes balears,Singapur,31.56,7
+Illes balears,Egipte,24,8
+Illes balears,Sud-àfrica,1.60725,9
+Illes balears,Canadà,305.10559,10
+Illes balears,Estats Units,115.77806,10
+Illes balears,Mèxic,31.38299,11
+Illes balears,Perú,9.05492,11
+Illes balears,Uruguai,1.50147,11
+Illes balears,República Dominicana,1,11
+Illes balears,Colòmbia,0.5,11
+Illes balears,Xile,0.15,11
+Illes balears,Austràlia,0.3,12
+Illes balears,Nova Zelanda,0.2,12
+Alemanya,No,0,0
+Suïssa,No,0,0
+Turquia,No,0,0
+Noruega,No,0,0
+Azerbaidjan,No,0,0
+Kuwait,No,0,0
+Israel,No,0,0
+Emirats Àrabs Units,No,0,0
+Aràbia Saudita,No,0,0
+Índia,No,0,0
+Hong Kong,No,0,0
+Xina,No,0,0
+Japó,No,0,0
+Singapur,No,0,0
+Egipte,No,0,0
+Sud-àfrica,No,0,0
+Canadà,No,0,0
+Estats Units,No,0,0
+Mèxic,No,0,0
+Perú,No,0,0
+Uruguai,No,0,0
+República Dominicana,No,0,0
+Colòmbia,No,0,0
+Xile,No,0,0
+Austràlia,No,0,0
+Nova Zelanda,No,0,0

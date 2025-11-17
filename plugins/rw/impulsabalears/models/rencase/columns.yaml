@@ -1,0 +1,13 @@
+columns:
+    id:
+        label: id
+        type: number
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        type: text
+    company_id:
+        label: 'rw.impulsabalears::lang.fields.company'
+        type: number
+    is_frontpage:
+        label: 'rw.impulsabalears::lang.renPortada'
+        type: text

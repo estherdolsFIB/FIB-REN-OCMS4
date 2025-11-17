@@ -1,0 +1,10 @@
+name: Medias
+form: $/rw/impulsabalears/models/media/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Media
+defaultRedirect: rw/impulsabalears/medias
+create:
+    redirect: 'rw/impulsabalears/medias/update/:id'
+    redirectClose: rw/impulsabalears/medias
+update:
+    redirect: rw/impulsabalears/medias
+    redirectClose: rw/impulsabalears/medias

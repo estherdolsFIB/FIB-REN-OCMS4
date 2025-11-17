@@ -1,0 +1,10 @@
+name: Slides
+form: $/rw/headers/models/slide/fields.yaml
+modelClass: RW\Headers\Models\Slide
+defaultRedirect: rw/headers/slides
+create:
+    redirect: 'rw/headers/slides/update/:id'
+    redirectClose: rw/headers/slides
+update:
+    redirect: rw/headers/slides
+    redirectClose: rw/headers/slides

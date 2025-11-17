@@ -1,0 +1,70 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        span: auto
+        type: text
+    publication:
+        label: 'rw.impulsabalears::lang.fields.publication'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        size: small
+        span: full
+        type: textarea
+    subtitle:
+        label: 'rw.impulsabalears::lang.fields.subtitle'
+        size: large
+        span: full
+        type: textarea
+    text:
+        label: 'rw.impulsabalears::lang.impulsabalears.content'
+        size: giant
+        span: full
+        type: richeditor
+    footer:
+        label: 'rw.impulsabalears::lang.fields.footer'
+        size: large
+        span: full
+        type: richeditor
+    pdf_es:
+        label: 'PDF es'
+        mode: file
+        fileTypes: pdf
+        mimeTypes: pdf
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    pdf_ca:
+        label: 'PDF ca'
+        span: auto
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        fileTypes: pdf
+        mimeTypes: pdf
+        type: fileupload
+    anchor:
+        label: 'rw.impulsabalears::lang.fields.anchor'
+        span: auto
+        preset:
+            field: name
+            type: camel
+        type: text
+    date:
+        label: 'rw.impulsabalears::lang.fields.publication_date'
+        span: auto
+        mode: date
+        type: datepicker
+    is_read_more:
+        label: 'rw.impulsabalears::lang.fields.is_read_more'
+        span: auto
+        type: switch
+        comment: 'rw.impulsabalears::lang.comment.read_more'

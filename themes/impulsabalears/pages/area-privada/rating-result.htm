@@ -1,0 +1,337 @@
+url = "/area-privada/aplicaciones/rating-result"
+layout = "area-privada"
+title = "Aplicación"
+
+[ApplicationDetails]
+slug='rating-result2'
+
+[RatingResultInfo]
+
+
+[viewBag]
+localeUrl[ca] = "/area-privada/aplicacions/rating-result"
+localeTitle[ca] = "Aplicació"
+
+==
+function onSaveImage()
+{
+    $formID = post('formID');
+    $calc = post('calc');
+    $imgDataArray = post('imgData');
+    $imgNameArray = post('imgName');
+
+    if (!$imgDataArray || !$imgNameArray) {
+        return [
+            'error' => 'No se recibieron datos de imagen.'
+        ];
+    }
+
+    // Crear una carpeta dentro de 'storage/app/uploads/capturas'
+    $directory = storage_path('app/uploads/public/rating/'.$formID.'/calc'.$calc);
+    if (!File::exists($directory)) {
+        File::makeDirectory($directory, 0755, true);
+    }
+
+    foreach ($imgDataArray as $index => $imgData) {
+        $base64Data = preg_replace('/^data:image\/jpeg;base64,/', '', $imgData);
+        $base64Data = str_replace(' ', '+', $base64Data);
+
+        $imgName = isset($imgNameArray[$index]) ? $imgNameArray[$index] : 'captura-' . time() . '-' . uniqid();
+        $filename = $imgName . '.jpg'; // Cambiar la extensión a .jpg
+        $filePath = $directory . '/' . $filename;
+
+        File::put($filePath, base64_decode($base64Data));
+    }
+
+    return [
+        'message' => 'Imágenes guardadas correctamente en ' . $directory
+    ];
+}
+==
+
+{% component 'ApplicationDetails' %}
+{% partial 'components/contactBannerAp' %}
+
+<form id="capture-form"  data-request="onSaveImage">
+    <input type="hidden" name="formID" id="formID" value="{{ form_id }}">
+    <input type="hidden" name="calc" id="calc" value="">
+    <!--<input type="hidden" name="imgData" id="imgData">-->
+</form>
+{% put scripts %}
+
+<script type="text/javascript">
+
+    $(document).ready(function(){
+        $(document).mousemove(function(e){
+            var y = e.pageY+20;
+            var x = e.pageX+20;
+
+            if (x>1000){
+                x=e.pageX-400;
+            }
+            $('.hover').css('top', y).css('left', x);
+        });
+
+        $("#FRankingC1Rating").prop('checked',true);
+        $("#FRankingC2Rating").prop('checked',true);
+        $("#FRankingC3Rating").prop('checked',true);
+
+
+        $("input[name='rating_filtersc1']").on('change', function() {
+            $("input[name='rating_filtersc1']").not(this).prop('checked', false);
+        });
+
+        $("input[name='rating_filtersc2']").on('change', function() {
+            $("input[name='rating_filtersc2']").not(this).prop('checked', false);
+        });
+
+        $("input[name='rating_filtersc3']").on('change', function() {
+            $("input[name='rating_filtersc3']").not(this).prop('checked', false);
+        });
+    });
+
+    function changePartialC(calc) {
+        //var valor = $("input[@name='rating_filters[]']").val();
+        //alert(valor);
+        var valor = $("input[name='rating_filtersc"+calc+"']:checked").val();
+
+        if (valor =="c"+calc+"res") {
+            $("#resultatsC"+calc).removeAttr('style');
+            $("#posC"+calc).removeAttr('style');
+            $("#resultatsC"+calc).css('display', 'block');
+            $("#posC"+calc).css('display', 'none');
+        }else{
+            $("#resultatsC"+calc).removeAttr('style');
+            $("#posC"+calc).removeAttr('style');
+            $("#resultatsC"+calc).attr("style", "display:none !important;");
+            $("#posC"+calc).attr("style", "display:block !important; position:relative;");
+        }
+    }
+
+    function mostra_tooltip(tooltip)
+    {
+        $("#"+tooltip).css('display', 'block');
+
+    }
+
+    function amaga_tooltip(tooltip)
+    {
+        $("#"+tooltip).css('display', 'none');
+    }
+
+    function tapa_resultats(calc)
+    {
+        var valor = $("input[name='rating_filtersc"+calc+"']:checked").val();
+        calculadora_text= 'c'+calc+'res';
+        if (valor == calculadora_text){
+            $("#tapadera_calc"+calc).css('display','block');
+            document.getElementById("tapadera_calc"+calc).scrollIntoView();
+        }else{
+            $("#tapadera_calc"+calc+"_pos").css('display','block');
+            document.getElementById("tapadera_calc"+calc+"_pos").scrollIntoView();
+        }
+    }
+
+    function mostra_resultats(calc)
+    {
+        var valor = $("input[name='rating_filtersc"+calc+"']:checked").val();
+        calculadora_text= 'c'+calc+'res';
+        if (valor == calculadora_text){
+            $("#tapadera_calc"+calc).css('display','none');
+        }else{
+            $("#tapadera_calc"+calc+"_pos").css('display','none');
+        }
+    }
+
+
+    function generar_pdf(calc)
+    {
+        $("#calc").val(calc);
+        tapa_resultats(calc);
+        var ids = ['PDFResc'+calc,'PDFPos1c'+calc, 'PDFPos2c'+calc, 'PDFPos3c'+calc]; // Agrega los IDs de los divs que quieres capturar
+        var names = ['res','pos1', 'pos2', 'pos3'];
+
+        var nratios = $("#calc" + calc + "_totalRatis").val();
+        var inici = 1;
+        var fi = parseInt(nratios);
+        if (calc == 2) {
+            inici = 6;
+            fi = parseInt(inici) + parseInt(nratios);
+        }
+        if (calc == 3) {
+            inici = 11;
+            fi = parseInt(inici) + parseInt(nratios);
+        }
+       /* var tiene_temp = $("#calc" + calc + "_temp").val();
+        if (tiene_temp) {
+            for (let i=inici; i<=fi; i++){
+                ids.push('PDFC'+calc+'_ratios'+i);
+                names.push('r'+i);
+            }
+        }*/
+
+
+        // Ajustar los atributos SVG antes de comenzar la captura
+        adjustSvgDimensions(ids);
+
+        // Capturar todas las imágenes en lotes
+        //captureImagesInBatches(ids, names);
+
+        // Capturar todas las imágenes de forma secuencial
+        captureImagesSequentially(ids, names, 0, []);
+    }
+
+    // Función para ajustar atributos SVG solo dentro de un elemento específico
+function adjustSvgDimensions(ids) {
+    ids.forEach(function(id) {
+        $('#' + id + ' svg').each(function() {
+            var svg = $(this);
+            var width = svg.attr('width');
+            var height = svg.attr('height');
+
+            if (!width || !height) {
+                var bbox = svg[0].getBBox();
+                if (!width) {
+                    svg.attr('width', bbox.width);
+                }
+                if (!height) {
+                    svg.attr('height', bbox.height);
+                }
+                svg.attr('length', bbox.length);
+            }
+        });
+    });
+}
+
+// Función para capturar imágenes en lotes y enviarlas después de cada lote
+function captureImagesInBatches(ids, names) {
+    const BATCH_SIZE = 5; // Tamaño del lote
+    let index = 0;
+
+    function processBatch() {
+        let batchPromises = [];
+        for (let i = index; i < Math.min(index + BATCH_SIZE, ids.length); i++) {
+            batchPromises.push(captureAndPrepareImageData(ids[i], names[i]));
+        }
+
+        Promise.all(batchPromises)
+            .then(function(results) {
+                results.forEach(function(result) {
+                    $('<input>').attr({
+                        type: 'hidden',
+                        name: 'imgData[]',
+                        value: result.imgData
+                    }).appendTo('#capture-form');
+
+                    $('<input>').attr({
+                        type: 'hidden',
+                        name: 'imgName[]',
+                        value: result.imgName
+                    }).appendTo('#capture-form');
+                });
+
+                index += BATCH_SIZE;
+
+                if (index < ids.length) {
+                    setTimeout(processBatch, 500); // Pausa de 0.5 segundos entre lotes
+                } else {
+                    sendAjaxRequest(); // Enviar solicitud AJAX después de capturar todas las imágenes
+                }
+            })
+            .catch(function(error) {
+                console.error('Error al capturar imágenes:', error);
+            });
+    }
+
+    // Iniciar el procesamiento del primer lote
+    processBatch();
+}
+
+    // Función para capturar imágenes de forma secuencial
+    function captureImagesSequentially(ids, names, index, results) {
+        if (index >= ids.length) {
+            // Todas las imágenes han sido capturadas, enviar la solicitud AJAX
+            results.forEach(function(result) {
+                $('<input>').attr({
+                    type: 'hidden',
+                    name: 'imgData[]',
+                    value: result.imgData
+                }).appendTo('#capture-form');
+
+                $('<input>').attr({
+                    type: 'hidden',
+                    name: 'imgName[]',
+                    value: result.imgName
+                }).appendTo('#capture-form');
+            });
+
+            sendAjaxRequest();
+            return;
+        }
+
+        var id = ids[index];
+        var name = names[index];
+        captureAndPrepareImageData(id, name)
+            .then(function(result) {
+                results.push(result);
+                //setTimeout(function() {
+                    captureImagesSequentially(ids, names, index + 1, results);
+                //}, 100); // Pausa de 0.5 segundos entre capturas para evitar sobrecargar la memoria
+            })
+            .catch(function(error) {
+                console.error('Error al capturar la pantalla:', error);
+                //setTimeout(function() {
+                    captureImagesSequentially(ids, names, index + 1, results);
+                //}, 100); // Continuar con la siguiente captura aunque haya un error
+            });
+    }
+    // Función para capturar y preparar datos de imagen para un ID específico
+    function captureAndPrepareImageData(id, name) {
+        return html2canvas(document.getElementById(id), {
+            useCORS: true, // Permitir la carga de imágenes desde otros dominios
+            //scale: 0.7, // Reducir el escalado para mejorar el rendimiento
+            removeContainer: true
+        }).then(function(canvas) {
+            var imgData = canvas.toDataURL('image/jpeg', 1); // Convertir a JPG con calidad 0.7
+            return { imgData: imgData, imgName: name };
+        }).catch(function(error) {
+            console.error('Error al capturar la pantalla:', error);
+            throw error;
+        });
+    }
+
+    // Función para enviar la solicitud AJAX con los datos capturados
+    function sendAjaxRequest() {
+        $('#capture-form').request('onSaveImage', {
+            success: function(response) {
+                const formId = $("#formID").val(); // Reemplaza con el valor real o hazlo dinámico
+                const calc = $("#calc").val(); // Reemplaza con el valor real o hazlo dinámico
+                const locale = '{{ this.site.code }}';
+                const url = `/${locale}/download-pdf-rating/${formId}/${calc}`;
+                mostra_resultats(calc);
+                //window.open(url, '_blank');
+                fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.blob())
+                .then(blob => {
+                    const link = document.createElement('a');
+                    link.href = window.URL.createObjectURL(blob);
+                    link.download = 'irating_result.pdf';
+                    link.click();
+                })
+                .catch(error => console.error('Error:', error));
+            },
+            error: function() {
+                alert('Error al guardar las imágenes');
+                mostra_resultats($("#calc").val());
+            }
+        });
+    }
+
+
+</script>
+{% endput %}

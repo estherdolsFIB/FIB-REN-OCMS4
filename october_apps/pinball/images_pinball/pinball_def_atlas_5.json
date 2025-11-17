@@ -1,0 +1,203 @@
+﻿{"frames": {
+
+"CachedBmp_262":
+{
+	"frame": {"x":1328,"y":1437,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_263":
+{
+	"frame": {"x":1660,"y":958,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_264":
+{
+	"frame": {"x":1328,"y":958,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_265":
+{
+	"frame": {"x":996,"y":1437,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_266":
+{
+	"frame": {"x":996,"y":958,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_267":
+{
+	"frame": {"x":1660,"y":479,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_268":
+{
+	"frame": {"x":1328,"y":479,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_269":
+{
+	"frame": {"x":996,"y":479,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_270":
+{
+	"frame": {"x":664,"y":1437,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_271":
+{
+	"frame": {"x":664,"y":958,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_272":
+{
+	"frame": {"x":664,"y":479,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_273":
+{
+	"frame": {"x":332,"y":1437,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_274":
+{
+	"frame": {"x":332,"y":958,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_275":
+{
+	"frame": {"x":332,"y":479,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_276":
+{
+	"frame": {"x":1660,"y":0,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_277":
+{
+	"frame": {"x":1328,"y":0,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_278":
+{
+	"frame": {"x":996,"y":0,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_279":
+{
+	"frame": {"x":664,"y":0,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_280":
+{
+	"frame": {"x":332,"y":0,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_281":
+{
+	"frame": {"x":0,"y":1437,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_282":
+{
+	"frame": {"x":0,"y":958,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_283":
+{
+	"frame": {"x":0,"y":479,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_284":
+{
+	"frame": {"x":0,"y":0,"w":330,"h":477},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":330,"h":477},
+	"sourceSize": {"w":330,"h":477}
+},
+"CachedBmp_300":
+{
+	"frame": {"x":1660,"y":1437,"w":284,"h":413},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":284,"h":413},
+	"sourceSize": {"w":284,"h":413}
+}},
+"meta": {
+	"app": "Adobe Animate",
+	"version": "23.0.2.103",
+	"image": "pinball_def_atlas_5.png",
+	"format": "undefined",
+	"size": {"w":2048,"h":2048},
+	"scale": "1"
+}
+}

@@ -1,0 +1,24 @@
+interventions:
+    label: 'rw.impulsabalears::lang.menu.interventions'
+    view:
+        list: $/rw/impulsabalears/models/intervention/columns.yaml
+        toolbarButtons: create|add|remove
+    manage:
+        list: $/rw/impulsabalears/models/intervention/columns.yaml
+        form: $/rw/impulsabalears/models/intervention/fields.yaml
+featured_interventions:
+    label: 'rw.impulsabalears::lang.menu.featured_interventions'
+    view:
+        list: $/rw/impulsabalears/models/intervention/columns.yaml
+        toolbarButtons: create|add|remove
+    manage:
+        list: $/rw/impulsabalears/models/intervention/columns.yaml
+        form: $/rw/impulsabalears/models/intervention/fields.yaml
+questions:
+    label: 'rw.impulsabalears::lang.menu.questions'
+    view:
+        list: $/rw/impulsabalears/models/question/columns.yaml
+        toolbarButtons: create|add|remove
+    manage:
+        list: $/rw/impulsabalears/models/question/columns.yaml
+        form: $/rw/impulsabalears/models/question/fields.yaml

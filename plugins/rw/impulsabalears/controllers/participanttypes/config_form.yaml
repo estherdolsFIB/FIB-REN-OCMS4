@@ -1,0 +1,10 @@
+name: ParticipantTypes
+form: $/rw/impulsabalears/models/participanttype/fields.yaml
+modelClass: Rw\Impulsabalears\Models\ParticipantType
+defaultRedirect: rw/impulsabalears/participanttypes
+create:
+    redirect: 'rw/impulsabalears/participanttypes/update/:id'
+    redirectClose: rw/impulsabalears/participanttypes
+update:
+    redirect: rw/impulsabalears/participanttypes
+    redirectClose: rw/impulsabalears/participanttypes

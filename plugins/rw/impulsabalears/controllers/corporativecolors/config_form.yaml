@@ -1,0 +1,10 @@
+name: CorporativeColors
+form: $/rw/impulsabalears/models/corporativecolor/fields.yaml
+modelClass: Rw\Impulsabalears\Models\CorporativeColor
+defaultRedirect: rw/impulsabalears/corporativecolors
+create:
+    redirect: 'rw/impulsabalears/corporativecolors/update/:id'
+    redirectClose: rw/impulsabalears/corporativecolors
+update:
+    redirect: rw/impulsabalears/corporativecolors
+    redirectClose: rw/impulsabalears/corporativecolors

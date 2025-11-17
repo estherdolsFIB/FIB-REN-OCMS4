@@ -1,0 +1,10 @@
+name: AplicationContentCategories
+form: $/rw/impulsabalears/models/aplicationcontentcategory/fields.yaml
+modelClass: Rw\Impulsabalears\Models\AplicationContentCategory
+defaultRedirect: rw/impulsabalears/aplicationcontentcategories
+create:
+    redirect: 'rw/impulsabalears/aplicationcontentcategories/update/:id'
+    redirectClose: rw/impulsabalears/aplicationcontentcategories
+update:
+    redirect: rw/impulsabalears/aplicationcontentcategories
+    redirectClose: rw/impulsabalears/aplicationcontentcategories

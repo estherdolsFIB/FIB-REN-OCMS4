@@ -1,0 +1,152 @@
+cx,cy,capitalization,earnings,taxes,x,y,sector,name,alias,symbol,color,transformarX,transformarY
+-4,0,100,1,0,-4,20,MICROEMPRESA,"Antracita, hulla i lignit",,ABT,#ffa101,0,0
+-2,0,3400,34,0,-2,20,MICROEMPRESA,Indústries extractives diverses,,ABT,#ffa101,0,-3
+200,0,100,1,0,200,20,MICROEMPRESA,Act. auxiliars a les indústries extractives,,ABT,#ffa101,-200,0
+250,0,45400,454,29,250,20,MICROEMPRESA,Alimentació,,ABT,#ffa101,-42,99
+361,0,10300,103,7,361,20,MICROEMPRESA,Begudes,,ABT,#ffa101,-143,97
+242,0,16500,165,13,242,20,MICROEMPRESA,Tèxtil,,ABT,#ffa101,17,14
+601,0,14400,144,22,601,20,MICROEMPRESA,Confecció,,ABT,#ffa101,-68,0
+133,0,10000,100,7,133,20,MICROEMPRESA,Cuir i calçat,,ABT,#ffa101,92,64
+130,0,36500,365,18,130,20,MICROEMPRESA,Fusta i suro,,ABT,#ffa101,50,0
+534,0,600,6,0,534,20,MICROEMPRESA,Paper,,ABT,#ffa101,-530,3
+327,0,33100,331,29,327,20,MICROEMPRESA,Arts gràfiques,,ABT,#ffa101,-23,148
+308,0,4100,41,3,308,20,MICROEMPRESA,Ind. química,,ABT,#ffa101,-80,-5
+-2,0,300,3,0,-2,20,MICROEMPRESA,Productes farmacèutics,,ABT,#ffa101,0,-15
+188,0,1800,18,0,188,20,MICROEMPRESA,Cautxú i plàstics,,ABT,#ffa101,-183,0
+113,0,16200,162,3,113,20,MICROEMPRESA,Minerals no metàl·lics,,ABT,#ffa101,-72,-9
+1166,0,1600,16,3,1166,20,MICROEMPRESA,Metal·lúrgia,,ABT,#ffa101,-150,123
+264,0,72000,720,52,264,20,MICROEMPRESA,Productes metàl·lics,,ABT,#ffa101,-37,52
+350,0,2100,21,1,350,20,MICROEMPRESA,"Productes informàtics, electrònics i òptics",,ABT,#ffa101,-175,6
+185,0,1100,11,1,185,20,MICROEMPRESA,Material i equip elèctric,,ABT,#ffa101,137,107
+237,0,2000,20,1,237,20,MICROEMPRESA,Maquinàries i equips diversos,,ABT,#ffa101,-55,-8
+-6,0,500,5,0,-6,20,MICROEMPRESA,Vehicles de motor i remolcs,,ABT,#ffa101,0,22
+395,0,7100,71,3,395,20,MICROEMPRESA,Material de transport divers,,ABT,#ffa101,-255,0
+349,0,30200,302,16,349,20,MICROEMPRESA,Mobles,,ABT,#ffa101,-150,-1
+31,0,25700,257,13,31,20,MICROEMPRESA,Manufactures diverses,,ABT,#ffa101,158,22
+402,0,106600,1066,107,402,20,MICROEMPRESA,Reparació i instal·lació de maquinària,,ABT,#ffa101,-57,-28
+7,0,11700,117,2,7,20,MICROEMPRESA,Subministrament energètic,,ABT,#ffa101,30,-17
+179,0,10700,107,2,179,20,MICROEMPRESA,"Captació, depuració i distribució d'aigua",,ABT,#ffa101,-138,0
+2,0,800,8,0,2,20,MICROEMPRESA,Recollida i tractament d'aigües residuals,,ABT,#ffa101,2,-10
+343,0,6200,62,7,343,20,MICROEMPRESA,Recollida i tractament de residus,,ABT,#ffa101,16,-32
+1166,0,1100,11,4,1166,20,MICROEMPRESA,Descontaminació,,ABT,#ffa101,725,0
+275,0,1148800,11488,1113,275,20,MICROEMPRESA,Construcció d'edificis,,ABT,#ffa101,41,67
+0,0,23200,232,3,0,20,MICROEMPRESA,Enginyeria civil,,ABT,#ffa101,29,16
+369,0,665800,6658,557,369,20,MICROEMPRESA,Construcció especialitzada,,ABT,#ffa101,-97,-46
+242,0,168100,1681,115,242,20,MICROEMPRESA,Venda i reparació de vehicles,,ABT,#ffa101,-25,80
+330,0,428200,4282,376,330,20,MICROEMPRESA,Comerç a l'engròs,,ABT,#ffa101,-25,121
+329,0,1100100,11001,1024,329,20,MICROEMPRESA,Comerç al detall,,ABT,#ffa101,-18,0
+144,0,385500,3855,214,144,20,MICROEMPRESA,Transport terrestre,,ABT,#ffa101,58,-27
+232,0,15600,156,28,232,20,MICROEMPRESA,Transport marítim,,ABT,#ffa101,375,0
+875,0,800,8,1,875,20,MICROEMPRESA,Transport aeri,,ABT,#ffa101,-460,12
+157,0,39100,391,22,157,20,MICROEMPRESA,Emmagatzematge i act. annexes al transport,,ABT,#ffa101,44,112
+471,0,54200,542,179,471,20,MICROEMPRESA,Act. postals i de correus,,ABT,#ffa101,245,0
+263,0,223200,2232,100,263,20,MICROEMPRESA,Allotjament,,ABT,#ffa101,-105,0
+493,0,905900,9059,1076,493,20,MICROEMPRESA,Restauració,,ABT,#ffa101,-118,0
+222,0,21500,215,13,222,20,MICROEMPRESA,Edició,,ABT,#ffa101,-8,0
+251,0,18400,184,18,251,20,MICROEMPRESA,"Act. cinematogràfiques, televisió i so",,ABT,#ffa101,79,32
+140,0,3300,33,3,140,20,MICROEMPRESA,Programació i emissió de ràdio i televisió,,ABT,#ffa101,182,104
+402,0,14300,143,19,402,20,MICROEMPRESA,Telecomunicacions,,ABT,#ffa101,34,22
+516,0,92100,921,114,516,20,MICROEMPRESA,Act. informàtiques,,ABT,#ffa101,-101,0
+605,0,14600,146,22,605,20,MICROEMPRESA,Serveis d'informació,,ABT,#ffa101,-80,0
+146,0,2300,23,4,146,20,MICROEMPRESA,Serveis financers,,ABT,#ffa101,455,0
+0,0,1500,15,1,0,20,MICROEMPRESA,Assegurances i fons de pensions,,ABT,#ffa101,216,37
+335,0,190300,1903,188,335,20,MICROEMPRESA,Act. financeres auxiliars,,ABT,#ffa101,-16,-74
+270,0,787900,7879,512,270,20,MICROEMPRESA,Act. immobiliàries,,ABT,#ffa101,-54,-74
+232,0,419300,4193,117,232,20,MICROEMPRESA,Act. jurídiques i comptabilitat,,ABT,#ffa101,-152,-2
+388,0,78800,788,64,388,20,MICROEMPRESA,Consultoria i gestió empresarial,,ABT,#ffa101,-126,0
+199,0,323000,3230,171,199,20,MICROEMPRESA,"Arquitectura, enginyeria i anàlisis tècnics",,ABT,#ffa101,1,53
+444,0,15800,158,14,444,20,MICROEMPRESA,Recerca i desenvolupament,,ABT,#ffa101,-141,-36
+446,0,141700,1417,206,446,20,MICROEMPRESA,Publicitat i estudis de mercat,,ABT,#ffa101,45,-2
+406,0,218800,2188,247,406,20,MICROEMPRESA,"Act. professionals, científiques i tècniques diverses",,ABT,#ffa101,-34,45
+260,0,29900,299,22,260,20,MICROEMPRESA,Act. veterinàries,,ABT,#ffa101,-23,-8
+377,0,186000,1860,174,377,20,MICROEMPRESA,Act. de lloguer,,ABT,#ffa101,-60,-101
+383,0,19500,195,33,383,20,MICROEMPRESA,Act. relacionades amb l'ocupació,,ABT,#ffa101,190,0
+203,0,52300,523,27,203,20,MICROEMPRESA,"Agències de viatges, operadors i serveis de reserves",,ABT,#ffa101,-12,9
+229,0,9500,95,7,229,20,MICROEMPRESA,Seguretat i investigació,,ABT,#ffa101,7,-17
+497,0,309000,3090,428,497,20,MICROEMPRESA,Serveis a edificis i jardineria,,ABT,#ffa101,-54,0
+422,0,373500,3735,422,422,20,MICROEMPRESA,Serveis administratius i auxiliars,,ABT,#ffa101,-50,80
+429,0,262600,2626,300,429,20,MICROEMPRESA,Educació,,ABT,#ffa101,-57,-48
+326,0,472200,4722,350,326,20,MICROEMPRESA,Sanitat,,ABT,#ffa101,-93,20
+587,0,2400,24,0,587,20,MICROEMPRESA,Serveis socials amb allotjament,,ABT,#ffa101,-592,19
+158,0,9600,96,7,158,20,MICROEMPRESA,Serveis socials sense allotjament,,ABT,#ffa101,72,71
+576,0,162700,1627,157,576,20,MICROEMPRESA,Art i espectacles,,ABT,#ffa101,-259,-47
+528,0,12700,127,10,528,20,MICROEMPRESA,Act. culturals,,ABT,#ffa101,-271,-13
+206,0,24100,241,8,206,20,MICROEMPRESA,Jocs d'atzar i apostes,,ABT,#ffa101,-114,-25
+395,0,157900,1579,163,395,20,MICROEMPRESA,Esport i entreteniment,,ABT,#ffa101,-48,31
+79,0,78400,784,55,79,20,MICROEMPRESA,Act. associatives,,ABT,#ffa101,150,-38
+374,0,95300,953,95,374,20,MICROEMPRESA,Serveis de reparacions,,ABT,#ffa101,-29,-49
+364,0,426000,4260,460,364,20,MICROEMPRESA,Serveis personals diversos,,ABT,#ffa101,-11,-81
+7,0,1800,18,0,7,20,ALTRA,Indústries extractives diverses,,ABT,#444444,-25,0
+-12,0,8100,81,0,-12,20,ALTRA,Alimentació,,ABT,#444444,7,13
+97,0,2100,21,0,97,20,ALTRA,Begudes,,ABT,#444444,-93,10
+-12,0,700,7,0,-12,20,ALTRA,Tèxtil,,ABT,#444444,-9,-5
+-1,0,100,1,0,-1,20,ALTRA,Confecció,,ABT,#444444,-9,20
+-13,0,2200,22,0,-13,20,ALTRA,Cuir i calçat,,ABT,#444444,-4,10
+-9,0,2200,22,0,-9,20,ALTRA,Fusta i suro,,ABT,#444444,0,-16
+-5,0,400,4,0,-5,20,ALTRA,Paper,,ABT,#444444,-10,-10
+-6,0,1600,16,0,-6,20,ALTRA,Arts gràfiques,,ABT,#444444,-7,-5
+-8,0,700,7,0,-8,20,ALTRA,Ind. química,,ABT,#444444,-4,-10
+-15,0,200,2,0,-15,20,ALTRA,Productes farmacèutics,,ABT,#444444,-6,3
+-11,0,400,4,0,-11,20,ALTRA,Cautxú i plàstics,,ABT,#444444,-10,0
+-3,0,3700,37,0,-3,20,ALTRA,Minerals no metàl·lics,,ABT,#444444,-10,11
+-8,0,100,1,0,-8,20,ALTRA,Metal·lúrgia,,ABT,#444444,-3,-8
+-1,0,6400,64,0,-1,20,ALTRA,Productes metàl·lics,,ABT,#444444,-13,6
+-9,0,100,1,0,-9,20,ALTRA,"Productes informàtics, electrònics i òptics",,ABT,#444444,-9,-5
+0,0,0,0,0,0,20,ALTRA,Material i equip elèctric,,ABT,#444444,0,50
+-14,0,600,6,0,-14,20,ALTRA,Maquinàries i equips diversos,,ABT,#444444,-8,5
+96,0,200,2,0,96,20,ALTRA,Vehicles de motor i remolcs,,ABT,#444444,-92,-8
+-5,0,800,8,0,-5,20,ALTRA,Material de transport divers,,ABT,#444444,-6,3
+-4,0,1900,19,0,-4,20,ALTRA,Mobles,,ABT,#444444,-5,9
+-4,0,900,9,0,-4,20,ALTRA,Manufactures diverses,,ABT,#444444,-7,-6
+89,0,6200,62,1,89,20,ALTRA,Reparació i instal·lació de maquinària,,ABT,#444444,-57,8
+-8,0,300,3,0,-8,20,ALTRA,Subministrament energètic,,ABT,#444444,-10,-3
+66,0,300,3,0,66,20,ALTRA,"Captació, depuració i distribució d'aigua",,ABT,#444444,-71,0
+4,0,400,4,0,4,20,ALTRA,Recollida i tractament d'aigües residuals,,ABT,#444444,-9,0
+26,0,1700,17,0,26,20,ALTRA,Recollida i tractament de residus,,ABT,#444444,-45,5
+-9,0,54400,544,12,-9,20,ALTRA,Construcció d'edificis,,ABT,#444444,61,0
+-12,0,2900,29,2,-12,20,ALTRA,Enginyeria civil,,ABT,#444444,231,45
+-11,0,31500,315,6,-11,20,ALTRA,Construcció especialitzada,,ABT,#444444,52,10
+4,0,9700,97,1,4,20,ALTRA,Venda i reparació de vehicles,,ABT,#444444,22,8
+-4,0,25800,258,1,-4,20,ALTRA,Comerç a l'engròs,,ABT,#444444,23,0
+19,0,22500,225,5,19,20,ALTRA,Comerç al detall,,ABT,#444444,32,-12
+189,0,8400,84,0,189,20,ALTRA,Transport terrestre,,ABT,#444444,-203,17
+9,0,900,9,0,9,20,ALTRA,Transport marítim,,ABT,#444444,-9,12
+5,0,900,9,1,5,20,ALTRA,Transport aeri,,ABT,#444444,350,-36
+6,0,4900,49,1,6,20,ALTRA,Emmagatzematge i act. annexes al transport,,ABT,#444444,44,10
+290,0,1100,11,1,290,20,ALTRA,Act. postals i de correus,,ABT,#444444,13,-42
+98,0,25200,252,3,98,20,ALTRA,Allotjament,,ABT,#444444,-69,0
+-14,0,56800,568,30,-14,20,ALTRA,Restauració,,ABT,#444444,216,27
+-16,0,600,6,0,-16,20,ALTRA,Edició,,ABT,#444444,-3,8
+8,0,1000,10,0,8,20,ALTRA,"Act. cinematogràfiques, televisió i so",,ABT,#444444,-1,-2
+-2,0,400,4,0,-2,20,ALTRA,Programació i emissió de ràdio i televisió,,ABT,#444444,-5,16
+-7,0,1100,11,1,-7,20,ALTRA,Telecomunicacions,,ABT,#444444,310,-46
+39,0,4500,45,0,39,20,ALTRA,Act. informàtiques,,ABT,#444444,-46,-5
+195,0,600,6,0,195,20,ALTRA,Serveis d'informació,,ABT,#444444,-190,-6
+-12,0,300,3,0,-12,20,ALTRA,Serveis financers,,ABT,#444444,-3,-7
+3,0,300,3,0,3,20,ALTRA,Assegurances i fons de pensions,,ABT,#444444,-9,9
+151,0,800,8,0,151,20,ALTRA,Act. financeres auxiliars,,ABT,#444444,-149,-6
+275,0,4800,48,0,275,20,ALTRA,Act. immobiliàries,,ABT,#444444,-289,0
+-8,0,11100,111,0,-8,20,ALTRA,Act. jurídiques i comptabilitat,,ABT,#444444,6,-9
+121,0,3400,34,0,121,20,ALTRA,Consultoria i gestió empresarial,,ABT,#444444,-129,5
+8,0,3000,30,1,8,20,ALTRA,"Arquitectura, enginyeria i anàlisis tècnics",,ABT,#444444,84,-32
+-8,0,400,4,0,-8,20,ALTRA,Recerca i desenvolupament,,ABT,#444444,-8,3
+274,0,1900,19,0,274,20,ALTRA,Publicitat i estudis de mercat,,ABT,#444444,-270,6
+177,0,2000,20,1,177,20,ALTRA,"Act. professionals, científiques i tècniques diverses",,ABT,#444444,3,8
+226,0,900,9,0,226,20,ALTRA,Act. veterinàries,,ABT,#444444,-227,16
+79,0,4200,42,2,79,20,ALTRA,Act. de lloguer,,ABT,#444444,97,-8
+-2,0,1000,10,0,-2,20,ALTRA,Act. relacionades amb l'ocupació,,ABT,#444444,-7,16
+9,0,3700,37,0,9,20,ALTRA,"Agències de viatges, operadors i serveis de reserves",,ABT,#444444,-17,-10
+-2,0,1600,16,0,-2,20,ALTRA,Seguretat i investigació,,ABT,#444444,-8,-13
+10,0,13000,130,5,10,20,ALTRA,Serveis a edificis i jardineria,,ABT,#444444,102,0
+-11,0,6300,63,2,-11,20,ALTRA,Serveis administratius i auxiliars,,ABT,#444444,99,20
+-16,0,13600,136,1,-16,20,ALTRA,Educació,,ABT,#444444,39,-9
+41,0,6300,63,1,41,20,ALTRA,Sanitat,,ABT,#444444,-8,-7
+-5,0,1900,19,1,-5,20,ALTRA,Serveis socials amb allotjament,,ABT,#444444,207,17
+0,0,1900,19,0,0,20,ALTRA,Serveis socials sense allotjament,,ABT,#444444,-6,-13
+222,0,3500,35,0,222,20,ALTRA,Art i espectacles,,ABT,#444444,-230,0
+250,0,500,5,0,250,20,ALTRA,Act. culturals,,ABT,#444444,-254,8
+250,0,1600,16,0,250,20,ALTRA,Jocs d'atzar i apostes,,ABT,#444444,-250,9
+250,0,10300,103,0,250,20,ALTRA,Esport i entreteniment,,ABT,#444444,-252,4
+250,0,2500,25,0,250,20,ALTRA,Act. associatives,,ABT,#444444,-247,-3
+250,0,500,5,0,250,20,ALTRA,Serveis de reparacions,,ABT,#444444,-261,-2
+250,0,2800,28,1,250,20,ALTRA,Serveis personals diversos,,ABT,#444444,-140,-6

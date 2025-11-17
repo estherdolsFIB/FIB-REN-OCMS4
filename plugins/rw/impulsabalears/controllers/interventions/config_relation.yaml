@@ -1,0 +1,8 @@
+questions:
+    label: 'rw.impulsabalears::lang.menu.questions'
+    view:
+        list: $/rw/impulsabalears/models/question/columns.yaml
+        toolbarButtons: create|add|remove
+    manage:
+        list: $/rw/impulsabalears/models/question/columns.yaml
+        form: $/rw/impulsabalears/models/question/fields.yaml

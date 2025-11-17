@@ -1,0 +1,91 @@
+# ===================================
+#  Column Definitions
+# ===================================
+
+columns:
+    joomla_id:
+        label: id
+        searchable: true
+    name:
+        label: name
+        searchable: true
+    surname:
+        label: llinatges
+        searchable: true
+    email:
+        label: email
+        searchable: true
+    password:
+        label: password
+        searchable: true
+    is_activated:
+        label: block
+        searchable: true
+    company:
+        label: organització
+        searchable: true
+    position:
+        label: carrec
+        searchable: true
+    phone:
+        label: telefon
+        searchable: true
+    is_events:
+        label: is_events
+        searchable: true
+    is_position:
+        label: is_position
+        searchable: true
+    is_specialisation:
+        label: is_specialisation
+        searchable: true
+    is_dynamics:
+        label: is_dynamics
+        searchable: true
+    is_exporter:
+        label: is_exporter
+        searchable: true
+    is_activation:
+        label: is_activation
+        searchable: true
+# grupos puestos a mano en el csv tipo: [2,3,4]
+    groups:
+        label: grups
+        searchable: true
+# grupos desde joomla
+    group:
+        label: group/0
+        searchable: true
+    group0:
+        label: grouplist/group/0
+        searchable: true
+    group1:
+        label: grouplist/group/1
+        searchable: true
+    group2:
+        label: grouplist/group/2
+        searchable: true
+    group3:
+        label: grouplist/group/3
+        searchable: true
+    group4:
+        label: grouplist/group/4
+        searchable: true
+    group5:
+        label: grouplist/group/5
+        searchable: true
+    group6:
+        label: grouplist/group/6
+        searchable: true
+    group7:
+        label: grouplist/group/7
+        searchable: true
+    group8:
+        label: grouplist/group/8
+        searchable: true
+    group9:
+        label: grouplist/group/9
+        searchable: true
+    group10:
+        label: grouplist/group/10
+        searchable: true

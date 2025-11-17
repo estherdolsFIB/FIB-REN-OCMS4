@@ -1,0 +1,4 @@
+title: MediaClassifications
+modelClass: Rw\Impulsabalears\Models\MediaClassification
+toolbar:
+    buttons: reorder_toolbar

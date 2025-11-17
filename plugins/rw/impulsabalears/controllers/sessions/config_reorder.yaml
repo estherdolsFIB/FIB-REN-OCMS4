@@ -1,0 +1,4 @@
+title: Sessions
+modelClass: Rw\Impulsabalears\Models\Session
+toolbar:
+    buttons: reorder_toolbar

@@ -1,0 +1,5 @@
+fields:
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        span: full
+        type: text

@@ -1,0 +1,10 @@
+name: EventPhotos
+form: $/rw/impulsabalears/models/eventphoto/fields.yaml
+modelClass: Rw\Impulsabalears\Models\EventPhoto
+defaultRedirect: rw/impulsabalears/eventphotos
+create:
+    redirect: 'rw/impulsabalears/eventphotos/update/:id'
+    redirectClose: rw/impulsabalears/eventphotos
+update:
+    redirect: rw/impulsabalears/eventphotos
+    redirectClose: rw/impulsabalears/eventphotos

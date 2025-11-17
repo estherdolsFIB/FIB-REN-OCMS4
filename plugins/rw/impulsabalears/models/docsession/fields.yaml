@@ -1,0 +1,13 @@
+fields:
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        span: auto
+        type: text
+    tab_id:
+        label: 'rw.impulsabalears::lang.fields.tab'
+        span: auto
+        type: dropdown
+    date:
+        label: 'rw.impulsabalears::lang.impulsabalears.date'
+        span: auto
+        type: text

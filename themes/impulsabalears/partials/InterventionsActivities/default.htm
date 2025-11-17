@@ -1,0 +1,110 @@
+<div class="u-position-relative">
+    <div class="o-wrapper o-wrapper--l u-pdb-l" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--small-v2 c-title__h2 u-mrb-m">
+            {{ 'Intervenciones'|_ }}
+        </div>
+        <div class="c-description--v1">
+            {% for text in texts %}
+            {% if text.key == 'activities-interventions-content' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    <div class="o-wrapper o-wrapper--l" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--small-v2 c-title__h3 u-mrb-m">
+            {{ 'Próximas intervenciones'|_ }}
+        </div>
+        {% for intervention in interventions %}
+        <div class="o-layout o-layout--gutter-l u-mrb-m">
+            {% if intervention.image %}
+                <img class="o-layout__item u-1/3@s u-images--fixed-height" src="{{ intervention.image.thumb(auto,auto) }}" alt="" />
+            {% endif %}
+            <div class="o-layout__item u-2/3@m">
+                <div class="c-title--mid u-mrb-s">
+                    {{ intervention.name|raw }}
+                </div>
+                <div class="c-description--v1  c-description--underlined-links">
+                    {% if intervention.organizers %}
+                    <p class="c-events-info"><b>{{ 'Organiza'|_ }}:</b> {{ intervention.organizers }}</p>
+                    {% endif %}
+                    {% if intervention.context_of %}
+                    <p class="c-events-info"><b>{{ 'En el marco de'|_ }}:</b>  {{ intervention.context_of|striptags('<em><b><strong><u>')|raw }} </p>
+                    {% endif %}
+                    {% if intervention.date_end %}
+                        {% if intervention.date_end|date('Y-m-d') == intervention.date|date_modify("+1 day")|date('Y-m-d') %}
+                    <p class="c-events-info"><b>{{ 'Fecha'|_ }}:</b> {{ intervention.date|date('j') }} {{ 'y'|_ }} {{ intervention.date_end|date('j') }} {{ months[this.site.code][(intervention.date_end|date('m'))-1] }}
+                        {% if intervention.programaPDF %} · <a target="_blank" href="{{intervention.programaPDF.path}}">{{'Ver programa'|_}}</a>{% endif %}</p>
+                        {% else %}
+                    <p class="c-events-info"><b>{{ 'Fecha'|_ }}:</b> {{ intervention.date|date('j') }} {{ months[this.site.code][(intervention.date|date('m'))-1] }} {{ 'al'|_ }} {{ intervention.date_end|date('j') }} {{ months[this.site.code][(intervention.date_end|date('m'))-1] }} {% if intervention.programaPDF %} · <a target="_blank" href="{{intervention.programaPDF.path}}">{{'ver programa'|_}}</a>{% endif %} </p>
+                        {% endif %}
+                    {% else %}
+                    <p class="c-events-info"><b>{{ 'Fecha'|_ }}:</b> {{ intervention.date|date('j') }} {{ months[this.site.code][(intervention.date|date('m'))-1] }}{% if intervention.date|date('G') != '00' %}, {{ intervention.date|date('G:i') }}h {% endif %} {% if intervention.programaPDF %} · <a target="_blank" href="{{intervention.programaPDF.path}}">{{'Ver programa'|_}}</a>{% endif %}  </p>
+                    {% endif %}
+                    {% if intervention.location %}
+                    <p class="c-events-info"><b>{{ 'Lugar'|_ }}:</b> {{ intervention.location }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="c-modal" data-toggle-class-item="modal-intervention{{ intervention.id }}" data-clickoutside-target>
+            <div class="c-modal__container c-modal__container--m" data-clickoutside>
+                <a class="c-modal__close" data-toggle-class="is-active" data-toggle-class-item="modal-intervention{{ intervention.id }}" data-toggle-close-all
+                   data-toggle-class-not-this href="#">
+                    <i class="fal fa-times"></i>
+                </a>
+                <div class="c-login__title u-align-center"> {{ 'Inscríbete en'|_ }}: {{ intervention.name|striptags }} </div>
+                <form id="interventionInscription"
+                      method="POST"
+                      data-request="MeetingActivities::onSend"
+                      data-request-success="document.getElementById('interventionInscription').reset();"
+                      data-request-files data-request-flash
+                      class="u-pdt-xl">
+                    <div class="c-login__container">
+                        <div class="c-login__required u-align-right u-mrb-s">* {{'Campos requeridos'|_}}</div>
+                        <div class="o-layout o-layout--gutter-m">
+                        <input type="hidden" name="event_type" value="intervention">
+                        <input type="hidden" name="event_id" value="{{ intervention.id }}">
+                        <div class="o-layout__item u-1/2@m">
+                            <input class="c-login__input" type="text" name="name" placeholder="{{'Nombre'|_}}*" />
+                        </div>
+                        <div class="o-layout__item u-1/2@m">
+                            <input class="c-login__input" type="text" name="surname" placeholder="{{'Apellidos'|_}}*" />
+                        </div>
+                        <div class="o-layout__item u-1/2@m">
+                            <input class="c-login__input" type="text" name="company" placeholder="{{'Empresa'|_}}*" />
+                        </div>
+                        <div class="o-layout__item u-1/2@m">
+                            <input class="c-login__input" type="text" name="position" placeholder="{{'Cargo'|_}}*" />
+                        </div>
+                        <div class="o-layout__item">
+                            <input class="c-login__input" type="text" name="phone" placeholder="{{'Teléfono de contacto'|_}}*" />
+                        </div>
+                        <div class="o-layout__item">
+                            <input class="c-login__input" type="text" name="email" placeholder="{{'Email'|_}}*" />
+                        </div>
+                    </div>
+                    </div>
+                    <div class="c-login__bottom o-layout u-flex-middle u-mrt-s">
+                        <div class="o-layout__item u-1/2 u-1/3@m">
+                            <input class="c-btn--text c-btn--mid" type="submit" value="{{'Inscribirse'|_}}" />
+                        </div>
+                        <div class="o-layout__item u-1/2 u-2/3@m u-flex u-flex-right">
+                            <label class="c-login__check">
+                                <input type="checkbox" name="politicas" /> <span>{{'He leido y acepto la'|_}} <a href="{{ 'politica-privacidad'|page }}">{{'Política de privacidad'|_}}</a></span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="o-wrapper o-wrapper--l u-pdb-xxh" data-aos="fade-up" data-aos-duration="1000">
+        <a href="{{ 'calendario'|page }}" class="u-block-mb c-title--small-v2 c-line-animation c-line-animation--primary u-font-size-l u-mrb-m@m u-font-size-m" data-aos="fade-up"
+            data-aos-duration="1000"> {{ 'Ver calendario'|_ }} </a>
+            &nbsp;<span class="u-mb-hidden u-color-primary">|</span>&nbsp;
+        <a href="{{ 'intervenciones'|page }}" class="u-block-mb c-title--small-v2 c-line-animation c-line-animation--primary u-font-size-l u-mrb-m@m u-font-size-m" data-aos="fade-up"
+            data-aos-duration="1000"> {{ 'Ver intervenciones anteriores'|_ }} </a>
+    </div>
+</div>

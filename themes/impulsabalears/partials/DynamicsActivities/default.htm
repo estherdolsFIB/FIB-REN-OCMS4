@@ -1,0 +1,137 @@
+<div class="u-pdt-xxl">
+    <span class="anchor-offset-header" id="{{ 'dinamica'|_ }}"></span>
+    <div class="o-wrapper o-wrapper--l u-pdt-l">
+        <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px; margin-top: -100px;">
+            {{ 'Dinámicas'|_ }}
+        </div>
+    </div>
+</div>
+{% for dynamic in dynamics %}
+<div class="o-wrapper o-wrapper--l" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-title--small-v2 c-title__h2 u-mrb-m">
+        {{ dynamic.name }}
+    </div>
+    <div class="c-description--v1" data-aos-delay="100">
+        {{ dynamic.description|raw }}
+    </div>
+    <div class="c-title--small-v2 c-title__h3 u-mrt-l u-mrb-m">
+        {% if is_next[loop.index] %}
+            {{ 'Próxima sesión'|_ }}
+        {% else %}
+            {{ 'Última sesión'|_ }}
+        {% endif %}
+    </div>
+    <div class="o-layout o-layout--gutter-l">
+        {% if sessions[loop.index].image %}
+            <img class="o-layout__item u-1/3@s u-images--fixed-height" src="{{ sessions[loop.index].image.thumb(auto, auto) }}" alt="{{ sessions[loop.index].title }}">
+        {% endif %}
+    <div class="o-layout__item {% if sessions[loop.index].image %} u-2/3@m {% else %} u-3/3@m {% endif %} ">
+        <div class="c-title--mid u-font-size-l u-mrb-m">
+            {{ sessions[loop.index].serie.name }} · {{ 'Sesión'|_ }} {{ sessions[loop.index].number }}
+        </div>
+        <div class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary">
+            <p> {% if sessions[loop.index].date_end and sessions[loop.index].duration %}
+                <b>{{ 'Fecha'|_ }}:</b> {{ sessions[loop.index].date|date("j") }} {{ months[this.site.code][(sessions[loop.index].date|date("m"))-1] }} {{ 'al'|_ }} {{ sessions[loop.index].date_end|date("j") }} {{ months[this.site.code][(sessions[loop.index].date_end|date("m"))-1] }} · <b>{{ 'Duración'|_ }}:</b> {{ sessions[loop.index].duration }} <!--· <a href="#" data-toggle-class="is-active" data-toggle-class-item="modal-session{{ sessions[loop.index].id }}" data-toggle-class-not-this>{{ 'Inscríbete'|_ }}</a>-->
+                {% elseif sessions[loop.index].date_end and not sessions[loop.index].duration %}
+                <b>{{ 'Fecha'|_ }}:</b> {{ sessions[loop.index].date|date("j") }} {{ months[this.site.code][(sessions[loop.index].date|date("m"))-1] }} {{ 'al'|_ }} {{ sessions[loop.index].date_end|date("j") }} {{ months[this.site.code][(sessions[loop.index].date_end|date("m"))-1] }}<!--· <a href="#" data-toggle-class="is-active" data-toggle-class-item="modal-session{{ sessions[loop.index].id }}" data-toggle-class-not-this>{{ 'Inscríbete'|_ }}</a>-->
+                {% elseif not sessions[loop.index].date_end and sessions[loop.index].duration %}
+                <b>{{ 'Fecha'|_ }}:</b> {{ sessions[loop.index].date|date("j") }} {{ months[this.site.code][(sessions[loop.index].date|date("m"))-1] }} · <b>{{ 'Duración'|_ }}:</b> {{ sessions[loop.index].duration }}<!--· <a href="#" data-toggle-class="is-active" data-toggle-class-item="modal-session{{ sessions[loop.index].id }}" data-toggle-class-not-this>{{ 'Inscríbete'|_ }}</a>-->
+                {% else %}
+                <b>{{ 'Fecha'|_ }}:</b> {{ sessions[loop.index].date|date("d/m") }}<!--· <a href="#" data-toggle-class="is-active" data-toggle-class-item="modal-session{{ sessions[loop.index].id }}" data-toggle-class-not-this>{{ 'Inscríbete'|_ }}</a>-->
+                {% endif %}
+            </p>
+            <p>
+                {% if sessions[loop.index].initiative %}
+                <b>{{ 'Iniciativa estratégica'|_ }}:</b> <a href="{{ 'iniciativas'|page({ slug:sessions[loop.index].initiative.slug })}}">{{ sessions[loop.index].initiative.name }}</a> <br />
+                {% endif %}
+            </p>
+            <p>
+                {% if sessions[loop.index].intervention %}
+                <b>{{ 'Actuación'|_ }}:</b> {{ sessions[loop.index].intervention.name }} <br />
+                {% endif %}
+            </p>
+            <p>
+                {% if sessions[loop.index].serie.organizers %}
+                <b>{{ 'Con el apoyo de'|_ }}:</b> {{ sessions[loop.index].serie.organizers }} <br />
+                {% endif %}
+            </p>
+            <p>
+                {% if sessions[loop.index].goal %}
+                <b>{{ 'Objetivos'|_ }}:</b> {{ sessions[loop.index].goal|striptags('<strong><em><u>')|raw }}  <br />
+                {% endif %}
+            </p>
+            <p>
+                {% if sessions[loop.index].main_aspects %}
+                <b>{{ 'Aspectos principales'|_ }}:</b> {{ sessions[loop.index].main_aspects|raw }}  <br />
+                {% endif %}
+            </p>
+        </div>
+    </div>
+    </div>
+</div>
+<div class="o-wrapper o-wrapper--l u-pdb-xxh" data-aos="fade-up" data-aos-duration="1000">
+    <a href="{{ 'calendario'|page }}" class="u-block-mb c-title--small-v2 c-line-animation c-line-animation--primary u-font-size-l u-mrb-m@m u-font-size-m"> {{ 'Ver calendario'|_ }} </a>
+        &nbsp;<span class="u-mb-hidden u-color-primary">|</span>&nbsp;
+    <a href="{% if loop.index == 1 %}{{ 'unidad-estrategia'|page }}{% else %}{{ 'agora'|page }}{% endif %}" class="u-block-mb c-title--small-v2 c-line-animation c-line-animation--primary u-font-size-l u-mrb-m@m u-font-size-m"> {{ 'Ver sesiones anteriores'|_ }} </a>
+</div>
+{% endfor %}
+
+<style>
+    .c-description--v1 ul li {
+        margin-bottom: 0 !important;
+    }
+</style>
+
+{% for session in sessions %}
+<div class="c-modal" data-toggle-class-item="modal-session{{ session.id }}" data-clickoutside-target>
+    <div class="c-modal__container c-modal__container--m" data-clickoutside>
+        <a class="c-modal__close" data-toggle-class="is-active" data-toggle-class-item="modal-session{{ session.id }}" data-toggle-close-all
+           data-toggle-class-not-this href="#">
+            <i class="fal fa-times"></i>
+        </a>
+        <div class="c-login__title u-align-center"> {{ 'Inscríbete en'|_ }}: {{ session.serie.name|striptags }} - {{ session.number }} </div>
+        <form id="sessionInscription"
+              method="POST"
+              data-request="MeetingsActivities::onSend"
+              data-request-success="document.getElementById('sessionInscription').reset();"
+              data-request-files data-request-flash
+              class="u-pdt-s u-pdt-xl@m ">
+            <div class="c-login__container">
+                <div class="c-login__required u-align-right u-mrb-s">* {{'Campos requeridos'|_}}</div>
+                <div class="o-layout o-layout--gutter-m u-pdb-h u-pdb-none@m">
+                    <input type="hidden" name="event_type" value="session">
+                    <input type="hidden" name="event_id" value="{{ session.id }}">
+                    <div class="o-layout__item u-1/2@m">
+                        <input class="c-login__input" type="text" name="name" placeholder="{{'Nombre'|_}}*" required/>
+                    </div>
+                    <div class="o-layout__item u-1/2@m">
+                        <input class="c-login__input" type="text" name="surname" placeholder="{{'Apellidos'|_}}*" required/>
+                    </div>
+                    <div class="o-layout__item u-1/2@m">
+                        <input class="c-login__input" type="text" name="company" placeholder="{{'Empresa'|_}}*" required/>
+                    </div>
+                    <div class="o-layout__item u-1/2@m">
+                        <input class="c-login__input" type="text" name="position" placeholder="{{'Cargo'|_}}*" required/>
+                    </div>
+                    <div class="o-layout__item">
+                        <input class="c-login__input" type="text" name="phone" placeholder="{{'Teléfono de contacto'|_}}*" required/>
+                    </div>
+                    <div class="o-layout__item">
+                        <input class="c-login__input" type="text" name="email" placeholder="{{'Email'|_}}*" required/>
+                    </div>
+                </div>
+            </div>
+            <div class="c-login__bottom o-layout u-flex-middle u-mrt-s">
+                <div class="o-layout__item u-1/2 u-1/3@m">
+                    <input class="c-btn--text c-btn--mid" type="submit" value="{{'Inscribirse'|_}}" />
+                </div>
+                <div class="o-layout__item u-1/2 u-2/3@m u-flex u-flex-right">
+                    <label class="c-login__check">
+                        <input type="checkbox" name="politicas" required/> <span>{{'He leido y acepto la'|_}} <a href="{{ 'politica-privacidad'|page }}">{{'Política de privacidad'|_}}</a></span>
+                    </label>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endfor %}

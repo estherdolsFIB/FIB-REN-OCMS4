@@ -1,0 +1,60 @@
+title = "Escaparate"
+layout = "default"
+url = "/reN/escaparate"
+
+[viewBag]
+localeUrl[ca] = "/reN/mostrador"
+
+[EscaparateCasesList]
+==
+
+<div class="u-position-relative c-banner-heading u-flex u-flex-middle">
+    {% component 'pageHeaderDetails' %}
+    <div class="o-wrapper o-wrapper--l u-pdv-xxh">
+        <div class="u-color-shade-0 c-banner-heading__title u-mrb-xl">
+            {% for text in texts %}
+                {% if text.key == 'reN-escaparate-title' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div style="position: absolute; top: 0; right:0; z-index: -1; max-width: 40%;  margin-bottom: 0px;  width: 100%; margin-top: 280px; margin-right: -320px; opacity: 0.5;" >
+        {% partial 'componentsREN/headerSvgREN' %}
+        </div>
+</div>
+
+<div class="u-bg-color-background u-pdb-xxh">
+    <div class="o-wrapper o-wrapper--l u-pdt-l u-pdb-xxh">
+        <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+            <li><a href="{{ 'index'|page }}">{{ 'Home'|_ }}</a></li>
+            <li><a href="{{ 'reN/reN'|page }}" style="text-transform: none;">{{ 're<sup>N</sup>'|_ }}</a></li>
+            <li class="active" style="text-transform: none;">{{ 'ESCAPARATE re<sup>N</sup>'|_ }}</li>
+        </ul>
+    </div>
+    <div class="o-wrapper o-wrapper--l " data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m">
+            {% for text in texts %}
+                {% if text.key == 'reN-escaparate-title' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-description--v1" data-aos-delay="300">
+            {% for text in texts %}
+                {% if text.key == 'reN-escaparate-content' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div  data-aos-delay="300">
+        {% component 'EscaparateCasesList' %}
+        </div>
+    </div>
+
+    </div>
+</div>
+<div class="c-contact-banner--no-margin">
+    {% partial 'componentsREN/contactBannerRENEscaparate' %}
+    </div>

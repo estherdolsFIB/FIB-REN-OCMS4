@@ -1,0 +1,9 @@
+fields:
+    country_code:
+        label: 'Country code'
+        span: auto
+        type: text
+    country_desc:
+        label: 'Country desc'
+        span: auto
+        type: text

@@ -1,0 +1,10 @@
+name: Categories
+form: $/rw/impulsabalears/models/category/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Category
+defaultRedirect: rw/impulsabalears/categories
+create:
+    redirect: 'rw/impulsabalears/categories/update/:id'
+    redirectClose: rw/impulsabalears/categories
+update:
+    redirect: rw/impulsabalears/categories
+    redirectClose: rw/impulsabalears/categories

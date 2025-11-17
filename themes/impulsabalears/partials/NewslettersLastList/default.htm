@@ -1,0 +1,197 @@
+[captcha]
+==
+<div class="u-pdt-xxl">
+    <span class="anchor-offset-header" id="{{ 'newsletters'|_ }}"></span>
+    <div class="o-wrapper o-wrapper--l u-pdt-l u-pdb-xl">
+        <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+            {% for text in texts %}
+            {% if text.key == 'prensa-newsletters-title' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-description--v1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+            {% for text in texts %}
+            {% if text.key == 'prensa-newsletters-content' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="o-wrapper o-wrapper--l u-pdb-s">
+    <div class="c-title--small-v2 c-title__h3 u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+        {% for text in texts %}
+            {% if text.key == 'prensa-newsletters-last-title' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% for newsletter in newsletters %}
+    <div class="o-layout o-layout--gutter-l u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+        {% if newsletter.photo %}
+        <img class="o-layout__item u-1/3@m" src="{{ newsletter.photo.thumb(auto,auto) }}" alt="{{ newsletter.title|striptags|raw }}" />
+        {% endif %}
+        <div class="c-description--v1 o-layout__item u-2/3@m">
+            <p>
+                <b class="c-news__number">{{ newsletter.number }}</b>
+                <br />
+                <a class="c-news__title c-line-animation c-line-animation--primary" href="{% if this.site.code == 'es' %}{{newsletter.html_es.path}}{% elseif this.site.code == 'ca' %}{{newsletter.html_ca.path}}{% endif %}" target="_blank"><b class="u-color-primary">{{ newsletter.title|striptags('<strong><em><u>')|raw }}</b></a>
+                <br /> <span class="c-news__date">{{ months[this.site.code][(newsletter.published_at|date('m'))-1] }} {{ newsletter.published_at|date('Y') }}</span>
+            </p>
+            {{ newsletter.content|raw }}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<div class="o-wrapper o-wrapper--l u-pdb-xxl">
+    <a href="{{ 'newsletters'|page }}" class="c-title--small-v2 c-line-animation c-line-animation--primary u-mrb-m" style="font-size: 18px !important;" data-aos="fade-up" data-aos-duration="1000">
+        {% for text in texts %}
+            {% if text.key == 'prensa-newsletters-link-more' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </a>
+</div>
+<div class="c-contact-banner-grey">
+    <div class="u-relative c-contact-banner__container u-flex u-flex-middle">
+        <div class="c-grid-items__patron c-grid-items__patron--right" style="z-index: -1 !important;">
+            <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="389.603px" height="222.263px" viewBox="0 0 389.603 222.263" style="enable-background: new 0 0 389.603 222.263" xml:space="preserve">
+                <path style="fill: #8b8e89" d="M336.857,38.198c0,5.026,4.076,9.102,9.103,9.102s9.103-4.076,9.103-9.102
+c0-5.027-4.076-9.102-9.103-9.102S336.857,33.171,336.857,38.198"></path>
+                <path style="fill: #b2b4b0" d="M306.128,96.7c0,5.026,4.076,9.102,9.102,9.102c5.027,0,9.102-4.076,9.102-9.102
+c0-5.026-4.074-9.102-9.102-9.102C310.205,87.599,306.128,91.674,306.128,96.7"></path>
+                <path style="fill: #8b8e89" d="M263.684,67.838c0-5.027-4.076-9.102-9.103-9.102s-9.102,4.075-9.102,9.102
+c0,5.026,4.075,9.102,9.102,9.102S263.684,72.864,263.684,67.838"></path>
+                <path style="fill: #b2b4b0" d="M318.738,47.299c5.026,0,9.102-4.075,9.102-9.102c0-5.026-4.075-9.102-9.102-9.102H235.6
+c-5.028,0-9.103,4.076-9.103,9.102c0,5.027,4.074,9.102,9.103,9.102H318.738"></path>
+                <path style="fill: #b2b4b0" d="M209.505,47.299c5.027,0,9.102-4.075,9.102-9.102c0-5.026-4.074-9.102-9.102-9.102H57.414
+c-5.026,0-9.102,4.076-9.102,9.102c0,5.027,4.076,9.102,9.102,9.102H209.505"></path>
+                <path style="fill: #3a3d3b" d="M281.804,58.736c-5.027,0-9.102,4.075-9.102,9.102c0,5.026,4.074,9.102,9.102,9.102h83.137
+c5.028,0,9.104-4.076,9.104-9.102c0-5.027-4.075-9.102-9.104-9.102H281.804"></path>
+                <path style="fill: #3a3d3b" d="M184.688,0c-5.027,0-9.102,4.075-9.102,9.102c0,5.026,4.075,9.102,9.102,9.102h83.138
+c5.027,0,9.103-4.076,9.103-9.102c0-5.027-4.075-9.102-9.103-9.102H184.688"></path>
+                <path style="fill: #b2b4b0" d="M145.791,58.736c-5.026,0-9.102,4.075-9.102,9.102c0,5.026,4.076,9.102,9.102,9.102h83.137
+c5.027,0,9.104-4.076,9.104-9.102c0-5.027-4.076-9.102-9.104-9.102H145.791"></path>
+                <path style="fill: #3a3d3b" d="M89.777,87.598c-5.027,0-9.102,4.076-9.102,9.102c0,5.026,4.075,9.102,9.102,9.102h200.248
+c5.025,0,9.102-4.076,9.102-9.102c0-5.026-4.076-9.102-9.102-9.102H89.777"></path>
+                <path style="fill: #b2b4b0" d="M89.622,174.963c-5.027,0-9.102,4.076-9.102,9.102c0,5.027,4.075,9.103,9.102,9.103h152.092
+c5.026,0,9.103-4.075,9.103-9.103c0-5.025-4.076-9.102-9.103-9.102H89.622"></path>
+                <path style="fill: #3a3d3b" d="M209.349,134.664c5.027,0,9.103-4.075,9.103-9.102c0-5.025-4.075-9.102-9.103-9.102H9.102
+c-5.026,0-9.102,4.076-9.102,9.102c0,5.026,4.076,9.102,9.102,9.102H209.349"></path>
+                <path style="fill: #8b8e89" d="M380.501,163.527c5.025,0,9.102-4.075,9.102-9.102c0-5.027-4.076-9.103-9.102-9.103H180.253
+c-5.027,0-9.102,4.075-9.102,9.103c0,5.026,4.075,9.102,9.102,9.102H380.501"></path>
+                <path style="fill: #3a3d3b" d="M176.436,204.059c-5.026,0-9.102,4.076-9.102,9.102c0,5.027,4.076,9.103,9.102,9.103h83.137
+c5.028,0,9.103-4.075,9.103-9.103c0-5.025-4.074-9.102-9.103-9.102H176.436"></path>
+            </svg>
+        </div>
+        <div class="o-wrapper o-wrapper--l u-pdv-none@m u-pdv-l">
+            <div class="
+                o-layout o-layout--gutter-m@m
+                u-flex-middle
+                aos-init aos-animate
+            " data-aos="fade-up" data-aos-duration="1000">
+                <div class="o-layout__item u-1/2@m u-3/4@l u-pdb-none">
+                    <div class="c-contact-banner__title" style="font-size: 42px"> {{'¿Te gustaría recibir nuestra newsletter?'|_}} </div>
+                </div>
+                <div class="
+                    o-layout__item
+                    u-1/2@m u-1/4@l u-mrt-l u-mrt-none@m
+                    aos-init aos-animate
+                    u-pdb-none
+                " data-aos="fade-up" data-aos-duration="1000">
+                    {% if user %}
+                        <a href="{{ 'cuenta'|page }}#newsletterOptions" class="c-btn--primary c-btn--big u-uppercase">{{'¡SUSCRÍBETE!'|_}}</a>
+                    {% else %}
+                        <a href="#" class="c-btn--primary c-btn--big u-uppercase" data-toggle-class="is-active" data-toggle-class-item="newsRegister">{{'¡SUSCRÍBETE!'|_}}</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{# newsletter register modal #}
+<div class="c-modal" data-toggle-class-item="newsRegister" data-clickoutside-target>
+    <div class="c-modal__container c-modal__container--m" data-clickoutside>
+        <a class="c-modal__close" data-toggle-class="is-active" data-toggle-class-item="newsRegister" data-toggle-close-all
+           data-toggle-class-not-this href="#">
+            <i class="fal fa-times"></i>
+        </a>
+        <a class="c-login__back" href="#" data-toggle-class="is-active" data-toggle-close-all="true"
+           data-toggle-class-item="newsRegister"><img class="svg" src="{{ 'assets/images/arrow.svg'|theme }}" /></a>
+        <div class="c-login__title u-align-center">{{ 'Suscríbete en nuestra newsletter'|_ }}</div>
+        <form id="newsletterForm"
+              method="POST"
+              data-request="onRegister"
+              data-request-flash
+              class="u-mrt-xl c-login__container">
+            <div class="c-login__required u-align-right u-mrb-s">* {{ 'Campos requeridos'|_ }}</div>
+            <div class="o-layout o-layout--gutter-m">
+                <div class="o-layout__item u-1/2@m">
+                    <input class="c-login__input" type="text" name="name" placeholder="{{ 'Nombre'|_ }}*" required />
+                </div>
+                <div class="o-layout__item u-1/2@m">
+                    <input class="c-login__input" type="text" name="surname" placeholder="{{ 'Apellidos'|_ }}*" required />
+                </div>
+                <div class="o-layout__item u-1/2@m">
+                    <input class="c-login__input" type="text" name="company" placeholder="{{ 'Empresa'|_ }}*" required />
+                </div>
+                <div class="o-layout__item u-1/2@m">
+                    <input class="c-login__input" type="text" name="position" placeholder="{{ 'Cargo'|_ }}*" required />
+                </div>
+                <div class="o-layout__item">
+                    <input class="c-login__input" type="text" name="phone" placeholder="{{ 'Teléfono de contacto'|_ }}" />
+                </div>
+                <div class="o-layout__item">
+                    <input class="c-login__input" type="text" name="email" placeholder="{{ 'Email'|_ }}*" required />
+                </div>
+                <div class="o-layout__item">
+                    <input class="c-login__input" type="text" name="email_confirmation" placeholder="{{ 'Confirmar email'|_ }}*" required />
+                </div>
+                <div class="o-layout__item u-align-right">
+                    {% component 'captcha' %}
+                </div>
+                <div class="o-layout__item u-5/6@m u-mrt-l">
+                    <div class="c-login__subtitle">{{'Selecciona las iniciativas de tu interés y mantente al día de
+                        nuestros últimos resultados'|_}}.</div>
+                    <div class="c-login__section">
+                        <label id="js-select-all" class="c-login__check c-login__check--big u-mrt-m u-mrb-s">
+                            <input type="checkbox" name="is_newsletter"> <span>{{ 'Acepto recibir todos los boletines periódicos'|_ }}<a
+                                    href="{{ 'newsletters'|page }}"> {{ 'newsletter'|_ }}</a></span>
+                        </label>
+                    </div>
+                    <div class="c-login__section u-mrt-m">
+                        <label class="c-login__check c-login__check--big">
+                            <input type="checkbox" name="is_accepted"> {{ 'Acepto recibir única y exclusivamente los boletines vinculados a los siguientes intereses'|_ }}: </label>
+                        <div class="u-pdl-l u-mrv-s">
+                            <label class="c-login__check c-login__check--big u-mrb-xs">
+                                <input type="checkbox" name="is_position" class="js-checks"> {{ 'Posicionamiento competitivo y factores críticos'|_ }} </label>
+                            <label class="c-login__check c-login__check--big  u-mrb-xs">
+                                <input type="checkbox" name="is_specialisation" class="js-checks"> {{ 'Especialización productiva y clusterización'|_ }} </label>
+                            <label class="c-login__check c-login__check--big  u-mrb-xs">
+                                <input type="checkbox" name="is_dynamics" class="js-checks"> {{ 'Dinámica empresarial'|_ }} </label>
+                            <label class="c-login__check c-login__check--big  u-mrb-xs">
+                                <input type="checkbox" name="is_exporter" class="js-checks"> {{ 'Capacidad exportadora'|_ }} </label>
+                            <label class="c-login__check c-login__check--big  u-mrb-xs">
+                                <input type="checkbox" name="is_activation" class="js-checks"> {{ 'Activación de palancas estratégicas'|_ }} </label>
+                        </div>
+                    </div>
+                    <label class="c-login__check c-login__check--big u-mrt-s">
+                        <input type="checkbox" name="is_events"> <b>{{ 'Recibe invitaciones e información sobre nuestros eventos'|_ }}</b>
+                    </label>
+                </div>
+            </div>
+            <div class="c-login__bottom o-layout u-flex-middle u-mrt-l">
+                <div class="o-layout__item u-1/2">
+                    <input class="c-btn--text c-btn--mid" type="submit" value="{{ 'Suscríbete'|_ }}" />
+                </div>
+                <div class="o-layout__item u-1/2 u-flex u-flex-right">
+                    <label class="c-login__check">
+                        <input type="checkbox" name="legal" required> <span>{{ 'He leido y acepto la'|_ }} <a href="#">{{ 'Política de privacidad'|_ }}</a></span>
+                    </label>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

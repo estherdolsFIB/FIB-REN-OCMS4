@@ -1,0 +1,94 @@
+url = "/area-privada"
+layout = "area-privada"
+title = "Área trabajo"
+meta_title = "Área trabajo - Impulsa Balears"
+
+[viewBag]
+localeUrl[ca] = "/area-privada"
+localeTitle[ca] = "Àrea treball"
+localeMeta_title[ca] = "Àrea treball - Impulsa balears"
+
+[PublicationList]
+==
+<div class="o-wrapper o-wrapper--xl u-pdt-xxxh u-mrt-s u-mrt-xxxh@s">
+    <div class="c-title--v7 u-mrb-xxxl" style="padding-top: 100px; margin-top: -100px;">
+        {{ 'Área Trabajo'|_ }}
+    </div>
+    <div id="applications" class="c-title--v3 u-mrb-xl aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000"  style="padding-top: 100px; margin-top: -100px;">
+        {{ 'Aplicaciones'|_ }}
+    </div>
+    <div class="c-grid-blocks c-grid-blocks--big">
+        {% for application in solutions %}
+            <a href="{{ 'aplicacion'|page({slug: application.slug}) }}" class="c-grid-blocks__item">
+                <div class="c-grid-blocks__item-title hyphenated" lang="{{ this.site.code }}"><div>i|<span>{{ application.title }}</span></div> {%if application.is_patrono == 1 %} <picture><img src="{{ 'assets/images/icono-patrono-home.svg'|theme }}" alt="{{ 'Exclusivo patronos'|_ }}" title="{{ 'Exclusivo patronos'|_ }}"/></picture> {% endif %}</div>
+                {% if application.icon %}
+                    <img src="{{ application.icon.getPath() }}" class="c-grid-blocks__item-icon" alt=""/>
+                {% endif %}
+                {% if application.is_new %}
+                    <label class="c-grid-blocks__item-badge">{{ 'Nuevo'|_ }}</label>
+                {% endif %}
+            </a>
+        {% endfor %}
+    </div>
+</div>
+<div id="focus" class="o-wrapper o-wrapper--xl u-pdt-xxxh">
+    <div class="c-title--v3 u-mrb-xl aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000"  style="padding-top: 100px; margin-top: -100px;">
+        {{ 'Aplicaciones Focus'|_ }}
+    </div>
+    <div class="c-grid-blocks-three c-grid-blocks-three--big">
+        {% for focus in focusApps %}
+            <a href="{{ 'focus'|page({slug: focus.slug}) }}" class="c-grid-blocks-three__item">
+                <div class="c-grid-blocks-three__item-title">{{ focus.title }}</div>
+                {% if focus.icon %}
+                    <img src="{{ focus.icon.getPath() }}" class="c-grid-blocks-three__item-icon" alt=""/>
+                {% else %}
+                    <img src="{{ 'assets/images/ap/29.svg'|theme }}" class="c-grid-blocks-three__item-icon" alt=""/>
+                {% endif %}
+            </a>
+        {% endfor %}
+    </div>
+</div>
+<div id="publications" class="o-wrapper o-wrapper--xl u-pdv-xxxh">
+        <div class="c-title--v3 u-mrb-xl aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000"  style="padding-top: 100px; margin-top: -100px;">
+            {{ 'Publicaciones'|_ }}
+        </div>
+        <div class="c-grid-blocks-v2 c-grid-blocks-v2--big">
+            {% for publication in publications %}
+                <a href="{{ 'publicacion'|page({slug: publication.slug}) }}" class="c-grid-blocks-v2__item">
+                    <div class="c-grid-blocks-v2__item-title hyphenated" lang="{{ this.site.code }}"><div>i|<span>{{ publication.name }}</span></div></div>
+                    {% if publication.icon %}
+                        <img src="{{ publication.icon.getPath() }}" class="c-grid-blocks-v2__item-icon" alt=""/>
+                    {% endif %}
+                </a>
+            {% endfor %}
+        </div>
+        <div class="c-grid-auto u-mrt-xxxh">
+            <a href="{{ 'calendario'|page }}" target="_blank" class="c-grid-auto__item">
+                <div class="c-grid-auto__item-title">{{ 'Calendario'|_ }}</div>
+            </a>
+            <a href="{{ 'prensa'|page }}" target="_blank" class="c-grid-auto__item">
+                <div class="c-grid-auto__item-title">{{ 'Noticias Area Privada'|_ }}</div>
+            </a>
+            {% if user and 'patronos' in user.groups|column('code') %}
+                <a href="{{ 'documentacion'|page }}" class="c-grid-auto__item">
+                    <div class="c-grid-auto__item-title">{{ 'Documentación institucional'|_ }}</div>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+<div class="c-contact-banner--no-margin">
+    {% partial 'components/contactBannerAp' %}
+</div>
+
+
+<style>
+    .c-btn-especialito {
+        background: #FDB940;
+    }
+
+    .c-btn-especialito:hover {
+        border: 1px solid #FDB940;
+        background: white;
+        color: #FDB940;
+    }
+</style>

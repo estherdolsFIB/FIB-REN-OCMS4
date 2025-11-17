@@ -1,0 +1,5 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.fields.color_name'
+        span: auto
+        type: text

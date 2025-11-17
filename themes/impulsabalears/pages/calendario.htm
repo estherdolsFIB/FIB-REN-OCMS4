@@ -1,0 +1,35 @@
+title = "Calendario"
+layout = "default"
+url = "/calendario"
+
+[viewBag]
+localeUrl[ca] = "/calendari"
+
+[EventsCalendar]
+==
+<div class="u-position-relative c-banner-heading-small u-flex u-flex-middle">
+    {% component 'pageHeaderDetails' %}
+    <div class="o-wrapper o-wrapper--l u-pdv-xxh">
+        <div class="u-color-shade-0 c-banner-heading__title u-mrb-xl">
+            {% for text in texts %}
+            {% if text.key == 'calendar-title' %}
+            <h1>{{ text.content|raw }}</h1>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<div class="o-wrapper o-wrapper--l u-mrv-xl" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-title--v1 u-mrb-l">
+        {% for text in texts %}
+        {% if text.key == 'calendar-title' %}
+        {{ text.content|raw }}
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+
+{% component 'EventsCalendar' %}
+<div class="c-contact-banner--no-margin">
+{% partial 'components/contactBanner' %}
+</div>

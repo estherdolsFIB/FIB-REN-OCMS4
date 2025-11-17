@@ -1,0 +1,395 @@
+plugin:
+    name: 'rw.impulsabalears::lang.plugin.name'
+    description: 'rw.impulsabalears::lang.plugin.description'
+    author: Rw
+    icon: oc-icon-adjust
+    homepage: ''
+navigation:
+    rw-impulsabalears:
+        label: 'rw.impulsabalears::lang.impulsabalears.home'
+        url: /
+        icon: icon-home
+        sideMenu:
+            rw-impulsabalears-home-slides:
+                label: Slides
+                url: rw/impulsabalears/homeslides
+                icon: icon-image
+            rw-impulsabalears-home-cards:
+                label: 'rw.impulsabalears::lang.menu.cards'
+                url: rw/impulsabalears/homecards
+                icon: icon-th
+            rw-impulsabalears-home-interest:
+                label: 'rw.impulsabalears::lang.menu.interests'
+                url: rw/impulsabalears/homeinterests
+                icon: icon-search-plus
+            rw-impulsabalears-home-card-link-names:
+                label: 'rw.impulsabalears::lang.menu.link_name'
+                url: rw/impulsabalears/linknames
+                icon: icon-link
+            rw-impulsabalears-legal-contents:
+                label: 'rw.impulsabalears::lang.impulsabalears.legal_content'
+                url: rw/impulsabalears/contents
+                icon: icon-file-text-o
+            rw-impulsabalears-pdf-menu-item:
+                label: 'rw.impulsabalears::lang.pdf_homecard'
+                url: rw/impulsabalears/pdfs
+                icon: icon-file-pdf-o
+    rw-impulsabalears-us:
+        label: 'rw.impulsabalears::lang.impulsabalears.us'
+        url: /
+        icon: icon-users
+        sideMenu:
+            rw-impulsabalears-us-governance:
+                label: 'rw.impulsabalears::lang.impulsabalears.governance'
+                url: rw/impulsabalears/governances
+                icon: icon-building
+            rw-impulsabalears-us-functions:
+                label: 'rw.impulsabalears::lang.menu.functions'
+                url: rw/impulsabalears/usfunctions
+                icon: icon-tags
+            rw-impulsabalears-us-companies:
+                label: 'rw.impulsabalears::lang.menu.governance_companies'
+                url: rw/impulsabalears/governancecompanies
+                icon: icon-university
+            rw-impulsabalears-us-governance-members:
+                label: 'rw.impulsabalears::lang.impulsabalears.governance_member'
+                url: rw/impulsabalears/members
+                icon: icon-user-plus
+            rw-impulsabalears-us-curriculum:
+                label: CV
+                url: rw/impulsabalears/curriculum
+                icon: icon-folder-open
+            rw-impulsabalears-us-tabs:
+                label: 'rw.impulsabalears::lang.menu.us_tabs'
+                url: rw/impulsabalears/ustabs
+                icon: icon-info
+            rw-impulsabalears-us-quotes:
+                label: 'rw.impulsabalears::lang.menu.quotes'
+                url: rw/impulsabalears/quotes
+                icon: icon-quote-left
+            rw-impulsabalears-us-initiatives:
+                label: 'rw.impulsabalears::lang.menu.initiatives'
+                url: rw/impulsabalears/initiatives
+                icon: icon-lightbulb-o
+            rw-impulsabalears-us-programs:
+                label: 'rw.impulsabalears::lang.menu.programs'
+                url: rw/impulsabalears/programs
+                icon: icon-th-list
+            rw-impulsabalears-us-roles:
+                label: 'rw.impulsabalears::lang.impulsabalears.roles'
+                url: rw/impulsabalears/roles
+                icon: icon-tag
+            rw-impulsabalears-us-treatment:
+                label: 'rw.impulsabalears::lang.impulsabalears.treatment'
+                url: rw/impulsabalears/treatments
+                icon: icon-graduation-cap
+            rw-impulsabalears-us-emmories:
+                label: 'rw.impulsabalears::lang.menu.memories'
+                url: rw/impulsabalears/memories
+                icon: icon-file-pdf-o
+    rw-impulsabalears-ser:
+        label: 'rw.impulsabalears::lang.impulsabalears.impulse'
+        url: /
+        icon: icon-bolt
+        sideMenu:
+            rw-impulsabalears-ser-types:
+                label: 'rw.impulsabalears::lang.impulsabalears.types'
+                url: rw/impulsabalears/types
+                icon: icon-tag
+            rw-impulsabalears-ser-companies:
+                label: Empresas
+                url: rw/impulsabalears/impulsecompanies
+                icon: icon-university
+            rw-impulsabalears-ser-company-classification:
+                label: 'rw.impulsabalears::lang.menu.company_classification'
+                url: rw/impulsabalears/companyclassifications
+                icon: icon-sitemap
+            rw-impulsabalears-ser-testimonies:
+                label: 'rw.impulsabalears::lang.menu.testimonies'
+                url: rw/impulsabalears/testimonials
+                icon: icon-comment
+            rw-impulsabalears-ser-initiatives:
+                label: 'rw.impulsabalears::lang.menu.strategic_initiatives'
+                url: rw/impulsabalears/strategicinitiatives
+                icon: icon-lightbulb-o
+            rw-impulsabalears-ser-interventions:
+                label: 'rw.impulsabalears::lang.menu.interventions'
+                url: rw/impulsabalears/interventions
+                icon: icon-bars
+            rw-impulsabalears-ser-questions:
+                label: 'rw.impulsabalears::lang.menu.questions'
+                url: rw/impulsabalears/questions
+                icon: icon-question
+    rw-impulsabalears-contact:
+        label: 'rw.impulsabalears::lang.menu.contactMail'
+        url: rw/impulsabalears/contactmails
+        icon: icon-inbox
+        sideMenu:
+            rw-impulsabalears-contact-mails:
+                label: 'rw.impulsabalears::lang.menu.mail'
+                url: rw/impulsabalears/contactmails
+                icon: icon-envelope-o
+            rw-impulsabalears-contact-subjects:
+                label: 'rw.impulsabalears::lang.menu.subjects'
+                url: rw/impulsabalears/mailsubjects
+                icon: icon-list
+            rw-impulsabalears-contact-mails-events:
+                label: 'rw.impulsabalears::lang.menu.eventsMail'
+                url: rw/impulsabalears/contactmails/events
+                icon: icon-calendar
+            side-menu-item:
+                label: 'Contacto reN'
+                url: rw/impulsabalears/RencaseMails
+                icon: icon-circle-o-notch
+            side-menu-item2:
+                label: 'Adhesion reN'
+                url: rw/impulsabalears/RenaddMails
+                icon: icon-plus
+            side-menu-item3:
+                label: 'CIH Registros'
+                url: /rw/impulsabalears/cihregistrations
+                icon: icon-user-plus
+    rw-impulsabalears-statictexts:
+        label: 'rw.impulsabalears::lang.menu.staticTexts'
+        url: rw/impulsabalears/statictexts
+        icon: icon-pencil
+    rw-impulsabalears-calendar:
+        label: 'rw.impulsabalears::lang.menu.calendar'
+        url: rw/impulsabalears/meetings
+        icon: icon-calendar
+        sideMenu:
+            rw-impulsabalears-calendar-meetings:
+                label: 'rw.impulsabalears::lang.menu.meetings'
+                url: rw/impulsabalears/meetings
+                icon: icon-users
+            rw-impulsabalears-calendar-interventions:
+                label: 'rw.impulsabalears::lang.menu.intervention_events'
+                url: rw/impulsabalears/interventionevents
+                icon: icon-comments-o
+            rw-impulsabalears-calendar-dynamics:
+                label: 'rw.impulsabalears::lang.menu.dynamics'
+                url: rw/impulsabalears/dynamics
+                icon: icon-tags
+            rw-impulsabalears-calendar-series:
+                label: 'rw.impulsabalears::lang.menu.series'
+                url: rw/impulsabalears/series
+                icon: icon-slack
+            rw-impulsabalears-calendar-sessions:
+                label: 'rw.impulsabalears::lang.menu.sessions'
+                url: rw/impulsabalears/sessions
+                icon: icon-ticket
+            rw-impulsabalears-calendar-series-participants:
+                label: 'rw.impulsabalears::lang.menu.series_participants'
+                url: rw/impulsabalears/participants
+                icon: icon-user-plus
+            rw-impulsabalears-calendar-series-participants-types:
+                label: 'rw.impulsabalears::lang.menu.participant_types'
+                url: rw/impulsabalears/participanttypes
+                icon: icon-sitemap
+            meetingx-members:
+                label: 'rw.impulsabalears::lang.meetingxMembers'
+                url: rw/impulsabalears/meetingxmembers
+                icon: icon-users
+            meetingx-photos:
+                label: '10 años, 10 fotos'
+                url: rw/impulsabalears/meetingxphotos
+                icon: icon-photo
+            meetingx-videos:
+                label: 'rw.impulsabalears::lang.meetingxvideos'
+                url: rw/impulsabalears/meetingxvideos
+                icon: icon-video-camera
+            meetingx-event-photos:
+                label: 'Fotos del X aniversario'
+                url: rw/impulsabalears/meetingxeventphotos
+                icon: icon-photo
+            event-photos:
+                label: 'Fotos Eventos'
+                url: rw/impulsabalears/eventphotos
+                icon: icon-photo
+    rw-impulsabalears-prensa:
+        label: 'rw.impulsabalears::lang.menu.sala_prensa'
+        url: /
+        icon: icon-bullhorn
+        sideMenu:
+            rw-impulsabalears-prensa-articles:
+                label: 'rw.impulsabalears::lang.menu.articles'
+                url: rw/impulsabalears/articles
+                icon: icon-newspaper-o
+            rw-impulsabalears-prensa-newsletters:
+                label: 'rw.impulsabalears::lang.menu.newsletters'
+                url: rw/impulsabalears/newsletters
+                icon: icon-file-text-o
+            rw-impulsabalears-prensa-media-posts:
+                label: 'rw.impulsabalears::lang.menu.media_posts'
+                url: rw/impulsabalears/mediaposts
+                icon: icon-archive
+            rw-impulsabalears-prensa-corporativelogos:
+                label: 'rw.impulsabalears::lang.menu.corporative_logos'
+                url: rw/impulsabalears/corporativelogos
+                icon: icon-edit
+            rw-impulsabalears-prensa-corporativecolors:
+                label: 'rw.impulsabalears::lang.menu.corporative_colors'
+                url: rw/impulsabalears/corporativecolors
+                icon: icon-paint-brush
+            rw-impulsabalears-prensa-corporativeimages:
+                label: 'rw.impulsabalears::lang.menu.corporative_images'
+                url: rw/impulsabalears/corporativeimages
+                icon: icon-image
+            rw-impulsabalears-prensa-corporativevideos:
+                label: 'rw.impulsabalears::lang.menu.corporative_videos'
+                url: rw/impulsabalears/corporativevideos
+                icon: icon-file-video-o
+            rw-impulsabalears-prensa-media-classification:
+                label: 'rw.impulsabalears::lang.menu.media_classification'
+                url: rw/impulsabalears/mediaclassifications
+                icon: icon-list-ul
+            rw-impulsabalears-prensa-media-types:
+                label: 'rw.impulsabalears::lang.menu.media_types'
+                url: rw/impulsabalears/mediatypes
+                icon: icon-sitemap
+            rw-impulsabalears-prensa-media:
+                label: 'rw.impulsabalears::lang.menu.media'
+                url: rw/impulsabalears/medias
+                icon: icon-tags
+            rw-impulsabalears-prensa-articles-import:
+                label: 'rw.impulsabalears::lang.fields.import_articles'
+                url: rw/impulsabalears/articles/import
+                icon: icon-sign-in
+            rw-impulsabalears-prensa-media-posts-import:
+                label: 'rw.impulsabalears::lang.fields.import_mediaposts'
+                url: rw/impulsabalears/mediaposts/import
+                icon: icon-sign-in
+    main-menu-private:
+        label: 'rw.impulsabalears::lang.plugin.private-area'
+        url: rw/impulsabalears/aplications
+        icon: icon-gear
+        sideMenu:
+            side-menu-users:
+                label: 'Usuarios'
+                url: rainlab/user/users
+                icon: icon-user
+                permissions:
+                    - rainlab.users.access_users
+            side-menu-usergroups:
+                label: 'Grupos de usuarios'
+                url: rainlab/user/usergroups
+                icon: icon-users
+                permissions:
+                    - rainlab.users.access_groups
+            side-menu-import-users:
+                label: 'rw.impulsabalears::lang.fields.import_users'
+                url: rw/impulsabalears/importusers/import
+                icon: icon-sign-in
+            side-menu-aplications:
+                label: 'rw.impulsabalears::lang.plugin.aplications'
+                url: rw/impulsabalears/aplications
+                icon: icon-gear
+            side-menu-foucs-apps:
+                label: 'rw.impulsabalears::lang.plugin.focus_apps'
+                url: rw/impulsabalears/focusapps
+                icon: icon-spinner
+            side-menu-content-categories:
+                label: 'rw.impulsabalears::lang.plugin.content_categories'
+                url: rw/impulsabalears/aplicationcontentcategories
+                icon: icon-list
+            side-menu-contents:
+                label: 'rw.impulsabalears::lang.plugin.contents'
+                url: rw/impulsabalears/aplicationcontents
+                icon: icon-square
+            side-menu-resources:
+                label: 'rw.impulsabalears::lang.plugin.resources'
+                url: rw/impulsabalears/aplicationresources
+                icon: icon-file-pdf-o
+            side-menu-publications:
+                label: 'rw.impulsabalears::lang.plugin.publications'
+                url: rw/impulsabalears/publications
+                icon: icon-newspaper-o
+            side-menu-publication-tabs:
+                label: 'rw.impulsabalears::lang.plugin.publication_tabs'
+                url: rw/impulsabalears/publicationtabs
+                icon: icon-plus
+    main-menu-ren:
+        label: 'rw.impulsabalears::lang.ren'
+        url: rw/impulsabalears/reN
+        icon: icon-circle-o-notch
+        sideMenu:
+            side-menu-apas:
+                label: APAS
+                url: rw/impulsabalears/apas
+                icon: icon-sitemap
+            side-menu-axes:
+                label: Ejes
+                url: rw/impulsabalears/axes
+                icon: icon-sitemap
+            side-menu-item:
+                label: 'rw.impulsabalears::lang.renCases'
+                url: rw/impulsabalears/RenCases
+                icon: icon-users
+            RenPinballDetails:
+                label: Pinball
+                url: rw/impulsabalears/renpinballdetails
+                icon: icon-gamepad
+            cihj-hackathons:
+                label: Hackathons
+                url: rw/impulsabalears/cihhackathons
+                icon: icon-calendar-o
+            cih-challenges:
+                label: 'CIH Retos'
+                url: rw/impulsabalears/cihchallenges
+                icon: icon-bullhorn
+            cih-companies:
+                label: 'CIH Empresas'
+                url: rw/impulsabalears/cihcompanies
+                icon: icon-users
+            cih-photos:
+                label: 'CIH Fotos'
+                url: rw/impulsabalears/cihphotos
+                icon: icon-photo
+            ren-voices:
+                label: 'Voces circulares'
+                url: rw/impulsabalears/renvoices
+                icon: icon-volume-up
+            ren-voices-questions:
+                label: 'Preguntas voces'
+                url: rw/impulsabalears/renvoicequestions
+                icon: icon-question
+    main-menu-circular:
+        label: i|circular
+        url: rw/impulsabalears/circular
+        icon: icon-life-ring
+        sideMenu:
+            side-menu-circular-apas:
+                label: APAS
+                url: rw/impulsabalears/circularapas
+                icon: icon-dashboard
+            side-menu-circular-las:
+                label: 'Lineas de acción'
+                url: rw/impulsabalears/circularlas
+                icon: icon-dashboard
+    rw-impulsabalears-docinsti:
+        label: 'Doc Institucional'
+        url: /
+        icon: icon-bank
+        permissions:
+            - gestor
+        sideMenu:
+            side-menu-doc-categories:
+                label: 'rw.impulsabalears::lang.plugin.doc_categories'
+                url: rw/impulsabalears/doccategories
+                icon: icon-list-ul
+            side-menu-doc-tabs:
+                label: 'rw.impulsabalears::lang.plugin.doc_tabs'
+                url: rw/impulsabalears/doctabs
+                icon: icon-toggle-right
+            side-menu-doc-sessions:
+                label: 'rw.impulsabalears::lang.plugin.doc-sessions'
+                url: rw/impulsabalears/docsessions
+                icon: icon-sort-numeric-asc
+            side-menu-docs:
+                label: 'rw.impulsabalears::lang.plugin.docs'
+                url: rw/impulsabalears/docs
+                icon: icon-file-pdf-o
+permissions:
+    gestor:
+        tab: gestor
+        label: 'ocultar documentacion insitucional'

@@ -1,0 +1,31 @@
+<div class="o-wrapper o-wrapper--l u-pdv-xxh" id="videos">
+    <div class="c-title--v1 u-mrb-l">
+        {% for text in texts %}
+            {% if text.key == 'recursos-prensa-videos-title' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="c-prensa__video u-mrv-xl" data-aos="fade-up" data-aos-duration="1000">
+        <iframe id="prensa__video-iframe" src="{{ videos.first.video_url }}" frameBorder="0">
+        </iframe>
+    </div>
+    <div class="c-slide-video js-slider-video" data-aos="fade-up" data-aos-duration="1000">
+        {% for video in videos %}
+        <div class="c-video__photo">
+            <picture class="u-images u-images--60">
+                <img class="c-video__img" src="{{ video.photo.thumb(auto,auto) }}" alt="{{ video.name }}" id="{{ video.video_url }}">
+            </picture>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% put scripts %}
+<script>
+    $('body').on('click', '.c-video__photo img', function (event) {
+        var id = $(this).attr('id');
+
+        $('#prensa__video-iframe').attr('src' , id) ;
+    });
+</script>
+{% endput %}

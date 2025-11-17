@@ -1,0 +1,101 @@
+fields:
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        span: auto
+        type: text
+    slug:
+        label: 'rw.impulsabalears::lang.fields.slug'
+        span: auto
+        preset:
+            field: title
+            type: slug
+        type: text
+    short_description:
+        label: 'rw.impulsabalears::lang.fields.short_description'
+        span: full
+        size: small
+        type: richeditor
+        toolbarButtons:
+            - bold
+            - italic
+            - underline
+            - html
+    definition:
+        label: 'rw.impulsabalears::lang.fields.definition'
+        size: huge
+        span: auto
+        comment: 'rw.impulsabalears::lang.comment.color_primary'
+        type: richeditor
+        toolbarButtons:
+            - bold
+            - italic
+            - underline
+            - html
+            - color
+            - insertLink
+    offering:
+        label: 'rw.impulsabalears::lang.fields.offering'
+        size: huge
+        span: auto
+        comment: 'rw.impulsabalears::lang.comment.color_primary'
+        type: richeditor
+        toolbarButtons:
+            - bold
+            - italic
+            - underline
+            - color
+            - insertLink
+            - html
+    comment:
+        label: 'rw.impulsabalears::lang.fields.aplication_comment'
+        size: small
+        span: full
+        type: textarea
+    component:
+        label: Component
+        span: full
+        type: text
+    iframe:
+        label: 'rw.impulsabalears::lang.fields.unique_iframe'
+        span: full
+        size: large
+        type: richeditor
+        toolbarButtons:
+            - bold
+            - italic
+            - underline
+            - color
+            - insertLink
+            - html
+    is_patrono:
+        label: 'rw.impulsabalears::lang.fields.aplication_is_patrono'
+        span: auto
+        type: switch
+    is_new:
+        label: 'rw.impulsabalears::lang.fields.is_new'
+        span: auto
+        type: switch
+    is_active:
+        label: 'rw.impulsabalears::lang.fields.is_active'
+        span: auto
+        default: 1
+        type: switch
+    icon:
+        label: 'rw.impulsabalears::lang.fields.icon'
+        span: auto
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        fileTypes: 'svg,png'
+        mimeTypes: 'svg,png'
+        type: fileupload
+    alertSystem:
+        label: 'rw.impulsabalears::lang.fields.alert_system'
+        span: full
+        context:
+            - update
+            - preview
+        path: field_alertsystem
+        type: partial

@@ -1,0 +1,4 @@
+title: Categories
+modelClass: Rw\Impulsabalears\Models\Category
+toolbar:
+    buttons: reorder_toolbar

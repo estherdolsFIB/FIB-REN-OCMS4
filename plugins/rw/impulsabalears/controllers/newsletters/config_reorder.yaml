@@ -1,0 +1,4 @@
+title: Newsletters
+modelClass: Rw\Impulsabalears\Models\Newsletter
+toolbar:
+    buttons: reorder_toolbar

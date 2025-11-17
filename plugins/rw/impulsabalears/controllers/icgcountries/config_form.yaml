@@ -1,0 +1,10 @@
+name: IcgCountries
+form: $/rw/impulsabalears/models/icgcountry/fields.yaml
+modelClass: Rw\Impulsabalears\Models\IcgCountry
+defaultRedirect: rw/impulsabalears/icgcountries
+create:
+    redirect: 'rw/impulsabalears/icgcountries/update/:country_code'
+    redirectClose: rw/impulsabalears/icgcountries
+update:
+    redirect: rw/impulsabalears/icgcountries
+    redirectClose: rw/impulsabalears/icgcountries

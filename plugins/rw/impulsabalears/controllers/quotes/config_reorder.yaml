@@ -1,0 +1,5 @@
+title: Quotes
+modelClass: Rw\Impulsabalears\Models\Quote
+nameFrom: quote
+toolbar:
+    buttons: reorder_toolbar

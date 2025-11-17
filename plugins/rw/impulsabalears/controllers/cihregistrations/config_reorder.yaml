@@ -1,0 +1,4 @@
+title: CIHRegistrations
+modelClass: Rw\Impulsabalears\Models\CIHRegistration
+toolbar:
+    buttons: reorder_toolbar

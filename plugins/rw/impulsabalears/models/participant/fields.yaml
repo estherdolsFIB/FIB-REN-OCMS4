@@ -1,0 +1,34 @@
+fields:
+    serie:
+        label: 'rw.impulsabalears::lang.fields.serie'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    treatment:
+        label: 'rw.impulsabalears::lang.impulsabalears.treatment'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    name:
+        label: 'rw.impulsabalears::lang.fields.name'
+        span: auto
+        type: text
+    surname:
+        label: 'rw.impulsabalears::lang.fields.surnames'
+        span: auto
+        type: text
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        span: auto
+        type: text
+    type:
+        label: 'rw.impulsabalears::lang.fields.participant_type'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'

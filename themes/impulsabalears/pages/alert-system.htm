@@ -1,0 +1,12 @@
+url = "/area-privada/aplicaciones/:slug/sistema-alertas"
+layout = "area-privada"
+title = "Sistema de alertas"
+
+[AlertSystem]
+
+[viewBag]
+localeUrl[ca] = "/area-privada/aplicacions/:slug/sistema-alertes"
+localeTitle[ca] = "Sistema d'alertes"
+==
+{% component 'AlertSystem' %}
+{% partial 'components/contactBannerAp' %}

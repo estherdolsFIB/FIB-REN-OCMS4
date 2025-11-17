@@ -1,0 +1,10 @@
+name: MediaPosts
+form: $/rw/impulsabalears/models/mediapost/fields.yaml
+modelClass: Rw\Impulsabalears\Models\MediaPost
+defaultRedirect: rw/impulsabalears/mediaposts
+create:
+    redirect: 'rw/impulsabalears/mediaposts/update/:id'
+    redirectClose: rw/impulsabalears/mediaposts
+update:
+    redirect: rw/impulsabalears/mediaposts
+    redirectClose: rw/impulsabalears/mediaposts

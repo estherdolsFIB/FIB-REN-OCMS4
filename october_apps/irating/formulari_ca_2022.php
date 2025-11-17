@@ -1,0 +1,2047 @@
+<?php
+include_once('../../config_impulsa/config_recursos_test.php');
+
+$mysqli->query("SET NAMES utf8"); 
+$sql = $mysqli->query("SELECT * FROM taula_cnae_4 ORDER BY CODI,NOM_CNAE_CAT");
+//$result = mysqli_fetch_array($sql);
+	
+$index = 0;
+while($row = mysqli_fetch_assoc($sql)){ // bucle per emmagatzemar les dades en una matriu associativa.
+	 $array_dades[$index] = $row;
+	 $index++;
+}
+
+$any =  2020;//date("Y")-3;
+$compt_anys = 5;
+
+$usu_joomla = $_GET["usjml"];
+
+//si ens arriba un ID de formulari hem de mostrar el formulari ple
+$cnae = ""; $treballadors = ""; $illa = ""; $mesura = "";
+$actiu_total_1 = ""; $actiu_total_2 = ""; $actiu_total_3 = ""; $actiu_total_4 = ""; $actiu_total_5 = "";
+$passiu_corrent_1 = ""; $passiu_corrent_2 = ""; $passiu_corrent_3 = ""; $passiu_corrent_4 = ""; $passiu_corrent_5 = ""; 
+$passiu_no_corrent_1 = ""; $passiu_no_corrent_2 = ""; $passiu_no_corrent_3 = ""; $passiu_no_corrent_4 = ""; $passiu_no_corrent_5 = ""; 
+$patrimoni_net_1 = ""; $patrimoni_net_2 = ""; $patrimoni_net_3 = ""; $patrimoni_net_4 = ""; $patrimoni_net_5 = ""; 
+$xifra_negocis_1 = ""; $xifra_negocis_2 = ""; $xifra_negocis_3 = ""; $xifra_negocis_4 = ""; $xifra_negocis_5 = ""; 
+$altres_ingresos_1 = ""; $altres_ingresos_2 = ""; $altres_ingresos_3 = ""; $altres_ingresos_4 = ""; $altres_ingresos_5 = ""; 
+$despeses_financeres_1 = ""; $despeses_financeres_2 = ""; $despeses_financeres_3 = ""; $despeses_financeres_4 = ""; $despeses_financeres_5 = ""; 
+$resultat_1 = ""; $resultat_2 = ""; $resultat_3 = ""; $resultat_4 = ""; $resultat_5 = ""; 
+if ((!empty($_GET['r']) && $_GET['r']==1) || !empty($_GET["id_form"])) {
+	$sql_form = $mysqli->query("SELECT * FROM irating_calc1_form WHERE usu_joomla = " . $usu_joomla . " ORDER BY id DESC limit 1");
+	 
+	if (!empty($_GET["id_form"]))
+		$sql_form = $mysqli->query("SELECT * FROM irating_calc1_form WHERE id = " . $_GET["id_form"] . " ORDER BY id DESC limit 1");
+	
+	$row = mysqli_fetch_assoc($sql_form);
+	
+	$cnae = $row["cnae"]; $treballadors = number_format($row["treballadors"],0,",","."); $illa = $row["illa"]; $mesura = $row["ud_mesura"];
+	
+	$actiu_total_1 = number_format($row["actiu_total_1"],2,',','.'); $actiu_total_2 = number_format($row["actiu_total_2"],2,',','.'); $actiu_total_3 = number_format($row["actiu_total_3"],2,',','.');	$actiu_total_4 = number_format($row["actiu_total_4"],2,',','.'); $actiu_total_5 = number_format($row["actiu_total_5"],2,',','.');
+	
+	$passiu_corrent_1 = number_format($row["passiu_corr_1"],2,',','.'); $passiu_corrent_2 = number_format($row["passiu_corr_2"],2,',','.'); $passiu_corrent_3 = number_format($row["passiu_corr_3"],2,',','.'); $passiu_corrent_4 = number_format($row["passiu_corr_4"],2,',','.');	$passiu_corrent_5 = number_format($row["passiu_corr_5"],2,',','.');
+	
+	$passiu_no_corrent_1 = number_format($row["passiu_no_corr_1"],2,',','.'); $passiu_no_corrent_2 = number_format($row["passiu_no_corr_2"],2,',','.');	$passiu_no_corrent_3 = number_format($row["passiu_no_corr_3"],2,',','.'); $passiu_no_corrent_4 = number_format($row["passiu_no_corr_4"],2,',','.');	$passiu_no_corrent_5 = number_format($row["passiu_no_corr_5"],2,',','.');
+	
+	$patrimoni_net_1 = number_format($row["patrimoni_net_1"],2,',','.'); $patrimoni_net_2 = number_format($row["patrimoni_net_2"],2,',','.'); $patrimoni_net_3 = number_format($row["patrimoni_net_3"],2,',','.'); $patrimoni_net_4 = number_format($row["patrimoni_net_4"],2,',','.'); $patrimoni_net_5 = number_format($row["patrimoni_net_5"],2,',','.');
+	
+	$xifra_negocis_1 = number_format($row["import_net_1"],2,',','.'); $xifra_negocis_2 = number_format($row["import_net_2"],2,',','.'); $xifra_negocis_3 = number_format($row["import_net_3"],2,',','.'); $xifra_negocis_4 = number_format($row["import_net_4"],2,',','.');	$xifra_negocis_5 = number_format($row["import_net_5"],2,',','.');
+	
+	$altres_ingresos_1 = number_format($row["altres_ingresos_1"],2,',','.'); $altres_ingresos_2 = number_format($row["altres_ingresos_2"],2,',','.'); $altres_ingresos_3 = number_format($row["altres_ingresos_3"],2,',','.'); $altres_ingresos_4 = number_format($row["altres_ingresos_4"],2,',','.');	$altres_ingresos_5 = number_format($row["altres_ingresos_5"],2,',','.');
+	
+	$despeses_financeres_1 = number_format($row["despeses_finan_1"],2,',','.'); $despeses_financeres_2 = number_format($row["despeses_finan_2"],2,',','.'); $despeses_financeres_3 = number_format($row["despeses_finan_3"],2,',','.'); $despeses_financeres_4 = number_format($row["despeses_finan_4"],2,',','.');	$despeses_financeres_5 = number_format($row["despeses_finan_5"],2,',','.');
+	
+	$resultat_1 = number_format($row["res_abans_imp_1"],2,',','.'); $resultat_2 = number_format($row["res_abans_imp_2"],2,',','.'); $resultat_3 = number_format($row["res_abans_imp_3"],2,',','.'); $resultat_4 = number_format($row["res_abans_imp_4"],2,',','.'); $resultat_5 = number_format($row["res_abans_imp_5"],2,',','.');
+}
+
+/*** miram les plantilles que te generades l'usuari***/
+/***	- Si ens arriba un id_form per paràmetre no votam el modal, i comprovam si n'hi ha menos de 5 per guardar-la 
+		- Si ja en té 5, habilitam un botó per poder eliminar-ne alguna ('Gestionar plantilles')
+		-Si no ens arriba id_form per paràmetre i l'usuari te plantilles creades votam el modal per elegir opció
+***/
+
+$query_plantilles = mysqli_query($mysqli, "select id, titol_plantilla from irating_calc1_form where usu_joomla = ".$usu_joomla." AND exercici=2022 AND titol_plantilla<>''");
+$array_plantilles = array();
+if (mysqli_num_rows($query_plantilles) > 0) {
+	while($row = mysqli_fetch_assoc($query_plantilles)){ // bucle per emmagatzemar les dades en una matriu associativa.
+		 $array_plantilles[] = $row;
+	}	
+}
+
+?>
+
+<!DOCTYPE html>
+<html>
+   <head>
+    <title>i|rating</title>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="css/kube.css<?php echo '?'.mt_rand(); ?>" />
+    <link rel="stylesheet" href="css/style.css<?php echo '?'.mt_rand(); ?>" />
+	
+	
+<script type="text/javascript">
+	/**funcions de recuperar plantilla i eliminar plantilla ***/
+	function recupera_form(id_form) {
+		//window.parent.location.href='//www.impulsabalears.org/index.php/recursos/i-aplicaciones/i-rating/posicionador-de-rentabilidad?id_form='+id_form;
+
+		document.location.href="formulari_ca_2022.php?r=0&id_form="+id_form+"&usjml=<?php echo $usu_joomla; ?>";
+	}
+	
+	function ajax_elimina_plantilla (id_form, calc) {
+		$.ajax({
+			type: "POST",
+			url: "ajax_elimina_plantilla.php",
+			data: "id_form="+id_form+"&calc="+calc,
+			success: function(result) {
+				if (result=="ok")
+				//alert(result);
+			    document.location="formulari_ca_2022.php?id_form="+id_form+"&usjml=<?php echo $usu_joomla; ?>";
+				//parent.document.location.href='//www.impulsabalears.org/index.php/recursos/i-aplicaciones/i-rating/posicionador-de-rentabilidad/resultados/index.php?id_form='+result+'&visible=r&&conjunt=0'
+			}
+		});
+	}
+	
+	
+	
+							
+	function punts_milers(x) {
+		return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+	}
+		
+	function str_replace(search, position, replace, subject) {
+
+		var f = search, r = replace, s = subject, p = position;
+		var ra = r instanceof Array, sa = s instanceof Array, f = [].concat(f), r = [].concat(r), i = (s = [].concat(s)).length;
+
+		while (j = 0, i--) {
+			if (s[i]) {
+				while (s[p] = s[p].split(f[j]).join(ra ? r[j] || "" : r[0]), ++j in f){};
+			}
+		};
+
+		return sa ? s : s[0];
+
+		}
+
+
+function valida_nif_cif_nie( a ){
+	var temp = a.toUpperCase();
+	var cadenadni = "TRWAGMYFPDXBNJZSQVHLCKE";
+ 
+	if( temp!= '' )
+	{
+		//si no tiene un formato valido devuelve error
+		if( ( !/^[A-Z]{1}[0-9]{7}[A-Z0-9]{1}$/.test( temp ) && !/^[T]{1}[A-Z0-9]{8}$/.test( temp ) ) && !/^[0-9]{8}[A-Z]{1}$/.test( temp ) )
+		{
+			return 0;
+		}
+ 
+		//comprobacion de NIFs estandar
+		if( /^[0-9]{8}[A-Z]{1}$/.test( temp ) )
+		{
+			posicion = a.substring( 8,0 ) % 23;
+			letra = cadenadni.charAt( posicion );
+			var letradni = temp.charAt( 8 );
+			if( letra == letradni )
+			{
+				return 1;
+			}
+			else
+			{
+				return -1;
+			}
+		}
+ 
+ 
+		//algoritmo para comprobacion de codigos tipo CIF
+		suma = parseInt(a.charAt(2))+parseInt(a.charAt(4))+parseInt(a.charAt(6));
+ 
+		for( i = 1; i < 8; i += 2 )
+		{
+			temp1 = 2 * parseInt( a.charAt( i ) );
+			temp1 += '';
+			temp1 = temp1.substring(0,1);
+			temp2 = 2 * parseInt( a.charAt( i ) );
+			temp2 += '';
+			temp2 = temp2.substring( 1,2 );
+			if( temp2 == '' )
+			{
+				temp2 = '0';
+			}
+ 
+			suma += ( parseInt( temp1 ) + parseInt( temp2 ) );
+		}
+		suma += '';
+		n = 10-(parseInt(suma.substring((suma.length-1), suma.length)));
+ 
+		//comprobacion de NIFs especiales (se calculan como CIFs)
+		if( /^[KLM]{1}/.test( temp ) )
+		{
+			if( a.charAt( 8 ) == String.fromCharCode( 64 + n ) )
+			{
+				return 1;
+			}
+			else
+			{
+				return -1;
+			}
+		}
+ 
+		//comprobacion de CIFs
+		if( /^[ABCDEFGHJNPQRSUVW]{1}/.test( temp ) )
+		{
+			temp = n + '';
+			if( a.charAt( 8 ) == String.fromCharCode( 64 + n ) || a.charAt( 8 ) == parseInt( temp.substring( temp.length-1, temp.length ) ) )
+			{
+				return 2;
+			}
+			else
+			{
+				return -2;
+			}
+		}
+ 
+			//comprobacion de NIEs
+		//T
+		if (/^[T]{1}[A-Z0-9]{8}$/.test(temp))
+		{
+		if (a.charAt(8) == /^[T]{1}[A-Z0-9]{8}$/.test(temp))
+		{
+		return 3;
+		}
+		else
+		{
+		return -3;
+		}
+		}
+
+		//XYZ
+		if (/^[XYZ]{1}/.test(temp))
+		{
+
+		temp = temp.replace('X','0')
+		temp = temp.replace('Y','1')
+		temp = temp.replace('Z','2')
+		pos = str_replace(['X', 'Y', 'Z'], 0, ['0','1','2'], temp).substring(0, 8) % 23;
+
+		if (a.charAt(8) == cadenadni.substring(pos, pos + 1))
+		{
+		return 3;
+		}
+		else
+		{
+		return -3;
+					}
+				}
+			}
+
+			return 0;
+	}
+
+	function permite(elEvento, permitidos) {
+		  // Variables que definen los caracteres permitidos
+		  var numeros = "0123456789-,.";
+		  var caracteres = " abcdefghijklmnñopqrstuvwxyzABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+		  var numeros_caracteres = numeros + caracteres;
+		  var teclas_especiales = [8, 37, 39, 46, 9];
+		  // 8 = BackSpace, 46 = Supr, 37 = flecha izquierda, 39 = flecha derecha
+
+
+		  // Seleccionar los caracteres a partir del parámetro de la función
+		  switch(permitidos) {
+			case 'num':
+			  permitidos = numeros;
+			  break;
+			case 'car':
+			  permitidos = caracteres;
+			  break;
+			case 'num_car':
+			  permitidos = numeros_caracteres;
+			  break;
+		  }
+		
+		  // Obtener la tecla pulsada 
+		  var evento = elEvento || window.event;
+		  var codigoCaracter = evento.charCode || evento.keyCode;
+		  var caracter = String.fromCharCode(codigoCaracter);
+			//alert(permitidos);
+		  // Comprobar si la tecla pulsada es alguna de las teclas especiales
+		  // (teclas de borrado y flechas horizontales)
+		  var tecla_especial = false;
+		  for(var i in teclas_especiales) {
+			if(codigoCaracter == teclas_especiales[i]) {
+			  tecla_especial = true;
+			  break;
+			}
+		  }
+
+		  // Comprobar si la tecla pulsada se encuentra en los caracteres permitidos
+		  // o si es una tecla especial
+		 /*if (caracter==".") {
+		  return true;
+		 } else {  */
+		  return permitidos.indexOf(caracter) != -1 || tecla_especial;
+ 		//}
+}
+	
+	
+	function ajax_calc1 (postdata) {
+
+		$.ajax({
+			type: "POST",
+			url: "ajax_calculadores_2022.php",
+			data: postdata,
+			success: function(result) {
+			   	//document.location="resultats_ca_2018.php?id="+result;
+				document.location.href='resultats_ca_2022.php?visible=r&conjunt=0&usjml=<?php echo $usu_joomla; ?>';
+			}
+		});
+	}
+	function validacio_formulari() {
+
+		sector = document.getElementById("sector").value;
+		illa = document.getElementById("illa").value;
+		formatdades = document.getElementById("format-dades").value;
+		num_ocupats = (document.getElementById("num_ocupats").value).split(".").join("").split(",").join(".");
+		total_actiu = (document.getElementById("total-actiu").value).split(".").join("").split(",").join(".");
+		patrimoni_net = (document.getElementById("patrimoni_net").value).split(".").join("").split(",").join(".");
+		passiu_no_corrent = (document.getElementById("passiu_no_corrent").value).split(".").join("").split(",").join(".");
+		passiu_corrent = (document.getElementById("passiu_corrent").value).split(".").join("").split(",").join(".");
+		xifra_negocis = (document.getElementById("xifra_negocis").value).split(".").join("").split(",").join(".");
+		altres_ingressos = (document.getElementById("altres_ingressos").value).split(".").join("").split(",").join(".");
+		despeses_financeres = (document.getElementById("despeses_financeres").value).split(".").join("").split(",").join(".");
+		resultat_abans_impostos = (document.getElementById("resultat_abans_impostos").value).split(".").join("").split(",").join(".");
+		
+		
+		/***variables de plantilla ***/
+		titol_plantilla = document.getElementById("titol_plantilla").value;
+		usu_joomla = document.getElementById("usu_joomla").value;
+
+		<?php
+			for($i=1;$i<$compt_anys; $i++){
+
+				echo '
+				total_actiu_'.$i.' = (document.getElementById("total-actiu_'.$i.'").value).split(".").join("").split(",").join(".");
+				patrimoni_net_'.$i.' = (document.getElementById("patrimoni_net_'.$i.'").value).split(".").join("").split(",").join(".");
+				passiu_no_corrent_'.$i.' = (document.getElementById("passiu_no_corrent_'.$i.'").value).split(".").join("").split(",").join(".");
+				passiu_corrent_'.$i.' = (document.getElementById("passiu_corrent_'.$i.'").value).split(".").join("").split(",").join(".");
+				xifra_negocis_'.$i.' = (document.getElementById("xifra_negocis_'.$i.'").value).split(".").join("").split(",").join(".");
+				altres_ingressos_'.$i.' = (document.getElementById("altres_ingressos_'.$i.'").value).split(".").join("").split(",").join(".");
+				despeses_financeres_'.$i.' = (document.getElementById("despeses_financeres_'.$i.'").value).split(".").join("").split(",").join(".");
+				resultat_abans_impostos_'.$i.' = (document.getElementById("resultat_abans_impostos_'.$i.'").value).split(".").join("").split(",").join(".");';
+			}
+		?>
+
+		calculadora1 = document.getElementById("calculadora1").value;
+		calculadora2 = document.getElementById("calculadora2").value;
+		calculadora3 = document.getElementById("calculadora3").value;
+
+		document.getElementById("sector").style.border = "1px solid #444";
+		document.getElementById("num_ocupats").style.border = "1px solid #444";
+		document.getElementById("illa").style.border = "1px solid #444";
+		document.getElementById("format-dades").style.border = "1px solid #444";
+		
+		document.getElementById("total-actiu").style.border = "1px solid #444";
+
+		document.getElementById("patrimoni_net").style.border = "1px solid #444";
+		document.getElementById("passiu_no_corrent").style.border = "1px solid #444";
+		document.getElementById("passiu_corrent").style.border = "1px solid #444";
+		document.getElementById("xifra_negocis").style.border = "1px solid #444";
+
+		document.getElementById("altres_ingressos").style.border = "1px solid #444";
+		document.getElementById("despeses_financeres").style.border = "1px solid #444";
+		document.getElementById("resultat_abans_impostos").style.border = "1px solid #444";
+		//document.getElementById("condicions").style.border = "1px solid #444";
+
+		<?php
+		for($i=1;$i<$compt_anys; $i++){		
+			echo '	
+			document.getElementById("total-actiu_'.$i.'").style.border = "1px solid #444";
+
+			document.getElementById("patrimoni_net_'.$i.'").style.border = "1px solid #444";
+			document.getElementById("passiu_no_corrent_'.$i.'").style.border = "1px solid #444";
+			document.getElementById("passiu_corrent_'.$i.'").style.border = "1px solid #444";
+			document.getElementById("xifra_negocis_'.$i.'").style.border = "1px solid #444";
+
+			document.getElementById("altres_ingressos_'.$i.'").style.border = "1px solid #444";
+			document.getElementById("despeses_financeres_'.$i.'").style.border = "1px solid #444";
+			document.getElementById("resultat_abans_impostos_'.$i.'").style.border = "1px solid #444";';		
+		}
+		?>
+
+		var passiu_corrent_no_corrent_patrimoni;
+			passiu_corrent_no_corrent_patrimoni = parseFloat($("#passiu_corrent").val().split(".").join("").split(",").join("."))+parseFloat($("#passiu_no_corrent").val().split(".").join("").split(",").join("."))+parseFloat($("#patrimoni_net").val().split(".").join("").split(",").join("."));
+			passiu_corrent_no_corrent_patrimoni = passiu_corrent_no_corrent_patrimoni.toFixed(2);
+			//alert(actiu_corrent_no_corrent); alert(passiu_corrent_no_corrent_patrimoni);
+		var total_actiu2 = parseFloat($("#passiu_corrent").val().split(".").join("").split(",").join("."))+parseFloat($("#passiu_no_corrent").val().split(".").join("").split(",").join("."))+parseFloat($("#patrimoni_net").val().split(".").join("").split(",").join("."));
+		var compr_total_actiu = parseFloat($("#total-actiu").val().split(".").join("").split(",").join("."));
+			total_actiu2 = total_actiu2.toFixed(2);
+			compr_total_actiu = compr_total_actiu.toFixed(2);
+			//alert(total_actiu2); alert(compr_total_actiu);
+
+		<?php
+			for($i=1;$i<$compt_anys; $i++){
+
+				echo '	var passiu_corrent_no_corrent_patrimoni_'.$i.';
+						passiu_corrent_no_corrent_patrimoni_'.$i.' = parseFloat($("#passiu_corrent_'.$i.'").val().split(".").join("").split(",").join("."))+parseFloat($("#passiu_no_corrent_'.$i.'").val().split(".").join("").split(",").join("."))+parseFloat($("#patrimoni_net_'.$i.'").val().split(".").join("").split(",").join("."));
+						passiu_corrent_no_corrent_patrimoni_'.$i.' = passiu_corrent_no_corrent_patrimoni_'.$i.'.toFixed(2);
+						//alert(actiu_corrent_no_corrent_'.$i.'); alert(passiu_corrent_no_corrent_patrimoni_'.$i.');
+
+						var total_actiu_2_'.$i.' = parseFloat($("#passiu_corrent_'.$i.'").val().split(".").join("").split(",").join("."))+parseFloat($("#passiu_no_corrent_'.$i.'").val().split(".").join("").split(",").join("."))+parseFloat($("#patrimoni_net_'.$i.'").val().split(".").join("").split(",").join("."));
+						var compr_total_actiu_'.$i.' = parseFloat($("#total-actiu_'.$i.'").val().split(".").join("").split(",").join("."));
+						total_actiu_2_'.$i.' = total_actiu_2_'.$i.'.toFixed(2);
+						compr_total_actiu_'.$i.' = compr_total_actiu_'.$i.'.toFixed(2);
+					';
+			}
+		?>
+		//alert($("#actiu_corrent_1").val());
+		if (total_actiu == 0 && patrimoni_net == 0 && passiu_no_corrent == 0 && passiu_corrent == 0 && xifra_negocis == 0 && altres_ingressos == 0 && despeses_financeres == 0 && resultat_abans_impostos == 0 ) {
+			alert("Introduïu les dades relatives a l'exercici 2020");
+			  document.getElementById("total-actiu").focus();
+			  document.getElementById("total-actiu").style.border = "1px solid #ff0000";
+			  document.getElementById("patrimoni_net").style.border = "1px solid #ff0000";
+			  document.getElementById("passiu_no_corrent").style.border = "1px solid #ff0000";
+			  document.getElementById("passiu_corrent").style.border = "1px solid #ff0000";
+			  document.getElementById("xifra_negocis").style.border = "1px solid #ff0000";
+			  document.getElementById("altres_ingressos").style.border = "1px solid #ff0000";
+			  document.getElementById("despeses_financeres").style.border = "1px solid #ff0000";
+			  document.getElementById("resultat_abans_impostos").style.border = "1px solid #ff0000";
+			  return false;
+			}
+
+			if( sector == null || sector.length == 0 ) {
+			  alert("El cap 'Codi CNAE' és obligatori");
+			  document.getElementById("sector").focus();
+			  document.getElementById("sector").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( num_ocupats == null || num_ocupats.length == 0 || /^\s+$/.test(num_ocupats) ) {
+			  alert("El camp 'Treballadors en plantilla' és obligatori");
+			  document.getElementById("num_ocupats").focus();
+			  document.getElementById("num_ocupats").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( isNaN(num_ocupats) ) {
+			  alert("El camp 'Treballadors en plantilla' ha de ser numèric");
+			  document.getElementById("num_ocupats").focus();
+			  document.getElementById("num_ocupats").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( illa == null || illa.length == 0 ) {
+			  alert("El camp 'Seu social' és obligatori");
+			  document.getElementById("illa").focus();
+			  document.getElementById("illa").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( formatdades == null || formatdades.length == 0 ) {
+			  alert("El camp 'Unitat de mesura' és obligatori");
+			  document.getElementById("format-dades").focus();
+			  document.getElementById("format-dades").style.border = "1px solid #ff0000";
+			   return false;    
+			} else if( (total_actiu == null || total_actiu.length == 0 || /^\s+$/.test(total_actiu)) && (calculadora1 == 1 || calculadora2 == 1) ) {
+			  alert("El camp 'Actiu total' és obligatori");
+			  document.getElementById("total-actiu").focus();
+			  document.getElementById("total-actiu").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( isNaN(total_actiu) ) {
+			  alert("El camp 'Total actiu' ha de ser numèric");
+			  document.getElementById("total-actiu").focus();
+			  document.getElementById("total-actiu").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( total_actiu < 0 ) {
+			  alert("El camp 'Total actiu' ha de ser numèric");
+			  document.getElementById("total-actiu").focus();
+			  document.getElementById("total-actiu").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( passiu_corrent == null || passiu_corrent.length == 0 || /^\s+$/.test(passiu_corrent) ) {
+			  alert("El camp 'Passiu corrent' és obligatori");
+			  document.getElementById("passiu_corrent").focus();
+			  document.getElementById("passiu_corrent").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( isNaN(passiu_corrent) ) {
+			  alert("El camp 'Passiu corrent' ha de ser numèric");
+			  document.getElementById("passiu_corrent").focus();
+			  document.getElementById("passiu_corrent").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( passiu_corrent < 0 ) {
+			  alert("El camp 'Passiu corrent' ha de ser positiu");
+			  document.getElementById("passiu_corrent").focus();
+			  document.getElementById("passiu_corrent").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( passiu_no_corrent == null || passiu_no_corrent.length == 0 || /^\s+$/.test(passiu_no_corrent) ) {
+			  alert("El camp 'Passiu no corrent' és obligatori");
+			  document.getElementById("passiu_no_corrent").focus();
+			  document.getElementById("passiu_no_corrent").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( isNaN(passiu_no_corrent) ) {
+			  alert("El camp 'Passiu no corrent' ha de ser numèric");
+			  document.getElementById("passiu_no_corrent").focus();
+			  document.getElementById("passiu_no_corrent").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( passiu_no_corrent < 0 ) {
+			  alert("El camp 'Passiu no corrent' ha de ser positiu");
+			  document.getElementById("passiu_no_corrent").focus();
+			  document.getElementById("passiu_no_corrent").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( patrimoni_net == null || patrimoni_net.length == 0 || /^\s+$/.test(patrimoni_net) ) {
+			  alert("El camp 'Patrimoni net' és obligatori");
+			  document.getElementById("patrimoni_net").focus();
+			  document.getElementById("patrimoni_net").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( isNaN(patrimoni_net) ) {
+			  alert("El camp 'Patrimoni net' ha de ser numèric");
+			  document.getElementById("patrimoni_net").focus();
+			  document.getElementById("patrimoni_net").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( (xifra_negocis == null || xifra_negocis.length == 0 || /^\s+$/.test(xifra_negocis)) && calculadora1 == 1) {
+			  alert("El camp 'Import net de la xifra de negocis' és obligatori");
+			  document.getElementById("xifra_negocis").focus();
+			  document.getElementById("xifra_negocis").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( isNaN(xifra_negocis) ) {
+			  alert("El campo 'Import net de la xifra de negocis' ha de ser numèric");
+			  document.getElementById("xifra_negocis").focus();
+			  document.getElementById("xifra_negocis").style.border = "1px solid #ff0000";
+			   return false;
+			} else if((xifra_negocis)<0) {
+			  alert("El camp 'Import net de la xifra de negocis' ha de ser positiu");
+			  document.getElementById("xifra_negocis").focus();
+			  document.getElementById("xifra_negocis").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( (altres_ingressos == null || altres_ingressos.length == 0 || /^\s+$/.test(altres_ingressos)) && calculadora1 == 1) {
+			  alert("El camp 'Altres ingresos d'explotació' és obligatori");
+			  document.getElementById("altres_ingressos").focus();
+			  document.getElementById("altres_ingressos").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( isNaN(altres_ingressos) ) {
+			  alert("El camp 'Altres ingresos d'explotació' ha de ser numèric");
+			  document.getElementById("altres_ingressos").focus();
+			  document.getElementById("altres_ingressos").style.border = "1px solid #ff0000";
+			   return false;
+			} else if((altres_ingressos)<0) {
+			  alert("El campo 'Otros ingresos de explotación' tiene que ser positivo");
+			  document.getElementById("altres_ingressos").focus();
+			  document.getElementById("altres_ingressos").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( (despeses_financeres == null || despeses_financeres.length == 0 || /^\s+$/.test(despeses_financeres)) && (calculadora1 == 1 || calculadora2 == 1)) {
+			  alert("El camp 'Despeses financeres' és obligatori");
+			  document.getElementById("despeses_financeres").focus();
+			  document.getElementById("despeses_financeres").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( isNaN(despeses_financeres) ) {
+			  alert("El camp 'Despeses financeres' ha de ser numèric");
+			  document.getElementById("despeses_financeres").focus();
+			  document.getElementById("despeses_financeres").style.border = "1px solid #ff0000";
+			   return false;
+			} else if((despeses_financeres)>0) {
+			  alert("El campo 'Despeses financeres' ha de ser negatiu");
+			  document.getElementById("despeses_financeres").focus();
+			  document.getElementById("despeses_financeres").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( (resultat_abans_impostos == null || resultat_abans_impostos.length == 0 || /^\s+$/.test(resultat_abans_impostos)) && (calculadora1 == 1 || calculadora2 == 1)) {
+			  alert("El camp 'Resultat abans d'impostos' és obligatori");
+			  document.getElementById("resultat_abans_impostos").focus();
+			  document.getElementById("resultat_abans_impostos").style.border = "1px solid #ff0000";
+			   return false;
+			} else if( isNaN(resultat_abans_impostos) ) {
+			  alert("El camp 'Resultat abans d'impostos' ha de ser numèric");
+			  document.getElementById("resultat_abans_impostos").focus();
+			  document.getElementById("resultat_abans_impostos").style.border = "1px solid #ff0000";
+			   return false;
+			} else if((total_actiu2 != compr_total_actiu) && total_actiu.length > 0 && (calculadora1 == 1 || calculadora2 == 1)) {
+			  //alert(total_actiu2+' -- '+compr_total_actiu);
+			  alert("L'actiu total no es correspon amb la suma del passiu_corrent, no corrent i el patrimoni net <?php echo 'de l\'any '.($any);?>.");
+			  document.getElementById("total-actiu").focus();
+			  document.getElementById("total-actiu").style.border = "1px solid #ff0000";
+			  document.getElementById("passiu_no_corrent").style.border = "1px solid #ff0000";
+			  document.getElementById("passiu_corrent").style.border = "1px solid #ff0000";
+			  document.getElementById("patrimoni_net").style.border = "1px solid #ff0000";
+			   return false;
+
+			} <?php
+				for($i=1;$i<$compt_anys; $i++){
+					echo 'else if((total_actiu_2_'.$i.' != compr_total_actiu_'.$i.') && total_actiu_'.$i.'.length > 0 && (calculadora1 == 1 || calculadora2 == 1)) {
+			   alert("L\'actiu total no es correspon amb la suma del passiu corrent, no corrent i el patrimoni net de l\'any '.($any-$i).'.");
+			  document.getElementById("total-actiu_'.$i.'").focus();
+			  document.getElementById("total-actiu_'.$i.'").style.border = "1px solid #ff0000";
+			  document.getElementById("passiu_no_corrent_'.$i.'").style.border = "1px solid #ff0000";
+			  document.getElementById("passiu_corrent_'.$i.'").style.border = "1px solid #ff0000";
+			  document.getElementById("patrimoni_net_'.$i.'").style.border = "1px solid #ff0000";
+			   return false;
+
+			}';
+				}
+			  ?>
+			  else if((despeses_financeres_1)>0) {
+			  alert("El camp 'Despeses financeres de 2016' ha de ser negatiu");
+			  document.getElementById("despeses_financeres_1").focus();
+			  document.getElementById("despeses_financeres_1").style.border = "1px solid #ff0000";
+			   return false;
+			} else if(total_actiu_1.length > 0 && (calculadora1 == 1 || calculadora2 == 1) && (xifra_negocis_1.length == 0 || altres_ingressos_1.length == 0 || despeses_financeres_1.length == 0 ||  resultat_abans_impostos_1.length == 0)) {
+			   alert("Falten camps per omplir l'any 2016.");
+			  document.getElementById("xifra_negocis_1").focus();
+			  document.getElementById("xifra_negocis_1").style.border = "1px solid #ff0000";
+			  document.getElementById("altres_ingressos_1").style.border = "1px solid #ff0000";
+			  document.getElementById("despeses_financeres_1").style.border = "1px solid #ff0000";
+			  document.getElementById("resultat_abans_impostos_1").style.border = "1px solid #ff0000";
+			   return false;
+
+			} else if((despeses_financeres_2)>0) {
+			  alert("El camp 'Despeses financeres de 2015' ha de ser negatiu");
+			  document.getElementById("despeses_financeres_2").focus();
+			  document.getElementById("despeses_financeres_2").style.border = "1px solid #ff0000";
+			   return false;
+			} else if(total_actiu_2.length > 0 && (calculadora1 == 1 || calculadora2 == 1) && (xifra_negocis_2.length == 0 || altres_ingressos_2.length == 0 || despeses_financeres_2.length == 0 ||  resultat_abans_impostos_2.length == 0)) {
+			   alert("Falten camps per omplir l'any 2015.");
+			  document.getElementById("xifra_negocis_2").focus();
+			  document.getElementById("xifra_negocis_2").style.border = "1px solid #ff0000";
+			  document.getElementById("altres_ingressos_2").style.border = "1px solid #ff0000";
+			  document.getElementById("despeses_financeres_2").style.border = "1px solid #ff0000";
+			  document.getElementById("resultat_abans_impostos_2").style.border = "1px solid #ff0000";
+			   return false;
+
+			} else if((despeses_financeres_3)>0) {
+			  alert("El camp 'Despeses financeres de 2014' ha de ser negatiu");
+			  document.getElementById("despeses_financeres_3").focus();
+			  document.getElementById("despeses_financeres_3").style.border = "1px solid #ff0000";
+			   return false;
+			} else if(total_actiu_3.length > 0 && (calculadora1 == 1 || calculadora2 == 1) && (xifra_negocis_3.length == 0 || altres_ingressos_3.length == 0 || despeses_financeres_3.length == 0 ||  resultat_abans_impostos_3.length == 0)) {
+			   alert("Falten camps per omplir l'any 2014.");
+			  document.getElementById("xifra_negocis_3").focus();
+			  document.getElementById("xifra_negocis_3").style.border = "1px solid #ff0000";
+			  document.getElementById("altres_ingressos_3").style.border = "1px solid #ff0000";
+			  document.getElementById("despeses_financeres_3").style.border = "1px solid #ff0000";
+			  document.getElementById("resultat_abans_impostos_3").style.border = "1px solid #ff0000";
+			   return false;
+
+			} else if((despeses_financeres_4)>0) {
+			  alert("El camp 'Despeses financeres de 2013' ha de ser negatiu");
+			  document.getElementById("despeses_financeres_4").focus();
+			  document.getElementById("despeses_financeres_4").style.border = "1px solid #ff0000";
+			   return false;
+			} else if(total_actiu_4.length > 0 && (calculadora1 == 1 || calculadora2 == 1) && (xifra_negocis_4.length == 0 || altres_ingressos_4.length == 0 || despeses_financeres_4.length == 0 ||  resultat_abans_impostos_4.length == 0)) {
+			   alert("Falten camps per omplir l'any 2013.");
+			  document.getElementById("xifra_negocis_4").focus();
+			  document.getElementById("xifra_negocis_4").style.border = "1px solid #ff0000";
+			  document.getElementById("altres_ingressos_4").style.border = "1px solid #ff0000";
+			  document.getElementById("despeses_financeres_4").style.border = "1px solid #ff0000";
+			  document.getElementById("resultat_abans_impostos_4").style.border = "1px solid #ff0000";
+			   return false;
+
+			} 
+		
+		if (calculadora1 == 1) {
+			var variables_post = "calc=1&sector="+sector+"&illa="+illa+"&formatdades="+formatdades+"&num_ocupats="+num_ocupats+"&total_actiu="+total_actiu+"&total_actiu_1="+total_actiu_1+"&total_actiu_2="+total_actiu_2+"&total_actiu_3="+total_actiu_3+"&total_actiu_4="+total_actiu_4+"&passiu_corrent="+passiu_corrent+"&passiu_corrent_1="+passiu_corrent_1+"&passiu_corrent_2="+passiu_corrent_2+"&passiu_corrent_3="+passiu_corrent_3+"&passiu_corrent_4="+passiu_corrent_4+"&passiu_no_corrent="+passiu_no_corrent+"&passiu_no_corrent_1="+passiu_no_corrent_1+"&passiu_no_corrent_2="+passiu_no_corrent_2+"&passiu_no_corrent_3="+passiu_no_corrent_3+"&passiu_no_corrent_4="+passiu_no_corrent_4+"&patrimoni_net="+patrimoni_net+"&patrimoni_net_1="+patrimoni_net_1+"&patrimoni_net_2="+patrimoni_net_2+"&patrimoni_net_3="+patrimoni_net_3+"&patrimoni_net_4="+patrimoni_net_4+"&xifra_negocis="+xifra_negocis+"&xifra_negocis_1="+xifra_negocis_1+"&xifra_negocis_2="+xifra_negocis_2+"&xifra_negocis_3="+xifra_negocis_3+"&xifra_negocis_4="+xifra_negocis_4+"&altres_ingressos="+altres_ingressos+"&altres_ingressos_1="+altres_ingressos_1+"&altres_ingressos_2="+altres_ingressos_2+"&altres_ingressos_3="+altres_ingressos_3+"&altres_ingressos_4="+altres_ingressos_4+"&despeses_financeres="+despeses_financeres+"&despeses_financeres_1="+despeses_financeres_1+"&despeses_financeres_2="+despeses_financeres_2+"&despeses_financeres_3="+despeses_financeres_3+"&despeses_financeres_4="+despeses_financeres_4+"&resultat_abans_impostos="+resultat_abans_impostos+"&resultat_abans_impostos_1="+resultat_abans_impostos_1+"&resultat_abans_impostos_2="+resultat_abans_impostos_2+"&resultat_abans_impostos_3="+resultat_abans_impostos_3+"&resultat_abans_impostos_4="+resultat_abans_impostos_4+"&titol_plantilla="+titol_plantilla+"&usu_joomla="+usu_joomla+"";
+			ajax_calc1(variables_post);
+		}
+	}
+
+</script>
+	
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+    <link rel='stylesheet prefetch' href='http://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css'>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="http://code.jquery.com/ui/1.11.0/jquery-ui.js"></script>
+    <link rel="stylesheet" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.16/themes/base/jquery-ui.css">
+	
+    
+
+
+<style type="text/css">
+
+body {
+ /* color: #999;
+  font-family:"Raleway";
+  padding-top:20px;*/
+  font-family: Inter,Arial,sans-serif;
+}
+a{
+	color:#ffa101;
+}
+a:hover{
+	color:#ffa101;
+}
+section {
+  display: flex;
+  width:100%;
+  /*font-family:"Raleway";*/
+}
+section > div {
+  flex: 1;
+  padding: 10px;
+}
+input[type="radio"] {
+  display: none;
+  &:not(:disabled) ~ label {
+    cursor: pointer;
+  }
+  &:disabled ~ label {
+    color: hsla(150, 5%, 75%, 1);
+    border-color: hsla(150, 5%, 75%, 1);
+    box-shadow: none;
+
+  }
+}
+label {
+  display: block;
+  background: white;
+  border: 1px solid #444;
+  border-radius: 2px;
+  padding: 30px;
+  padding-bottom:5px;
+  text-align: center;
+  /*box-shadow: 0px 3px 10px -2px rgba(161, 170, 166, 0.5);*/
+  position: relative;
+}
+
+input[type="radio"]:checked + label {
+  background: #ffa101;
+  color: white;
+  border: 1px dashed #ffffff;
+}
+
+input[type="radio"]:checked + label::after {
+  color: #444444;
+  font-family: Inter,Arial,sans-serif;
+  border: 1px dashed #ffa101;
+  content: "\f00c";
+  font-size: 24px;
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 50px;
+  width: 50px;
+  line-height: 50px;
+  text-align: center;
+  border-radius: 50%;
+  background: white;
+  /*box-shadow: 0px 2px 5px -2px rgba(0, 0, 0, 0.25);*/
+}
+
+@media only screen and (max-width: 700px) {
+  section {
+    flex-direction: column;
+  }
+}
+
+label {
+	cursor:pointer;
+}
+	span  {
+		font-size: 15px;
+	}
+p{
+	font-size:15px;
+}
+.hidden1, .hidden2, .hidden3 {
+   z-index: 2;
+	position: absolute;
+	left: -0;
+	background: #fff;
+	color: #000;
+	/*padding: 20px;
+	margin: 10px;*/
+    margin-top: 10px;
+	margin-top: -10px;
+	width: 1140px;
+	/*border: 1px dashed #ffa101;*/
+
+}
+fieldset p.llegenda {
+    font-size: 10px;
+    float: left;
+    width: 310px;
+    text-align: left;
+    margin-left: 10px;
+	font-weight:normal;
+}
+fieldset div label{
+	border:0px;
+	padding:5px;
+}
+fieldset div label h1{
+	border:0px;
+	text-align:left;
+	font-size: 20px;
+}
+fieldset{
+	border:0px;
+}
+fieldset legend{
+	text-align:left;
+}
+.forms-inline select, .forms-inline-list select {
+    display: inline-block;
+    background: #ffffff;
+    height: 30px;
+    font-size: 15px;
+   /* font-family: "Raleway";*/
+    border: 1px solid #444;
+	color:#999;
+}
+fieldset p.llegenda {
+    font-size: 10px;
+    float: left;
+    width: 310px;
+    text-align: left;
+    margin-left: 10px;
+    color: #ffa101;
+}
+fieldset p.llegenda2 {
+    font-size: 10px;
+    float: right;
+    width: 225px;;
+    text-align: left;
+    color: #ffa101;
+}
+
+.forms fieldset {
+    width: 1140px;
+	padding-left: 0px;
+}
+
+.ui-widget-content {
+    z-index: 1000;
+    position: relative;
+    left: 270px;
+    top: 140px;
+}
+.btn:hover {
+	color:#fff;
+}
+
+
+/* [Object] Modal
+ * =============================== */
+.modal {
+  opacity: 0;
+  visibility: hidden;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  text-align: left;
+  background: rgba(0,0,0, .9);
+  transition: opacity .25s ease;
+}
+
+.modal__bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  cursor: pointer;
+}
+
+.modal-state {
+  display: none;
+}
+
+.modal-state:checked + .modal {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-state:checked + .modal .modal__inner {
+  top: 0;
+}
+
+.modal__inner {
+  transition: top .25s ease;
+  position: absolute;
+  top: -20%;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 90%;
+  margin: auto;
+  overflow: auto;
+  background: #fff;
+  border-radius: 5px;
+  padding: 1em 2em;
+  height: 100%;
+}
+
+.modal__close {
+  position: absolute;
+  right: 1em;
+  top: 1em;
+  width: 1.1em;
+  height: 1.1em;
+  cursor: pointer;
+}
+
+.modal__close:after,
+.modal__close:before {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 1.5em;
+  background: #ccc;
+  display: block;
+  transform: rotate(45deg);
+  left: 50%;
+  margin: -3px 0 0 -1px;
+  top: 0;
+}
+
+.modal__close:hover:after,
+.modal__close:hover:before {
+  background: #aaa;
+}
+
+.modal__close:before {
+  transform: rotate(-45deg);
+}
+
+@media screen and (max-width: 768px) {
+	
+  .modal__inner {
+    width: 90%;
+    height: 90%;
+    box-sizing: border-box;
+  }
+}
+
+::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+  color: #444;
+  font-size:15px;
+}
+::-moz-placeholder { /* Firefox 19+ */
+  color: #444;
+  font-size:15px;
+}
+:-ms-input-placeholder { /* IE 10+ */
+  color: #444;
+  font-size:15px;
+}
+:-moz-placeholder { /* Firefox 18- */
+  color: #444;
+  font-size:15px;
+}
+	
+	.titular{
+		/*background-color: #ffa101; */
+		border:none;
+		border-top: 1px solid #444;
+		border-bottom: 1px solid #444; 
+		padding:10px; 
+		color:#ffa101; 
+		text-align: left;
+		margin-bottom: 0px;
+		width: 1140px;
+		font-weight:bold;
+	}
+	
+	.ui-autocomplete {
+     margin-top: 80px !important;
+	 margin-left:10px !important;
+     top: auto !important;
+}
+	
+	
+	
+	/***modal dialog**/			
+			.close {
+				background: #fff;
+				color: #EA5B0C;
+				line-height: 25px;
+				border:2px solid #EA5B0C;
+				position: absolute;
+				right: 10px;
+				text-align: center;
+				top: 8px;
+				width: 27px; height:27px;
+				text-decoration: none;
+				font-weight: bold;
+				border-radius: 50px;
+				font-size:12px;
+
+			}
+			.close:hover {
+				background: #ccc;
+				text-decoration:none;
+				color:#EA5B0C;
+			}
+			
+			.close2 {
+				background: #fff;
+				color: #444;
+				line-height: 25px;
+				border:1px dashed #ccc;
+				position: absolute;
+				right: -10px;
+				text-align: center;
+				top: -8px;
+				width: 24px;
+				text-decoration: none;
+				font-weight: bold;
+				-webkit-border-radius: 12px;
+				-moz-border-radius: 12px;
+				border-radius: 12px;
+				font-size:12px;
+
+			}
+			.close2:hover {
+				background: #EA5B0C;
+				text-decoration:none;
+			}
+
+
+
+.modalDialog2 {
+	position: absolute;
+	/*overflow:scroll;*/
+	font-family:Inter,Arial,sans-serif;
+	font-size: 15px;
+	top: 0px;
+	right: 0;
+	bottom: 0;
+	width:100%;
+	/*border: 1px solid #444;*/
+	height:2300px;
+	background: rgba(255, 255, 255, 1);
+	z-index: 99999;
+	opacity:0;
+	-webkit-transition: opacity 400ms ease-in;
+	-moz-transition: opacity 400ms ease-in;
+	transition: opacity 400ms ease-in;
+	pointer-events: none;
+}
+.modalDialog2:target {
+	opacity:1;
+	pointer-events: auto;
+}
+.modalDialog2 > div {
+	width: 250px;
+	position: relative;
+	margin: 10% auto;
+	padding: 0px 0px 13px 0px;
+	border-radius: 0px;
+	background: #fff;
+	border:1px solid #444;
+	background: -moz-linear-gradient(#fff, #fff);
+	background: -webkit-linear-gradient(#fff, #fff);
+	background: -o-linear-gradient(#fff, #fff);
+}
+
+.close2 {
+	background: #fff;
+	color: #444;
+	line-height: 25px;
+	border:1px dashed #ccc;
+	position: absolute;
+	right: -10px;
+	text-align: center;
+	top: -8px;
+	width: 24px;
+	text-decoration: none;
+	font-weight: bold;
+	-webkit-border-radius: 12px;
+	-moz-border-radius: 12px;
+	border-radius: 12px;
+	font-size:12px;
+
+}
+.close2:hover {
+	background: #ffa101;
+	text-decoration:none;
+}
+
+</style>
+</head>
+<body style="padding:0 !important;">
+
+<div style="width:1140px"><section>
+<div id="boto_1" style="display: none">
+  <input type="radio" id="control_01" name="select" value="1" checked>
+  <label for="control_01">
+    <h2 id="calc_1">Posicionador de rentabilidad</h2>
+    <p>Lorem ipsum dolor sit amet...</p>
+  </label>
+</div>
+
+  </section>
+  </div>
+  <center><p><section id="contingut_1" class="hidden1" style="padding-top: 0px; padding-bottom:10px;padding-left:0px; padding-right:0px;">
+  <div style=" width:100%; text-align:center; padding:0px;">
+        
+        <section>
+            
+			<form method="post" name="form_impulsa" class="forms forms-inline-list" style="margin-top:0px" ><!-- action="resultats.php" onSubmit="return validacio_formulari();"-->
+	   		 <input type="hidden" name="calculadora1" id="calculadora1" value="0">
+             <input type="hidden" name="calculadora2" id="calculadora2" value="0">
+             <input type="hidden" name="calculadora3" id="calculadora3" value="0">
+              <fieldset>
+
+			  <div class="titular" style="border-bottom:none;">Material necessari <span style="float:right; font-size:18px;">Temps estimat</span></div>
+			  <div style=" border:0px dotted #ccc; padding:5px; padding-bottom: 25px; border-top: none; border-bottom:1px solid #444;"> 
+			  <span style="float:left";>Balanç i compte de pèrdues i guanys (caselles del models oficials pime, abreujat o normal)</span>
+			  <span style="float:right;">6 minuts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+				</div>
+				<br/><br/><br/>
+			  
+                <div class="titular">Dades bàsiques</div>
+                <div style=" border:0px dotted #ccc; padding:5px; padding-bottom: 25px; border-top: none; margin-left:3%; margin-top:10px;"> 
+	
+                  <label><span class="width-20">Codi CNAE</span>
+                  <input name="sector" id="sector" class="width-40" type="text" placeholder="Introdueixi paraula clau o codi" tabindex="1" style="font-size: 15px;" value="<?php echo $cnae; ?>" >
+                  <p class="llegenda">Casella 02001</p></label>
+				  
+                  <label><span class="width-20">Treballadors en plantilla</span><input type="text" name="num_ocupats" id="num_ocupats"  class="width-40" tabindex="2" value="<?php echo $treballadors; ?>"/><p class="llegenda">Suma de les caselles 04001 y 04002</p></label>
+                  
+			   	  <label><span class="width-20">Seu social</span>
+                          <select name="illa" id="illa" class="width-40" tabindex="3"  style="color:#444; font-family: Inter,Arial,sans-serif;">
+						    <option value="" <?php if($illa=="") echo "selected"; ?> style="color:#999;">Triar una opció</option> 
+                            <option value="2" <?php if($illa==2) echo "selected"; ?> style="color:#444;">Mallorca</option> 
+							<option value="3" <?php if($illa==3) echo "selected"; ?> style="color:#444;">Menorca</option> 
+							<option value="4" <?php if($illa==4) echo "selected"; ?> style="color:#444;">Eivissa</option> 
+							<option value="5" <?php if($illa==5) echo "selected"; ?> style="color:#444;">Formentera</option> 
+                          </select>
+                  </label> 
+               
+                  <label><span class="width-20">Unitat de mesura</span>
+                          <select name="format-dades" id="format-dades" class="width-40" tabindex="4" style="color:#444; font-family: Inter,Arial,sans-serif;">
+						    <option value="" <?php if($mesura=="") echo "selected"; ?> style="color:#999;">Triar una opció</option> 
+						    <option value="1" <?php if($mesura==1) echo "selected"; ?> style="color:#444;">En euros</option> 
+                            <option value="2" <?php if($mesura==2) echo "selected"; ?> style="color:#444;">En milers d'euros</option> 
+							<option value="3" <?php if($mesura==3) echo "selected"; ?> style="color:#444;">En milions d'euros</option> 
+                          </select>
+                  <p class="llegenda">Segons les caselles 09001, 09002 ó 09003<br>[No introducir punts de milers]</p></label>
+                </div> 
+         
+              </fieldset>
+
+              <fieldset>
+                  <div class="titular">Dades financeres</div>
+                  <div style=" border:0px dotted #ccc; padding:5px; padding-bottom: 20px; border-top: none;margin-left:3%; ">
+                      
+
+                    <label style="padding-top: 0px; padding-bottom: 0px;"><h1 style="font-size:17px; color:#ffa101;">Del balanç</h1> 
+                    <p class="llegenda2" style="float:right; color:#ccc; height:10px; width:810px; padding-top:8px">
+                    <span style="margin-right:65px; color:#ffa101; padding-top:0px;"><?php echo $any; ?><sup>(1)</sup></span>
+					<?php 
+					for($i=1;$i<4;$i++){
+						echo '<span style="margin-right:74px; color:#444; padding-top:0px;">'.($any-$i).'</span>';
+					}
+					?>
+                    <span style="margin-right:32px;color:#444; padding-top:0px;"><?php echo $any-4; ?></span>
+                    </span>
+                    <span style="color:#ffa101; font-size: 11px; padding-top:0px;">Casella</span>
+                    </p></label>
+                    
+                    <label id="camp_total_actiu"><span class="width-20">Actiu total</span><input type="text" name="total-actiu" id="total-actiu" class="width-40" onkeypress="return permite(event, 'num')" style="width:120px; margin-right:5px;" tabindex="5" value="<?php echo $actiu_total_1; ?>"/>
+                    <?php
+						for($i=1;$i<$compt_anys; $i++){
+							echo '<input type="text" name="total-actiu_'.$i.'" id="total-actiu_'.$i.'" class="width-40" onkeypress="return permite(event, \'num\')" style="width:120px; margin-right:5px" tabindex="'.(12+$i).'" value="'.${"actiu_total_".($i+1)}.'"/>';
+						}
+					?>
+                           <p class="llegenda2">10000</p> 
+                    </label>
+                    <label id="camp_patrimoni_net"><span class="width-20">Patrimoni net</span><input type="text" name="patrimoni_net" id="patrimoni_net" class="width-40" onkeypress="return permite(event, 'num')" style="width:120px; margin-right:5px;" tabindex="6" value="<?php echo $patrimoni_net_1; ?>"/>
+                    <?php
+						for($i=1;$i<$compt_anys; $i++){
+							echo '<input type="text" name="patrimoni_net_'.$i.'" id="patrimoni_net_'.$i.'" class="width-40" onkeypress="return permite(event, \'num\')" style="width:120px; margin-right:5px" tabindex="'.(12+$i).'" value="'.${"patrimoni_net_".($i+1)}.'"/>';
+						}
+					?>
+                            <p class="llegenda2">20000</p> 
+                           
+                    </label>
+                    <label id="camp_passiu_no_corrent"><span class="width-20">Passiu no corrent</span><input type="text" name="passiu_no_corrent" id="passiu_no_corrent" class="width-40" onkeypress="return permite(event, 'num')" style="width:120px; margin-right:5px;" tabindex="7" value="<?php echo $passiu_no_corrent_1; ?>"/>
+                    <?php
+						for($i=1;$i<$compt_anys; $i++){
+							echo '<input type="text" name="passiu_no_corrent_'.$i.'" id="passiu_no_corrent_'.$i.'" class="width-40" onkeypress="return permite(event, \'num\')" style="width:120px; margin-right:5px" tabindex="'.(12+$i).'" value="'.${"passiu_no_corrent_".($i+1)}.'"/>';
+						}
+					?>
+                           <p class="llegenda2">31000</p> 
+                    </label>
+                    <label id="camp_passiu_corrent"><span class="width-20">Passiu corrent</span><input type="text" name="passiu_corrent" id="passiu_corrent" class="width-40" onkeypress="return permite(event, 'num')" style="width:120px; margin-right:5px;" tabindex="8" value="<?php echo $passiu_corrent_1; ?>"/>
+                    <?php
+						for($i=1;$i<$compt_anys; $i++){
+							echo '<input type="text" name="passiu_corrent_'.$i.'" id="passiu_corrent_'.$i.'" class="width-40" onkeypress="return permite(event, \'num\')" style="width:120px; margin-right:5px" tabindex="'.(12+$i).'" value="'.${"passiu_corrent_".($i+1)}.'"/>';
+						}
+					?>
+                           <p class="llegenda2">32000</p> 
+                    </label>
+                    
+					<br><br><hr id="camp_hr">
+					<label id="camp_perdues_guanys" style="padding-top: 0px; padding-bottom: 0px;"><h1 style="font-size:17px; color:#ffa101;">Del compte de pèrdues i guanys</h1></label>
+					
+                    <label id="camp_xifra_negocis"><span class="width-20">Import net de la xifra de negocis</span><input type="text" name="xifra_negocis" id="xifra_negocis" class="width-40" onkeypress="return permite(event, 'num')" style="width:120px; margin-right:5px;" tabindex="9" value="<?php echo $xifra_negocis_1; ?>"/>
+                    <?php
+						for($i=1;$i<$compt_anys; $i++){
+							echo '<input type="text" name="xifra_negocis_'.$i.'" id="xifra_negocis_'.$i.'" class="width-40" onkeypress="return permite(event, \'num\')" style="width:120px; margin-right:5px"tabindex="'.(12+$i).'" value="'.${"xifra_negocis_".($i+1)}.'"/>';
+						}
+					?>
+                           <p class="llegenda2">40100</p> 
+                    </label>
+                    <label id="camp_altres_ingressos"><span class="width-20">Altres ingressos d'explotació</span><input type="text" name="altres_ingressos" id="altres_ingressos" class="width-40" onkeypress="return permite(event, 'num')" style="width:120px; margin-right:5px;" tabindex="10" value="<?php echo $altres_ingresos_1; ?>"/>
+                    <?php
+						for($i=1;$i<$compt_anys; $i++){
+							echo '<input type="text" name="altres_ingressos_'.$i.'" id="altres_ingressos_'.$i.'" class="width-40" onkeypress="return permite(event, \'num\')" style="width:120px; margin-right:5px" tabindex="'.(12+$i).'" value="'.${"altres_ingresos_".($i+1)}.'"/>';
+						}
+					?>
+                           <p class="llegenda2">40500</p> 
+                    </label>
+                    <label id="camp_despeses_financeres"><span class="width-20">Despeses financeres</span><input type="text" name="despeses_financeres" id="despeses_financeres" class="width-40" onkeypress="return permite(event, 'num')" style="width:120px; margin-right:5px;" tabindex="11" value="<?php echo $despeses_financeres_1; ?>"/>
+                    <?php
+						for($i=1;$i<$compt_anys; $i++){
+							echo '<input type="text" name="despeses_financeres_'.$i.'" id="despeses_financeres_'.$i.'" class="width-40" onkeypress="return permite(event, \'num\')" style="width:120px; margin-right:5px" tabindex="'.(12+$i).'" value="'.${"despeses_financeres_".($i+1)}.'"/>';
+						}
+					?>
+                           <p class="llegenda2">41500 <br>[Xifres amb signe negatiu]</p> 
+                    </label>
+                    <label id="camp_resultat_abans_impostos"><span class="width-20">Resultat abans d'impostos</span><input type="text" name="resultat_abans_impostos" id="resultat_abans_impostos" class="width-40" onkeypress="return permite(event, 'num')" style="width:120px; margin-right:5px;" tabindex="12" value="<?php echo $resultat_1; ?>"/>
+                    <?php
+						for($i=1;$i<$compt_anys; $i++){
+							echo '<input type="text" name="resultat_abans_impostos_'.$i.'" id="resultat_abans_impostos_'.$i.'" class="width-40" onkeypress="return permite(event, \'num\')" style="width:120px; margin-right:5px" tabindex="'.(12+$i).'" value="'.${"resultat_".($i+1)}.'"/>';
+						}
+					?>
+                           <p class="llegenda2">49300</p> 
+						 <span class="title-petit" style="font-size:11px; padding-left:265px"><sup>(1)</sup> Si no es desitja visualitzar l'evolució temporal dels resultats, pot omplir-se únicament aquesta columna.</span>
+                    </label>
+				
+					
+					<!--<span class="title-petit" style="color:#cccccc; font-weight:normal;float: left;padding: 10px;margin-left: -10px; margin-top:20px;">
+                      (*)  No utilizar '.' para separador de miles.
+                       
+                    </span>-->
+					
+                  </div>
+                  
+              </fieldset>
+	  
+	       	  
+			  <fieldset>
+                <div class="titular">Guardar totes les dades [opcional]</div>
+                <div style=" border:0px dotted #ccc; padding:5px; padding-bottom: 20px; border-top: none; margin-left:3%; margin-top:10px;">
+					<span class="width-20">&nbsp;</span>
+			      	<span  class="width-50" style="color:#ffa101; font-size: 10px; float: left !important; text-align:left; line-height:1.2em">Es pot posar un títol a aquest formulari si es desitja recuperar com a plantilla per a propers autodiagnòstics. i|rating permet guardar fins a 5 plantilles diferents per usuari a cada microaplicació.</span> <br/><br/>
+					<label>
+						<span class="width-20">Títol de la plantilla</span>
+                  		<input name="titol_plantilla" id="titol_plantilla" class="width-40" type="text" placeholder="" tabindex="1" style="font-size: 15px; <?php if (count($array_plantilles)>=5) echo "background-color:#eee;"; ?>" value="" <?php if (count($array_plantilles)>=5) echo "disabled"; ?> > 
+						<input type="hidden" name="usu_joomla" id="usu_joomla" value="<?php echo $usu_joomla; ?>" />
+						<input type="button" value="Gestionar plantilles" class="btn width-10" style="margin-left: -100px; <?php if (count($array_plantilles)==0) echo "display:none;" ?>" onclick="$('#modal_sense')[0].click();" />
+						<?php if (count($array_plantilles)>=5) { ?> 
+						<span class="title-petit" style="font-size:11px; padding-left:265px; color:#f00;">* Límit de plantilles assolit. Cal eliminar alguna abans de generar una de nova.</span>
+						<?php } ?>
+					</label>
+				</div>
+	  		  </fieldset>
+			  
+			  <!--<p class="text-right" style="margin-right: 15px;">
+                  <input type="checkbox" name="condicions" id="condicions" value="accepto" /> He leído y acepto las <label for="condicions_text" style="float: right; padding: 0px; color: #ffa101; border: 0px;">&nbsp;condiciones legales</label>
+              </p>-->
+			  
+              <p class="text-right" style="margin-right: 15px;">
+                  <input type="button" class="btn width-10" value="Enviar" onclick="validacio_formulari();"/>
+              </p>
+          </form>
+
+
+
+        </section>
+	
+
+    </div>
+ 
+    </section></p></center>
+   
+
+		
+	<a href="#openModal_sense" id="modal_sense" style="display:none;">sense</a> 
+	<div id="openModal_sense" class="modalDialog2">
+		<div style="width:405px">
+				<a href="#close" title="Close" class="close">X</a>
+			<center>
+				<p style="color:#444; padding:5px; margin-bottom:10px; text-align: center; font-weight:bold;">
+					 <br/>Recuperar formulari
+				</p>
+			</center>
+			<div style="padding:10px; padding-top: 0px; font-style: italic; font-size: 12px;">A continuació es mostren els formularis guardats. Es poden recuperar (o eliminar, si no es necessiten) o accedir a un nou formulari en blanc. 
+			</div>
+			<?php for($i=0; $i<count($array_plantilles); $i++){ ?>
+					<p style="padding-left: 30px;" class="event_desc">
+						<span style="padding-right: 10px;"><span style="color: #ffa101;">•      </span><?php echo $array_plantilles[$i]["titol_plantilla"]; ?>    </span>
+						<span style="float: right; margin-right: 15px;"><input type="button" class="btn" value="Recuperar" style="text-transform: capitalize" onclick="recupera_form(<?php echo $array_plantilles[$i]["id"]; ?>)"/>
+						<img class="btn2" src="img/delete_icon.png" style="padding: 3.4px;" onclick="ajax_elimina_plantilla(<?php echo $array_plantilles[$i]["id"]; ?>,1)" /></span>
+			</p>
+			<?php } ?>
+			<hr/>
+			
+					<p style="padding-left: 30px;" class="event_desc">
+						<span style="padding-right: 10px;"><span style="color: #ffa101;">•      </span>Formulari en blanc</span>
+						<span style="float: right; margin-right: 50.5px;"><input type="button" class="btn" value="Iniciar" style="text-transform: capitalize; width: 107.43px;" onClick="document.location.href='#close';" /></span>
+					</p>
+		</div>
+	</div> 
+
+</body>
+<script type="text/javascript">
+
+$(document).ready(function(){
+	var hidden2 = $('.hidden2');
+	var hidden1 = $('.hidden1');
+	var hidden3 = $('.hidden3');
+	var calculadora1,calculadora2,calculadora3;
+	calculadora1 = 1;
+	$('#camp_actiu_corrent').hide();
+	$('#camp_actiu_no_corrent').hide();
+	$('#camp_despeses_personal').hide();
+	$('#camp_amortitzacio_immobilitzat').hide();
+	$('#camp_resultat_abans_impostos').css('top','-15px');
+	
+	hidden1.animate({"left":"0px"}, "slow").addClass('visible');
+	$('#calc_1').css('color','white');
+	$('#calculadora1').val('1');
+	$('#calculadora2').val('0');
+	$('#calculadora3').val('0');
+	
+	$('#control_01').click(function(){
+		$('#calculadora1').val('1');
+		$('#calculadora2').val('0');
+		$('#calculadora3').val('0');
+		$('#calc_1').css('color','white');
+		$('#calc_2').css('color','#ffa101');
+		$('#calc_3').css('color','#ffa101');
+		
+		hidden1.animate({"left":"-2000px"}, "fast").removeClass('visible');
+		hidden1.animate({"left":"0px"}, "slow").addClass('visible');
+		hidden3.animate({"left":"-2000px"}, "fast").removeClass('visible');
+		$('label').show();
+		$('label').css('top','0px');
+		$('#camp_hr').show();
+
+		$('#camp_actiu_corrent').hide();
+		$('#camp_actiu_no_corrent').hide();
+		$('#camp_despeses_personal').hide();
+		$('#camp_amortitzacio_immobilitzat').hide();
+		$('#camp_resultat_abans_impostos').css('top','-15px');
+    });
+	$('#control_02').click(function(){
+		$('#calculadora1').val('0');
+		$('#calculadora2').val('1');
+		$('#calculadora3').val('0');
+		$('label').css('top','0px');
+		$('#calc_2').css('color','white');
+		$('#calc_1').css('color','#ffa101');
+		$('#calc_3').css('color','#ffa101');
+		$('#camp_despeses_financeres').css('top','-15px');
+		$('#camp_amortitzacio_immobilitzat').css('top','-30px');
+		$('#camp_resultat_abans_impostos').css('top','-45px');
+
+		hidden1.animate({"left":"-2000px"}, "fast").removeClass('visible');
+		hidden1.animate({"left":"0px"}, "slow").addClass('visible');
+		hidden3.animate({"left":"-2000px"}, "fast").removeClass('visible');
+		$('label').show();
+		$('#camp_hr').show();
+		$('#camp_actiu_corrent').hide();
+		$('#camp_actiu_no_corrent').hide();
+		$('#camp_xifra_negocis').hide();
+		$('#camp_altres_ingressos').hide();
+    });
+	$('#control_03').click(function(){
+		$('#calculadora1').val('0');
+		$('#calculadora2').val('0');
+		$('#calculadora3').val('1');
+		$('#calc_3').css('color','white');
+		$('#calc_2').css('color','#ffa101');
+		$('#calc_1').css('color','#ffa101');
+		$('label').css('top','0px');
+		hidden1.animate({"left":"-2000px"}, "fast").removeClass('visible');
+		hidden1.animate({"left":"0px"}, "slow").addClass('visible');
+		hidden3.animate({"left":"-2000px"}, "fast").removeClass('visible');
+		$('label').show();
+	
+		$('#camp_total_actiu').hide();
+		$('#camp_xifra_negocis').hide();
+		$('#camp_altres_ingressos').hide();
+		$('#camp_despeses_personal').hide();
+		$('#camp_despeses_financeres').hide();
+		$('#camp_amortitzacio_immobilitzat').hide();
+		$('#camp_resultat_abans_impostos').hide();
+		$('#camp_perdues_guanys').hide();
+		$('#camp_hr').hide();
+		
+    });
+});
+
+
+$(function() {
+        
+        var cnae = [
+		<?php
+		for($i=0;$i<count($array_dades);$i++){
+			
+			if($i<(count($array_dades)-1)){
+				echo '{
+					"id": "'.str_pad($array_dades[$i]['CODI'], 4,0, STR_PAD_LEFT).'",
+					"value": "'.str_pad($array_dades[$i]['CODI'], 4,0, STR_PAD_LEFT).' - '.html_entity_decode($array_dades[$i]['NOM_CNAE_CAT']).'",
+					"label": "'.str_pad($array_dades[$i]['CODI'], 4,0, STR_PAD_LEFT).' - '.html_entity_decode($array_dades[$i]['NOM_CNAE_CAT']).'"
+				},';
+			}else{
+				echo '{
+					"id": "'.str_pad($array_dades[$i]['CODI'], 4,0, STR_PAD_LEFT).'",
+					"value": "'.str_pad($array_dades[$i]['CODI'], 4,0, STR_PAD_LEFT).' - '.html_entity_decode($array_dades[$i]['NOM_CNAE_CAT']).'",
+					"label": "'.str_pad($array_dades[$i]['CODI'], 4,0, STR_PAD_LEFT).' - '.html_entity_decode($array_dades[$i]['NOM_CNAE_CAT']).'"
+				}';
+			}
+		}
+	  ?>
+    
+];
+    var tags = [<?php
+		for($i=0;$i<count($array_dades);$i++){
+			
+			if($i<(count($array_dades)-1)){
+				echo '"'.str_pad($array_dades[$i]['CODI'], 4,0, STR_PAD_LEFT).' - '.html_entity_decode($array_dades[$i]['NOM_CNAE_CAT']).'",';
+			}else{
+				echo '"'.str_pad($array_dades[$i]['CODI'], 4,0, STR_PAD_LEFT).' - '.html_entity_decode($array_dades[$i]['NOM_CNAE_CAT']).'"';
+			}
+		}
+	  ?>];
+	  
+	function isANumber(str){
+	  return !/\D/.test(str);
+	}
+    $("#sector").autocomplete({
+        //source: cnae,
+		
+		source: function( request, response ) {
+          
+		  if(isANumber(request.term)){
+			  var matcher = new RegExp( "^" + $.ui.autocomplete.escapeRegex( request.term ), "i" );
+			  var resultat = response( $.grep( cnae, function(item){
+				  return matcher.test(item.id);
+			  }) );
+		  }else{
+			  var matcher = new RegExp($.ui.autocomplete.escapeRegex( request.term ), "i" );
+			  var resultat = response( $.grep( tags, function(item){
+				  return matcher.test(item);
+			  }) );
+		  }
+		 
+		 return resultat;
+          
+      },
+        minLength: 1,
+        select: function(event, ui) {
+            // feed hidden id field
+            $("#sector_id").val(ui.item.id);
+            // update number of returned rows
+            $('#results_count').html('');
+        },
+        open: function(event, ui) {
+            // update number of returned rows
+            var len = $('.ui-autocomplete > li').length;
+            //$('#results_count').html('(#' + len + ')');
+        },
+        close: function(event, ui) {
+            // update number of returned rows
+            $('#results_count').html('');
+        },
+        // mustMatch implementation
+        change: function (event, ui) {
+            if (ui.item === null) {
+                $(this).val('');
+                $('#sector_id').val('');
+            }
+			
+        }
+    });
+
+    // mustMatch (no value) implementation
+    $("#sector").focusout(function() {
+        if ($("#sector").val() === '') {
+            $('#sector_id').val('');
+        }
+    });
+});
+$("#num_ocupats").focusout(function() {
+	if($("#num_ocupats").val().length > 0){
+		var num = parseFloat($("#num_ocupats").val().replace(',','.'));
+		var new_num = $("#num_ocupats").val(punts_milers(num.toFixed(0).toString().replace('.',',')));
+	}
+});
+
+$("#actiu_no_corrent").focusout(function() {
+	if($("#actiu_no_corrent").val().length > 0){
+		var num = parseFloat($("#actiu_no_corrent").val().replace(',','.'));
+		var new_num = $("#actiu_no_corrent").val(punts_milers(num.toFixed(2).toString().replace('.',',')));
+	}
+});
+$("#actiu_corrent").focusout(function() {
+	if($("#actiu_corrent").val().length > 0){
+		var num = parseFloat($("#actiu_corrent").val().replace(',','.'));
+		var new_num = $("#actiu_corrent").val(punts_milers(num.toFixed(2).toString().replace('.',',')));
+	}
+});
+$("#total-actiu").focusout(function() {
+	if($("#total-actiu").val().length > 0){
+		var num = parseFloat($("#total-actiu").val().replace(',','.'));
+		var new_num = $("#total-actiu").val(punts_milers(punts_milers(num.toFixed(2).toString().replace('.',','))));
+	}
+});
+$("#passiu_corrent").focusout(function() {
+	if($("#passiu_corrent").val().length > 0){
+		var num = parseFloat($("#passiu_corrent").val().replace(',','.'));
+		var new_num = $("#passiu_corrent").val(punts_milers(num.toFixed(2).toString().replace('.',',')));
+	}
+});
+$("#passiu_no_corrent").focusout(function() {
+	if($("#passiu_no_corrent").val().length > 0){
+		var num = parseFloat($("#passiu_no_corrent").val().replace(',','.'));
+		var new_num = $("#passiu_no_corrent").val(punts_milers(num.toFixed(2).toString().replace('.',',')));
+	}
+});
+$("#patrimoni_net").focusout(function() {
+	if($("#patrimoni_net").val().length > 0){
+		var num = parseFloat($("#patrimoni_net").val().replace(',','.'));
+		var new_num = $("#patrimoni_net").val(punts_milers(num.toFixed(2).toString().replace('.',',')));
+	}
+});
+$("#xifra_negocis").focusout(function() {
+	if($("#xifra_negocis").val().length > 0){
+		var num = parseFloat($("#xifra_negocis").val().replace(',','.'));
+		var new_num = $("#xifra_negocis").val(punts_milers(num.toFixed(2).toString().replace('.',',')));
+	}
+});
+$("#altres_ingressos").focusout(function() {
+	if($("#altres_ingressos").val().length > 0){
+		var num = parseFloat($("#altres_ingressos").val().replace(',','.'));
+		var new_num = $("#altres_ingressos").val(punts_milers(num.toFixed(2).toString().replace('.',',')));
+	}
+});
+$("#despeses_personal").focusout(function() {
+	if($("#despeses_personal").val().length > 0){
+		var num = parseFloat($("#despeses_personal").val().replace(',','.'));
+		var new_num = $("#despeses_personal").val(punts_milers(num.toFixed(2).toString().replace('.',',')));
+	}
+});
+$("#despeses_financeres").focusout(function() {
+	if($("#despeses_financeres").val().length > 0){
+		var num = parseFloat($("#despeses_financeres").val().replace(',','.'));
+		var new_num = $("#despeses_financeres").val(punts_milers(num.toFixed(2).toString().replace('.',',')));
+	}
+});
+$("#amortitzacio_immobilitzat").focusout(function() {
+	if($("#amortitzacio_immobilitzat").val().length > 0){
+		var num = parseFloat($("#amortitzacio_immobilitzat").val().replace(',','.'));
+		var new_num = $("#amortitzacio_immobilitzat").val(punts_milers(num.toFixed(2).toString().replace('.',',')));
+	}
+});
+$("#resultat_abans_impostos").focusout(function() {
+	if($("#resultat_abans_impostos").val().length > 0){
+		var num = parseFloat($("#resultat_abans_impostos").val().replace(',','.'));
+		var new_num = $("#resultat_abans_impostos").val(punts_milers(num.toFixed(2).toString().replace('.',',')));
+	}
+});
+$("#num_ocupats").focusin(function() {
+	if($("#num_ocupats").val().length > 0){
+		$("#num_ocupats").val(parseFloat($("#num_ocupats").val().split('.').join('').replace(',','.')));
+	}
+});
+$("#actiu_no_corrent").focusin(function() {
+	if($("#actiu_no_corrent").val().length > 0){
+		$("#actiu_no_corrent").val(parseFloat($("#actiu_no_corrent").val().split('.').join('').replace(',','.')));
+	}
+});
+$("#actiu_corrent").focusin(function() {
+	if($("#actiu_corrent").val().length > 0){
+		$("#actiu_corrent").val(parseFloat($("#actiu_corrent").val().split('.').join('').replace(',','.')));
+	}
+});
+$("#total-actiu").focusin(function() {
+	if($("#total-actiu").val().length > 0){
+		$("#total-actiu").val(parseFloat($("#total-actiu").val().split('.').join('').replace(',','.')));
+	}
+});
+$("#passiu_corrent").focusin(function() {
+	if($("#passiu_corrent").val().length > 0){
+		$("#passiu_corrent").val(parseFloat($("#passiu_corrent").val().split('.').join('').replace(',','.')));
+	}
+});
+$("#passiu_no_corrent").focusin(function() {
+	if($("#passiu_no_corrent").val().length > 0){
+		$("#passiu_no_corrent").val(parseFloat($("#passiu_no_corrent").val().split('.').join('').replace(',','.')));
+	}
+});
+$("#patrimoni_net").focusin(function() {
+	if($("#patrimoni_net").val().length > 0){
+		$("#patrimoni_net").val(parseFloat($("#patrimoni_net").val().split('.').join('').replace(',','.')));
+	}
+});
+$("#xifra_negocis").focusin(function() {
+	if($("#xifra_negocis").val().length > 0){
+		$("#xifra_negocis").val(parseFloat($("#xifra_negocis").val().split('.').join('').replace(',','.')));
+	}
+});
+$("#altres_ingressos").focusin(function() {
+	if($("#altres_ingressos").val().length > 0){
+		$("#altres_ingressos").val(parseFloat($("#altres_ingressos").val().split('.').join('').replace(',','.')));
+	}
+});
+$("#despeses_personal").focusin(function() {
+	if($("#despeses_personal").val().length > 0){
+		$("#despeses_personal").val(parseFloat($("#despeses_personal").val().split('.').join('').replace(',','.')));
+	}
+});
+$("#despeses_financeres").focusin(function() {
+	if($("#despeses_financeres").val().length > 0){
+		$("#despeses_financeres").val(parseFloat($("#despeses_financeres").val().split('.').join('').replace(',','.')));
+	}
+});
+$("#amortitzacio_immobilitzat").focusin(function() {
+	if($("#amortitzacio_immobilitzat").val().length > 0){
+		$("#amortitzacio_immobilitzat").val(parseFloat($("#amortitzacio_immobilitzat").val().split('.').join('').replace(',','.')));
+	}
+});
+$("#resultat_abans_impostos").focusin(function() {
+	if($("#resultat_abans_impostos").val().length > 0){
+		$("#resultat_abans_impostos").val(parseFloat($("#resultat_abans_impostos").val().split('.').join('').replace(',','.')));
+	}
+});
+<?php
+	for($i=1;$i<$compt_anys; $i++){
+	echo '$("#actiu_no_corrent_'.$i.'").focusout(function() {
+	if($("#actiu_no_corrent_'.$i.'").val().length > 0){
+		var num = parseFloat($("#actiu_no_corrent_'.$i.'").val().replace(",","."));
+		var new_num = $("#actiu_no_corrent_'.$i.'").val(punts_milers(num.toFixed(2).toString().replace(".",",")));
+	}
+});
+$("#actiu_corrent_'.$i.'").focusout(function() {
+	if($("#actiu_corrent_'.$i.'").val().length > 0){
+		var num = parseFloat($("#actiu_corrent_'.$i.'").val().replace(",","."));
+		var new_num = $("#actiu_corrent_'.$i.'").val(punts_milers(num.toFixed(2).toString().replace(".",",")));
+	}
+});
+$("#total-actiu_'.$i.'").focusout(function() {
+	if($("#total-actiu_'.$i.'").val().length > 0){
+		var num = parseFloat($("#total-actiu_'.$i.'").val().replace(",","."));
+		var new_num = $("#total-actiu_'.$i.'").val(punts_milers(num.toFixed(2).toString().replace(".",",")));
+	}
+});
+$("#passiu_corrent_'.$i.'").focusout(function() {
+	if($("#passiu_corrent_'.$i.'").val().length > 0){
+		var num = parseFloat($("#passiu_corrent_'.$i.'").val().replace(",","."));
+		var new_num = $("#passiu_corrent_'.$i.'").val(punts_milers(num.toFixed(2).toString().replace(".",",")));
+	}
+});
+$("#passiu_no_corrent_'.$i.'").focusout(function() {
+	if($("#passiu_no_corrent_'.$i.'").val().length > 0){
+		var num = parseFloat($("#passiu_no_corrent_'.$i.'").val().replace(",","."));
+		var new_num = $("#passiu_no_corrent_'.$i.'").val(punts_milers(num.toFixed(2).toString().replace(".",",")));
+	}
+});
+$("#patrimoni_net_'.$i.'").focusout(function() {
+	if($("#patrimoni_net_'.$i.'").val().length > 0){
+		var num = parseFloat($("#patrimoni_net_'.$i.'").val().replace(",","."));
+		var new_num = $("#patrimoni_net_'.$i.'").val(punts_milers(num.toFixed(2).toString().replace(".",",")));
+	}
+});
+$("#xifra_negocis_'.$i.'").focusout(function() {
+	if($("#xifra_negocis_'.$i.'").val().length > 0){
+		var num = parseFloat($("#xifra_negocis_'.$i.'").val().replace(",","."));
+		var new_num = $("#xifra_negocis_'.$i.'").val(punts_milers(num.toFixed(2).toString().replace(".",",")));
+	}
+});
+$("#altres_ingressos_'.$i.'").focusout(function() {
+	if($("#altres_ingressos_'.$i.'").val().length > 0){
+		var num = parseFloat($("#altres_ingressos_'.$i.'").val().replace(",","."));
+		var new_num = $("#altres_ingressos_'.$i.'").val(punts_milers(num.toFixed(2).toString().replace(".",",")));
+	}
+});
+$("#despeses_personal_'.$i.'").focusout(function() {
+	if($("#despeses_personal_'.$i.'").val().length > 0){
+		var num = parseFloat($("#despeses_personal_'.$i.'").val().replace(",","."));
+		var new_num = $("#despeses_personal_'.$i.'").val(punts_milers(num.toFixed(2).toString().replace(".",",")));
+	}
+});
+$("#despeses_financeres_'.$i.'").focusout(function() {
+	if($("#despeses_financeres_'.$i.'").val().length > 0){
+		var num = parseFloat($("#despeses_financeres_'.$i.'").val().replace(",","."));
+		var new_num = $("#despeses_financeres_'.$i.'").val(punts_milers(num.toFixed(2).toString().replace(".",",")));
+	}
+});
+$("#amortitzacio_immobilitzat_'.$i.'").focusout(function() {
+	if($("#amortitzacio_immobilitzat_'.$i.'").val().length > 0){
+		var num = parseFloat($("#amortitzacio_immobilitzat_'.$i.'").val().replace(",","."));
+		var new_num = $("#amortitzacio_immobilitzat_'.$i.'").val(punts_milers(num.toFixed(2).toString().replace(".",",")));
+	}
+});
+$("#resultat_abans_impostos_'.$i.'").focusout(function() {
+	if($("#resultat_abans_impostos_'.$i.'").val().length > 0){
+		var num = parseFloat($("#resultat_abans_impostos_'.$i.'").val().replace(",","."));
+		var new_num = $("#resultat_abans_impostos_'.$i.'").val(punts_milers(num.toFixed(2).toString().replace(".",",")));
+	}
+});';
+
+echo '$("#actiu_no_corrent_'.$i.'").focusin(function() {
+	if($("#actiu_no_corrent_'.$i.'").val().length > 0){
+		$("#actiu_no_corrent_'.$i.'").val(parseFloat($("#actiu_no_corrent_'.$i.'").val().split(".").join("").split(".").join("").split(",").join(".")));
+	}
+});
+$("#actiu_corrent_'.$i.'").focusin(function() {
+	if($("#actiu_corrent_'.$i.'").val().length > 0){
+		$("#actiu_corrent_'.$i.'").val(parseFloat($("#actiu_corrent_'.$i.'").val().split(".").join("").split(".").join("").split(",").join(".")));
+	}
+});
+$("#total-actiu_'.$i.'").focusin(function() {
+	if($("#total-actiu_'.$i.'").val().length > 0){
+		$("#total-actiu_'.$i.'").val(parseFloat($("#total-actiu_'.$i.'").val().split(".").join("").split(".").join("").split(",").join(".")));
+	}
+});
+$("#passiu_corrent_'.$i.'").focusin(function() {
+	if($("#passiu_corrent_'.$i.'").val().length > 0){
+		$("#passiu_corrent_'.$i.'").val(parseFloat($("#passiu_corrent_'.$i.'").val().split(".").join("").split(".").join("").split(",").join(".")));
+	}
+});
+$("#passiu_no_corrent_'.$i.'").focusin(function() {
+	if($("#passiu_no_corrent_'.$i.'").val().length > 0){
+		$("#passiu_no_corrent_'.$i.'").val(parseFloat($("#passiu_no_corrent_'.$i.'").val().split(".").join("").split(".").join("").split(",").join(".")));
+	}
+});
+$("#patrimoni_net_'.$i.'").focusin(function() {
+	if($("#patrimoni_net_'.$i.'").val().length > 0){
+		$("#patrimoni_net_'.$i.'").val(parseFloat($("#patrimoni_net_'.$i.'").val().split(".").join("").split(".").join("").split(",").join(".")));
+	}
+});
+$("#xifra_negocis_'.$i.'").focusin(function() {
+	if($("#xifra_negocis_'.$i.'").val().length > 0){
+		$("#xifra_negocis_'.$i.'").val(parseFloat($("#xifra_negocis_'.$i.'").val().split(".").join("").split(".").join("").split(",").join(".")));
+	}
+});
+$("#altres_ingressos_'.$i.'").focusin(function() {
+	if($("#altres_ingressos_'.$i.'").val().length > 0){
+		$("#altres_ingressos_'.$i.'").val(parseFloat($("#altres_ingressos_'.$i.'").val().split(".").join("").split(".").join("").split(",").join(".")));
+	}
+});
+$("#despeses_personal_'.$i.'").focusin(function() {
+	if($("#despeses_personal_'.$i.'").val().length > 0){
+		$("#despeses_personal_'.$i.'").val(parseFloat($("#despeses_personal_'.$i.'").val().split(".").join("").split(".").join("").split(",").join(".")));
+	}
+});
+$("#despeses_financeres_'.$i.'").focusin(function() {
+	if($("#despeses_financeres_'.$i.'").val().length > 0){
+		$("#despeses_financeres_'.$i.'").val(parseFloat($("#despeses_financeres_'.$i.'").val().split(".").join("").split(".").join("").split(",").join(".")));
+	}
+});
+$("#amortitzacio_immobilitzat_'.$i.'").focusin(function() {
+	if($("#amortitzacio_immobilitzat_'.$i.'").val().length > 0){
+		$("#amortitzacio_immobilitzat_'.$i.'").val(parseFloat($("#amortitzacio_immobilitzat_'.$i.'").val().split(".").join("").split(".").join("").split(",").join(".")));
+	}
+});
+$("#resultat_abans_impostos_'.$i.'").focusin(function() {
+	if($("#resultat_abans_impostos_'.$i.'").val().length > 0){
+		$("#resultat_abans_impostos_'.$i.'").val(parseFloat($("#resultat_abans_impostos_'.$i.'").val().split(".").join("").split(".").join("").split(",").join(".")));
+	}
+});';
+	}
+?>
+
+
+	
+//POSICIONADOR DE RENDIBILITAT	
+
+//ROE = Resultat ordinari de l'exercici (abans d'impostos)/Patrimoni net
+$("#resultat_abans_impostos").focusout(function() {
+	function ROE() {
+		var resultat_abans_impostos = $("#resultat_abans_impostos").val().replace(".","").split(".").join("").split(",").join(".");
+		var patrimoni_net = $("#patrimoni_net").val().replace(".","").split(".").join("").split(",").join(".");
+		resultat_abans_impostos = parseFloat(resultat_abans_impostos);
+		patrimoni_net = parseFloat(patrimoni_net);
+		return resultat_abans_impostos/patrimoni_net;
+	}
+	if($("#resultat_abans_impostos").val().length > 0 && $("#patrimoni_net").val().length > 0 && $("#calculadora1").val() == 1){
+		var ROE = ROE().toFixed(2);
+		console.log("ROE: "+ROE);
+	}
+});
+//ROA = (Resultat ordinari de l'exercici (abans d'impostos)-Despeses financeres i similars)/Actiu total
+$("#resultat_abans_impostos").focusout(function() {
+	function ROA() {
+		var resultat_abans_impostos = $("#resultat_abans_impostos").val().replace(".","").split(".").join("").split(",").join(".");
+		var despeses_financeres = $("#despeses_financeres").val().replace(".","").split(".").join("").split(",").join(".");
+		var actiu_total = $("#total-actiu").val().replace(".","").split(".").join("").split(",").join(".");
+		resultat_abans_impostos = parseFloat(resultat_abans_impostos);
+		despeses_financeres = parseFloat(despeses_financeres);
+		actiu_total = parseFloat(actiu_total);
+		return (resultat_abans_impostos-despeses_financeres)/actiu_total;
+	}
+	if($("#resultat_abans_impostos").val().length > 0 && $("#despeses_financeres").val().length > 0 && $("#total-actiu").val().length > 0 && $("#calculadora1").val() == 1){
+		var ROA = ROA().toFixed(2);
+		console.log("ROA: "+ROA);
+	}
+	
+});
+
+//Palanquejament financer = ((Passiu total+Patrimoni net)/Patrimoni net)*(Resultat ordinari de l'exercici (abans d'impostos)/(Resultat ordinari de l'exercici (abans d'impostos)+Despeses financeres i similars))
+$("#resultat_abans_impostos").focusout(function() {
+	function palanquejament_financer() {
+		var resultat_abans_impostos = $("#resultat_abans_impostos").val().replace(".","").split(".").join("").split(",").join(".");		
+		var passiu_corrent = $("#passiu_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+		var passiu_no_corrent = $("#passiu_no_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+		var patrimoni_net = $("#patrimoni_net").val().replace(".","").split(".").join("").split(",").join(".");
+		var despeses_financeres = $("#despeses_financeres").val().replace(".","").split(".").join("").split(",").join(".");
+		
+		resultat_abans_impostos = parseFloat(resultat_abans_impostos);
+		passiu_corrent = parseFloat(passiu_corrent);
+		passiu_no_corrent = parseFloat(passiu_no_corrent);
+		patrimoni_net = parseFloat(patrimoni_net);
+		despeses_financeres = parseFloat(despeses_financeres);
+		return ((passiu_corrent+passiu_no_corrent+patrimoni_net)/patrimoni_net)*(resultat_abans_impostos/(resultat_abans_impostos-despeses_financeres));
+	}
+	if($("#resultat_abans_impostos").val().length > 0 && $("#passiu_corrent").val().length > 0 && $("#passiu_no_corrent").val().length > 0 && $("#patrimoni_net").val().length > 0 && $("#despeses_financeres").val().length > 0 && $("#calculadora1").val() == 1){
+		var palanquejament_financer = palanquejament_financer().toFixed(2);
+		console.log("Palanquejament financer: "+palanquejament_financer);
+	}
+});
+//Marge	= (Resultat ordinari de l'exercici (abans d'impostos)-Despeses financeres i similars)/(Import net de la xifra de negocis+Altres ingressos d'explotació)
+$("#resultat_abans_impostos").focusout(function() {
+	function marge() {
+		var resultat_abans_impostos = $("#resultat_abans_impostos").val().replace(".","").split(".").join("").split(",").join(".");	
+		var despeses_financeres = $("#despeses_financeres").val().replace(".","").split(".").join("").split(",").join(".");	
+		var xifra_negocis = $("#xifra_negocis").val().replace(".","").split(".").join("").split(",").join(".");
+		var altres_ingressos = $("#altres_ingressos").val().replace(".","").split(".").join("").split(",").join(".");		
+		
+		resultat_abans_impostos = parseFloat(resultat_abans_impostos);
+		despeses_financeres = parseFloat(despeses_financeres);
+		xifra_negocis = parseFloat(xifra_negocis);
+		altres_ingressos = parseFloat(altres_ingressos);
+		
+		return (resultat_abans_impostos-despeses_financeres)/(xifra_negocis+altres_ingressos);
+	}
+	if($("#resultat_abans_impostos").val().length > 0 && $("#despeses_financeres").val().length > 0 && $("#xifra_negocis").val().length > 0 && $("#altres_ingressos").val().length > 0 && $("#calculadora1").val() == 1){
+		var marge = marge().toFixed(2);
+		console.log("Marge: "+marge);
+	}
+});
+
+//Rotació = (Import net de la xifra de negocis+Altres ingressos d'explotació)/Actiu total
+$("#altres_ingressos").focusout(function() {
+	function rotacio() {
+		var xifra_negocis = $("#xifra_negocis").val().replace(".","").split(".").join("").split(",").join(".");
+		var altres_ingressos = $("#altres_ingressos").val().replace(".","").split(".").join("").split(",").join(".");
+		var actiu_total = $("#total-actiu").val().replace(".","").split(".").join("").split(",").join(".");
+			
+		xifra_negocis = parseFloat(xifra_negocis);
+		altres_ingressos = parseFloat(altres_ingressos);
+		actiu_total = parseFloat(actiu_total);	
+		
+		return (xifra_negocis+altres_ingressos)/actiu_total;
+	}
+	if($("#xifra_negocis").val().length > 0 && $("#altres_ingressos").val().length > 0 && $("#total-actiu").val().length > 0 && $("#calculadora1").val() == 1){
+		var rotacio = rotacio().toFixed(2);
+		console.log("Rotació: "+rotacio);
+	}
+});
+	
+//CALCULADORA DE PRODUCTIVITAT	
+//Productivitat del capital	(Resultat ordinari de l'exercici (abans d'impostos)-Despeses de personal-Despeses financeres i similars-Dotació a l'amortització de l'immobilitzat)/Actiu total
+$("#resultat_abans_impostos").focusout(function() {
+	function productivitat_capital() {
+		var resultat_abans_impostos = $("#resultat_abans_impostos").val().replace(".","").split(".").join("").split(",").join(".");
+		var despeses_personal = $("#despeses_personal").val().replace(".","").split(".").join("").split(",").join(".");
+		var despeses_financeres = $("#despeses_financeres").val().replace(".","").split(".").join("").split(",").join(".");
+		var actiu_total = $("#total-actiu").val().replace(".","").split(".").join("").split(",").join(".");
+		var amortitzacio_immobilitzat = $("#amortitzacio_immobilitzat").val().replace(".","").split(".").join("").split(",").join(".");
+			
+		resultat_abans_impostos = parseFloat(resultat_abans_impostos);
+		despeses_personal = parseFloat(despeses_personal);
+		despeses_financeres = parseFloat(despeses_financeres);	
+		amortitzacio_immobilitzat = parseFloat(amortitzacio_immobilitzat);
+		actiu_total = parseFloat(actiu_total);
+		
+		return (resultat_abans_impostos-despeses_personal-despeses_financeres-amortitzacio_immobilitzat)/actiu_total;
+	}
+	if($("#resultat_abans_impostos").val().length > 0 && $("#despeses_personal").val().length > 0 && $("#despeses_financeres").val().length > 0 && $("#total-actiu").val().length > 0 &&  $("#amortitzacio_immobilitzat").val().length > 0 && $("#calculadora2").val() == 1){
+		var productivitat_capital = productivitat_capital().toFixed(2);
+		console.log("Productivitat del capital: "+productivitat_capital);
+	}
+});
+//Cost financer mitjà = Despeses financeres i similars/Passiu total
+$("#despeses_financeres").focusout(function() {
+	function cost_financer_mitja() {
+		var despeses_financeres = $("#despeses_financeres").val().replace(".","").split(".").join("").split(",").join(".");
+		var passiu_corrent = $("#passiu_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+		var passiu_no_corrent = $("#passiu_no_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+			
+		despeses_financeres = parseFloat(despeses_financeres);
+		passiu_corrent = parseFloat(passiu_corrent);
+		passiu_no_corrent = parseFloat(passiu_no_corrent);	
+		
+		return (-1)*(despeses_financeres/(passiu_corrent+passiu_no_corrent));
+	}
+	if($("#despeses_financeres").val().length > 0 && $("#passiu_corrent").val().length > 0 && $("#passiu_no_corrent").val().length > 0 && $("#calculadora2").val() == 1){
+		var cost_financer_mitja = cost_financer_mitja().toFixed(2);
+		console.log("Cost financer mitjà : "+cost_financer_mitja);
+	}
+});
+//Productivitat del treball = (Resultat ordinari de l'exercici (abans d'impostos)-Despeses de personal-Despeses financeres i similars-Dotació a l'amortització de l'immobilitzat)/Treballadors en plantilla
+$("#resultat_abans_impostos").focusout(function() {
+	function productivitat_treball() {
+		var resultat_abans_impostos = $("#resultat_abans_impostos").val().replace(".","").split(".").join("").split(",").join(".");
+		var despeses_personal = $("#despeses_personal").val().replace(".","").split(".").join("").split(",").join(".");
+		var despeses_financeres = $("#despeses_financeres").val().replace(".","").split(".").join("").split(",").join(".");
+		var amortitzacio_immobilitzat = $("#amortitzacio_immobilitzat").val().replace(".","").split(".").join("").split(",").join(".");
+		var num_ocupats = $("#num_ocupats").val().replace(".","").split(".").join("").split(",").join(".");
+			
+		resultat_abans_impostos = parseFloat(resultat_abans_impostos);
+		despeses_personal = parseFloat(despeses_personal);
+		despeses_financeres = parseFloat(despeses_financeres);	
+		amortitzacio_immobilitzat = parseFloat(amortitzacio_immobilitzat);
+		num_ocupats = parseFloat(num_ocupats);	
+		
+		return (resultat_abans_impostos-despeses_personal-despeses_financeres-amortitzacio_immobilitzat)/num_ocupats;
+	}
+	if($("#resultat_abans_impostos").val().length > 0 && $("#despeses_personal").val().length > 0 && $("#despeses_financeres").val().length > 0 && $("#amortitzacio_immobilitzat").val().length > 0 && $("#num_ocupats").val().length > 0 && $("#calculadora2").val() == 1){
+		var productivitat_treball = productivitat_treball().toFixed(2);
+		console.log("Productivitat del treball: "+productivitat_treball);
+	}
+});
+//Costos laborals unitaris = (Despeses de personal/Treballadors en plantilla)/((Resultat ordinari de l'exercici (abans d'impostos)-Despeses de personal-Despeses financeres i similars-Dotació a l'amortització de l'immobilitzat)/Treballadors en plantilla)
+$("#resultat_abans_impostos").focusout(function() {
+	function costos_laborals_unitaris() {
+		var resultat_abans_impostos = $("#resultat_abans_impostos").val().replace(".","").split(".").join("").split(",").join(".");
+		var despeses_personal = $("#despeses_personal").val().replace(".","").split(".").join("").split(",").join(".");
+		var despeses_financeres = $("#despeses_financeres").val().replace(".","").split(".").join("").split(",").join(".");
+		var amortitzacio_immobilitzat = $("#amortitzacio_immobilitzat").val().replace(".","").split(".").join("").split(",").join(".");
+		var num_ocupats = $("#num_ocupats").val().replace(".","").split(".").join("").split(",").join(".");
+			
+		resultat_abans_impostos = parseFloat(resultat_abans_impostos);
+		despeses_personal = parseFloat(despeses_personal);
+		despeses_financeres = parseFloat(despeses_financeres);	
+		amortitzacio_immobilitzat = parseFloat(amortitzacio_immobilitzat);
+		num_ocupats = parseFloat(num_ocupats);	
+		
+		return (despeses_personal/num_ocupats)/((resultat_abans_impostos-despeses_personal-despeses_financeres-amortitzacio_immobilitzat)/num_ocupats);
+	}
+	if($("#resultat_abans_impostos").val().length > 0 && $("#despeses_personal").val().length > 0 && $("#despeses_financeres").val().length > 0 && $("#amortitzacio_immobilitzat").val().length > 0 && $("#num_ocupats").val().length > 0 && $("#calculadora2").val() == 1){
+		var costos_laborals_unitaris = costos_laborals_unitaris().toFixed(2);
+		console.log("Costos laborals unitaris: "+costos_laborals_unitaris);
+	}
+});
+
+//Despeses de personal per treballador = Despeses de personal/Treballadors en plantilla
+$("#despeses_personal").focusout(function() {
+	function despeses_personal_per_treballador() {
+		var despeses_personal = $("#despeses_personal").val().replace(".","").split(".").join("").split(",").join(".");
+		var num_ocupats = $("#num_ocupats").val().replace(".","").split(".").join("").split(",").join(".");
+			
+		despeses_personal = parseFloat(despeses_personal);
+		num_ocupats = parseFloat(num_ocupats);	
+		
+		return (-1)*(despeses_personal/num_ocupats);
+	}
+	if($("#despeses_personal").val().length > 0 && $("#num_ocupats").val().length > 0 && $("#calculadora2").val() == 1){
+		var despeses_personal_per_treballador = despeses_personal_per_treballador().toFixed(2);
+		console.log("Despeses de personal per treballador: "+despeses_personal_per_treballador);
+	}
+});
+	
+//MARCADOR D'EQUILIBRI FINANCER	
+//Endeutament = (Passiu total+Patrimoni net)/Patrimoni net
+$("#patrimoni_net").focusout(function() {
+	function endeutament() {
+		var passiu_corrent = $("#passiu_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+		var passiu_no_corrent = $("#passiu_no_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+		var patrimoni_net = $("#patrimoni_net").val().replace(".","").split(".").join("").split(",").join(".");
+			
+		passiu_corrent = parseFloat(passiu_corrent);
+		passiu_no_corrent = parseFloat(passiu_no_corrent);	
+		patrimoni_net = parseFloat(patrimoni_net);	
+		
+		return (passiu_corrent+passiu_no_corrent+patrimoni_net)/patrimoni_net;
+	}
+	if($("#patrimoni_net").val().length > 0 && $("#passiu_corrent").val().length > 0 && $("#passiu_no_corrent").val().length > 0 && $("#calculadora3").val() == 1){
+		var endeutament = endeutament().toFixed(2);
+		console.log("Endeutament: "+endeutament);
+	}
+});
+//Solvència = Actiu total/Passiu total
+$("#passiu_no_corrent").focusout(function() {
+	function solvencia() {
+		var actiu_corrent = $("#actiu_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+		var actiu_no_corrent = $("#actiu_no_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+		var passiu_corrent = $("#passiu_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+		var passiu_no_corrent = $("#passiu_no_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+
+		actiu_corrent = parseFloat(actiu_corrent);	
+		actiu_no_corrent = parseFloat(actiu_no_corrent);		
+		passiu_corrent = parseFloat(passiu_corrent);
+		passiu_no_corrent = parseFloat(passiu_no_corrent);	
+		
+		return (actiu_corrent+actiu_no_corrent)/(passiu_corrent+passiu_no_corrent);
+	}
+	if($("#actiu_corrent").val().length > 0 && $("#actiu_no_corrent").val().length > 0 && $("#passiu_corrent").val().length > 0 && $("#passiu_no_corrent").val().length > 0 && $("#calculadora3").val() == 1){
+		var solvencia = solvencia().toFixed(2);
+		console.log("Solvència: "+solvencia);
+	}
+});
+//Liquiditat = Actiu corrent/Passiu corrent
+$("#passiu_corrent").focusout(function() {
+	function liquiditat() {
+		var actiu_corrent = $("#actiu_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+		var passiu_corrent = $("#passiu_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+
+		actiu_corrent = parseFloat(actiu_corrent);			
+		passiu_corrent = parseFloat(passiu_corrent);
+		
+		return actiu_corrent/passiu_corrent;
+	}
+	if($("#actiu_corrent").val().length > 0 && $("#passiu_corrent").val().length > 0 && $("#calculadora3").val() == 1){
+		var liquiditat = liquiditat().toFixed(2);
+		console.log("Liquiditat: "+liquiditat);
+	}
+});
+//Fons de maniobra = (Patrimoni net + Passiu no corrent)/Actiu no corrent
+$("#patrimoni_net").focusout(function() {
+	function fons_de_maniobra() {
+		var actiu_no_corrent = $("#actiu_no_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+		var passiu_no_corrent = $("#passiu_no_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+		var patrimoni_net = $("#patrimoni_net").val().replace(".","").split(".").join("").split(",").join(".");
+
+		actiu_no_corrent = parseFloat(actiu_no_corrent);			
+		passiu_no_corrent = parseFloat(passiu_no_corrent);
+		patrimoni_net = parseFloat(patrimoni_net);
+		
+		return (patrimoni_net+passiu_no_corrent)/actiu_no_corrent;
+	}
+	if($("#patrimoni_net").val().length > 0 && $("#passiu_no_corrent").val().length > 0 && $("#actiu_no_corrent").val().length > 0 && $("#calculadora3").val() == 1){
+		var fons_de_maniobra = fons_de_maniobra().toFixed(2);
+		console.log("Fons de maniobra: "+fons_de_maniobra);
+	}
+});
+//Autonomia financera = Patrimoni net/(Patrimoni net+Passiu total)
+$("#patrimoni_net").focusout(function() {
+	function autonomia_financera() {
+		var passiu_corrent = $("#passiu_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+		var passiu_no_corrent = $("#passiu_no_corrent").val().replace(".","").split(".").join("").split(",").join(".");
+		var patrimoni_net = $("#patrimoni_net").val().replace(".","").split(".").join("").split(",").join(".");
+
+		passiu_corrent = parseFloat(passiu_corrent);			
+		passiu_no_corrent = parseFloat(passiu_no_corrent);
+		patrimoni_net = parseFloat(patrimoni_net);
+		
+		return patrimoni_net/(patrimoni_net+passiu_corrent+passiu_no_corrent);
+	}
+	if($("#patrimoni_net").val().length > 0 && $("#passiu_corrent").val().length > 0 && $("#passiu_no_corrent").val().length > 0 && $("#calculadora3").val() == 1){
+		var autonomia_financera = autonomia_financera().toFixed(2);
+		console.log("Autonomia financera: "+autonomia_financera);
+	}
+});
+
+
+<?php if (empty($_GET['r']) && (empty($_GET['id_form']) || $_GET['id_form']=="") && count($array_plantilles)>0) {  ?>
+	$(document).ready( 
+		function () { 
+			$('#modal_sense')[0].click(); 
+		}
+	);
+<?php } ?>
+</script>  
+
+</body>
+</html>

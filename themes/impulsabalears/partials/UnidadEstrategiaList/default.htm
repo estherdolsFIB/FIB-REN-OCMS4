@@ -1,0 +1,122 @@
+<style>
+    .c-description--v1 ul li {
+        margin-bottom: 0 !important;
+    }
+</style>
+<div class="js-tab-container u-font-size-m u-pdv-xl">
+    <ul class="c-tabs__list u-align-center js-tab-selector u-flex">
+        {% for year in years %}
+        <li class="{% if loop.index == 1 %}u-pdr-s{% else %}u-pdh-s{% endif %}"><a class="{% if loop.index == 1 %}is-active{% endif %}" href="#" data-target="tab{{ year }}">{{ year }}</a></li>
+        {% endfor %}
+    </ul>
+    <div class="c-tabs__container u-pdv-xl">
+        {% for year in years %}
+        <div class="c-tabs__item {% if loop.index == 1 %}is-active{% endif %}" data-tab="tab{{ year }}">
+            {% for serie in series %}
+            {% if serie.year|date('Y') == year %}
+            <div class="o-layout o-layout--gutter-l u-mrb-m u-flex-middle" data-aos="fade-up" data-aos-duration="1000">
+                <div class="o-layout__item {% for session in serie.sessions %}{% if session.image %} u-3/3@m {% else %} u-2/3@m {% endif %}{% endfor %} u-pdb-none">
+                    <div class="c-title--v1 u-mrb-m u-font-size-xl" data-aos="fade-up" data-aos-duration="1000">
+                        {{ 'Serie'|_ }} {{ serie.number }} · {{ serie.name }}
+                    </div>
+                    <div class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary u-mrt-l">
+                        {% if serie.initiative %}
+                        <p><b>{{ 'Iniciativa estratégica'|_ }}:</b> <a href="{{ 'iniciativas'|page({ slug:sessions[loop.index].initiative.slug })}}">{{ serie.initiative.name }}</a></p>
+                        {% endif %}
+                        {% if serie.intervention %}
+                        <p><b>{{ 'Actuación'|_ }}:</b> {{ serie.intervention.name }} </p>
+                        {% endif %}
+                    </div>
+
+                    {% for session in serie.sessions %}
+                    <div class="o-layout o-layout--gutter-l">
+                        {% if session.image %}
+                            <img class="o-layout__item u-1/3@s u-images--fixed-height u-mrt-xl" src="{{ session.image.thumb(auto, auto) }}" alt="{{ session.title }}">
+                        {% endif %}
+                    <div class="o-layout__item {% if session.image %} u-2/3@m {% else %} u-3/3@m {% endif %}">
+                    <div class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary u-mrt-l u-mrb-l">
+                        <p class="u-color-primary u-font-size-l"><b>{{ 'Sesión'|_ }} {{ session.number }}</b></p>
+                        {% if session.date_end and session.duration %}
+                            {% if session.date_end|date('Y-m-d') == session.date|date_modify("+1 day")|date('Y-m-d') %}
+                            <p><b>{{ 'Fecha'|_ }}:</b>{{ session.date|date('j') }} {{ 'y'|_ }} {{ session.date_end|date('j') }} {{ months[this.site.code][(session.date_end|date('m'))-1] }} {{ 'de'|_ }} {{ session.date|date('Y') }} </p>
+                            {% else %}
+                            <p><b>{{ 'Fecha'|_ }}:</b> {{ session.date|date("j") }} {{ months[this.site.code][(session.date|date("m"))-1] }} {{ 'al'|_ }} {{ session.date_end|date("j") }} {{ months[this.site.code][(session.date_end|date("m"))-1] }} · <b>{{ 'Duración'|_ }}:</b> {{ session.duration }} </p>
+                            {% endif %}
+                        {% elseif session.date_end and not session.duration %}
+                            {% if session.date_end|date('Y-m-d') == session.date|date_modify("+1 day")|date('Y-m-d') %}
+                            <p>{{ session.date|date('j') }} {{ 'y'|_ }} {{ session.date_end|date('j') }} {{ months[this.site.code][(session.date_end|date('m'))-1] }} {{ 'de'|_ }} {{ session.date|date('Y') }} </p>
+                            {% else %}
+                            <p><b>{{ 'Fecha'|_ }}:</b> {{ session.date|date("j") }} {{ months[this.site.code][(session.date|date("m"))-1] }} {{ 'al'|_ }} {{ session.date_end|date("j") }} {{ months[this.site.code][(session.date_end|date("m"))-1] }} </p>
+                            {% endif %}
+                        {% elseif not session.date_end and session.duration %}
+                        <p><b>{{ 'Fecha'|_ }}:</b> {{ session.date|date("j") }} {{ months[this.site.code][(session.date|date("m"))-1] }} · <b>{{ 'Duración'|_ }}:</b> {{ session.duration }} </p>
+                        {% else %}
+                        <p><b>{{ 'Fecha'|_ }}:</b> {{ session.date|date("d/m") }} </p>
+                        {% endif %}
+                        {% if session.goal %}
+                        <p><b>{{ 'Objetivos'|_ }}:</b> {{ session.goal|striptags('<strong><em><u>')|raw }}  </p>
+                        {% endif %}
+                        {% if session.main_aspects %}
+                        <p><b>{{ 'Aspectos principales'|_ }}:</b> {{ session.main_aspects|raw }}  </p>
+                        {% endif %}
+                        {% if session.files|length > 0 %}
+                        <p class="c-events-info"><a href="{{ session.files.first.path }}" target="_blank">{{ 'Ver resultados'|_ }}</a></p>
+                        {% endif %}
+                    </div>
+                    </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="o-layout__item u-1/1">
+                    <div class="js-accordion-selector" data-aos="fade-up" data-aos-duration="1000">
+                        {% if serie.participants %}
+                        {% set pTypes = [] %}
+                        {% for sParticipant in serie.participants %}
+                        {% if sParticipant.type.name not in pTypes %}
+                        {% set pTypes = pTypes|merge([sParticipant.type.name]) %}
+                        {% endif %}
+                        {% endfor %}
+                        {% endif %}
+                        {% for type in pTypes %}
+                        <div class="o-wrapper c-accordion">
+                            <div class="
+                                    c-accordion__item
+                                    js-accordion
+                                    {#u-font-size-l
+                                    u-font-weight-400#}
+                                    u-position-relative
+                                "> {{ type }} <span {#class="c-accordion__floating-controls"#}>+</span>
+                            </div>
+                            <div class="c-accordion__content">
+                                <div class="c-description--v1">
+                                    <ul>
+                                        {% if type == fourthType %}
+                                            {% set participants = serie.participants|sort((a, b) => a.surname <=> b.surname) %}
+                                        {% else %}
+                                            {% set participants = serie.participants|sort((a, b) => a.company <=> b.company) %}
+                                        {% endif %}
+                                        {% for participant in participants %}
+                                        {% if participant.type.name == type %}
+                                            <li>
+                                                {% if participant.name %}
+                                                {{ participant.treatment.name }} {{ participant.name }} {{ participant.surname }},
+                                                {% endif %}
+                                                {{ participant.company }}
+                                            </li>
+                                        {% endif %}
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        {% set pTypes = [] %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+</div>

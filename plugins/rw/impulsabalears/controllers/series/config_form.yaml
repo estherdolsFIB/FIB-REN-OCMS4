@@ -1,0 +1,10 @@
+name: Series
+form: $/rw/impulsabalears/models/serie/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Serie
+defaultRedirect: rw/impulsabalears/series
+create:
+    redirect: 'rw/impulsabalears/series/update/:id'
+    redirectClose: rw/impulsabalears/series
+update:
+    redirect: rw/impulsabalears/series
+    redirectClose: rw/impulsabalears/series

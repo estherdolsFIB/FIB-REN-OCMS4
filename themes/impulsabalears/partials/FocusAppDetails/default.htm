@@ -1,0 +1,117 @@
+<div class="u-pdt-xxxl u-pdb-xl u-pdv-xxxl@m u-pdv-xxxh@l" >
+    <div class="o-wrapper o-wrapper--l u-pdt-xl u-pdt-xxxh@xl">
+        <h1 class="c-title--v6">{{ focus.title }}</h1>
+        <div class="u-mrt-xl u-mrt-xxxl@m u-mrt-xxxh@xl">
+            <div class="o-layout o-layout--gutter-m">
+                <div class="o-layout__item u-1/2@m u-flex">
+                    <div class="c-box-icg c-box-icg--grey">
+                        <div class="c-box-icg__title">{{ '¿Qué es?'|_ }}</div>
+                        <div class="c-box-icg__description u-mrt-s u-mrb-xl@m">{{ focus.definition|raw }}</div>
+                    </div>
+                </div>
+                <div class="o-layout__item u-1/2@m u-flex">
+                    <div class="c-box-icg c-box-icg--primary">
+                        <div class="c-box-icg__title">{{ '¿Qué ofrece?'|_ }}</div>
+                        <div class="c-box-icg__description u-mrt-s u-mrb-xl@m">{{ focus.offering|raw }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if focus.is_patrono and (not user or (user and 'patronos' not in user.groups|column('code') and 'empleado-patrono' not in user.groups|column('code'))) %}
+            <div class="u-pdh-xxxh@m u-mrt-xh">
+                <div class="u-flex u-flex-between u-flex-bottom">
+                    <div class="u-pdr-xxxh@m u-pdr-s">
+                        <div class="c-title c-title--v5 u-color-primary">{{ focus.comment ? focus.comment : 'Contenido solo visible para Patronos'|_ }}
+                        </div>
+                        <div class="c-description--v2 u-color-primary u-mrt-m">
+                            {{ 'Esta aplicación es de uso exclusivo para nuestros patronos.'|_ }}<br>
+                            {{ 'Contacta con nosotros para que podamos ayudarte.'|_ }}
+                        </div>
+                    </div>
+                    <div class="u-flex-shrink-0">
+                        <img src="{{ 'assets/images/usuario2.svg'|theme }}" alt=""/>
+                    </div>
+                </div>
+            </div>
+            <div class="u-align-right u-mrt-xl u-mrt-xxl@m u-mrt-xh@xl">
+                <a class="c-btn c-btn--primary c-btn--fw-mb u-mrb-xs u-mrb-none@s" href="{{ 'index'|page }}" >{{ 'Volver a
+                        web impulsa'|_ }}</a>
+                {% if not user %}
+                    <a class="c-btn c-btn--grey c-btn--fw-mb u-mrl-s@s" data-toggle-class="is-active" data-toggle-class-item="login" href="#">{{ 'Accede o regístrate como usuario'|_ }}</a>
+                {% endif %}
+            </div>
+        {% elseif not user and not focus.is_patrono %}
+            <div class="u-align-right u-mrt-xl u-mrt-xxl@m u-mrt-xh@xl">
+                <a class="c-btn c-btn--primary c-btn--fw-mb u-mrb-xs u-mrb-none@s" href="{{ 'index'|page }}" >{{ 'Volver a
+                        web impulsa'|_ }}</a>
+                <a class="c-btn c-btn--grey c-btn--fw-mb u-mrl-s@s" data-toggle-class="is-active" data-toggle-class-item="login" href="#">{{ 'Accede o regístrate como usuario'|_ }}</a>
+            </div>
+        {% else %}
+{#            {% if isMobile %}#}
+                <div class="u-pdh-xxxh@m u-mrt-xh u-display-none@l">
+                    <div class="u-flex u-flex-between u-flex-bottom">
+                        <div class="u-pdr-xxxh@m u-pdr-s">
+                            <div class="c-title c-title--v5 u-color-primary">{{ focus.comment ? focus.comment : 'Solo en versión escritorio'|_ }}</div>
+                            <div class="c-description--v2 u-color-primary u-mrt-m">
+                                {{ 'Este contenido solo es accesible en versión escritorio'|_ }}.
+                            </div>
+                        </div>
+                        {% if focus.is_patrono %}
+                            <div class="u-flex-shrink-0">
+                                <img src="{{ 'assets/images/usuario2.svg'|theme }}" alt=""/>
+                            </div>
+                        {% else %}
+                            <div class="u-flex-shrink-0">
+                                <span class="fa fa-3x fa-desktop u-color-primary"></span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="u-align-right u-mrt-xl u-mrt-xxl@m u-mrt-xh@xl u-display-none@l">
+                    <a class="c-btn c-btn--primary c-btn--fw-mb u-mrb-xs u-mrb-none@s" href="{{ 'index'|page }}" >
+                        {{ 'Volver a web impulsa'|_ }}
+                    </a>
+                </div>
+{#            {% else %}#}
+                {% if focus.iframe %}
+                </div>
+                <div class="o-wrapper o-wrapper--xl u-pdh-none@xl u-display-none#l">
+                    <div class="u-mrt-h">
+                        <div class="o-layout c-box-icg__tabs u-flex u-flex-center">
+                            <div class="c-box-icg__container c-box-icg--primary c-tabs__item is-active u-1/1 u-mrh-none">
+                                <div class="c-box-icg__container-inside">
+                                    <div class="u-bg-color-shade-0 u-pd-l">
+                                        {{ focus.iframe|replace({'{{userId}}': user.id, "<?php echo $_GET['idDash'] ?>": idDash, '{{idDash}}': idDash})|raw }}
+                                         {% if focus.component and focus.component is not same as("\r\n") %}
+                                        <div class="u-pd-l" style="padding-top: 0px !important;">
+                                            {% partial focus.component %}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="o-wrapper o-wrapper--l u-display-none#l">
+                {% endif %}
+                <div class="o-layout o-layout--l u-flex-bottom u-mrt-l u-mrt-xxl@m u-mrt-xxxh@xl u-display-none#l">
+                    <div class="o-layout__item u-1/2@s">
+                        {% if resources|length > 0 %}
+                        <ul class="c-box-icg__list">
+                            <li class="u-mrb-xs c-title--resources">{{ 'Recursos'|_ }}</li>
+                            {% for resource in resources %}
+                                <li class="u-mrb-xs c-doc--resources"><a href="{{ this.site.code == 'es' ? resource.pdf_es.getPath() : resource.pdf_ca.getPath() }}" target="_blank">{{ resource.title }}</a></li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+                    <div class="o-layout__item u-1/2@s u-align-right u-mrt-m u-mrt-none@s">
+                        <a class="c-btn c-btn--primary c-btn--fw-mb u-mrb-xs u-mrb-none@s" href="{{ 'index'|page }}">
+                            {{ 'Volver a web impulsa'|_ }}
+                        </a>
+                    </div>
+                </div>
+{#            {% endif %}#}
+        {% endif %}
+    </div>
+</div>

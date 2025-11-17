@@ -1,0 +1,29 @@
+columns:
+    sort_order:
+        label: 'rw.impulsabalears::lang.impulsabalears.sort_order'
+        type: number
+        searchable: false
+        sortable: true
+    role_id:
+        label: 'rw.impulsabalears::lang.impulsabalears.roles'
+        select: name
+        relation: role
+        searchable: true
+        sortable: true
+    position:
+        label: 'rw.impulsabalears::lang.impulsabalears.position'
+        type: text
+        searchable: true
+        sortable: true
+    company_id:
+        label: 'rw.impulsabalears::lang.fields.company'
+        select: name
+        relation: company
+        searchable: true
+        sortable: true
+    governance_id:
+        label: 'rw.impulsabalears::lang.impulsabalears.type_governance'
+        select: name
+        relation: governance
+        searchable: true
+        sortable: true

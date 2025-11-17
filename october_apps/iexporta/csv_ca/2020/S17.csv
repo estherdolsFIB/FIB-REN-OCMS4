@@ -1,0 +1,169 @@
+﻿debtor,creditor,amount,risk
+Illes Balears,França,236888.8791,1
+Illes Balears,Alemanya,16810.82898,1
+Illes Balears,Bèlgica,16801.58173,1
+Illes Balears,Itàlia,13579.82482,1
+Illes Balears,Països Baixos,9153.71147,1
+Illes Balears,Malta,8913.49985,1
+Illes Balears,Portugal,2701.31975,1
+Illes Balears,Àustria,956.55581,1
+Illes Balears,Luxemburg,112.2,1
+Illes Balears,Grècia ,42.96459,1
+Illes Balears,Eslovàquia,7.02788,1
+Illes Balears,Lituània,5.09897,1
+Illes Balears,Irlanda,3.55851,1
+Illes Balears,Xipre,1.3241,1
+Illes Balears,Finlàndia,0.5555,1
+Illes Balears,Estònia,0.53432,1
+Illes Balears,Eslovènia,0.42017,1
+Illes Balears,Croàcia,1747.91462,2
+Illes Balears,República Txeca,224.31264,2
+Illes Balears,Romania,147.73535,2
+Illes Balears,Polònia,115.096,2
+Illes Balears,Bulgària,72.629,2
+Illes Balears,Dinamarca,25.65966,2
+Illes Balears,Hongria,5.13672,2
+Illes Balears,Suècia,3.85193,2
+Illes Balears,Regne Unit,149674.5046,3
+Illes Balears,Turquia,709.72557,3
+Illes Balears,Suïssa,587.31766,3
+Illes Balears,Andorra,211.83076,3
+Illes Balears,Rússia,2.93669,3
+Illes Balears,Sèrbia,1.675,3
+Illes Balears,Gibraltar,1.221,3
+Illes Balears,Noruega,0.50951,3
+Illes Balears,Israel,193.53399,4
+Illes Balears,Emirats Àrabs Units,76.92797,4
+Illes Balears,Iran,4.50938,4
+Illes Balears,Jordània,0.13495,4
+Illes Balears,Pakistan,0.31176,5
+Illes Balears,Índia,0.16699,5
+Illes Balears,Japó,265.05705,6
+Illes Balears,Taiwan,191.34218,6
+Illes Balears,Mongòlia,3.23887,6
+Illes Balears,Hong Kong,2.51526,6
+Illes Balears,Xina,1.05312,6
+Illes Balears,Corea del Sud,0.55213,6
+Illes Balears,Filipines,3.48257,7
+Illes Balears,Tailàndia,2.24095,7
+Illes Balears,Singapur,0.92181,7
+Illes Balears,Illes Maldives,0.83801,7
+Illes Balears,Líbia,37.455,8
+Illes Balears,Marroc,32.312,8
+Illes Balears,Tunísia,13.3,8
+Illes Balears,Kenya,4503.6703,9
+Illes Balears,Nigèria,230.31265,9
+Illes Balears,Senegal,94.7594,9
+Illes Balears,Guinea,33.72,9
+Illes Balears,Mali,16.605,9
+Illes Balears,Sud-àfrica,15.49084,9
+Illes Balears,Togo,11.6,9
+Illes Balears,Camerun,5.05,9
+Illes Balears,Guinea Equatorial,4.74,9
+Illes Balears,Gàmbia,2.15,9
+Illes Balears,República Democràtica del Congo,1.51668,9
+Illes Balears,Cap Verd,1.08916,9
+Illes Balears,Sierra Leone,0.6,9
+Illes Balears,Estats Units,44325.21271,10
+Illes Balears,Canadà,6764.79548,10
+Illes Balears,Illes Caiman,544.15846,11
+Illes Balears,República Dominicana,67.85558,11
+Illes Balears,Paraguai,40.15,11
+Illes Balears,Mèxic,24.37511,11
+Illes Balears,Perú,23.8,11
+Illes Balears,Equador,23.58548,11
+Illes Balears,Uruguai,20.17958,11
+Illes Balears,Jamaica,14.27875,11
+Illes Balears,Sint Maarten,13,11
+Illes Balears,Costa Rica,8.07972,11
+Illes Balears,Cuba,5.75966,11
+Illes Balears,Bolívia,2.3,11
+Illes Balears,Brasil,0.35334,11
+Illes Balears,Colòmbia,0.19054,11
+Illes Balears,Argentina,0.1786,11
+Illes Balears,Austràlia,0.488,12
+Illes Balears,Polinèsia Francesa,0.24776,12
+França,No,0,0
+Alemanya,No,0,0
+Bèlgica,No,0,0
+Itàlia,No,0,0
+Països Baixos,No,0,0
+Malta,No,0,0
+Portugal,No,0,0
+Àustria,No,0,0
+Luxemburg,No,0,0
+Grècia ,No,0,0
+Eslovàquia,No,0,0
+Lituània,No,0,0
+Irlanda,No,0,0
+Xipre,No,0,0
+Finlàndia,No,0,0
+Estònia,No,0,0
+Eslovènia,No,0,0
+Croàcia,No,0,0
+República Txeca,No,0,0
+Romania,No,0,0
+Polònia,No,0,0
+Bulgària,No,0,0
+Dinamarca,No,0,0
+Hongria,No,0,0
+Suècia,No,0,0
+Regne Unit,No,0,0
+Turquia,No,0,0
+Suïssa,No,0,0
+Andorra,No,0,0
+Rússia,No,0,0
+Sèrbia,No,0,0
+Gibraltar,No,0,0
+Noruega,No,0,0
+Israel,No,0,0
+Emirats Àrabs Units,No,0,0
+Iran,No,0,0
+Jordània,No,0,0
+Pakistan,No,0,0
+Índia,No,0,0
+Japó,No,0,0
+Taiwan,No,0,0
+Mongòlia,No,0,0
+Hong Kong,No,0,0
+Xina,No,0,0
+Corea del Sud,No,0,0
+Filipines,No,0,0
+Tailàndia,No,0,0
+Singapur,No,0,0
+Illes Maldives,No,0,0
+Líbia,No,0,0
+Marroc,No,0,0
+Tunísia,No,0,0
+Kenya,No,0,0
+Nigèria,No,0,0
+Senegal,No,0,0
+Guinea,No,0,0
+Mali,No,0,0
+Sud-àfrica,No,0,0
+Togo,No,0,0
+Camerun,No,0,0
+Guinea Equatorial,No,0,0
+Gàmbia,No,0,0
+República Democràtica del Congo,No,0,0
+Cap Verd,No,0,0
+Sierra Leone,No,0,0
+Estats Units,No,0,0
+Canadà,No,0,0
+Illes Caiman,No,0,0
+República Dominicana,No,0,0
+Paraguai,No,0,0
+Mèxic,No,0,0
+Perú,No,0,0
+Equador,No,0,0
+Uruguai,No,0,0
+Jamaica,No,0,0
+Sint Maarten,No,0,0
+Costa Rica,No,0,0
+Cuba,No,0,0
+Bolívia,No,0,0
+Brasil,No,0,0
+Colòmbia,No,0,0
+Argentina,No,0,0
+Austràlia,No,0,0
+Polinèsia Francesa,No,0,0

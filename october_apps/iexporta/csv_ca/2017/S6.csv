@@ -1,0 +1,161 @@
+﻿debtor,creditor,amount,risk
+Illes balears,França,22603.77096,1
+Illes balears,Països Baixos,15596.19628,1
+Illes balears,Alemanya,58551.631,1
+Illes balears,Itàlia,12260.42932,1
+Illes balears,Regne Unit,5695.71739,2
+Illes balears,Irlanda,6.15181,1
+Illes balears,Dinamarca,443.27629,2
+Illes balears,Grècia ,432.74793,1
+Illes balears,Portugal,1867.49223,1
+Illes balears,Bèlgica,2993.94923,1
+Illes balears,Islàndia,59.3118,3
+Illes balears,Noruega,30.36439,3
+Illes balears,Suècia,520.05974,2
+Illes balears,Finlàndia,0.406,1
+Illes balears,Àustria,803.3704,1
+Illes balears,Suïssa,3261.35221,3
+Illes balears,Andorra,234.41564,3
+Illes balears,Gibraltar,0.01563,3
+Illes balears,Malta,596.88181,1
+Illes balears,Turquia,17.24585,3
+Illes balears,Estònia,128.70345,1
+Illes balears,Lituània,117.81026,1
+Illes balears,Polònia,571.43717,2
+Illes balears,República Txeca,2171.69366,2
+Illes balears,Eslovàquia,0.1968,1
+Illes balears,Hongria,0.01838,2
+Illes balears,Romania,208.78799,2
+Illes balears,Bulgària,0.82717,2
+Illes balears,Albània,92.29615,3
+Illes balears,Ucraïna,0.07034,3
+Illes balears,Eslovènia,13.47614,1
+Illes balears,Croàcia,7.09255,2
+Illes balears,Sèrbia,0.03498,3
+Illes balears,Marroc,12.22971,8
+Illes balears,Algèria,293.9396,8
+Illes balears,Tunísia,164.44779,8
+Illes balears,Egipte,11.62998,8
+Illes balears,Mauritània,158.53707,9
+Illes balears,Cap Verd,102.80823,9
+Illes balears,Costa d'Ivori,0.72932,9
+Illes balears,Nigèria,0.21548,9
+Illes balears,Estats Units,1856.81613,10
+Illes balears,Mèxic,183.57378,11
+Illes balears,Guatemala,0.3,11
+Illes balears,Costa Rica,0.41805,11
+Illes balears,Panamà,2.32577,11
+Illes balears,Cuba,811.325,11
+Illes balears,Bahames,103.4172,11
+Illes balears,República Dominicana,79.39777,11
+Illes balears,Jamaica,10.73764,11
+Illes balears,Barbados,2.839,11
+Illes balears,Aruba,0.11826,11
+Illes balears,Colòmbia,1.69191,11
+Illes balears,Veneçuela,41.71943,11
+Illes balears,Perú,0.30001,11
+Illes balears,Brasil,53.61055,11
+Illes balears,Xile,114.4221,11
+Illes balears,Bolívia,0.0199,11
+Illes balears,Paraguai,0.0228,11
+Illes balears,Argentina,0.0456,11
+Illes balears,Xipre,14.66832,1
+Illes balears,Líban,3.6664,4
+Illes balears,Iran,1.694,4
+Illes balears,Israel,189.82669,4
+Illes balears,Aràbia Saudita,1.79469,4
+Illes balears,Kuwait,0.0449,4
+Illes balears,Bahrain,0.0199,4
+Illes balears,Emirats Àrabs Units,81.11375,4
+Illes balears,Índia,143.43605,5
+Illes balears,Sri Lanka,0.07103,5
+Illes balears,Malàisia,0.0204,7
+Illes balears,Singapur,827.54339,7
+Illes balears,Xina,57.90147,6
+Illes balears,Corea del Sud,43.01742,6
+Illes balears,Japó,957.74191,6
+Illes balears,Taiwan,10.91401,6
+Illes balears,Hong Kong,7507.17832,6
+Illes balears,Austràlia,0.5172,12
+Illes balears,Nova Zelanda,0.05574,12
+Illes balears,Sense classificar,5408.95883,14
+França,No,0,0
+Països Baixos,No,0,0
+Alemanya,No,0,0
+Itàlia,No,0,0
+Regne Unit,No,0,0
+Irlanda,No,0,0
+Dinamarca,No,0,0
+Grècia ,No,0,0
+Portugal,No,0,0
+Bèlgica,No,0,0
+Islàndia,No,0,0
+Noruega,No,0,0
+Suècia,No,0,0
+Finlàndia,No,0,0
+Àustria,No,0,0
+Suïssa,No,0,0
+Andorra,No,0,0
+Gibraltar,No,0,0
+Malta,No,0,0
+Turquia,No,0,0
+Estònia,No,0,0
+Lituània,No,0,0
+Polònia,No,0,0
+República Txeca,No,0,0
+Eslovàquia,No,0,0
+Hongria,No,0,0
+Romania,No,0,0
+Bulgària,No,0,0
+Albània,No,0,0
+Ucraïna,No,0,0
+Eslovènia,No,0,0
+Croàcia,No,0,0
+Sèrbia,No,0,0
+Marroc,No,0,0
+Algèria,No,0,0
+Tunísia,No,0,0
+Egipte,No,0,0
+Mauritània,No,0,0
+Cap Verd,No,0,0
+Costa d'Ivori,No,0,0
+Nigèria,No,0,0
+Estats Units,No,0,0
+Mèxic,No,0,0
+Guatemala,No,0,0
+Costa Rica,No,0,0
+Panamà,No,0,0
+Cuba,No,0,0
+Bahames,No,0,0
+República Dominicana,No,0,0
+Jamaica,No,0,0
+Barbados,No,0,0
+Aruba,No,0,0
+Colòmbia,No,0,0
+Veneçuela,No,0,0
+Perú,No,0,0
+Brasil,No,0,0
+Xile,No,0,0
+Bolívia,No,0,0
+Paraguai,No,0,0
+Argentina,No,0,0
+Xipre,No,0,0
+Líban,No,0,0
+Iran,No,0,0
+Israel,No,0,0
+Aràbia Saudita,No,0,0
+Kuwait,No,0,0
+Bahrain,No,0,0
+Emirats Àrabs Units,No,0,0
+Índia,No,0,0
+Sri Lanka,No,0,0
+Malàisia,No,0,0
+Singapur,No,0,0
+Xina,No,0,0
+Corea del Sud,No,0,0
+Japó,No,0,0
+Taiwan,No,0,0
+Hong Kong,No,0,0
+Austràlia,No,0,0
+Nova Zelanda,No,0,0
+Sense classificar,No,0,0

@@ -1,0 +1,67 @@
+<div  id="radarLabels" style="display: none;">{{ spiderLabels[this.site.code]|json_encode() }}</div>
+<div  id="radarBase" style="display: none;">{{ spiderBase|json_encode() }}</div>
+<div  id="radarSerie1" style="display: none;">{{ spiderSerie1|json_encode() }}</div>
+<div  id="radarSerie2" style="display: none;">{{ spiderSerie2|json_encode() }}</div>
+
+<div id="InfoICGSpider" class="c-carousel o-layout o-layout--gutter-l">
+    <div class="u-pdh-xs o-layout__item u-2/2@l u-2/2@m u-flex" style="padding-bottom: var(--space-s);margin-top: 20px;">
+        <div class="c-carousel__item" style="background-color: var(--color-primary)">
+            <div class="c-carousel__title"> {%if idt[0].desc == "" %} {{ idt[0].idtdefinition.desc }} {% else %} {{ idt[0].desc }} {% endif %}</div>
+            <div class="c-carousel__description u-mrt-xs">
+                {%if idt[0].desc == "" %} {{ idt[0].idtdefinition.definition }} {% else %} {{ idt[0].definition }} {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-2/2@l u-2/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <table style="padding: 20px; line-height: var(--line-height-m);">
+                <tr>
+                    <td style="width: 40%;"></td>
+                    <td style="width: 20%;"><b>{{'Puntuación' |_}}</b><br><span style="font-size:var(--font-size-s)">[0-100 {{'puntos'|_}}]</span></td>
+                    <td style="width: 20%;"><b>{{'Posición'|_}}</b><br><span style="font-size:var(--font-size-s)">[325 {{'regiones'|_}}]</span></td>
+                    <td style="width: 20%;"><b>Performance</b><br><span style="font-size:var(--font-size-s)">[{{'Media'|_}}=100%]</span></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-2/2@l u-2/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <table style="padding: 20px; line-height: var(--line-height-m); font-weight: 700;">
+                <tr>
+                    <td style="width: 40%; text-align: left;">{{baseDetails.idtregion.region }}</td>
+                    <td style="width: 20%;">{{ baseDetails["current_score"] | number_format(1,',','.') }}</td>
+                    <td style="width: 20%;">{{ baseDetails["current_position"] | raw }}</td>
+                    <td style="width: 20%;">{{ baseDetails["current_performance"] |number_format(1,',','.') }}%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    {% if (countData>0) %}
+    <div class="u-pdh-xs o-layout__item u-2/2@l u-2/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <table style="padding: 20px; line-height: var(--line-height-m);">
+                <tr>
+                    <td style="width: 40%; text-align: left;"><span id="ICGspiderRegionDetail">{{ (serieDetails1.idtregion.region == "" ? serieDetails1.idtset.set_desc_detail : serieDetails1.idtregion.region)|raw }}</span></td>
+                    <td style="width: 20%;">{{ serieDetails1["current_score"] | number_format(1,',','.') }}</td>
+                    <td style="width: 20%;">{{ (serieDetails1["current_position"]=="" ? '–' : serieDetails1["current_position"]) | raw }}</td>
+                    <td style="width: 20%;">{{ serieDetails1["current_performance"] |number_format(1,',','.') }}%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+    {% if (countData==2) %}
+    <div class="u-pdh-xs o-layout__item u-2/2@l u-2/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <table style="padding: 20px; line-height: var(--line-height-m);">
+                <tr>
+                    <td style="width: 40%; text-align: left;"><span id="ICGspiderRegionDetail">{{ (serieDetails2.idtregion.region == "" ? serieDetails2.idtset.set_desc_detail : serieDetails2.idtregion.region)|raw }}</span></td>
+                    <td style="width: 20%;">{{ serieDetails2["current_score"] | number_format(1,',','.') }}</td>
+                    <td style="width: 20%;">{{ (serieDetails2["current_position"]=="" ? '–' : serieDetails2["current_position"]) | raw }}</td>
+                    <td style="width: 20%;">{{ serieDetails2["current_performance"] |number_format(1,',','.') }}%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>

@@ -1,0 +1,303 @@
+<div class="o-wrapper o-wrapper--l u-pdv-l" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-title--v1 u-mrb-m">
+        {% for text in texts %}
+            {% if text.key == 'ser-impulso-compromiso-title' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="c-description--v1" data-aos-delay="300">
+        {% for text in texts %}
+            {% if text.key == 'ser-impulso-compromiso-content' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="u-4/5@m u-mrt-h" style="margin: auto;">
+        <div id="js-patronos-tab">
+        {% partial '@patronos' %}
+        </div>
+    </div>
+</div>
+<div class="c-testimonial u-position-relative u-mrb-s u-flex u-flex-middle">
+    <picture class="u-images u-images--background">
+        <img src="{{ 'assets/images/banner-ser_impulso-01.jpg'|theme }}" />
+    </picture>
+    <div class="c-slide js-slider-arrows o-wrapper o-wrapper--xxl" data-aos="fade-up" data-aos-duration="1000">
+    {% for testimonial in testimonials_slide %}
+        <div class="u-pdh-xxh@m u-pdh-m u-pdv-l">
+            <div class="o-layout o-layout--gutter-xxh@m o-layout--gutter-s u-flex-middle">
+                <div class="o-layout__item u-1/3@m">
+                    <picture class="c-testimonial__image">
+                        <img src="{{ testimonial.company_logo.thumb(auto, auto) }}" alt="{{ testimonial.company.name }}">
+                    </picture>
+                </div>
+                <div class="o-layout__item u-2/3@m">
+                    <div class="c-testimonial__italic u-mrb-m"> {{ testimonial.quote }} </div>
+                    <div class="c-testimonial__name">{{ testimonial.name }}</div>
+                    <div class="c-testimonial__position"> {{ testimonial.position }} </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+</div>
+<div class="u-pdv-xl">
+    <span class="anchor-offset-header" id="{{ 'participacion'|_ }}"></span>
+    <div class="o-wrapper o-wrapper--l u-pdv-l" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m">
+            {% for text in texts %}
+            {% if text.key == 'ser-impulso-participacion-title' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-description--v1" data-aos-delay="300">
+            {% for text in texts %}
+            {% if text.key == 'ser-impulso-participacion-content' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        <div class="u-4/5@m u-mrt-h" style="margin: auto;">
+            <div class="js-tab-container u-font-size-m">
+                <ul class="c-tabs__list u-align-center js-tab-selector u-flex">
+                    <li class="u-mrr-s"><a class="is-active" href="" data-target="tab{{ types[4].id }}"> {{ types[4].name }}</a></li>
+                    <li class="u-mrr-s"><a href="" data-target="tab{{ types[3].id }}"> {{ types[3].name }}</a></li>
+                </ul>
+                <div class="c-tabs__container u-pdv-xl">
+                    <div class="c-tabs__item  is-active" data-tab="tab{{ types[4].id }}">
+                        {% for company in companies %}
+                        {% if types[4].id == company.type_id %}
+                        <div class="u-flex u-flex-start u-mrb-m">
+                            {% if company.company.image %}
+                            <picture class="u-2/12 u-1/12@s u-mrr-s u-mrr-m@s c-tabs__item--thumb">
+                                <img src="{{ company.company.image.thumb(auto, auto) }}" alt="{{ company.company.name }}">
+                            </picture>
+                            {% endif %}
+                            <div class="u-10/12 u-11/12@s">
+                                <div class="c-description--v1">
+                                    <p class="c-description--v1-bold c-description--v1-height-equal u-mrb-xs">{{ company.company.name }}</p>
+                                    {% if company.meeting %}
+                                    <p class="u-mrb-none">{{ 'Meeting'|_ }}: {{ company.meeting.name|striptags('<strong><em><u>')|raw }}</p>
+                                    <p class="u-mrb-none u-lowercase">{{ 'Fecha'|_ }}: {{ company.meeting.date|date("d") }} {{ months[this.site.code][(company.meeting.date|date("m"))-1] }} {{ 'de'|_  }} {{ company.meeting.date|date('Y') }}</p>
+                                    {% endif %}
+                                    {% if company.initiative %}
+                                    <p class="u-mrb-none">{{ 'Iniciativa estratégica'|_ }}: {{ company.initiative.name }}</p>
+                                    {% if company.intervention %}
+                                    <p class="u-mrb-none">{{ 'Actuación'|_ }}:
+                                        {% if company.intervention.link %}
+                                        <a href="{{ company.intervention.link }}" target="_blank">{{ company.intervention.name }}</a>
+                                        {% else %}
+                                        {{ company.intervention.name }}
+                                        {% endif %}
+                                    </p>
+                                    {% endif %}
+                                    {% endif %}
+                                    {% if company.intervention_plan %}
+                                    <p class="u-mrb-none">{{ 'Plan de actuación'|_ }}: {{ company.intervention_plan }}</p>
+                                    {% endif %}
+                                    {% if company.period %}
+                                    <p class="u-mrb-none">{{ 'Periodo'|_ }}: {{ company.period }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                    <div class="c-tabs__item" data-tab="tab{{ types[3].id }}">
+                        {% for company in companies %}
+                        {% if types[3].id == company.type_id %}
+                        <div class="u-flex u-flex-start u-mrb-m">
+                            {% if company.company.image %}
+                            <picture class="u-2/12 u-1/12@s u-mrr-s u-mrr-m@s c-tabs__item--thumb">
+                                <img src="{{ company.company.image.thumb(auto, auto) }}" alt="{{ company.company.name }}">
+                            </picture>
+                            {% endif %}
+                            <div class="u-10/12 u-11/12@s">
+                                <div class="c-description--v1">
+                                    <p class="c-description--v1-bold c-description--v1-height-equal u-mrb-xs">{{ company.company.name }}</p>
+                                    {% if company.meeting %}
+                                    <p class="u-mrb-none">{{ 'Meeting'|_ }}: {{ company.meeting.name|striptags('<strong><em><u>')|raw }}</p>
+                                    <p class="u-mrb-none u-lowercase">{{ 'Fecha'|_ }}: {{ company.meeting.date|date("d") }} {{ months[this.site.code][(company.meeting.date|date("m"))-1] }} {{ 'de'|_  }} {{ company.meeting.date|date('Y') }}</p>
+                                    {% endif %}
+                                    {% if company.initiative %}
+                                    <p class="u-mrb-none">{{ 'Iniciativa estratégica'|_ }}: {{ company.initiative.name }}</p>
+                                    {% if company.intervention %}
+                                    <p class="u-mrb-none">{{ 'Actuación'|_ }}:
+                                        {% if company.intervention.link %}
+                                        <a href="{{ company.intervention.link }}" target="_blank">{{ company.intervention.name }}</a>
+                                        {% else %}
+                                        {{ company.intervention.name }}
+                                        {% endif %}
+                                    </p>
+                                    {% endif %}
+                                    {% endif %}
+                                    {% if company.intervention_plan %}
+                                    <p class="u-mrb-none">{{ 'Plan de actuación'|_ }}: {{ company.intervention_plan }}</p>
+                                    {% endif %}
+                                    {% if company.period %}
+                                    <p class="u-mrb-none">{{ 'Periodo'|_ }}: {{ company.period }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="c-testimonial-grey u-position-relative u-mrb-s u-flex u-flex-middle">
+    <picture class="u-images u-images--background">
+        <img src="{{ 'assets/images/banner-ser_impulso-02.png'|theme }}" />
+    </picture>
+    <div class="c-slide js-slider-arrows o-wrapper o-wrapper--xxl" data-aos="fade-up" data-aos-duration="1000">
+        {% for testimonial in testimonials_second_slide %}
+        <div class="u-pdh-xxh@m u-pdh-m u-pdv-l u-flex u-flex-middle">
+            <div class="o-layout o-layout--gutter-xxh@m o-layout--gutter-s u-flex-middle">
+                <div class="o-layout__item u-1/3@m">
+                    <picture class="c-testimonial__image">
+                        <img src="{{ testimonial.company_logo.thumb(auto, auto) }}" alt="{{ testimonial.company.name }}">
+                    </picture>
+                </div>
+                <div class="o-layout__item u-2/3@m">
+                    <div class="c-testimonial__italic u-mrb-m"> {{ testimonial.quote }} </div>
+                    <div class="c-testimonial__name">{{ testimonial.name }}</div>
+                    <div class="c-testimonial__position"> {{ testimonial.position }} </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+<!--        <div class="o-wrapper o-wrapper&#45;&#45;l u-pdh-xxh u-pdv-l">-->
+<!--            <div class="o-layout o-layout&#45;&#45;gutter-xxh@m o-layout&#45;&#45;gutter-l u-flex-middle">-->
+<!--                <div class="o-layout__item u-1/3@m" data-aos="fade-up" data-aos-duration="1000">-->
+<!--                    <picture class="c-testimonial__image">-->
+<!--                        <img src="{{ testimonials.company_logo.thumb(auto, auto) }}" alt="{{ testimonials.company.name }}">-->
+<!--                    </picture>-->
+<!--                </div>-->
+<!--                <div class="o-layout__item u-2/3@m" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">-->
+<!--                    <div class="c-testimonial__italic u-mrb-m"> {{ testimonials.quote }} </div>-->
+<!--                    <div class="c-testimonial__name"> {{ testimonials.name }} </div>-->
+<!--                    <div class="c-testimonial__position"> {{ testimonials.position }} </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+</div>
+<span class="anchor-offset-header" id="{{ 'alianzas'|_ }}"></span>
+<div class="o-wrapper o-wrapper--l u-pdv-xh" data-aos="fade-up" data-aos-duration="1000">
+    <div>
+        <div class="c-title--v1 u-mrb-m">
+            {% for text in texts %}
+                {% if text.key == 'ser-impulso-alianzas-title' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-description--v1" data-aos-delay="300">
+            {% for text in texts %}
+                {% if text.key == 'ser-impulso-alianzas-content' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-tabs__container u-mrt-h">
+            <div class="c-tabs__item is-active">
+                {% for company in companies %}
+                        {% if types[2].id == company.type_id %}
+                        <div class="u-flex u-flex-start u-mrb-m">
+                            {% if company.company.image %}
+                            <picture class="u-2/12 u-1/12@s u-mrr-s u-mrr-m@s c-tabs__item--thumb">
+                                <img src="{{ company.company.image.thumb(auto, auto) }}" alt="{{ company.company.name }}">
+                            </picture>
+                            {% endif %}
+                            <div class="u-10/12 u-11/12@s">
+                                <div class="c-description--v1">
+                                    <p class="c-description--v1-bold c-description--v1-height-equal u-mrb-xs">{{ company.company.name }}</p>
+                                    {% if company.meeting %}
+                                        <p class="u-mrb-none">{{ 'Meeting'|_ }}: {{ company.meeting.name|striptags('<strong><em><u>')|raw }}</p>
+                                        <p class="u-mrb-none u-lowercase">{{ 'Fecha'|_ }}: {{ company.meeting.date|date("d") }} {{ months[this.site.code][(company.meeting.date|date("m"))-1] }} {{ 'de'|_  }} {{ company.meeting.date|date('Y') }}</p>
+                                    {% endif %}
+                                    {% if company.initiative %}
+                                        <p class="u-mrb-none">{{ 'Iniciativa estratégica'|_ }}: {{ company.initiative.name }}</p>
+                                        {% if company.intervention %}
+                                        <p class="u-mrb-none">{{ 'Actuación'|_ }}: {{ company.intervention.name }}</p>
+                                        {% endif %}
+                                    {% endif %}
+                                    {% if company.intervention_plan %}
+                                    <p class="u-mrb-none">{{ 'Plan de actuación'|_ }}: {{ company.intervention_plan }}</p>
+                                    {% endif %}
+                                    {% if company.period %}
+                                    <p class="u-mrb-none">{{ 'Periodo'|_ }}: {{ company.period }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+            </div>
+        </div>
+        <div class="c-description--v1 u-mrt-h">
+            {% for text in texts %}
+                {% if text.key == 'ser-impulso-alianzas-2' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% put scripts %}
+<script>
+    function tabs (){
+
+        $('.js-tab-selector a').on('click',function(e){
+            e.preventDefault();
+            var targetnav=$(this).attr('data-target');
+            $(this).parents('.js-tab-container').find('.c-tabs__item').hide().removeClass('is-active');
+            $(this).parents('.js-tab-container').find('.js-tab-selector a').removeClass('is-active');
+            $(this).addClass('is-active');
+            if($(this).attr('data-transition')=="no-fade"){
+                $(this).parents('.js-tab-container').find("[data-tab='" + targetnav + "']").show().addClass('is-active');
+            }
+            else {
+                $(this).parents('.js-tab-container').find("[data-tab='" + targetnav + "']").fadeIn().addClass('is-active');
+            }
+            if ($(this).attr('data-scrolltop')) {
+                window.scrollTo(0, 0);
+            }
+
+
+
+        })
+    }
+
+    $('body').on('click', '.c-anfitrions__pagination a', function (event) {
+        var page = $(this).text();
+        event.preventDefault();
+
+        if ($(this).attr('href') != '#') {
+            $.request('onPartialPagination', {
+                data: {
+                    page: page
+                },
+                update: { 'SerImpulsoInfo/patronos': '#js-patronos-tab'},
+                complete: function() {
+                    tabs();
+                    $('#vigilantes').removeClass('is-active');
+                    $('#vigilantesTab').removeClass('is-active');
+                    $('#anfitriones').addClass('is-active');
+                    $('#anfitrionesTab').addClass('is-active');
+                    $("body, html").animate({scrollTop: $('#js-patronos-tab').offset().top - 100}, 1);
+                }
+            });
+        }
+    });
+</script>
+{% endput %}

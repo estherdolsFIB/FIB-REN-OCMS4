@@ -1,0 +1,38 @@
+layout = "area-privada"
+title = "Sistema de alertas"
+meta_title = "i|circular · Sistema de alertas"
+url = "/area-privada/aplicaciones/circular/sistema-alertas"
+
+[viewBag]
+localeUrl[ca] = "/area-privada/aplicacions/circular/sistema-alertes"
+
+[CircularSubscribers]
+==
+
+<div class="u-pdt-xxxl u-pdb-xl u-pdv-xxxl@m u-pdv-xxxh@l u-color-text">
+    <div class="o-wrapper o-wrapper--l u-pdt-xl u-pdt-xxxh@xl">
+        <h1 class="c-title--v6">i|circular</h1>
+        <div class="u-mrt-xl u-mrt-xxxl@m u-mrt-xxxh@xl">
+            <div class="c-box-icg c-box-icg--light-primary">
+                <div class="c-box-icg__title">{{'Sistema de alertas'|_}}</div>
+                <div class="c-box-icg__description u-mrt-s u-mrb-xl@m">
+                    {% for text in texts %}
+                        {% if text.key == 'circular-mailing-content' %}
+                            {{ text.content|raw }}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <br/><br/><br/>
+        <div class="c-box-icg c-box-icg--light-primary" style="color:#444; padding:30px;">
+            <div class="c-box-icg__container-inside">
+                <div class="u-bg-color-shade-0 u-pd-l">
+                    {% partial 'AreaPrivada/circular_mailing' %}  
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% partial 'components/contactBannerAp' %}

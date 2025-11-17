@@ -1,0 +1,56 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        span: auto
+        type: text
+    slug:
+        label: 'rw.impulsabalears::lang.fields.slug'
+        span: auto
+        preset:
+            field: name
+            type: slug
+        type: text
+    short_description:
+        label: 'rw.impulsabalears::lang.fields.short_description'
+        size: small
+        span: full
+        type: textarea
+    definition:
+        label: 'rw.impulsabalears::lang.fields.definition'
+        size: large
+        span: full
+        type: richeditor
+        toolbarButtons:
+            - bold
+            - italic
+            - underline
+            - html
+            - color
+            - insertLink
+    copy:
+        label: 'rw.impulsabalears::lang.fields.copy'
+        span: full
+        size: small
+        type: richeditor
+        toolbarButtons:
+            - bold
+            - italic
+            - underline
+            - html
+            - color
+            - insertLink
+    icon:
+        label: 'rw.impulsabalears::lang.fields.icon'
+        span: auto
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        fileTypes: 'svg,png'
+        mimeTypes: 'svg,png'
+        type: fileupload
+    is_active:
+        label: 'rw.impulsabalears::lang.impulsabalears.is_active'
+        span: auto
+        type: switch

@@ -1,0 +1,10 @@
+name: StrategicInitiatives
+form: $/rw/impulsabalears/models/strategicinitiative/fields.yaml
+modelClass: Rw\Impulsabalears\Models\StrategicInitiative
+defaultRedirect: rw/impulsabalears/strategicinitiatives
+create:
+    redirect: 'rw/impulsabalears/strategicinitiatives/update/:id'
+    redirectClose: rw/impulsabalears/strategicinitiatives
+update:
+    redirect: rw/impulsabalears/strategicinitiatives
+    redirectClose: rw/impulsabalears/strategicinitiatives

@@ -1,0 +1,152 @@
+cx,cy,capitalization,earnings,taxes,x,y,sector,name,alias,symbol,color,transformarX,transformarY
+341,0,100,1,0,341,20,MICROEMPRESA,Antracita$$$ hulla y lignito,,ABT,#ffa101,-350,-3
+207,0,3600,36,4,207,20,MICROEMPRESA,Industrias extractivas diversas,,ABT,#ffa101,37,20
+250,0,100,1,0,250,20,MICROEMPRESA,Act. auxiliares a las industrias extractivas,,ABT,#ffa101,-250,0
+354,0,43700,437,66,354,20,MICROEMPRESA,Alimentación,,ABT,#ffa101,-1,32
+512,0,10200,102,12,512,20,MICROEMPRESA,Bebidas,,ABT,#ffa101,-260,-40
+319,0,16000,160,25,319,20,MICROEMPRESA,Textil,,ABT,#ffa101,38,-36
+586,0,13400,134,40,586,20,MICROEMPRESA,Confección,,ABT,#ffa101,98,12
+195,0,10900,109,22,195,20,MICROEMPRESA,Cuero y calzado,,ABT,#ffa101,267,-55
+247,0,36800,368,34,247,20,MICROEMPRESA,Madera y corcho,,ABT,#ffa101,-48,-1
+61,0,800,8,1,61,20,MICROEMPRESA,Papel,,ABT,#ffa101,190,11
+397,0,33100,331,55,397,20,MICROEMPRESA,Artes gráficas,,ABT,#ffa101,-9,-26
+570,0,4400,44,10,570,20,MICROEMPRESA,Ind. química,,ABT,#ffa101,-45,-19
+344,0,300,3,0,344,20,MICROEMPRESA,Productos farmacéuticos,,ABT,#ffa101,-350,2
+544,0,1600,16,2,544,20,MICROEMPRESA,Caucho y plástico,,ABT,#ffa101,-290,9
+168,0,17200,172,12,168,20,MICROEMPRESA,Minerales no metálicos,,ABT,#ffa101,-16,-1
+721,0,1400,14,2,721,20,MICROEMPRESA,Metalurgia,,ABT,#ffa101,-400,16
+253,0,74300,743,128,253,20,MICROEMPRESA,Productos metálicos,,ABT,#ffa101,141,37
+534,0,2100,21,1,534,20,MICROEMPRESA,Productos informáticos$$$ electrónicos y ópticos,,ABT,#ffa101,-430,1
+341,0,1000,10,1,341,20,MICROEMPRESA,Material y equipo eléctrico,,ABT,#ffa101,-110,22
+467,0,2400,24,0,467,20,MICROEMPRESA,Maquinarias y equipos diversos,,ABT,#ffa101,-482,-15
+339,0,500,5,0,339,20,MICROEMPRESA,Vehículos de motor y remolques,,ABT,#ffa101,-350,-1
+127,0,7700,77,8,127,20,MICROEMPRESA,Material diverso de transporte ,,ABT,#ffa101,111,23
+186,0,31600,316,44,186,20,MICROEMPRESA,Muebles,,ABT,#ffa101,94,-26
+204,0,27500,275,41,204,20,MICROEMPRESA,Manufacturas diversas,,ABT,#ffa101,138,26
+434,0,108500,1085,232,434,20,MICROEMPRESA,Reparación e instalación de maquinaria,,ABT,#ffa101,57,-88
+121,0,11700,117,2,121,20,MICROEMPRESA,Suministro energético,,ABT,#ffa101,-74,0
+88,0,11500,115,10,88,20,MICROEMPRESA,Captación$$$ depuración y distribución de agua,,ABT,#ffa101,76,-1
+343,0,900,9,3,343,20,MICROEMPRESA,Recogida y tratamiento de aguas residuales,,ABT,#ffa101,374,-1
+620,0,5700,57,10,620,20,MICROEMPRESA,Recogida y tratamiento de residuos,,ABT,#ffa101,-218,28
+342,0,900,9,4,342,20,MICROEMPRESA,Descontaminación,,ABT,#ffa101,385,-1
+256,0,1167800,11678,2546,256,20,MICROEMPRESA,Construcción de edificios,,ABT,#ffa101,229,0
+308,0,24800,248,11,308,20,MICROEMPRESA,Ingeniería civil,,ABT,#ffa101,-212,0
+278,0,675900,6759,1398,278,20,MICROEMPRESA,Construcción especializada,,ABT,#ffa101,209,61
+358,0,174800,1748,348,358,20,MICROEMPRESA,Venda i reparación de vehículos,,ABT,#ffa101,96,-39
+379,0,438700,4387,959,379,20,MICROEMPRESA,Comercio al por mayor,,ABT,#ffa101,118,-55
+303,0,1124000,11240,2276,303,20,MICROEMPRESA,Comercio al por menor,,ABT,#ffa101,145,108
+264,0,380300,3803,523,264,20,MICROEMPRESA,Transporte terrestre,,ABT,#ffa101,13,-1
+439,0,13400,134,34,439,20,MICROEMPRESA,Transporte marítimo,,ABT,#ffa101,141,-67
+718,0,900,9,1,718,20,MICROEMPRESA,Transporte aéreo,,ABT,#ffa101,-473,24
+263,0,39300,393,69,263,20,MICROEMPRESA,Almacenamiento y act. anexas al transporte,,ABT,#ffa101,147,34
+469,0,46000,460,264,469,20,MICROEMPRESA,Act. postales y de correos,,ABT,#ffa101,268,-2
+478,0,215500,2155,304,478,20,MICROEMPRESA,Alojamiento,,ABT,#ffa101,-162,0
+329,0,909400,9094,2455,329,20,MICROEMPRESA,Restauración,,ABT,#ffa101,284,1
+218,0,23400,234,53,218,20,MICROEMPRESA,Edición,,ABT,#ffa101,305,-12
+-9,0,17400,174,47,-9,20,MICROEMPRESA,Act. cinematográficas$$$ televisión y sonido,,ABT,#ffa101,622,-34
+-12,0,3800,38,9,-12,20,MICROEMPRESA,Programación y emisión de radio y televisión,,ABT,#ffa101,569,-12
+131,0,14100,141,38,131,20,MICROEMPRESA,Telecomunicaciones,,ABT,#ffa101,-60,-20
+250,0,93000,930,236,250,20,MICROEMPRESA,Act. informáticas,,ABT,#ffa101,331,-43
+594,0,14500,145,36,594,20,MICROEMPRESA,Servicios de información,,ABT,#ffa101,-13,28
+-23,0,1900,19,3,-23,20,MICROEMPRESA,Servicios financieros,,ABT,#ffa101,400,24
+-24,0,1400,14,1,-24,20,MICROEMPRESA,Seguros y fondos de pensiones,,ABT,#ffa101,177,5
+359,0,191000,1910,392,359,20,MICROEMPRESA,Act. financieras auxiliares,,ABT,#ffa101,113,-107
+301,0,786500,7865,1234,301,20,MICROEMPRESA,Act. inmobiliarias,,ABT,#ffa101,60,-3
+463,0,425300,4253,424,463,20,MICROEMPRESA,Act. jurídicas y contabilidad,,ABT,#ffa101,-230,-1
+541,0,79900,799,138,541,20,MICROEMPRESA,Consultoría y gestión empresarial,,ABT,#ffa101,-146,18
+221,0,331900,3319,540,221,20,MICROEMPRESA,Arquitectura$$$ ingeniería y análisis técnicos,,ABT,#ffa101,156,-48
+-18,0,16800,168,46,-18,20,MICROEMPRESA,Investigación y desarrollo,,ABT,#ffa101,652,30
+385,0,140200,1402,443,385,20,MICROEMPRESA,Publicidad y estudios de mercado,,ABT,#ffa101,322,-28
+243,0,220100,2201,688,243,20,MICROEMPRESA,Act. profesionales$$$ científicas y técnicas diversas,,ABT,#ffa101,457,0
+375,0,30100,301,39,375,20,MICROEMPRESA,Act. veterinarias,,ABT,#ffa101,-107,-25
+435,0,190700,1907,457,435,20,MICROEMPRESA,Act. de alquiler,,ABT,#ffa101,140,45
+176,0,18800,188,57,176,20,MICROEMPRESA,Act. relacionadas con el empleo,,ABT,#ffa101,511,-15
+216,0,54700,547,102,216,20,MICROEMPRESA,Agencies de viajes$$$ operadores y servicios de reservas,,ABT,#ffa101,202,-28
+340,0,9000,90,22,340,20,MICROEMPRESA,Seguridad e investigación,,ABT,#ffa101,229,-47
+569,0,295000,2950,716,569,20,MICROEMPRESA,Servicios a edificios y jardinería,,ABT,#ffa101,3,-26
+411,0,383600,3836,1087,411,20,MICROEMPRESA,Servicios administrativos y auxiliares,,ABT,#ffa101,253,-2
+423,0,258800,2588,714,423,20,MICROEMPRESA,Educación,,ABT,#ffa101,213,-41
+447,0,470500,4705,885,447,20,MICROEMPRESA,Sanidad,,ABT,#ffa101,-24,1
+655,0,2600,26,2,655,20,MICROEMPRESA,Servicios sociales con alojamiento ,,ABT,#ffa101,-497,-3
+112,0,10000,100,15,112,20,MICROEMPRESA,Servicios sociales sin alojamiento,,ABT,#ffa101,230,36
+491,0,166000,1660,524,491,20,MICROEMPRESA,Arte y espectáculos,,ABT,#ffa101,215,29
+646,0,13600,136,28,646,20,MICROEMPRESA,Act. culturales,,ABT,#ffa101,-172,-37
+220,0,23700,237,30,223,20,MICROEMPRESA,Juegos de azar y apuestas,,ABT,#ffa101,35,-14
+367,0,156600,1566,361,367,20,MICROEMPRESA,Deporte y entretenimiento,,ABT,#ffa101,177,42
+-18,0,73800,738,86,-18,20,MICROEMPRESA,Act. asociativas,,ABT,#ffa101,268,-27
+290,0,96200,962,220,290,20,MICROEMPRESA,Servicios de reparaciones,,ABT,#ffa101,242,0
+341,0,418300,4183,986,341,20,MICROEMPRESA,Servicios personales diversos,,ABT,#ffa101,220,12
+143,0,1800,18,0,143,20,RESTO,Industrias extractivas diversas,,ABT,#444444,-150,8
+352,0,10000,100,1,352,20,RESTO,Alimentación,,ABT,#444444,-316,15
+138,0,2100,21,0,138,20,RESTO,Bebidas,,ABT,#444444,-150,2
+137,0,900,9,0,137,20,RESTO,Textil,,ABT,#444444,-150,-4
+345,0,100,1,0,345,20,RESTO,Confección,,ABT,#444444,-360,-3
+340,0,2500,25,0,340,20,RESTO,Cuero y calzado,,ABT,#444444,-360,-5
+349,0,2300,23,0,349,20,RESTO,Madera y corcho,,ABT,#444444,-360,-11
+337,0,400,4,0,337,20,RESTO,Papel,,ABT,#444444,-350,7
+336,0,2200,22,0,336,20,RESTO,Artes gráficas,,ABT,#444444,-356,-1
+360,0,700,7,0,360,20,RESTO,Ind. química,,ABT,#444444,-370,7
+360,0,200,2,0,360,20,RESTO,Productos farmacéuticos,,ABT,#444444,-377,-9
+246,0,400,4,0,246,20,RESTO,Caucho y plástico,,ABT,#444444,-260,10
+357,0,3700,37,0,357,20,RESTO,Minerales no metálicos,,ABT,#444444,-360,8
+343,0,100,1,0,343,20,RESTO,Metalurgia,,ABT,#444444,-360,7
+350,0,6500,65,1,350,20,RESTO,Productos metálicos,,ABT,#444444,-303,24
+-24,0,100,1,0,-24,20,RESTO,Productos informáticos$$$ electrónicos y ópticos,,ABT,#444444,12,-6
+-45,0,100,1,0,85,20,RESTO,Material y equipo eléctrico,,ABT,#444444,40,-6
+345,0,400,4,0,345,20,RESTO,Maquinarias y equipos diversos,,ABT,#444444,-360,-7
+352,0,300,3,0,352,20,RESTO,Vehículos de motor y remolques,,ABT,#444444,-368,14
+338,0,900,9,1,338,20,RESTO,Material diverso de transporte ,,ABT,#444444,-93,27
+355,0,2000,20,3,355,20,RESTO,Muebles,,ABT,#444444,-13,41
+348,0,900,9,0,348,20,RESTO,Manufacturas diversas,,ABT,#444444,-365,11
+311,0,6400,64,1,311,20,RESTO,Reparación e instalación de maquinaria,,ABT,#444444,-262,19
+355,0,400,4,0,355,20,RESTO,Suministro energético,,ABT,#444444,-380,-8
+299,0,500,5,0,299,20,RESTO,Captación$$$ depuración y distribución de agua,,ABT,#444444,-310,-4
+272,0,500,5,0,272,20,RESTO,Recogida y tratamiento de aguas residuales,,ABT,#444444,-290,9
+294,0,1900,19,0,294,20,RESTO,Recogida y tratamiento de residuos,,ABT,#444444,-312,4
+344,0,56200,562,25,344,20,RESTO,Construcción de edificios,,ABT,#444444,-247,-14
+349,0,2400,24,0,349,20,RESTO,Ingeniería civil,,ABT,#444444,-370,6
+346,0,33900,339,18,346,20,RESTO,Construcción especializada,,ABT,#444444,-233,0
+175,0,10000,100,1,175,20,RESTO,Venda i reparación de vehículos,,ABT,#444444,-139,0
+341,0,33000,330,4,341,20,RESTO,Comercio al por mayor,,ABT,#444444,-301,-9
+320,0,24200,242,6,320,20,RESTO,Comercio al por menor,,ABT,#444444,-257,0
+366,0,11100,111,3,366,20,RESTO,Transporte terrestre,,ABT,#444444,-301,-9
+350,0,900,9,1,350,20,RESTO,Transporte marítimo,,ABT,#444444,-105,30
+-12,0,1100,11,0,-12,20,RESTO,Transporte aéreo,,ABT,#444444,0,5
+343,0,4800,48,0,343,20,RESTO,Almacenamiento y act. anexas al transporte,,ABT,#444444,-351,-8
+339,0,600,6,0,339,20,RESTO,Act. postales y de correos,,ABT,#444444,-360,-12
+445,0,33200,332,5,445,20,RESTO,Alojamiento,,ABT,#444444,-398,10
+345,0,62500,625,47,345,20,RESTO,Restauración,,ABT,#444444,-189,-14
+359,0,700,7,0,359,20,RESTO,Edición,,ABT,#444444,-384,1
+389,0,1600,16,1,389,20,RESTO,Act. cinematográficas$$$ televisión y sonido,,ABT,#444444,-250,0
+39,0,300,3,0,39,20,RESTO,Programación y emisión de radio y televisión,,ABT,#444444,-40,5
+257,0,1100,11,1,257,20,RESTO,Telecomunicaciones,,ABT,#444444,-42,30
+303,0,4200,42,0,303,20,RESTO,Act. informáticas,,ABT,#444444,-306,0
+563,0,700,7,0,563,20,RESTO,Servicios de información,,ABT,#444444,-580,-12
+27,0,200,2,0,27,20,RESTO,Servicios financieros,,ABT,#444444,-25,0
+343,0,300,3,0,343,20,RESTO,Seguros y fondos de pensiones,,ABT,#444444,-360,-5
+195,0,1100,11,0,195,20,RESTO,Act. financieras auxiliares,,ABT,#444444,-200,-4
+352,0,6600,66,3,352,20,RESTO,Act. inmobiliarias,,ABT,#444444,-254,8
+351,0,10400,104,1,351,20,RESTO,Act. jurídicas y contabilidad,,ABT,#444444,-315,7
+464,0,2900,29,0,464,20,RESTO,Consultoría y gestión empresarial,,ABT,#444444,-480,0
+-7,0,3200,32,0,-7,20,RESTO,Arquitectura$$$ ingeniería y análisis técnicos,,ABT,#444444,0,0
+355,0,500,5,0,355,20,RESTO,Investigación y desarrollo,,ABT,#444444,-375,3
+624,0,2400,24,1,624,20,RESTO,Publicidad y estudios de mercado,,ABT,#444444,-532,7
+488,0,2200,22,2,488,20,RESTO,Act. profesionales$$$ científicas y técnicas diversas,,ABT,#444444,-289,-10
+428,0,800,8,0,428,20,RESTO,Act. veterinarias,,ABT,#444444,-450,2
+392,0,3700,37,1,392,20,RESTO,Act. de alquiler,,ABT,#444444,-327,-16
+291,0,900,9,0,291,20,RESTO,Act. relacionadas con el empleo,,ABT,#444444,-300,13
+348,0,4400,44,2,348,20,RESTO,Agencies de viajes$$$ operadores y servicios de reservas,,ABT,#444444,-250,14
+347,0,2000,20,1,347,20,RESTO,Seguridad e investigación,,ABT,#444444,-237,-7
+32,0,13200,132,7,32,20,RESTO,Servicios a edificios y jardinería,,ABT,#444444,81,10
+-14,0,5900,59,3,-14,20,RESTO,Servicios administrativos y auxiliares,,ABT,#444444,124,16
+358,0,16700,167,6,358,20,RESTO,Educación,,ABT,#444444,-274,0
+385,0,7400,74,2,385,20,RESTO,Sanidad,,ABT,#444444,-319,8
+346,0,1900,19,0,346,20,RESTO,Servicios sociales con alojamiento ,,ABT,#444444,-353,4
+345,0,1900,19,0,345,20,RESTO,Servicios sociales sin alojamiento,,ABT,#444444,-365,-9
+224,0,3700,37,3,224,20,RESTO,Arte y espectáculos,,ABT,#444444,-62,4
+250,0,800,8,0,250,20,RESTO,Act. culturales,,ABT,#444444,-256,10
+250,0,1500,15,0,250,20,RESTO,Juegos de azar y apuestas,,ABT,#444444,-260,10
+250,0,12900,129,4,250,20,RESTO,Deporte y entretenimiento,,ABT,#444444,-175,0
+250,0,2400,24,1,250,20,RESTO,Act. asociativas,,ABT,#444444,-158,11
+250,0,400,4,1,250,20,RESTO,Servicios de reparaciones,,ABT,#444444,-265,-8
+250,0,3900,39,4,250,20,RESTO,Servicios personales diversos,,ABT,#444444,-18,25

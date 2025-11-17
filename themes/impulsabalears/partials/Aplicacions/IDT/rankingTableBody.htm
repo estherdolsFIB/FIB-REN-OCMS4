@@ -1,0 +1,15 @@
+{% for data in rankingIDT %}
+    <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+        <td style="text-align: center;"></td>
+        <td>{{ data.idtregion.idtcountry.country_desc|raw }}</td>
+        <td>{{ data.idtregion.region|raw }}</td>
+        <td style="text-align: center;">{{ data.current_position|raw }}</td>
+        <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+        <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+        <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+    </tr>
+{% endfor%}
+  
+
+
+

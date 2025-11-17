@@ -1,0 +1,225 @@
+<style>
+/* Chatbot */
+/*.c-chat-bot {
+  pointer-events: none;
+  position: fixed;
+  right: 30px;
+  bottom: 48px;             
+  z-index: 10;
+  --tooltip-height: 0px; 
+}*/    
+/* la rellena el JS */
+.c-chat-bot .svg {
+  pointer-events: auto;
+  width: 100px;
+  height: 100px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Tooltips fuera del flujo y clicables */
+/*.c-tooltip-info__container {
+  position: absolute;
+  bottom: 0;              
+  right: 5px;
+  padding: 1px;
+  pointer-events: auto;
+  z-index: 1;
+}*/
+
+/* Icono sube exactamente la altura del tooltip + margen pequeño */
+/*.c-chat-bot.is-open .svg {
+  transform: translateY(calc(var(--tooltip-height) * -1 - 8px)); 
+}
+*/
+</style>
+
+
+<a class="c-chat-bot" href="{{ 'ap-contact'|page }}">
+    <div class="u-flex u-flex-right">
+        <img class="svg" src="{{ 'assets/images/chat-bot_def.svg'|theme }}" />
+    </div>
+    <div class="c-tooltip-info__container" data-tooltip-item="vigilancia" tooltip-click-outside>
+        <div class="c-tooltip-info__content u-mrt-s">
+            <div class="c-tooltip-info__title">{{ '¿Que son los niveles de vigilancia?'|_ }}</div>
+            <div class="c-tooltip-info__description u-mrt-xs">
+                {{ 'Grandes áreas de información que permiten monitorizar el diseño, implantación y evaluación de directrices estratégicas de competitividad global'|_ }}
+                <b>{{ '¡Actívalos!'|_ }}</b>
+            </div>
+        </div>
+    </div>
+    <div class="c-tooltip-info__container" data-tooltip-item="canales" tooltip-click-outside>
+        <div class="c-tooltip-info__content u-mrt-s">
+            <div class="c-tooltip-info__title">{{ 'Canales disponibles'|_ }}</div>
+            <div class="c-tooltip-info__description u-mrt-xs">
+                {{ 'Contenedores de información que permiten valorar el estado y/o impacto de los impulsores de la competitividad global a través del cuadro de mandos asociado'|_ }}.
+                <b>{{ '¡Actívalos!'|_ }}</b>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHATBOT DE L'APLICACIÓ i|CIRCULAR -->
+    <div class="c-tooltip-info__container" data-tooltip-item="vigilanciaCircular" tooltip-click-outside>
+        <div class="c-tooltip-info__content u-mrt-s">
+            <div class="c-tooltip-info__title">{{ '¿Que son los niveles de vigilancia?'|_ }}</div>
+            <div class="c-tooltip-info__description u-mrt-xs">
+                {{ 'Grandes contenedores de información que permiten monitorizar la aproximación estratégica hacia un sistema turístico circular tanto desde el punto de vista de la acción como de los resultados.'|_ }}
+                <b>{{ '¡Actívalos!'|_ }}</b>
+            </div>
+        </div>
+    </div>
+    <div class="c-tooltip-info__container" data-tooltip-item="APAs" tooltip-click-outside>
+        <div class="c-tooltip-info__content u-mrt-s">
+            <div class="c-tooltip-info__title">
+                {% for text in texts %}
+                    {% if text.key == 'APAs-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <div class="c-tooltip-info__description u-mrt-xs">
+                {% for text in texts %}
+                    {% if text.key == 'APAs-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="c-tooltip-info__container" data-tooltip-item="LACircular" tooltip-click-outside>
+        <div class="c-tooltip-info__content u-mrt-s">
+            <div class="c-tooltip-info__title">
+                {% for text in texts %}
+                    {% if text.key == 'LA-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <div class="c-tooltip-info__description u-mrt-xs">
+                {% for text in texts %}
+                    {% if text.key == 'LA-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="c-tooltip-info__container" data-tooltip-item="direccionCircular" tooltip-click-outside>
+        <div class="c-tooltip-info__content u-mrt-s">
+            <div class="c-tooltip-info__title">
+                {% for text in texts %}
+                    {% if text.key == 'Direccion-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <div class="c-tooltip-info__description u-mrt-xs">
+                {% for text in texts %}
+                    {% if text.key == 'Direccion-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="c-tooltip-info__container" data-tooltip-item="velocidadCircular" tooltip-click-outside>
+        <div class="c-tooltip-info__content u-mrt-s">
+            <div class="c-tooltip-info__title">
+                {% for text in texts %}
+                    {% if text.key == 'Velocidad-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <div class="c-tooltip-info__description u-mrt-xs">
+                {% for text in texts %}
+                    {% if text.key == 'Velocidad-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- CHATBOT DE DISTANCIA A LA FRONTERA -->
+    <div class="c-tooltip-info__container" data-tooltip-item="distancia_frontera" tooltip-click-outside>
+        <div class="c-tooltip-info__content u-mrt-s">
+            <div class="c-tooltip-info__title">
+                {% for text in texts %}
+                    {% if text.key == 'DistanciaFrontera-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+                
+            </div>
+            <div class="c-tooltip-info__description u-mrt-xs">
+                {% for text in texts %}
+                    {% if text.key == 'DistanciaFrontera-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- CHATBOT DE DISTANCIA A LA FRONTERA IDT -->
+    <div class="c-tooltip-info__container" data-tooltip-item="distancia_frontera-idt" tooltip-click-outside>
+        <div class="c-tooltip-info__content u-mrt-s">
+            <div class="c-tooltip-info__title">
+                {% for text in texts %}
+                    {% if text.key == 'DistanciaFrontera-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+                
+            </div>
+            <div class="c-tooltip-info__description u-mrt-xs">
+                {% for text in texts %}
+                    {% if text.key == 'DistanciaFronteraIDT-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- CHATBOT i|TALENT -->
+    <div class="c-tooltip-info__container" data-tooltip-item="desajust_laboral" tooltip-click-outside>
+        <div class="c-tooltip-info__content u-mrt-s">
+            <div class="c-tooltip-info__title">
+                {% for text in texts %}
+                    {% if text.key == 'DesajustLaboral-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+                
+            </div>
+            <div class="c-tooltip-info__description u-mrt-xs">
+                {% for text in texts %}
+                    {% if text.key == 'DesajustLaboral-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="c-tooltip-info__container" data-tooltip-item="desajust_qualificacions" tooltip-click-outside>
+        <div class="c-tooltip-info__content u-mrt-s">
+            <div class="c-tooltip-info__title">
+                {% for text in texts %}
+                    {% if text.key == 'DesajustQualificacions-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+                
+            </div>
+            <div class="c-tooltip-info__description u-mrt-xs">
+                {% for text in texts %}
+                    {% if text.key == 'DesajustQualificacions-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</a>

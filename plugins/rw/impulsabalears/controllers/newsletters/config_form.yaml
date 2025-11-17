@@ -1,0 +1,10 @@
+name: Newsletters
+form: $/rw/impulsabalears/models/newsletter/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Newsletter
+defaultRedirect: rw/impulsabalears/newsletters
+create:
+    redirect: 'rw/impulsabalears/newsletters/update/:id'
+    redirectClose: rw/impulsabalears/newsletters
+update:
+    redirect: rw/impulsabalears/newsletters
+    redirectClose: rw/impulsabalears/newsletters

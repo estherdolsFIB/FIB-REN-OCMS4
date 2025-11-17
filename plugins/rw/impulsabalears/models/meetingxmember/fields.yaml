@@ -1,0 +1,41 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        span: auto
+        type: text
+    surname:
+        label: 'rw.impulsabalears::lang.impulsabalears.surname'
+        span: auto
+        type: text
+    position:
+        label: 'rw.impulsabalears::lang.impulsabalears.position'
+        span: auto
+        type: text
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        span: auto
+        type: text
+    cv_content:
+        label: 'rw.impulsabalears::lang.cv_content'
+        size: large
+        span: full
+        type: richeditor
+    memberPhoto:
+        label: 'rw.impulsabalears::lang.impulsabalears.profile'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    meeting:
+        label: Meeting
+        options:
+            1: 'X Aniversari'
+            2: 'Innovació turística · Sabadell'
+            3: ICM
+            4: 'Sabadell 2025'
+        showSearch: true
+        span: auto
+        type: dropdown

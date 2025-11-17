@@ -1,0 +1,435 @@
+url = "X-aniversario"
+layout = "x-aniversari"
+title = "X aniversario"
+
+[viewBag]
+localeUrl[ca] = "X-aniversari"
+
+[QuotesUs]
+[MeetingXInfo]
+==
+<div class="u-position-relative c-banner-heading u-flex u-flex-middle" style="background: rgb(205,91,28,0.2);">
+    <video class="u-images u-images--background-video" src="{{'assets/images/videos/swing3.mp4'|theme}}" autoplay="true" muted="true" loop="true" style="width: fit-content; height: fit-content;">
+    </video> <!--style="filter: blur(2px); -webkit-filter: blur(2px);"-->
+
+    <!--<video class="u-images u-images--background-video" src="{{'assets/images/videos/walk.mp4'|theme}}" autoplay="true" muted="true" loop="true">
+    </video>-->
+
+    <div class="o-wrapper o-wrapper--l u-pdv-xxh">
+        <div class="u-color-shade-0 c-banner-heading__title u-mrb-xl">
+            Meeting · {{'Especial 10º Aniversario'|_}}</div>
+           <div class="u-color-shade-0 c-banner-heading__subtitle u-mrb-s">
+                <!--{{'Especial 10º Aniversario'|_}}-->
+            </div>
+            <div class="u-color-shade-0 c-banner-heading__subitems u-mrb-xl">
+                26 {{'septiembre'|_}}, {{'Rafa Nadal Academy (Ctra. Cales de Mallorca s/n, Km 1,2, Manacor)'|_}}
+             </div>
+            <!--<a href="#{{ 'presentacion'|_ }}">
+            <div class="u-align-center" style="position: absolute; left: calc(50% - 80px); bottom:2px;width: 80px;">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 129 129" xmlns:xlink="http://www.w3.org/1999/xlink" enable-background="new 0 0 129 129">
+                <g>
+                    <path fill="#fff" d="m121.3,34.6c-1.6-1.6-4.2-1.6-5.8,0l-51,51.1-51.1-51.1c-1.6-1.6-4.2-1.6-5.8,0-1.6,1.6-1.6,4.2 0,5.8l53.9,53.9c0.8,0.8 1.8,1.2 2.9,1.2 1,0 2.1-0.4 2.9-1.2l53.9-53.9c1.7-1.6 1.7-4.2 0.1-5.8z"/>
+                </g>
+                </svg>
+            </div>
+        </a>-->
+    </div>
+</div>
+<div class="o-wrapper o-wrapper--l u-pdv-xxl" id="{{ 'videopromo'|_ }}">
+    <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+        {{'10 años creando valor compartido'|_}}
+    </div>
+    <div class="c-description--v1" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000" style="text-align: justify;">
+        {% for text in texts %}
+                {% if text.key == 'meetingx-intro-video' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+    </div>
+    <div class="o-layout u-mrt-l">
+        <div class="o-layout__item u-1/6@m u-align-center"></div>
+        <div class="o-layout__item u-4/6@m u-align-center">
+            {% if this.site.code == 'es' %}
+                <iframe style="height:100%; width:99%; min-height: 450px; " allowfullscreen src="https://www.youtube.com/embed/hCGjK4kAjCw?si=8H6VVSwte9m9s2QP" frameborder="0" autoplay="0"></iframe>
+                {% else %}
+                <iframe style="height:100%; width:99%; min-height: 450px; " allowfullscreen src="https://www.youtube.com/embed/yieL1f2V9Ps?si=JmJuyg_21j2IyzTU" frameborder="0" autoplay="0"></iframe>
+                {% endif %}
+        </div>
+    </div>
+</div>
+
+<!--GALERÍA -->
+<div class="u-pdb-xh u-bg-color-background">
+    <div id="{{ 'galeria'|_ }}"></div>
+    <div class="o-wrapper o-wrapper--l u-pdb-l u-pdt-xxh" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m">
+            {{'Galería'|_}}
+        </div>
+        <div class="c-description--v1" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000" style="text-align: justify;">
+            {% for text in texts %}
+                    {% if text.key == 'meetingx-intro-galeria' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+        </div>
+        <br/><br/><br/>
+        <div  class="{% if loop.index == 1 %}is-active{% endif %}" id="js-images__corporative">
+            {% partial 'MeetingXGallery/default' %}
+        </div>
+    </div>
+</div>
+<!-- MOLTS D'ANYS -->
+<div>
+    <div class="o-wrapper o-wrapper--l u-pdv-xxl" id="{{ 'videos'|_ }}">
+        <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+            {{'Felicidades'|_}}
+        </div>
+
+        <div class="c-prensa__video u-mrv-xl" data-aos="fade-up" data-aos-duration="1000">
+            <iframe id="prensa__video-iframe" src="{{ videos.first.video_url }}" frameBorder="0">
+            </iframe>
+        </div>
+        <div class="c-slide-video js-slider-video" data-aos="fade-up" data-aos-duration="1000">
+            {% for v in videos %}
+            <div class="c-video__photo">
+                <picture class="u-images u-images--60">
+                    <img class="c-video__img" src="{{ v.photo.thumb(auto,auto) }}" alt="{{ v.name }}" id="{{ v.video_url }}">
+                </picture>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% component 'QuotesUs' %}
+<!--10 ANYS, 10 FOTOS -->
+<div>
+    <div class="o-wrapper o-wrapper--l u-pdv-xxl" id="{{ 'fotos'|_ }}">
+        <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+            {{'10 años, 10 imágenes'|_}}
+        </div>
+        <div class="o-layout o-layout--gutter-l">
+            <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m">
+                <div class="c-image-card__item">
+                    <picture class="u-images u-images--60">
+                        <img src="https://impulsabalears.org/storage/app/uploads/public/632/c49/d59/thumb_2191_0_0_0_0_auto.png" />
+                    </picture>
+                </div>
+            </div>
+            {% for p in photos %}
+            <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m">
+                <div class="c-image-card__item">
+                    <div class="c-image-card__bg">
+                        <div class="c-image-card__bg--content">
+                            {{ p.content |raw }}
+                        </div>
+                    </div>
+                    <picture class="u-images u-images--60">
+                        <img src="{{ p.photo.thumb(auto,auto) }}" alt="{{ image.name }}" />
+                    </picture>
+                </div>
+            </div>
+            {% endfor %}
+            <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m">
+                <div class="c-image-card__item">
+                    <picture class="u-images u-images--60">
+                        <img src="{{'assets/images/fib_blanc10.svg'|theme}}" />
+                    </picture>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--PONENTS -->
+<div class="u-bg-color-background" style=" padding-bottom: 50px;">
+    <div class="o-wrapper o-wrapper--l u-pdv-xxl" id="{{ 'ponents'|_ }}">
+        <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+            {{'Ponentes'|_}}
+        </div>
+
+        <div class="o-layout o-layout--gutter-l">
+            {% for m in members %}
+            <div class="c-image-card__card o-layout__item u-1/4@l u-2/2@m u-flex@m u-flex-column@m u-flex-between@m">
+
+                <div>
+                <div class="c-image-card__item">
+                    <picture class="u-images u-images--100 u-images--zoom u-images--grey-scale">
+                        <img src="{{ m.memberPhoto.thumb(auto,auto) }}" alt="aaaa" />
+                    </picture>
+                </div>
+                <div class="c-image-card c-image-card__item--title u-pdt-s">{{ m.name ~ " " ~ m.surname }}</div>
+                <div class="c-image-card c-image-card__item--content u-pdv-xs">{{ m.position }}</div>
+            </div>
+            <div>
+                <div class="c-image-card c-image-card__item--content u-pdb-xs">{{ m.company }}</div>
+                <div class="c-image-card c-image-card__item--content">
+                    {% if m.cv_content is not null and m.cv_content is not empty %}
+                    <a class="u-color-primary u-font-size-s c-line-animation c-line-animation--primary" href="#" data-toggle-class="is-active" data-toggle-class-item="modal-cv{{ m.id }}" data-toggle-class-not-this>{{'Ver currículum'|_}}</a>
+                    {%else%}
+                    <span>&nbsp;&nbsp;</span>
+                    {% endif %}
+                </div>
+            </div>
+            </div>
+            {% endfor %}
+            <!--{% for i in 1..12 %}
+            <div class="c-image-card__card o-layout__item u-1/4@l u-2/2@m">
+                <div class="c-image-card__item">
+                    <picture class="u-images u-images--100 u-images--zoom u-images--grey-scale u-images--gradient-orange">
+                        <img src="https://impulsabalears.org/storage/app/uploads/public/633/c1d/a22/thumb_2269_0_0_0_0_auto.jpg" alt="aaaa" />
+                    </picture>
+                </div>
+                <div class="c-image-card c-image-card__item--title u-pdt-s">Antoni Riera Font</div>
+                <div class="c-image-card c-image-card__item--subtitle u-pdv-xs">Fundació IMPULSA BALEARS</div>
+                <div class="c-image-card c-image-card__item--subtitle">
+                    <a class="u-color-primary u-font-size-s c-line-animation c-line-animation--primary" href="">Ver currículum</a>
+                </div>
+            </div>
+            {% endfor %}-->
+            {% for m in members %}
+        <div class="c-modal" data-toggle-class-item="modal-cv{{ m.id }}" data-clickoutside-target>
+            <div class="c-modal__container" data-clickoutside>
+                <a class="c-modal__close c-modal__close--fit" data-toggle-class="is-active" data-toggle-class-item="modal-cv{{ m.id }}" data-toggle-class-not-this href="#">
+                    <i class="fal fa-times"></i>
+                </a>
+                <div class="c-title--v1 c-title__h2 u-mrt-none u-mrv-l">{{ m.name }} {{ m.surname }}</div>
+                <div class="c-description--v1">
+                    {{ m.cv_content|raw }}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- PROGRAMA -->
+<div class="o-wrapper o-wrapper--l u-pdv-xxl" id="{{ 'programa'|_ }}">
+    <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+        Programa
+    </div>
+    <div class="c-description--v1" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000" style="text-align: justify;">
+        {% for text in texts %}
+                {% if text.key == 'meetingX-intro' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+    </div>
+
+    <div class=" c-carousel o-layout o-layout--gutter-m u-align-center u-pdv-l">
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>9:15h - 9:45h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-align-left u-pd-s" style="align-content: center; display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Recepción'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>9:45h - 10:15h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-primary-light u-align-left u-pd-s" style="display: block; line-height: 1.8;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Bienvenida'|_}}</p>
+                <p>•	Carmen Planas, {{'vicepresidenta de Impulsa Balears'|_}} {{'y'|_}} presidenta de CAEB<br/>
+                •	Rafael Nadal, tenista</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>10:15h - 10:45h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-text u-align-left u-pd-s" style="display: block; line-height: 1.8;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Primera etapa · Entrenando la mirada'|_}}</p>
+                <p style="font-style: italic; ">{{'Diálogos transformadores'|_}}<br/></p>
+                <p style="padding-top: 10px;">•	Jean-Marie del Moral, {{'fotógrafo'|_}}<br/>
+                    •	Antoni Riera, {{'director técnico de Impulsa Balears'|_}}</p>
+                <!--<p style="padding-top: 5px;">Dialoga {{'con'|_}}: Antoni Riera, {{'director técnico de Impulsa Balears'|_}}</p>-->
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>10:45h - 11:30h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-primary u-align-left u-pd-s" style="display: block; line-height: 1.8;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Segunda etapa · Tomando perspectiva desde el exterior'|_}}</p>
+                <p style="font-style: italic; ">{{'Las revoluciones globales al alcance de Balears'|_}}<br/></p>
+                <p style="padding-top: 10px;"></p>
+                    •	Borja Astarloa, director general de J.P. Morgan Banca Privada {{' en España'|_}}<br/>
+                    •	Carolina Castillo, directora {{'de operaciones y marketing'|_}} de Microsoft España<br/>
+                    •	Aina Ripoll, {{'directora de la Unidad inteligencia económica de Impulsa Balears'|_}}
+                </p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>11:30h - 12:00h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-align-left u-pd-s" style="align-content: center; display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Pausa café'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>12:00h - 12:45h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-secondary u-align-left u-pd-s" style="display: block; line-height: 1.8;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Tercera etapa · Calibrando fuerzas y capacidades'|_}}</p>
+                <p style="font-style: italic; ">{{'Conocimiento productivo y creación de valor · Aplicando los prefijos RE- y LAB-'|_}}<br/></p>
+                <p style="padding-top: 10px;">•	Miguel Fluxà, CEO de Camper<br/>
+                    •	Cecilia Llorens, {{'directora de producto'|_}} de Camper<br/>
+                    •	Sito Luis Salas, CEO de NNormal</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>12:45h - 13:30h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-grey u-align-left u-pd-s" style="display: block; line-height: 1.8;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Cuarta etapa · Proyectando el futuro'|_}}</p>
+                <p style="font-style: italic; ">{{'Pensamiento regenerativo para una nueva era de desarrollo y bienestar'|_}}<br/></p>
+                <p style="padding-top: 10px;">
+                    •	Francisco Cifuentes, {{'arquitecto'|_}}<br/>
+                    •	Teresa Galí-Izard, {{'profesora de arquitectura del paisaje en la ETH Zurich'|_}}<br/>
+                    •	Núria Marbà, {{'investigadora en biología marina en'|_}} IMEDEA (CSIC·UIB)<br/>
+                    •	Antoni Riera, {{'director técnico de Impulsa Balears'|_}}
+                </p>
+                <!--<p style="padding-top: 5px;">Modera: Antoni Riera, director técnico de Impulsa Balears</p>-->
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>13:30h - 14:00h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-primary-light u-align-left u-pd-s" style="display: block; line-height: 1.8;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Acto de clausura'|_}}</p> <!--, presidido por S.M. el Rey-->
+                <p>•	Antonio Garamendi, {{'presidente'|_}} de CEOE<br/>
+                •	Margalida Prohens, {{'presidenta de Impulsa Balears'|_}} {{'y'|_}} presidenta del Govern de les Illes Balears <br/>
+                </p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>14:00h</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-400 u-align-left u-pd-s" style="align-content: center; display: block;">
+                <p style="text-transform: uppercase; font-weight: bold;">{{'Almuerzo celebración'|_}}</p>
+            </div>
+        </div>
+        <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+            <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--NOTÍCIES -->
+<div class="u-bg-color-background u-pdb-xxh">
+    <div id="{{ 'noticies'|_ }}"></div>
+    <div class="o-wrapper o-wrapper--l u-pdb-l u-pdt-xxh" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m">
+            {% for text in texts %}
+                {% if text.key == 'prensa-noticias-title' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <br/><br/><br/>
+        <div  class="{% if loop.index == 1 %}is-active{% endif %}" id="js-content">
+            {% partial 'NoticiasMeetingXList/default' %}
+        </div>
+    </div>
+</div>
+
+
+{% partial 'components/contactBanner' %}
+{% put scripts %}
+    <script>
+        $('body').on('click', '.c-accordion__pagination a', function (event) {
+            var page = $(this).text();
+            event.preventDefault();
+
+            if ($(this).attr('href') != '#') {
+                $.request('onPartialPagination', {
+                    data: {
+                        page: page
+                    },
+                    update: { 'NoticiasMeetingXList/default': '#js-content'},
+                });
+            }
+        });
+
+        $('body').on('click', '.c-images__pagination a', function (event) {
+        var page = $(this).text();
+        event.preventDefault();
+
+        if ($(this).attr('href') != '#') {
+            $.request('onPartialPaginationPhotos', {
+                data: {
+                    page: page
+                },
+                update: { 'MeetingXGallery/default': '#js-images__corporative'},
+                /*complete: function() {
+                    window.scrollTo(0, 2700);
+                }*/
+            });
+        }
+        });
+
+
+        $('body').on('click', '.c-video__photo img', function (event) {
+            var id = $(this).attr('id');
+
+            $('#prensa__video-iframe').attr('src' , id) ;
+        });
+    </script>
+{% endput %}

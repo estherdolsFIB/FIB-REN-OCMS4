@@ -1,0 +1,4 @@
+title: PublicationTabs
+modelClass: Rw\Impulsabalears\Models\PublicationTab
+toolbar:
+    buttons: reorder_toolbar

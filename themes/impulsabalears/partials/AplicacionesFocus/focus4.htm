@@ -1,0 +1,1917 @@
+title = "Focus 4"
+url = "/focus4"
+layout = "default"
+is_hidden = 0
+
+[focus4Info]
+==
+
+{% component 'focus4Info' %}
+
+<!-- Controles -->
+<div id="focus4-ui" class="f4-ui" style="margin-bottom:18px;">
+    <div class="sectores">
+        <h3 class="sectores__label">{{ 'Selecciona el territorio de tu interés'|_ }}:</h3>
+        <div id="f4-territories">
+            {% for t in territories %}
+            <button
+                class="ue-sector-button{{ t.id == defaultTerritory ? ' is-active' : '' }}{{ t.island == 'BALEARS' ? ' is-baleares' : '' }}"
+                data-territory="{{ t.id }}" aria-pressed="{{ t.id == defaultTerritory ? 'true' : 'false' }}">
+                {{ t.island }}
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="sectores" style="margin-top:32px;">
+        <h3 class="sectores__label">{{ 'Selecciona el ecosistema de tu interés:'|_ }}</h3>
+
+        <div class="ecos-select-wrap" style="max-width: 360px;">
+            <select id="ecosel" class="sector-select" aria-label="{{ 'Selecciona un ecosistema'|_ }}">
+                <!-- UPPERCASE SOLO PARA EL TOTAL -->
+                <option value="">{{ 'Total ecosistemas industriales'|_ | upper }}</option>
+                {% for e in ecosystems %}
+                <!-- Sin |lower para respetar capitalización original -->
+                <option value="{{ e.id }}">{{ e.description }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Leyenda (solo en vista principal) -->
+        <div id="f4-legend" class="f4-legend" style="display:none;"></div>
+
+        <!-- Botón Volver -->
+        <button id="f4-reset" type="button" class="ue-sector-button f4-reset" aria-label="Volver a la vista inicial">
+            <span>{{ 'Volver'|_ }}</span>
+        </button>
+    </div>
+</div>
+
+<!-- Fila FLEX 60/40 -->
+<div id="focus4-row" class="f4-row">
+    <div id="focus4-graph"><svg id="focus4-svg"></svg></div>
+    <div id="focus4-side" class="focus4-side" style="display:none;"></div>
+</div>
+
+<!-- Tira horizontales -->
+<div id="horiz-container" class="horiz-wrap" style="display:none;">
+    <div class="horiz-box" style="border:1px solid #9a9a9a">
+        <span class="horiz-title"><i>Pool</i> {{'de actividades horizontales'|_}}</span>
+        <div id="horiz-dots" class="horiz-dots"></div>
+    </div>
+</div>
+
+<!-- Tooltip -->
+<div id="g-tip" class="g-tooltip" style="display:none;"></div>
+
+<!-- Cita (bloque compacto) -->
+<div id="focus4-cite" class="cite-block">
+    <img class="cite-icon" src="/themes/impulsabalears/assets/images/chat-bot.svg" alt="">
+    <div>
+        <div class="cite-title">{{'¿Quieres citar este contenido?'|_}}</div>
+        <div class="cite-body">
+            {{'Fundación'|_}} IMPULSA BALEARS. {{'Aplicación Focus'|_}} · {{'Los ecosistemas industriales en Balears'|_}}.
+            <span style="text-transform: capitalize;">{{'Septiembre'|_}}</span> 2025<br>
+            {{'Disponible en'|_}}:
+            {{ this.controller.currentPageUrl() }}
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ========= Datos ========= */
+    const DEFAULT_TERRITORY = {{ defaultTerritory }};
+    const ECOSYSTEMS = {{ ecosystems| json_encode | raw }};
+    const TERRITORIES = {{ territories| json_encode | raw }};
+    const RAW_ROWS = {{ rawRows| raw }};
+    const ACT_INFO = {{ actInfo| raw }};
+    const TERRITORY_TOTALS = {{ territoryTotals | raw }};
+    const DEBUG_F4 = false;
+
+    /* === Textos traducidos para usar en JS === */
+    const TXT_MORE = "{{ '* Más información haciendo clic'|_ | e('js') }}";
+    const TXT_VAB_ECO = "{{ '% VAB'|_ | e('js') }}";
+    const TXT_ECO = "{{ '% Ecosistema industrial'|_ | e('js') }}";
+    const TXT_MILL_EUROS = "{{ 'millones de euros'|_ | e('js') }}";
+    const TXT_ACT_HORIZ = "{{ 'Act. horizontales'|_ | e('js') }}";
+
+    /* ========= Refs ========= */
+    const graphEl = document.getElementById('focus4-graph');
+    const svg = document.getElementById('focus4-svg');
+    const sideEl = document.getElementById('focus4-side');
+    const horizBox = document.getElementById('horiz-container');
+    const horizDots = document.getElementById('horiz-dots');
+    const tip = document.getElementById('g-tip');
+    const selEco = document.getElementById('ecosel');
+    const legendEl = document.getElementById('f4-legend');
+
+    /* --- mover tooltip al <body> para que no se recorte --- */
+    if (tip && tip.parentElement !== document.body) { document.body.appendChild(tip); }
+
+    /* ========= Helpers ========= */
+    const isEco = id => typeof id === 'string' && id.startsWith('e');
+    const isAct = id => typeof id === 'string' && id.startsWith('a');
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const size = () => ({ w: graphEl.clientWidth, h: graphEl.clientHeight });
+    const clear = () => { svg.innerHTML = '';[...graphEl.querySelectorAll('.node')].forEach(el => el.remove()); tip.style.display = 'none'; };
+    const textFrom = n => n.description || n.label || n.title || (isEco(n.id) ? (n.name || '') : ('Actividad ' + (n.name || '')));
+    const ecoNameById = Object.fromEntries((ECOSYSTEMS || []).map(e => ['e' + e.id, e.description || ('Ecosistema ' + e.id)]));
+    const TERRS = Object.fromEntries((TERRITORIES || []).map(t => [+t.id, t.island]));
+    const sum = (arr, f) => arr.reduce((s, x) => s + ((f ? f(x) : +x) || 0), 0);
+    const pct = (n, d) => d > 0 ? (n / d * 100) : 0;
+    const getV = r => +((r?.vab_sum ?? r?.vab) || 0);
+    const getO = r => +((r?.ocup_sum ?? r?.ocup) || 0);
+
+    /* Formateadores */
+    const fmt = (v, d = 0) => Number(v || 0).toLocaleString('es-ES', { useGrouping: true, minimumFractionDigits: d, maximumFractionDigits: d });
+    const fmtInt = v => Math.round(v || 0).toLocaleString('es-ES', { useGrouping: true });
+    const fmtM2 = v => Number(v || 0).toLocaleString('es-ES', { useGrouping: true, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmt3 = v => Number(v || 0).toLocaleString('es-ES', { useGrouping: true, minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    const percentSmart = (val, decimals = 1) => {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return '—';
+        const threshold = Math.pow(10, -decimals);      // 0.1 (1 dec) | 0.01 (2 dec)…
+        if (n === 0) return fmt(0, decimals) + '%';
+        if (n > 0 && n < threshold) {
+            const lim = threshold.toLocaleString('es-ES', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+            return `&lt;${lim}%`;
+        }
+        return fmt(n, decimals) + '%';
+    };
+    /* % Regional / % Insular */
+    function regionPercentLabelFull() {
+        const active = document.querySelector('#f4-territories .ue-sector-button.is-active');
+        const nm = (active?.textContent || '').trim();
+        const islas = ['Mallorca', 'Menorca', 'Eivissa', 'Formentera'];
+        return islas.includes(nm) ? '% VAB insular' : '% VAB regional';
+    }
+    const regionShort = () => regionPercentLabelFull().includes('insular') ? '% Insular' : '% Regional';
+
+    /* ===== Escalado ===== */
+    const R_MIN = 16, R_MAX = 92, ALPHA = .65;
+    function computeRadius(value, maxValue, alpha = ALPHA, minR = R_MIN, maxR = R_MAX) {
+        const v = Math.max(0, +value || 0), M = Math.max(0, +maxValue || 0);
+        const t = M > 0 ? Math.pow(v / M, alpha) : 0;
+        return Math.round(minR + t * (maxR - minR));
+    }
+
+    /* ===== Layout/relajación ===== */
+    const SAFE_TOP = 80, SAFE_BOTTOM = 120;
+    function requiredRingRadius(ids, getR, sep = 14, minR = 120) {
+        const per = ids.reduce((s, id) => s + 2 * getR(id) + sep, 0);
+        return Math.max(minR, per / (2 * Math.PI));
+    }
+    function placeOnRingNoOverlap(ids, cx, cy, getR, sep = 14, minR = 120, phase = 0) {
+        if (!ids.length) return [];
+        const Rring = requiredRingRadius(ids, getR, sep, minR);
+        const lens = ids.map(id => 2 * getR(id) + sep);
+        const total = lens.reduce((a, b) => a + b, 0);
+        let theta = phase;
+        return ids.map((id, i) => {
+            const f = lens[i] / total;
+            theta += Math.PI * f;
+            const x = cx + Math.cos(theta) * Rring, y = cy + Math.sin(theta) * Rring;
+            theta += Math.PI * f;
+            return [id, x, y, theta];
+        });
+    }
+    const RELAX_A = 120, RELAX_B = 35;
+    function relax(nodes, ecoIds, iters = RELAX_A) {
+        const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+        const acts = nodes.filter(n => isAct(n.id));
+        const ecos = ecoIds.map(id => byId[id]).filter(Boolean);
+        const cell = 100, key = (x, y) => (Math.floor(x / cell) << 16) + Math.floor(y / cell);
+        const GAP_AA = 10, GAP_EA = 16, GAP_EE = 16;
+        function resolve(A, B, min, st) {
+            let dx = A.x - B.x, dy = A.y - B.y;
+            let d = Math.hypot(dx, dy) || .0001;
+            if (d >= min) return;
+            const k = (min - d) * st, ux = dx / d, uy = dy / d;
+            const wA = 1 / Math.max(1, A._radius), wB = 1 / Math.max(1, B._radius), s = wA + wB;
+            A.x += ux * k * (wA / s);
+            A.y += uy * k * (wA / s);
+            B.x -= ux * k * (wB / s);
+            B.y -= uy * k * (wB / s);
+        }
+        for (let t = 0; t < iters; t++) {
+            const grid = new Map();
+            acts.forEach(p => {
+                const k = key(p.x, p.y);
+                (grid.get(k) || grid.set(k, []).get(k)).push(p);
+            });
+            acts.forEach(A => {
+                const r = A._radius, gx = Math.floor(A.x / cell), gy = Math.floor(A.y / cell);
+                for (let ix = gx - 1; ix <= gx + 1; ix++) for (let iy = gy - 1; iy <= gy + 1; iy++) {
+                    (grid.get((ix << 16) + iy) || []).forEach(B => { if (A !== B) resolve(A, B, r + B._radius + GAP_AA, .62); });
+                }
+            });
+            ecos.forEach(E => acts.forEach(A => resolve(A, E, E._radius + A._radius + GAP_EA, .55)));
+            for (let i = 0; i < ecos.length; i++) for (let j = i + 1; j < ecos.length; j++) resolve(ecos[i], ecos[j], ecos[i]._radius + ecos[j]._radius + GAP_EE, .4);
+        }
+    }
+
+    /* ===== Totales por territorio ===== */
+    function getTotalsForTerritory(terrId) {
+        const t = TERRITORY_TOTALS?.[terrId];
+        if (t) return { totalVabTerr: +t.vab_total || 0, totalOcuTerr: +t.ocup_total || 0 };
+        const rowsTerr = RAW_ROWS.filter(r => +r.territory_id === +terrId);
+        return { totalVabTerr: sum(rowsTerr, getV), totalOcuTerr: sum(rowsTerr, getO) };
+    }
+
+    /* ===== Grafo ===== */
+    function buildGraphClient(territoryId, ecosystemId) {
+        const rowsTerr = RAW_ROWS.filter(r => +r.territory_id === +territoryId);
+        if (!rowsTerr.length) return { nodes: [], linksPairs: [], horiz: [], edgeVab: {}, ecoSums: {}, totalVabTerritory: 0, _maxActVab: 0 };
+
+        const { totalVabTerr: totalVabTerritory } = getTotalsForTerritory(territoryId);
+
+        const actEcoVabs = {};
+        rowsTerr.forEach(r => {
+            const aid = +r.activity_id, eid = +r.ecosystem_id, v = +r.vab_sum || 0;
+            if (!aid || !eid || v <= 0) return;
+            (actEcoVabs[aid] ||= {});
+            actEcoVabs[aid][eid] = (actEcoVabs[aid][eid] || 0) + v;
+        });
+
+        const ecoSums = {};
+        rowsTerr.forEach(r => {
+            const eid = +r.ecosystem_id, v = +r.vab_sum || 0;
+            if (eid && v > 0) ecoSums[eid] = (ecoSums[eid] || 0) + v;
+        });
+
+        const rows = ecosystemId ? rowsTerr.filter(r => +r.ecosystem_id === +ecosystemId) : rowsTerr;
+
+        const byAct = {};
+        rows.forEach(r => {
+            const aid = +r.activity_id, eid = +r.ecosystem_id, v = +r.vab_sum || 0;
+            if (!aid || !eid || v <= 0) return;
+            (byAct[aid] ||= { vabs: {}, ecos: [] });
+            byAct[aid].vabs[eid] = (byAct[aid].vabs[eid] || 0) + v;
+            if (!byAct[aid].ecos.includes(eid)) byAct[aid].ecos.push(eid);
+        });
+
+        const ecoList = ecosystemId ? ECOSYSTEMS.filter(e => +e.id === +ecosystemId) : ECOSYSTEMS;
+        const nodes = ecoList.map(e => ({ id: 'e' + e.id, name: e.description, type: 'ecosystem' }));
+        const links = [], horiz = [], edgeVab = {};
+        let maxActVab = 0, horizAggVab = 0;
+
+        Object.keys(byAct).forEach(k => {
+            const aid = +k, ai = ACT_INFO[aid] || {}, isHoriz = +ai.is_horizontal === 1;
+
+            if (isHoriz && !ecosystemId) {
+                horiz.push({ id: String(aid), label: ai.description || ('Actividad ' + aid) });
+                return;
+            }
+            if (ecosystemId && isHoriz) {
+                horizAggVab += (byAct[aid].vabs[ecosystemId] || 0);
+                return;
+            }
+
+            const refVab = ecosystemId ? (byAct[aid].vabs[ecosystemId] || 0)
+                : Object.values(byAct[aid].vabs).reduce((s, v) => s + v, 0);
+            if (!(refVab > 0)) return;
+
+            nodes.push({ id: 'a' + aid, name: String(aid), type: 'activity', vab: refVab, description: ai.description || '' });
+            maxActVab = Math.max(maxActVab, refVab);
+
+            if (ecosystemId) {
+                links.push({ from: 'e' + ecosystemId, to: 'a' + aid });
+                edgeVab[`${ecosystemId}|${aid}`] = byAct[aid].vabs[ecosystemId] || 0;
+            } else {
+                byAct[aid].ecos.forEach(eid => {
+                    links.push({ from: 'e' + eid, to: 'a' + aid });
+                    edgeVab[`${eid}|${aid}`] = byAct[aid].vabs[eid] || 0;
+                });
+            }
+        });
+
+        if (ecosystemId && horizAggVab > 0) {
+            nodes.push({ id: 'aH', type: 'activity', vab: horizAggVab, description: TXT_ACT_HORIZ });
+            links.push({ from: 'e' + ecosystemId, to: 'aH' });
+            edgeVab[`${ecosystemId}|aH`] = horizAggVab;
+            maxActVab = Math.max(maxActVab, horizAggVab);
+        }
+
+        return {
+            nodes,
+            linksPairs: links.map(l => [l.from, l.to]),
+            horiz,
+            edgeVab,
+            ecoSums,
+            totalVabTerritory,
+            actEcoVabs,
+            _maxActVab: maxActVab
+        };
+    }
+
+    /* ===== Layout + render ===== */
+    function computeLayoutSpider(graph) {
+        const pairs = graph.linksPairs || [];
+        const rawNodes = graph.nodes || [];
+        const { w, h } = size();
+        const CX = w / 2;
+        const byId = Object.fromEntries(rawNodes.map(n => [n.id, { ...n }]));
+        const acts = Object.values(byId).filter(n => isAct(n.id));
+        const ecos = Object.values(byId).filter(n => isEco(n.id));
+
+        const actsByEco = {}, ecosByAct = {};
+        pairs.forEach(([a, b]) => {
+            const e = isEco(a) ? a : b;
+            const x = isAct(a) ? a : b;
+            (actsByEco[e] ||= []).push(x);
+            (ecosByAct[x] ||= []).push(e);
+        });
+
+        const maxActVab = graph._maxActVab || Math.max(0, ...acts.map(a => +a.vab || 0));
+        let maxEcoSum = 0;
+        const edgeVab = graph.edgeVab || {};
+        ecos.forEach(e => {
+            const sumFromEdges = (actsByEco[e.id] || [])
+                .map(aid => edgeVab[`${+e.id.slice(1)}|${aid === 'aH' ? 'aH' : +aid.slice(1)}`] || 0)
+                .reduce((s, v) => s + v, 0);
+            const sum = (+((graph.ecoSums || {})[+e.id.slice(1)]) || 0) || sumFromEdges;
+            byId[e.id].sumVab = sum;
+            maxEcoSum = Math.max(maxEcoSum, sum);
+        });
+
+        const GLOBAL_MAX = Math.max(maxActVab, maxEcoSum);
+        acts.forEach(a => byId[a.id]._radius = computeRadius(+a.vab || 0, GLOBAL_MAX));
+        ecos.forEach(e => byId[e.id]._radius = computeRadius(+byId[e.id].sumVab || 0, GLOBAL_MAX));
+
+        let centerEco = null, maxDeg = -1;
+        ecos.forEach(e => {
+            const d = (actsByEco[e.id] || []).length;
+            if (d > maxDeg) { maxDeg = d; centerEco = e.id; }
+        });
+        if (!centerEco) return { nodes: [], linksPairs: pairs, ecoIds: [] };
+
+        const maxEcoR = Math.max(...ecos.map(e => byId[e.id]._radius));
+        const centerActs = (actsByEco[centerEco] || []);
+        const ER1 = requiredRingRadius(centerActs, id => byId[id]._radius, 16, Math.min(h, w) * .25);
+        const CY = SAFE_TOP + maxEcoR + ER1 + 16;
+
+        const ecoRelated = ecos.map(e => e.id).filter(eid => eid !== centerEco && (actsByEco[eid] || []).some(aid => centerActs.includes(aid)));
+        const ER2 = requiredRingRadius(ecoRelated, id => byId[id]._radius, 20, ER1 + Math.max(120, maxEcoR * .6));
+        const remaining = ecos.map(e => e.id).filter(id => id !== centerEco && !ecoRelated.includes(id));
+        const ER3 = requiredRingRadius(remaining, id => byId[id]._radius, 20, ER2 + 140);
+
+        const ecoPos = {}, actPos = {};
+        ecoPos[centerEco] = { x: CX, y: CY };
+
+        placeOnRingNoOverlap(centerActs, CX, CY, id => byId[id]._radius, 16, ER1).forEach(([id, x, y, a]) => {
+            actPos[id] = { x, y, angle: a };
+        });
+
+        const angleByEco = {};
+        ecoRelated.forEach(eid => {
+            const shared = (actsByEco[eid] || []).filter(a => centerActs.includes(a));
+            const angs = shared.map(a => actPos[a]?.angle).filter(a => a != null);
+            angleByEco[eid] = angs.length ? angs.reduce((s, v) => s + v, 0) / angs.length : 0;
+        });
+        ecoRelated.sort((a, b) => (angleByEco[a] ?? 0) - (angleByEco[b] ?? 0));
+
+        placeOnRingNoOverlap(ecoRelated, CX, CY, id => byId[id]._radius, 20, ER2).forEach(([id, x, y]) => { ecoPos[id] = { x, y }; });
+        placeOnRingNoOverlap(remaining, CX, CY, id => byId[id]._radius, 20, ER3, Math.PI / (ecoRelated.length || 1)).forEach(([id, x, y]) => { ecoPos[id] = { x, y }; });
+
+        const monoByEco = {}, multiActs = [];
+        acts.forEach(a => {
+            if (actPos[a.id]) return;
+            const es = (ecosByAct[a.id] || []);
+            if (es.length <= 1) {
+                const e = es[0];
+                if (e) (monoByEco[e] ||= []).push(a.id);
+            } else multiActs.push(a.id);
+        });
+        Object.entries(monoByEco).forEach(([eid, ids]) => {
+            const c = ecoPos[eid];
+            if (!c || !ids?.length) return;
+            const base = requiredRingRadius(ids, id => byId[id]._radius, 16, 160);
+            placeOnRingNoOverlap(ids, c.x, c.y, id => byId[id]._radius, 16, base).forEach(([id, x, y]) => {
+                actPos[id] = { x, y };
+            });
+        });
+
+        /* Anti-solapamiento: multi-eco en mini-anillo */
+        const groups = new Map();
+        multiActs.forEach(aid => {
+            const ecos = (ecosByAct[aid] || []).slice().sort();
+            const key = ecos.join('|');
+            if (!groups.has(key)) groups.set(key, []);
+            groups.get(key).push(aid);
+        });
+        groups.forEach((aids, key) => {
+            const ecos = key.split('|').filter(Boolean);
+            let cx = 0, cy = 0;
+            ecos.forEach(eid => { cx += ecoPos[eid].x; cy += ecoPos[eid].y; });
+            cx /= ecos.length; cy /= ecos.length;
+            const getR = id => byId[id]._radius || 24;
+            const rMini = requiredRingRadius(aids, getR, 12, 48);
+            let phase = 0;
+            if (ecos.length) {
+                const v = { x: ecoPos[ecos[0]].x - cx, y: ecoPos[ecos[0]].y - cy };
+                phase = Math.atan2(v.y, v.x);
+            }
+            placeOnRingNoOverlap(aids, cx, cy, getR, 12, rMini, phase)
+                .forEach(([aid, x, y]) => { actPos[aid] = { x, y }; });
+        });
+
+        const placed = [];
+        Object.entries(ecoPos).forEach(([id, p]) => placed.push({ ...byId[id], x: p.x, y: p.y }));
+        Object.entries(actPos).forEach(([id, p]) => placed.push({ ...byId[id], x: p.x, y: p.y }));
+        const ecoIds = Object.keys(ecoPos);
+
+        relax(placed, ecoIds, RELAX_A);
+
+        const { w: W, h: H } = size();
+        const padX = 32;
+        placed.forEach(p => {
+            p.x = Math.round(clamp(p.x, padX, W - padX));
+            p.y = Math.round(clamp(p.y, SAFE_TOP, H - SAFE_BOTTOM));
+        });
+        relax(placed, ecoIds, RELAX_B);
+
+        return { nodes: placed, linksPairs: pairs, ecoIds };
+    }
+
+    /* ===== Leyenda ===== */
+    function updateLegend(graph) {
+        const filteringOneEco = !!selEco.value;
+        if (filteringOneEco || !graph || !Array.isArray(graph.nodes)) {
+            if (legendEl) legendEl.style.display = 'none';
+            return;
+        }
+        const ecos = graph.nodes.filter(n => n.type === 'ecosystem').length;
+        const actNodes = graph.nodes.filter(n => n.type === 'activity').length;
+        const horizCnt = Array.isArray(graph.horiz) ? graph.horiz.length : 0;
+        const acts = actNodes + horizCnt;
+
+        if (legendEl) {
+            legendEl.innerHTML = `
+        <div class="legend-item">
+          <span class="legend-dot eco" aria-hidden="true"></span>
+          <span>${ecos} {{'Ecosistemas industriales'|_ | lower}}</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot act" aria-hidden="true"></span>
+          <span>${acts} {{'Ramas de actividad'|_ | lower}}</span>
+        </div>`;
+            legendEl.style.display = 'flex';
+        }
+    }
+
+    /* ===== Tablas ===== */
+    const SECT_LABEL = { A: "{{'Agricultura'|_}}", I: "{{'Industria'|_}}", C: "{{'Construcción'|_}}", S: "{{'Servicios'|_}}" };
+
+    function computeEcoTableData(terrId, ecoId) {
+        const rowsAll = RAW_ROWS.filter(r => +r.ecosystem_id === +ecoId);
+        const rowsTerr = rowsAll.filter(r => +r.territory_id === +terrId);
+
+        const { totalVabTerr, totalOcuTerr } = getTotalsForTerritory(terrId);
+
+        const ecoVab = sum(rowsTerr, getV);
+        const ecoOcu = sum(rowsTerr, getO);
+        const pctVabReg = pct(ecoVab, totalVabTerr);
+        const pctOcuReg = pct(ecoOcu, totalOcuTerr);
+
+        /* === numRamas === */
+        let numRamas = 0;
+        let aggRow = rowsTerr.find(r =>
+            (r.activity_id == null || r.activity_id === '' || +r.activity_id === 0) &&
+            r.num_activities != null
+        );
+        if (!aggRow) {
+            aggRow = RAW_ROWS.find(r =>
+                +r.territory_id === +terrId &&
+                +r.ecosystem_id === +ecoId &&
+                (r.activity_id == null || r.activity_id === '' || +r.activity_id === 0) &&
+                r.num_activities != null
+            );
+        }
+        if (aggRow) {
+            numRamas = +aggRow.num_activities || 0;
+        } else {
+            const actSet = new Set(
+                rowsTerr
+                    .filter(r => (getV(r) > 0) || (getO(r) > 0))
+                    .map(r => +r.activity_id)
+                    .filter(Boolean)
+            );
+            numRamas = actSet.size;
+        }
+
+        const comp = { A: { vab: 0, ocu: 0 }, I: { vab: 0, ocu: 0 }, C: { vab: 0, ocu: 0 }, S: { vab: 0, ocu: 0 } };
+        rowsTerr.forEach(r => {
+            const sec = (ACT_INFO[+r.activity_id]?.sector || 'S').toUpperCase();
+            const k = (sec === 'A' || sec === 'I' || sec === 'C' || sec === 'S') ? sec : 'S';
+            comp[k].vab += +r.vab_sum || 0;
+            comp[k].ocu += +r.ocup_sum || 0;
+        });
+        const compPct = Object.fromEntries(
+            Object.entries(comp).map(([k, o]) => [
+                k,
+                { vab: ecoVab > 0 ? (o.vab / ecoVab) * 100 : 0, ocu: ecoOcu > 0 ? (o.ocu / ecoOcu) * 100 : 0 }
+            ])
+        );
+
+        const islands = (TERRITORIES || []).filter(t => /Mallorca|Menorca|Eivissa|Formentera/i.test(t.island));
+
+        const regionTotals = Object.values(TERRITORY_TOTALS || {}).reduce(
+            (acc, t) => { acc.vab += +t.vab_total || 0; acc.ocu += +t.ocup_total || 0; return acc; },
+            { vab: 0, ocu: 0 }
+        );
+        const ecoVabRegion = sum(rowsAll, getV);
+        const shareEcoVabReg = regionTotals.vab ? ecoVabRegion / regionTotals.vab : 0;
+
+        // === fija denOcu al % regional (BALEARS) para que la fila activa no sea 1,000 ===
+        let denOcu = (pctOcuReg || 0) / 100; // valor por defecto (no se usa si encontramos BALEARS)
+        const terrBal = (TERRITORIES || []).find(t => String(t.island).toUpperCase() === 'BALEARS');
+        if (terrBal) {
+            const rowsBal = RAW_ROWS.filter(r => +r.ecosystem_id === +ecoId && +r.territory_id === +terrBal.id);
+            const ecoOcuBal = sum(rowsBal, getO);
+            const { totalOcuTerr: totOcuBal } = getTotalsForTerritory(+terrBal.id);
+            const shareEcoOcuReg = totOcuBal ? (ecoOcuBal / totOcuBal) : 0;
+            if (shareEcoOcuReg > 0) denOcu = shareEcoOcuReg;
+        }
+        // ================================================================================
+
+        const huella = islands.map(t => {
+            const rT = rowsAll.filter(r => +r.territory_id === +t.id);
+            const ecoVabIsl = sum(rT, getV);
+            const ecoOcuIsl = sum(rT, getO);
+
+            const { totalVabTerr: totVabIsl, totalOcuTerr: totOcuIsl } = getTotalsForTerritory(t.id);
+
+            const shareVabIsl = totVabIsl ? (ecoVabIsl / totVabIsl) : 0;
+            const shareOcuIsl = totOcuIsl ? (ecoOcuIsl / totOcuIsl) : 0;
+
+            return {
+                name: t.island,
+                vab: shareEcoVabReg ? (shareVabIsl / shareEcoVabReg) : 0,
+                ocu: denOcu ? (shareOcuIsl / denOcu) : 0
+            };
+        });
+
+        return {
+            ecoName: ECOSYSTEMS.find(e => +e.id === +ecoId)?.description || 'Ecosistema',
+            ecoVab,
+            ecoOcu,
+            pctVabReg,
+            pctOcuReg,
+            numRamas,
+            compPct,
+            huella,
+            activeIsland: TERRS[terrId] || ''
+        };
+    }
+
+    function ecoTableHTML(D) {
+        const pLabel = regionShort();
+        const huellaRows = (D.huella || []).map(h => {
+            const active = (D.activeIsland && h.name === D.activeIsland) ? ' class="island-active"' : '';
+            return `<tr${active}><td>${h.name}</td><td class="num">${fmt3(h.vab)}</td><td class="num">${fmt3(h.ocu)}</td></tr>`;
+        }).join('');
+
+        const compRows = ['A', 'I', 'C', 'S'].map(k => `
+      <tr><td>${SECT_LABEL[k]}</td><td class="num">${fmt(+D.compPct[k].vab, 1)}%</td><td class="num">${fmt(+D.compPct[k].ocu, 1)}%</td></tr>
+    `).join('');
+
+        return `
+      <div class="eco-card">
+        <div class="eco-head">${D.ecoName}</div>
+
+        <div class="eco-band eco-band--tight">
+          <div class="eco-band__row">
+            <span>VAB</span>
+            <span class="num">
+              <span class="big">${fmtM2(D.ecoVab)}</span>
+              <span class="sub">${TXT_MILL_EUROS}</span>
+            </span>
+          </div>
+          <div class="eco-band__row eco-row--pct"><span>${pLabel}</span><span class="num"><span class="big">${percentSmart(D.pctVabReg, 1)}</span></span></div>
+        </div>
+
+        <div class="eco-band eco-band--tight">
+          <div class="eco-band__row">
+            <span>{{'Empleo'|_}}</span>
+            <span class="num">
+              <span class="big">${fmtInt(D.ecoOcu)}</span>
+              <span class="sub">{{'ocupados'|_ | lower}}</span>
+            </span>
+          </div>
+          <div class="eco-band__row eco-row--pct"><span>${pLabel}</span><span class="num"><span class="big">${percentSmart(D.pctOcuReg, 1)}</span></span></div>
+        </div>
+
+        <div class="eco-panel esp-block">
+          <div class="eco-panel__title">{{'Composición'|_}}</div>
+          <div class="eco-subrow eco-subrow--grid u-font-weight-600">
+            <span>{{'Ramas de actividad'|_}}</span>
+            <span></span>
+            <span class="num">${fmtInt(D.numRamas)}</span>
+          </div>
+          <table class="eco-table esp-table">
+            <thead><tr><th></th><th>VAB</th><th>{{'Empleo'|_}}</th></tr></thead>
+            <tbody>${compRows}</tbody>
+          </table>
+        </div>
+
+        <div class="eco-panel esp-block eco-panel--last">
+          <div class="eco-panel__title">{{'Huella territorial'|_}}</div>
+          <table class="eco-table esp-table">
+            <thead><tr><th></th><th>VAB</th><th>{{'Empleo'|_}}</th></tr></thead>
+            <tbody>${huellaRows}</tbody>
+          </table>
+        </div>
+      </div>`;
+    }
+
+    /* --- ACT / HORIZ --- */
+    function computeActTableData(terrId, ecoId, actId) {
+        const rowsAll = RAW_ROWS.filter(r => +r.ecosystem_id === +ecoId && +r.activity_id === +actId);
+        const rowsTerr = rowsAll.filter(r => +r.territory_id === +terrId);
+
+        const { totalVabTerr, totalOcuTerr } = getTotalsForTerritory(terrId);
+
+        const rowsEcoTerr = RAW_ROWS.filter(r => +r.ecosystem_id === +ecoId && +r.territory_id === +terrId);
+
+        const actVab = sum(rowsTerr, getV), actOcu = sum(rowsTerr, getO);
+        const ecoVabInTerr = sum(rowsEcoTerr, getV), ecoOcuInTerr = sum(rowsEcoTerr, getO);
+
+        const pVabEco = pct(actVab, ecoVabInTerr);
+        const pOcuEco = pct(actOcu, ecoOcuInTerr);
+        const pVabTerr = pct(actVab, totalVabTerr);
+        const pOcuTerr = pct(actOcu, totalOcuTerr);
+
+        // ===== Huella territorial (misma filosofía que en ecosistema) =====
+        // Usamos las variables existentes /100 y, si existe BALEARS, las
+        // sustituimos por el % regional para evitar que la fila activa sea 1,000.
+        let denVab = (pVabTerr || 0) / 100;
+        let denOcu = (pOcuTerr || 0) / 100;
+
+        const terrBal = (TERRITORIES || []).find(t => String(t.island).toUpperCase() === 'BALEARS');
+        if (terrBal) {
+            const rowsBal = rowsAll.filter(r => +r.territory_id === +terrBal.id);
+            const actVabBal = sum(rowsBal, getV);
+            const actOcuBal = sum(rowsBal, getO);
+
+            const { totalVabTerr: totVabBal, totalOcuTerr: totOcuBal } = getTotalsForTerritory(+terrBal.id);
+
+            const shareVabBal = totVabBal ? (actVabBal / totVabBal) : 0;
+            const shareOcuBal = totOcuBal ? (actOcuBal / totOcuBal) : 0;
+
+            if (shareVabBal > 0) denVab = shareVabBal;
+            if (shareOcuBal > 0) denOcu = shareOcuBal;
+        }
+        // ==================================================================
+
+        const islands = (TERRITORIES || []).filter(t => /Mallorca|Menorca|Eivissa|Formentera/i.test(t.island));
+        const huella = islands.map(t => {
+            const actRowsIsl = rowsAll.filter(r => +r.territory_id === +t.id);
+            const actVabIsl = sum(actRowsIsl, getV);
+            const actOcuIsl = sum(actRowsIsl, getO);
+
+            const { totalVabTerr: totVabIsl, totalOcuTerr: totOcuIsl } = getTotalsForTerritory(t.id);
+
+            const shareVabIsl = totVabIsl ? (actVabIsl / totVabIsl) : 0;
+            const shareOcuIsl = totOcuIsl ? (actOcuIsl / totOcuIsl) : 0;
+
+            return {
+                name: t.island,
+                vab: denVab ? (shareVabIsl / denVab) : 0,
+                ocu: denOcu ? (shareOcuIsl / denOcu) : 0
+            };
+        });
+
+        return {
+            actName: (ACT_INFO[+actId]?.description) || `Actividad ${actId}`,
+            vab: actVab,
+            ocu: actOcu,
+            pVabEco, pOcuEco,
+            pVabTerr, pOcuTerr,
+            huella,
+            activeIsland: TERRS[terrId] || ''
+        };
+    }
+    function computeHorizActTableData(terrId, ecoId) {
+        const horizIds = Object.keys(ACT_INFO).map(n => +n).filter(id => +((ACT_INFO[id] || {}).is_horizontal) === 1);
+
+        // Filas para actividades horizontales del ecosistema activo
+        const rowsAll = RAW_ROWS.filter(r => +r.ecosystem_id === +ecoId && horizIds.includes(+r.activity_id));
+        const rowsTerr = rowsAll.filter(r => +r.territory_id === +terrId);
+
+        // Totales territorio activo
+        const { totalVabTerr, totalOcuTerr } = getTotalsForTerritory(terrId);
+
+        // Totales del ecosistema en el territorio activo (para % ecosistema)
+        const rowsEcoTerr = RAW_ROWS.filter(r => +r.ecosystem_id === +ecoId && +r.territory_id === +terrId);
+
+        const actVab = sum(rowsTerr, getV), actOcu = sum(rowsTerr, getO);
+        const ecoVabInTerr = sum(rowsEcoTerr, getV), ecoOcuInTerr = sum(rowsEcoTerr, getO);
+
+        // % sobre el ecosistema y sobre el territorio (variables existentes)
+        const pVabEco = pct(actVab, ecoVabInTerr);
+        const pOcuEco = pct(actOcu, ecoOcuInTerr);
+        const pVabTerr = pct(actVab, totalVabTerr);
+        const pOcuTerr = pct(actOcu, totalOcuTerr);
+
+        // ===== Huella territorial (mismo patrón que ecosistema y actividad) =====
+        let denVab = (pVabTerr || 0) / 100;
+        let denOcu = (pOcuTerr || 0) / 100;
+
+        const terrBal = (TERRITORIES || []).find(t => String(t.island).toUpperCase() === 'BALEARS');
+        if (terrBal) {
+            const rowsBal = rowsAll.filter(r => +r.territory_id === +terrBal.id);
+            const actVabBal = sum(rowsBal, getV);
+            const actOcuBal = sum(rowsBal, getO);
+            const { totalVabTerr: totVabBal, totalOcuTerr: totOcuBal } = getTotalsForTerritory(+terrBal.id);
+            const shareVabBal = totVabBal ? (actVabBal / totVabBal) : 0;
+            const shareOcuBal = totOcuBal ? (actOcuBal / totOcuBal) : 0;
+            if (shareVabBal > 0) denVab = shareVabBal;
+            if (shareOcuBal > 0) denOcu = shareOcuBal;
+        }
+        // ======================================================================
+
+        const islands = (TERRITORIES || []).filter(t => /Mallorca|Menorca|Eivissa|Formentera/i.test(t.island));
+        const huella = islands.map(t => {
+            const actRowsIsl = rowsAll.filter(r => +r.territory_id === +t.id);
+            const actVabIsl = sum(actRowsIsl, getV);
+            const actOcuIsl = sum(actRowsIsl, getO);
+            const { totalVabTerr: totVabIsl, totalOcuTerr: totOcuIsl } = getTotalsForTerritory(t.id);
+            const shareVabIsl = totVabIsl ? (actVabIsl / totVabIsl) : 0;
+            const shareOcuIsl = totOcuIsl ? (actOcuIsl / totOcuIsl) : 0;
+
+            return {
+                name: t.island,
+                vab: denVab ? (shareVabIsl / denVab) : 0,
+                ocu: denOcu ? (shareOcuIsl / denOcu) : 0
+            };
+        });
+
+        return {
+            actName: TXT_ACT_HORIZ,
+            vab: actVab,
+            ocu: actOcu,
+            pVabEco, pOcuEco,
+            pVabTerr, pOcuTerr,
+            huella,
+            activeIsland: TERRS[terrId] || ''
+        };
+    }
+
+    /* ===== Tabla de actividad ===== */
+    function actTableHTML(D) {
+        const terrLabel = regionShort();
+        const huellaRows = (D.huella || []).map(h => {
+            const active = (D.activeIsland && h.name === D.activeIsland) ? ' class="island-active"' : '';
+            return `<tr${active}><td>${h.name}</td><td class="num">${fmt3(h.vab)}</td><td class="num">${fmt3(h.ocu)}</td></tr>`;
+        }).join('');
+
+        return `
+      <div class="eco-card">
+        <div class="act-head">${D.actName}</div>
+
+        <div class="eco-band eco-band--primary">
+          <div class="eco-band__row">
+            <span>VAB</span>
+            <span class="num">
+              <span class="big">${fmtM2(D.vab)}</span>
+              <span class="sub">${TXT_MILL_EUROS}</span>
+            </span>
+          </div>
+          <div class="eco-band__row eco-row--pct"><span>${TXT_ECO}</span><span class="num"><span class="big">${percentSmart(D.pVabEco, 1)}</span></span></div>
+          <!-- % Regional sin margen superior -->
+          <div class="eco-band__row eco-row--pct"><span>${terrLabel}</span><span class="num"><span class="big">${percentSmart(D.pVabTerr, 2)}</span></span></div>
+        </div>
+
+        <div class="eco-band eco-band--primary">
+          <div class="eco-band__row"><span>{{'Empleo'|_}}</span>
+            <span class="num">
+              <span class="big">${fmtInt(D.ocu)}</span>
+              <span class="sub">{{'ocupados'|_ | lower}}</span>
+            </span>
+          </div>
+          <div class="eco-band__row eco-row--pct"><span>${TXT_ECO}</span><span class="num"><span class="big">${percentSmart(D.pOcuEco, 1)}</span></span></div>
+          <!-- % Regional sin margen superior -->
+          <div class="eco-band__row eco-row--pct"><span>${terrLabel}</span><span class="num"><span class="big">${percentSmart(D.pOcuTerr, 2)}</span></span></div>
+        </div>
+
+        <div class="eco-panel esp-block eco-panel--last">
+          <div class="eco-panel__title">{{'Huella territorial'|_}}</div>
+          <table class="eco-table esp-table">
+            <thead><tr><th></th><th>VAB</th><th>{{'Empleo'|_}}</th></tr></thead>
+            <tbody>${huellaRows}</tbody>
+          </table>
+        </div>
+      </div>`;
+    }
+
+    /* ===== Dibujo + drag ===== */
+    function draw(graph) {
+        clear();
+        const filteringOneEco = !!selEco.value;
+        document.body.classList.toggle('f4-split-mode', filteringOneEco);
+        sideEl.style.display = filteringOneEco ? 'block' : 'none';
+        updateLegend(graph);
+        if (!graph || !graph.nodes || !graph.nodes.length) return;
+
+        if (!filteringOneEco && Array.isArray(graph.horiz) && graph.horiz.length) {
+            horizBox.style.display = 'flex';
+            horizDots.innerHTML = '';
+            graph.horiz.forEach(h => {
+                const d = document.createElement('div');
+                d.className = 'horiz-dot';
+                const label = h.label || ('Actividad ' + h.id);
+                d.dataset.label = label;
+                d.setAttribute('aria-label', label);
+                horizDots.appendChild(d);
+            });
+        } else horizBox.style.display = 'none';
+
+        const pairs = graph.linksPairs || [];
+        const layout = computeLayoutSpider(graph);
+        const nodes = layout.nodes || [];
+        const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        svg.appendChild(g);
+
+        const edgeEls = [], edgesMeta = [];
+        pairs.forEach(([a, b]) => {
+            const A = byId[a], B = byId[b];
+            if (!A || !B) return;
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', A.x); line.setAttribute('y1', A.y);
+            line.setAttribute('x2', B.x); line.setAttribute('y2', B.y);
+            line.setAttribute('class', 'edge');
+            const key = isEco(a) ? `${a}|${b}` : `${b}|${a}`;
+            line.dataset.key = key;
+            g.appendChild(line);
+            setEdgeEndpoints(line, isEco(a) ? A : B, isEco(a) ? B : A);
+            edgeEls.push(line);
+            const [eId, aId] = key.split('|');
+            edgesMeta.push({ el: line, eId, aId });
+        });
+
+        const nodeEls = [], nodeElById = {};
+        function bindClick(el, handler) {
+            el.addEventListener('click', ev => {
+                if (el._dragged) { el._dragged = false; return; }
+                handler(ev);
+            });
+        }
+        function addNode(n) {
+            const r = n._radius, el = document.createElement('div');
+            el.className = 'node ' + (isEco(n.id) ? 'eco' : 'act');
+            el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
+            el.style.width = (r * 2) + 'px'; el.style.height = (r * 2) + 'px';
+            el.style.cursor = 'grab'; el.dataset.id = n.id;
+
+            if (isEco(n.id)) {
+                bindClick(el, () => {
+                    const ecoId = +n.id.slice(1);
+                    selEco.value = String(ecoId);
+                    const terr = +document.querySelector('#f4-territories .ue-sector-button.is-active')?.dataset.territory || DEFAULT_TERRITORY;
+                    cambiarDatos(terr, ecoId);
+                    el.classList.add('zoom-bump'); setTimeout(() => el.classList.remove('zoom-bump'), 420);
+                });
+            }
+            if (isAct(n.id) && CURRENT_STATE.eco) {
+                bindClick(el, () => {
+                    let data;
+                    if (n.id === 'aH') data = computeHorizActTableData(CURRENT_STATE.terr, CURRENT_STATE.eco);
+                    else data = computeActTableData(CURRENT_STATE.terr, CURRENT_STATE.eco, +n.id.slice(1));
+                    sideEl.innerHTML = actTableHTML(data);
+                });
+            }
+            nodeEls.push(el); nodeElById[n.id] = el; graphEl.appendChild(el);
+        }
+        nodes.forEach(addNode);
+
+        const neighboursEcoOfAct = {}, neighboursActsOfEco = {};
+        pairs.forEach(([a, b]) => {
+            const e = isEco(a) ? a : b;
+            const aId = isAct(a) ? a : b;
+            (neighboursEcoOfAct[aId] ||= []).push(e);
+            (neighboursActsOfEco[e] ||= []).push(aId);
+        });
+
+        enableHover({ nodeEls, edgeEls, neighboursEcoOfAct, neighboursActsOfEco, byId }, graph);
+        installDragBehavior({ byId, nodeElById, edgesMeta, neighboursEcoOfAct, neighboursActsOfEco, ecoIds: layout.ecoIds || [] });
+
+        /* ======== NUEVO: disparar animaciones de entrada ======== */
+        triggerEntranceAnimations({ nodeEls, edgeEls });
+    }
+
+    function installDragBehavior(ctx) {
+        const PADX = 32;
+        function bounds() { const { w, h } = size(); return { minX: PADX, maxX: w - PADX, minY: SAFE_TOP, maxY: h - SAFE_BOTTOM }; }
+        function moveNode(id, dx, dy) {
+            const n = ctx.byId[id]; if (!n) return;
+            const b = bounds();
+            n.x = clamp(n.x + dx, b.minX, b.maxX);
+            n.y = clamp(n.y + dy, b.minY, b.maxY);
+            const el = ctx.nodeElById[id]; if (el) { el.style.left = n.x + 'px'; el.style.top = n.y + 'px'; }
+            ctx.edgesMeta.forEach(em => { if (em.eId === id || em.aId === id) { const E = ctx.byId[em.eId], A = ctx.byId[em.aId]; if (E && A) setEdgeEndpoints(em.el, E, A); } });
+        }
+        function startDrag(ev) {
+            const el = ev.currentTarget, id = el.dataset.id;
+            let last = getPoint(ev), moved = false;
+            function onMove(e) {
+                const p = getPoint(e);
+                const dx = p.x - last.x, dy = p.y - last.y;
+                if (dx || dy) moved = true;
+                last = p;
+                el.style.cursor = 'grabbing';
+                moveNode(id, dx, dy);
+                if (isEco(id)) { (ctx.neighboursActsOfEco[id] || []).forEach(a => moveNode(a, dx * 0.25, dy * 0.25)); }
+                else if (isAct(id)) { (ctx.neighboursEcoOfAct[id] || []).forEach(eid => moveNode(eid, dx * 0.15, dy * 0.15)); }
+            }
+            function onUp() {
+                window.removeEventListener('mousemove', onMove);
+                window.removeEventListener('mouseup', onUp);
+                window.removeEventListener('touchmove', onMove);
+                window.removeEventListener('touchend', onUp);
+                el.style.cursor = 'grab';
+                if (moved) {
+                    el._dragged = true;
+                    const nodes = Object.values(ctx.byId).map(n => ({ ...n }));
+                    relax(nodes, ctx.ecoIds, 20);
+                    nodes.forEach(n => {
+                        const o = ctx.byId[n.id]; if (!o) return;
+                        o.x = n.x; o.y = n.y;
+                        const nel = ctx.nodeElById[n.id];
+                        if (nel) { nel.style.left = o.x + 'px'; nel.style.top = o.y + 'px'; }
+                    });
+                    ctx.edgesMeta.forEach(upd => {
+                        const E = ctx.byId[upd.eId], A = ctx.byId[upd.aId];
+                        if (E && A) setEdgeEndpoints(upd.el, E, A);
+                    });
+                }
+            }
+            window.addEventListener('mousemove', onMove);
+            window.addEventListener('mouseup', onUp);
+            window.addEventListener('touchmove', onMove, { passive: false });
+            window.addEventListener('touchend', onUp);
+        }
+        function getPoint(e) { if (e.touches && e.touches[0]) return { x: e.touches[0].clientX, y: e.touches[0].clientY }; return { x: e.clientX, y: e.clientY }; }
+        Object.values(ctx.nodeElById).forEach(el => {
+            el.addEventListener('mousedown', startDrag);
+            el.addEventListener('touchstart', (ev) => { ev.preventDefault(); startDrag(ev); }, { passive: false });
+        });
+    }
+
+    /* ===== Hover seguro (zoom-friendly) ===== */
+    function enableHover(index, graph) {
+        const { nodeEls, edgeEls, neighboursEcoOfAct, neighboursActsOfEco, byId } = index;
+
+        const TIP_PAD = 8, TIP_OFFSET_RIGHT = 14, TIP_OFFSET_LEFT = 28, TIP_MAXW = 420;
+
+        const clearHL = () => {
+            nodeEls.forEach(el => el.classList.remove('dim', 'hl-eco', 'hl-act'));
+            edgeEls.forEach(el => el.classList.remove('hl-edge', 'dim'));
+            tip.style.display = 'none';
+        };
+
+        function applyHL(keepNodes, keepEdges) {
+            const keepN = new Set(keepNodes), keepE = new Set(keepEdges);
+            nodeEls.forEach(el => {
+                const id = el.dataset.id;
+                if (keepN.has(id)) {
+                    el.classList.toggle('hl-eco', id.startsWith('e'));
+                    el.classList.toggle('hl-act', id.startsWith('a'));
+                } else el.classList.add('dim');
+            });
+            edgeEls.forEach(el => {
+                const k = el.dataset.key;
+                if (keepE.has(k)) el.classList.add('hl-edge'); else el.classList.add('dim');
+            });
+        }
+
+        function preferSideForPoint(x) {
+            const vw = window.innerWidth;
+            const spaceRight = vw - x;
+            const maxW = Math.min(vw - 2 * TIP_PAD, TIP_MAXW);
+            return (spaceRight < (maxW + TIP_OFFSET_RIGHT + TIP_PAD)) ? 'left' : 'right';
+        }
+
+        function showTip(kind, html, pos, sideHint) {
+            tip.className = 'g-tooltip ' + kind;
+            tip.innerHTML = html;
+            tip.style.display = 'block';
+            tip.style.transform = 'none';
+            tip.style.zIndex = '9999';
+
+            const vw = window.innerWidth, vh = window.innerHeight;
+            tip.style.maxWidth = Math.min(vw - 2 * TIP_PAD, TIP_MAXW) + 'px';
+
+            const tw = tip.offsetWidth, th = tip.offsetHeight;
+
+            let side = sideHint || 'right';
+            let left = side === 'left' ? pos.x - tw - TIP_OFFSET_LEFT : pos.x + TIP_OFFSET_RIGHT;
+            let top = pos.y;
+
+            if (side === 'right' && left + tw + TIP_PAD > vw) { side = 'left'; left = pos.x - tw - TIP_OFFSET_LEFT; }
+            else if (side === 'left' && left < TIP_PAD) { side = 'right'; left = pos.x + TIP_OFFSET_RIGHT; }
+
+            left = Math.max(TIP_PAD, Math.min(vw - tw - TIP_PAD, left));
+            top = Math.max(TIP_PAD, Math.min(vh - th - TIP_PAD, top));
+
+            tip.dataset.side = side;
+            tip.style.left = left + 'px';
+            tip.style.top = top + 'px';
+        }
+
+        nodeEls.forEach(el => {
+            el.addEventListener('mouseenter', (ev) => {
+                const id = el.dataset.id, n = byId[id];
+
+                // Anclar al puntero para evitar desajustes por zoom
+                const anchorX = ev.clientX;
+                const anchorY = ev.clientY;
+                const sidePref = preferSideForPoint(anchorX);
+
+                if (id.startsWith('e')) {
+                    const vab = +n.sumVab || 0;
+                    const p = graph.totalVabTerritory ? (vab / graph.totalVabTerritory * 100) : 0;
+                    const html = `
+            <div style="background:#fff;padding:16px 20px;font-size:14px;color:#333;max-width:340px;box-shadow:0 2px 8px rgba(0,0,0,.15);">
+              <div style="background:var(--color-primary);color:#fff;padding:8px 16px;font-size:15px;font-weight:700;width:260px;margin:0 auto 16px auto;text-align:center;line-height:1.2;">
+                ${textFrom(n)}
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;color:#222;">
+                <span>VAB</span>
+                <span style="color:#555;">${fmtM2(vab)} M€</span>
+              </div>
+              <hr style="border:none;border-top:1px solid #ddd;margin:10px 0;">
+              <div style="display:flex;justify-content:space-between;color:#222;">
+                <span>${regionPercentLabelFull()}</span><span style="color:#555;">${percentSmart(p, 1)}</span>
+              </div>
+              <hr style="border:none;border-top:1px solid #ddd;margin:10px 0 12px;">
+              <div style="font-size:11px;color:#aaa;text-align:left;">${TXT_MORE}</div>
+            </div>`;
+                    const acts = neighboursActsOfEco[id] || [];
+                    applyHL([id, ...acts], new Set(acts.map(a => `${id}|${a}`)));
+                    showTip('eco', html, { x: anchorX, y: anchorY }, sidePref);
+                } else {
+                    if (id === 'aH') {
+                        const ecoId = +selEco.value;
+                        const ecoTotal = (graph.ecoSums || {})[ecoId] || 0;
+                        const horizVab = graph.edgeVab?.[`${ecoId}|aH`] || 0;
+                        const p = ecoTotal ? (horizVab / ecoTotal * 100) : 0;
+                        const W = 260;
+
+                        const html = `
+              <div style="background:#fff;padding:16px 20px;font-size:14px;color:#333;max-width:340px;box-shadow:0 2px 8px rgba(0,0,0,.15);">
+                <div style="background:#333;color:#fff;padding:8px 16px;font-size:15px;font-weight:700;width:${W}px;margin:0 auto 10px auto;text-align:center;">${TXT_ACT_HORIZ}</div>
+                <div style="width:${W}px;margin:0 auto;padding:10px 0;display:flex;justify-content:space-between;gap:12px;">
+                  <span>${TXT_VAB_ECO}</span>
+                  <span style="color:#555;flex:0 0 auto;">${percentSmart(p, 1)}</span>
+                </div>
+                <hr style="border:none;border-top:1px solid #ddd;margin:10px 0 12px;">
+                <div style="font-size:11px;color:#aaa;text-align:left;">${TXT_MORE}</div>
+              </div>`;
+                        const ecos = neighboursEcoOfAct[id] || [];
+                        applyHL([id, ...ecos], new Set(ecos.map(e => `${e}|${id}`)));
+                        showTip('act', html, { x: anchorX, y: anchorY }, sidePref);
+                        return;
+                    }
+
+                    const aid = +id.slice(1);
+                    const brk = (graph.actEcoVabs || {})[aid] || {};
+                    const W = 260;
+
+                    const filteringOneEco = !!selEco.value;
+                    let rows;
+                    if (filteringOneEco) {
+                        const ecoId = parseInt(selEco.value, 10);
+                        const v = +((brk || {})[ecoId] || 0);
+                        const ecoTotal = (graph.ecoSums || {})[ecoId] || 0;
+                        const p = ecoTotal ? (v / ecoTotal) * 100 : 0;
+                        rows = `
+              <div style="display:flex;justify-content:space-between;gap:12px;width:${W}px;margin:0 auto;padding:10px 0;">
+                <span style="max-width:calc(${W}px - 72px);line-height:1.25;">${TXT_VAB_ECO}</span>
+                <span style="color:#555;flex:0 0 auto;">${percentSmart(p, 1)}</span>
+              </div>
+              <hr style="border:none;border-top:1px solid #ddd;margin:10px 0 12px;">
+              <div style="font-size:11px;color:#aaa;text-align:left;">${TXT_MORE}</div>`;
+                    } else {
+                        const items = Object.entries(brk)
+                            .map(([eid, v]) => ['e' + eid, +v || 0])
+                            .filter(([, v]) => v > 0)
+                            .sort((a, b) => b[1] - a[1]);
+                        rows = items.map(([ecoNodeId, v], i) => {
+                            const eid = parseInt(ecoNodeId.slice(1), 10), ecoTotal = (graph.ecoSums || {})[eid] || 0;
+                            const p = ecoTotal ? (v / ecoTotal) * 100 : 0;
+                            return `
+                <div style="display:flex;justify-content:space-between;gap:12px;width:${W}px;margin:0 auto;padding:10px 0;${i ? 'border-top:1px solid #e7e7e7' : ''}">
+                  <span style="max-width:calc(${W}px - 72px);line-height:1.25;">${ecoNameById[ecoNodeId] || (byId[ecoNodeId]?.name || '—')}</span>
+                  <span style="color:#555;flex:0 0 auto;">${percentSmart(p, 1)}</span>
+                </div>`;
+                        }).join('') || `<div style="width:${W}px;margin:0 auto;padding:12px 0;color:#666;">{{'Sin ecosistemas vinculados'|_}}</div>`;
+                    }
+
+                    const html = `
+            <div style="background:#fff;padding:16px 20px;font-size:14px;color:#333;max-width:340px;box-shadow:0 2px 8px rgba(0,0,0,.15);">
+              <div style="background:#333;color:#fff;padding:8px 16px;font-size:15px;font-weight:700;width:${W}px;margin:0 auto 10px auto;text-align:center;line-height:1.2;">
+                ${textFrom(n)}
+              </div>
+              ${rows}
+            </div>`;
+
+                    const ecos = neighboursEcoOfAct[id] || [];
+                    applyHL([id, ...ecos], new Set(ecos.map(e => `${e}|${id}`)));
+                    showTip('act', html, { x: anchorX, y: anchorY }, sidePref);
+                }
+            });
+
+            el.addEventListener('mousemove', (e) => {
+                if (tip.style.display === 'none') return;
+
+                const vw = window.innerWidth, vh = window.innerHeight;
+                const tw = tip.offsetWidth, th = tip.offsetHeight;
+
+                let side = tip.dataset.side === 'left' ? 'left' : 'right';
+                let left = side === 'left' ? e.clientX - tw - 28 : e.clientX + 14;
+                let top = e.clientY - 6;
+
+                if (side === 'right' && left + tw + 8 > vw) { side = 'left'; left = e.clientX - tw - 28; }
+                else if (side === 'left' && left < 8) { side = 'right'; left = e.clientX + 14; }
+
+                left = Math.max(8, Math.min(vw - tw - 8, left));
+                top = Math.max(8, Math.min(vh - th - 8, top));
+
+                tip.dataset.side = side;
+                tip.style.left = left + 'px';
+                tip.style.top = top + 'px';
+            });
+
+            el.addEventListener('mouseleave', clearHL);
+        });
+    }
+
+    /* ===== Estado/controles ===== */
+    let CURRENT_STATE = { terr: DEFAULT_TERRITORY, eco: null };
+
+    function cambiarDatos(territoryId, ecosystemId) {
+        CURRENT_STATE.terr = parseInt(territoryId, 10) || DEFAULT_TERRITORY;
+        CURRENT_STATE.eco = (ecosystemId === '' || ecosystemId == null) ? null : parseInt(ecosystemId, 10);
+        const graph = buildGraphClient(CURRENT_STATE.terr, CURRENT_STATE.eco);
+        draw(graph);
+        if (CURRENT_STATE.eco) {
+            const data = computeEcoTableData(CURRENT_STATE.terr, CURRENT_STATE.eco);
+            sideEl.innerHTML = ecoTableHTML(data);
+        } else {
+            sideEl.innerHTML = '';
+        }
+    }
+
+    function setActiveTerritoryBtn(id) {
+        document.querySelectorAll('#f4-territories .ue-sector-button').forEach(btn => {
+            const isActive = String(btn.dataset.territory) === String(id);
+            btn.classList.toggle('is-active', isActive);
+            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+    }
+    function setEdgeEndpoints(line, E, A) {
+        const dx = A.x - E.x, dy = A.y - E.y;
+        const d = Math.hypot(dx, dy) || 1;
+        const ux = dx / d, uy = dy / d;
+        const rE = Math.max(0, +E._radius || 0);
+        const rA = Math.max(0, +A._radius || 0);
+        const x1 = E.x + ux * rE, y1 = E.y + uy * rE;
+        const x2 = A.x - ux * rA, y2 = A.y - uy * rA;
+        line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+    }
+
+    document.getElementById('f4-territories').addEventListener('click', e => {
+        const btn = e.target.closest('.ue-sector-button');
+        if (!btn) return;
+        const terrId = +btn.dataset.territory || DEFAULT_TERRITORY;
+        setActiveTerritoryBtn(terrId);
+        cambiarDatos(terrId, selEco.value || '');
+    });
+
+    selEco.addEventListener('change', function () {
+        const terr = +document.querySelector('#f4-territories .ue-sector-button.is-active')?.dataset.territory || DEFAULT_TERRITORY;
+        cambiarDatos(terr, this.value || '');
+    });
+
+    document.getElementById('f4-reset')?.addEventListener('click', () => {
+        selEco.value = '';
+        const terr = +document.querySelector('#f4-territories .ue-sector-button.is-active')?.dataset.territory || DEFAULT_TERRITORY;
+        cambiarDatos(terr, '');
+    });
+
+    (function initFocus4UI() {
+        const active = document.querySelector('#f4-territories .ue-sector-button.is-active');
+        if (!active) {
+            const first = document.querySelector('#f4-territories .ue-sector-button');
+            if (first) first.classList.add('is-active');
+        }
+    })();
+
+    window.addEventListener('resize', () => {
+        clearTimeout(window.__f4rt);
+        window.__f4rt = setTimeout(() => cambiarDatos(CURRENT_STATE.terr, CURRENT_STATE.eco), 120);
+    });
+
+    function firstRenderWhenStyled() {
+        if (graphEl.clientHeight < 250) { requestAnimationFrame(firstRenderWhenStyled); return; }
+        cambiarDatos(DEFAULT_TERRITORY, null);
+    }
+    window.addEventListener('load', firstRenderWhenStyled);
+
+    /* =================== NUEVO: Animación de entrada =================== */
+    function triggerEntranceAnimations({ nodeEls, edgeEls }) {
+        // Respeta "reduced motion"
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const { w } = size();
+        const midX = w / 2;
+        const STAGGER = 6;     // ms entre nodos
+        const SLIDE = 42;     // px desde el lado
+        const DUR = 220;    // ms duración
+
+        // Nodos: estado inicial + variables CSS
+        nodeEls.forEach((el, i) => {
+            const cx = parseFloat(el.style.left) || midX;
+            const slide = cx < midX ? -SLIDE : SLIDE;
+            el.style.setProperty('--slide', slide + 'px');
+            el.style.setProperty('--stagger', (i * STAGGER) + 'ms');
+            el.classList.add('will-enter');
+        });
+
+        // Aristas: medir longitud para trazo progresivo
+        edgeEls.forEach((line, i) => {
+            const x1 = +line.getAttribute('x1'), y1 = +line.getAttribute('y1');
+            const x2 = +line.getAttribute('x2'), y2 = +line.getAttribute('y2');
+            const L = Math.hypot(x2 - x1, y2 - y1);
+            line.style.setProperty('--edgelen', (L || 0).toFixed(2));
+            line.style.setProperty('--stagger', (i * STAGGER) + 'ms');
+            line.classList.add('edge-pre');
+        });
+
+        // Disparo siguiente frame
+        requestAnimationFrame(() => {
+            nodeEls.forEach(el => { el.classList.add('enter'); });
+            edgeEls.forEach(el => { el.classList.add('edge-in'); });
+        });
+
+        // Limpieza tras finalizar
+        const total = DUR + nodeEls.length * STAGGER + 150;
+        setTimeout(() => {
+            nodeEls.forEach(el => el.classList.remove('will-enter', 'enter'));
+            edgeEls.forEach(el => el.classList.remove('edge-pre', 'edge-in'));
+        }, total);
+    }
+    /* =================================================================== */
+</script>
+
+<style>
+    html,
+    body {
+        font-family: var(--font-family-primary) !important;
+    }
+
+    /* ===== Controles ===== */
+    .f4-ui .sectores {
+        margin-top: 18px;
+    }
+
+    .f4-ui .sectores:first-child {
+        margin-top: 0;
+    }
+
+    .f4-ui .sectores__label {
+        font-weight: 600;
+        font-size: var(--font-size-m, 1rem);
+        line-height: 1.2;
+        margin: 0 0 12px 0;
+    }
+
+    #f4-territories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    #f4-territories .ue-sector-button {
+        background: #888;
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 20px;
+        border: 0;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        min-width: clamp(120px, 22vw, 140px);
+        transition: background .15s ease-in-out;
+    }
+
+    #f4-territories .ue-sector-button:hover,
+    #f4-territories .ue-sector-button.is-active,
+    #f4-territories .ue-sector-button[aria-pressed="true"] {
+        background: #4f4f4f;
+    }
+
+    /* BALEARS en naranja */
+    #f4-territories .ue-sector-button.is-baleares {
+        background: #d4844c !important;
+        color: #fff;
+    }
+
+    #f4-territories .ue-sector-button.is-baleares:hover,
+    #f4-territories .ue-sector-button.is-baleares.is-active,
+    #f4-territories .ue-sector-button.is-baleares[aria-pressed="true"] {
+        background: var(--color-secondary) !important;
+        color: #fff;
+    }
+
+    .f4-ui .ecos-select-wrap,
+    #f4-reset {
+        display: inline-flex;
+        align-items: center;
+        vertical-align: middle;
+    }
+
+    .f4-ui .ecos-select-wrap {
+        width: min(360px, 100%);
+        margin-top: 0;
+    }
+
+    /* Select */
+    .f4-ui .sector-select {
+        width: 100%;
+        height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--color-text, #333) !important;
+        border-right-width: 1px !important;
+        border-bottom-width: 1px !important;
+        background: #fff;
+        color: #333;
+        font: inherit;
+        line-height: 40px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+        box-sizing: border-box;
+        outline: none;
+        cursor: pointer;
+        background-clip: padding-box;
+    }
+
+    /* Botón Volver: mismo tamaño que los de arriba */
+    .ue-sector-button.f4-reset {
+        background: var(--color-primary);
+        color: #fff;
+        justify-content: center;
+        padding: 10px 18px;
+        /* igual que los superiores */
+        border: 0;
+        border-radius: 20px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: 14px;
+        transition: background .15s ease-in-out;
+        min-width: clamp(120px, 22vw, 140px);
+        /* igual que los superiores */
+        height: auto;
+        line-height: normal;
+        /* sin altura fija */
+    }
+
+    .ue-sector-button.f4-reset:hover {
+        background: #ac6801;
+    }
+
+    .ue-sector-button.f4-reset .icon-inline {
+        width: 18px;
+        height: 18px;
+        padding: 0;
+        background: transparent;
+        border-radius: 0;
+        box-shadow: none;
+        display: inline-block;
+    }
+
+    @media (min-width: 1100px) {
+        .f4-ui .ecos-select-wrap {
+            width: 445px !important;
+            max-width: 560px !important;
+            /* anula el inline max-width del HTML */
+        }
+    }
+
+    #f4-reset {
+        display: none;
+    }
+
+    .f4-split-mode #f4-reset {
+        display: inline-flex;
+    }
+
+    /* Leyenda */
+    .f4-legend {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin-top: 40px;
+        color: var(--color-text, #333);
+        font-size: .95rem;
+    }
+
+    .f4-legend .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .f4-legend .legend-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: inline-block;
+        flex: 0 0 16px;
+        box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .25);
+    }
+
+    .f4-legend .legend-dot.eco {
+        background: var(--color-primary);
+    }
+
+    .f4-legend .legend-dot.act {
+        background: #444;
+        border: 1px solid rgba(255, 255, 255, .28);
+    }
+
+    /* ===== Layout split ===== */
+    .f4-row {
+        position: relative;
+        background: #fff;
+    }
+
+    .f4-split-mode #focus4-row {
+        display: flex;
+        gap: 24px;
+        align-items: stretch;
+    }
+
+    .f4-split-mode #focus4-graph {
+        flex: 0 0 60%;
+        padding-top: 30px;
+        padding-bottom: 60px;
+        height: clamp(680px, 78vh, 1200px);
+    }
+
+    .f4-split-mode #focus4-side {
+        flex: 0 0 40%;
+        display: block;
+        min-height: auto;
+        align-self: flex-start;
+    }
+
+    /* ===== Gráfico ===== */
+    #focus4-graph {
+        position: relative;
+        height: clamp(1150px, 100vh, 2400px);
+        padding-top: 60px;
+        padding-bottom: 160px;
+        margin-bottom: 12px;
+        background: #fff;
+    }
+
+    #focus4-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .node {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        transition: opacity .15s, box-shadow .25s, transform .42s cubic-bezier(.22, .61, .36, 1);
+        will-change: transform;
+    }
+
+    .node.eco {
+        background: var(--color-primary);
+        color: #fff;
+        z-index: 3;
+    }
+
+    .node.act {
+        background: #444;
+        color: #fff;
+        z-index: 2;
+        border: 1px solid rgba(255, 255, 255, .28);
+        box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .25);
+    }
+
+    .edge {
+        stroke: #b7b7b7;
+        stroke-width: 1.25;
+        opacity: .65;
+        transition: opacity .15s, stroke-width .15s, stroke .15s;
+        shape-rendering: geometricPrecision;
+        stroke-linecap: round;
+    }
+
+    .dim {
+        opacity: .15 !important;
+        filter: grayscale(.4);
+    }
+
+    .hl-edge {
+        stroke: #b7b7b7;
+        stroke-width: 2.1;
+        opacity: 1;
+    }
+
+    .hl-eco {
+        box-shadow: 0 0 0 5px var(--color-primary);
+        transform: translate(-50%, -50%) scale(1.05);
+    }
+
+    .hl-act {
+        box-shadow: 0 0 0 4px rgba(68, 68, 68, .35);
+        transform: translate(-50%, -50%) scale(1.05);
+    }
+
+    .node.eco.zoom-bump {
+        transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    /* Tooltip */
+    .g-tooltip {
+        position: fixed;
+        z-index: 5;
+        pointer-events: none;
+        padding: 0;
+        border-radius: 0;
+        color: #fff;
+        font-weight: 400;
+        font-size: .9rem;
+        max-width: min(48ch, 60vw);
+        background: transparent;
+        transform: translate(12px, -6px);
+    }
+
+    /* Tira horizontales */
+    .horiz-wrap {
+        display: flex;
+        justify-content: center;
+        margin: -8px 0 0 0;
+    }
+
+    .horiz-box {
+        padding: .6rem .8rem;
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        border: 1px solid #9a9a9a;
+    }
+
+    .horiz-title {
+        color: var(--color-text);
+        font-weight: 600;
+        margin-right: .25rem;
+    }
+
+    .horiz-dots {
+        display: flex;
+        gap: .35rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .horiz-dot {
+        position: relative;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #444;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .horiz-dot::after {
+        content: attr(data-label);
+        position: absolute;
+        left: 50%;
+        bottom: 100%;
+        transform: translate(-50%, -8px);
+        background: var(--color-text);
+        color: #fff;
+        font-weight: 700;
+        font-size: .9rem;
+        line-height: 1.2;
+        padding: 12px 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        z-index: 10;
+        transition: opacity .15s ease, transform .15s ease;
+    }
+
+    .horiz-dot:hover::after {
+        opacity: 1;
+        transform: translate(-50%, -14px);
+    }
+
+    /* ===== Panel derecho ===== */
+    .focus4-side {
+        min-height: clamp(900px, 78vh, 1600px);
+    }
+
+    .eco-card {
+        --gap: 12px;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .eco-head,
+    .act-head {
+        margin: var(--gap) var(--gap) 0 var(--gap);
+        padding: 22px 16px;
+        color: #fff;
+        text-align: center;
+        font-weight: 700;
+        font-size: var(--font-size-l);
+    }
+
+    .eco-head {
+        background: var(--color-primary);
+    }
+
+    .act-head {
+        background: var(--color-text, #333);
+    }
+
+    .eco-band {
+        margin: var(--gap) var(--gap) 0 var(--gap);
+        background: var(--color-text);
+        color: #fff;
+        overflow: hidden;
+        box-shadow: 0 1px 0 rgba(0, 0, 0, .12);
+    }
+
+    .eco-band--primary {
+        background: var(--color-primary) !important;
+        color: #fff;
+    }
+
+    .eco-band--tight .eco-band__row {
+        padding: 12px 16px;
+    }
+
+    .eco-band__row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 14px 16px;
+    }
+
+    .eco-band__row:first-child {
+        padding-top: 26px;
+    }
+
+    .eco-band__row:last-child {
+        padding-bottom: 24px;
+    }
+
+    .eco-band__row .num {
+        text-align: right;
+    }
+
+    .eco-band__row .num .big {
+        display: block;
+        font-size: 16px;
+        line-height: 1.15;
+    }
+
+    .eco-band__row .num .sub {
+        display: block;
+        margin-top: 2px;
+        font-size: .78rem;
+        opacity: .9;
+    }
+
+    /* Quitar padding-top donde toque */
+    .eco-row--pct {
+        padding-top: 0 !important;
+    }
+
+    .eco-panel {
+        margin: var(--gap) var(--gap) 0 var(--gap);
+        background: #e0e0e0;
+        padding: 16px;
+    }
+
+    .eco-panel--last {
+        margin-bottom: var(--gap);
+    }
+
+    .eco-panel__title {
+        margin: 6px 0 12px;
+        text-align: center;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #333;
+    }
+
+    .eco-subrow {
+        color: #333;
+        padding: 0 12px 10px;
+        box-sizing: border-box;
+    }
+
+    .eco-subrow--grid {
+        display: grid;
+        grid-template-columns: 65% 1fr 1fr;
+        align-items: center;
+        column-gap: 0;
+        margin-top: 16px;
+    }
+
+    .eco-subrow--grid span:nth-child(2),
+    .eco-subrow--grid span:nth-child(3) {
+        text-align: center;
+    }
+
+    .esp-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--font-size-m);
+    }
+
+    .esp-table thead,
+    .esp-table thead tr,
+    .esp-table thead th {
+        background: #e0e0e0 !important;
+        color: #333 !important;
+        border-bottom: 1px solid #d0d0d0;
+    }
+
+    .esp-table thead th {
+        padding: 12px;
+        font-weight: 600;
+    }
+
+    .esp-table thead th:first-child {
+        width: 65%;
+    }
+
+    .esp-table thead th:nth-child(2),
+    .esp-table thead th:nth-child(3) {
+        text-align: center;
+        letter-spacing: .2px;
+    }
+
+    .esp-table tbody td {
+        padding: 12px;
+        border-bottom: 1px solid #cfcfcf;
+        color: #222;
+    }
+
+    .esp-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .esp-table tbody td:nth-child(2),
+    .esp-table tbody td:nth-child(3) {
+        text-align: center;
+    }
+
+    .esp-table tbody tr.island-active td {
+        font-weight: 700;
+    }
+
+    /* Cita compacta */
+    #focus4-cite.cite-block {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 96px 0 0;
+        margin-left: -30px;
+        max-width: 720px;
+    }
+
+    #focus4-cite .cite-icon {
+        width: 18px !important;
+        height: 18px !important;
+        flex: 0 0 18px;
+        object-fit: contain;
+        display: inline-block;
+    }
+
+    #focus4-cite .cite-title {
+        font-size: .82rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    #focus4-cite .cite-body {  
+        font-size: .72rem;
+        line-height: 1.25;
+    }
+
+    /* =================== NUEVO: Animaciones de entrada =================== */
+    :root {
+        --f4-in-dur: 220ms;
+        --f4-stagger: 6ms;
+    }
+
+    /* Estado inicial del nodo (aparece desde un lado con blur y scale) */
+    .node.will-enter {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--slide, 0px)), -50%) scale(.7);
+        filter: blur(4px);
+    }
+
+    /* Animación principal del nodo */
+    .node.enter {
+        animation: f4-bubble-in var(--f4-in-dur) cubic-bezier(.22, .61, .36, 1) forwards;
+        animation-delay: var(--stagger, 0ms);
+    }
+
+    @keyframes f4-bubble-in {
+        0% {
+            opacity: 0;
+            transform: translate(calc(-50% + var(--slide, 0px)), -50%) scale(.70);
+            filter: blur(4px);
+        }
+
+        60% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.08);
+            filter: blur(0);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            filter: blur(0);
+        }
+    }
+
+    /* Aristas: trazo progresivo */
+    .edge.edge-pre {
+        stroke-dasharray: var(--edgelen, 0);
+        stroke-dashoffset: var(--edgelen, 0);
+        opacity: 0;
+    }
+
+    .edge.edge-in {
+        animation: f4-edge-draw var(--f4-in-dur) ease forwards;
+        animation-delay: var(--stagger, 0ms);
+    }
+
+    @keyframes f4-edge-draw {
+        0% {
+            stroke-dashoffset: var(--edgelen, 0);
+            opacity: 0;
+        }
+
+        30% {
+            opacity: .85;
+        }
+
+        100% {
+            stroke-dashoffset: 0;
+            opacity: .85;
+        }
+    }
+
+    /* Respeta accesibilidad */
+    @media (prefers-reduced-motion: reduce) {
+
+        .node.will-enter,
+        .node.enter,
+        .edge.edge-pre,
+        .edge.edge-in {
+            animation: none !important;
+            transition: none !important;
+            opacity: 1 !important;
+            filter: none !important;
+            transform: translate(-50%, -50%) scale(1) !important;
+            stroke-dasharray: none !important;
+            stroke-dashoffset: 0 !important;
+        }
+    }
+    /* =============================================================== */
+</style>

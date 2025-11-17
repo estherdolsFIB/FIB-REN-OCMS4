@@ -1,0 +1,10 @@
+slides:
+    label: 'rw.headers::lang.fields.slides'
+    view:
+        list: $/rw/headers/models/slide/columns.yaml
+        form: $/rw/headers/models/slide/fields.yaml
+        toolbarButtons: link|unlink|create|delete
+        showCheckboxes: true
+    manage:
+        form: $/rw/headers/models/slide/fields.yaml
+        recordsPerPage: 10

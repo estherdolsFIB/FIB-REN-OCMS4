@@ -1,0 +1,19 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.fields.video_name'
+        span: auto
+        type: text
+    video_url:
+        label: 'rw.impulsabalears::lang.fields.video_url'
+        span: auto
+        type: text
+        comment: 'rw.impulsabalears::lang.comment.tab_video'
+    photo:
+        label: 'rw.impulsabalears::lang.fields.screenshot'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload

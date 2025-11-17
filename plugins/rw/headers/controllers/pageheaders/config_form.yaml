@@ -1,0 +1,10 @@
+name: PageHeaders
+form: $/rw/headers/models/pageheader/fields.yaml
+modelClass: RW\Headers\Models\PageHeader
+defaultRedirect: rw/headers/pageheaders
+create:
+    redirect: 'rw/headers/pageheaders/update/:id'
+    redirectClose: rw/headers/pageheaders
+update:
+    redirect: rw/headers/pageheaders
+    redirectClose: rw/headers/pageheaders

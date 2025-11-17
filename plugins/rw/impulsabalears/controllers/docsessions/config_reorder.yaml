@@ -1,0 +1,5 @@
+title: DocSessions
+modelClass: Rw\Impulsabalears\Models\DocSession
+nameFrom: title
+toolbar:
+    buttons: reorder_toolbar

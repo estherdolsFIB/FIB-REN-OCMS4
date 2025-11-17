@@ -1,0 +1,147 @@
+url = "/reN/sobre-reN"
+layout = "default"
+title = "Sobre reN"
+
+[viewBag]
+localeUrl[ca] = "/reN/sobre-reN"
+==
+<div class="u-position-relative c-banner-heading u-flex u-flex-middle">
+    {% component 'pageHeaderDetails' %}
+    <div class="o-wrapper o-wrapper--l u-pdv-xxh">
+        <div class="u-color-shade-0 c-banner-heading__title u-mrb-l" style="font-size:45px;">{{ 'Sobre'|_ }} re<sup>N</sup></div>
+        <div class="u-flex u-flex-column u-flex-row@m c-banner-heading__subitems" style="justify-content: flex-start !important; align-items: flex-start !important;">
+            <a href="#{{ 'conoce'|_ }}" class="c-banner-heading__subitems--border u-pdr-m">
+                {% for text in texts %}
+                    {% if text.key == 'reN-conoce-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </a>
+            <a href="#{{ 'hitos'|_ }}" class=" c-banner-heading__subitems--border u-pdh-m">
+                {% for text in texts %}
+                    {% if text.key == 'reN-hitos-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </a>
+        </div>
+    </div>
+    <div style="position: absolute; top: 0; right:0; z-index: -1; max-width: 40%;  margin-bottom: 0px;  width: 100%; margin-top: 280px; margin-right: -320px; opacity: 0.5;" >
+    {% partial 'componentsREN/headerSvgREN' %}
+    </div>
+</div>
+<div class="o-wrapper o-wrapper--l u-pdv-l" id="{{ 'sobre-nosotros'|_ }}" style="z-index:5">
+    <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+        <li><a href="{{ 'index'|page }}">{{ 'Home'|_ }}</a></li>
+        <li style="text-transform: none;"><a href="{{ 'reN/reN'|page }}">{{ 're<sup>N</sup>'|_ }}</a></li>
+        <li class="active" style="text-transform: none;">SOBRE re<sup>N</sup></li>
+    </ul>
+</div>
+
+<div id="{{ 'conoce'|_ }}"></div>
+<!-- reN introducció -->
+<div class="o-wrapper o-wrapper--l u-pdv-l aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-title--v1 u-mrb-m">
+        {% for text in texts %}
+            {% if text.key == 'reN-conoce-title' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="c-title--small-v2 c-title__h2 u-mrb-m">
+        {% for text in texts %}
+            {% if text.key == 'reN-conoce-about-title' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="c-description--v1" data-aos-delay="300">
+        {% for text in texts %}
+            {% if text.key == 'reN-conoce-about-content' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+
+
+<picture class="c-organigrama__image u-4/4@m u-mrt-xl" style="margin: auto;" data-aos-delay="400">
+    <img src="{{'assets/images/arbres_reN.svg'|theme}}" alt="{{ 'reN'|_ }}"/>
+</picture>
+</div>
+
+
+<div class="o-wrapper o-wrapper--l u-pdb-l u-pdt-l" data-aos="fade-up" data-aos-duration="1000">
+<div class="c-title--small-v2 c-title__h2 u-mrb-m">
+    {% for text in texts %}
+        {% if text.key == 'reN-conoce-who-title' %}
+            {{ text.content|raw }}
+        {% endif %}
+    {% endfor %}
+</div>
+<div class="c-description--v1" data-aos-delay="300">
+    {% for text in texts %}
+        {% if text.key == 'reN-conoce-who-content' %}
+            {{ text.content|raw }}
+        {% endif %}
+    {% endfor %}
+</div>
+
+<picture class="c-organigrama__image u-4/4@m u-mrt-xl" style="margin: auto;" data-aos-delay="400">
+    <img src="{{'assets/images/ocells_reN.svg'|theme}}" alt="{{ 'reN'|_ }}"/>
+</picture>
+</div>
+
+
+<div class="o-wrapper o-wrapper--l u-pdb-l u-pdt-l" data-aos="fade-up" data-aos-duration="1000">
+<div class="c-title--small-v2 c-title__h2 u-mrb-m">
+    {% for text in texts %}
+        {% if text.key == 'reN-conoce-what-title' %}
+            {{ text.content|raw }}
+        {% endif %}
+    {% endfor %}
+</div>
+<div class="c-description--v1" data-aos-delay="300">
+    {% for text in texts %}
+        {% if text.key == 'reN-conoce-what-content' %}
+            {{ text.content|raw }}
+        {% endif %}
+    {% endfor %}
+</div>
+
+<picture class="c-organigrama__image u-4/4@m u-mrt-xl" style="margin: auto; " data-aos-delay="400">
+    <img src="{% if this.site.code == 'es' %}{{'assets/images/reN_Apas_Ejes.svg'|theme}}{% elseif this.site.code == 'ca' %}{{'assets/images/reN_Apas_Ejes_CA.svg'|theme}}{% endif %}" alt="{{ 'reN'|_ }}"/>
+</picture>
+
+</div>
+
+<div class="c-contact-banner--no-margin">
+    {% partial 'componentsREN/contactAddREN' %}
+</div>
+
+<!-- Hitos reN -->
+<div class="u-bg-color-background u-pdb-xxh">
+<div id="{{ 'hitos'|_ }}"></div>
+<!-- reN introducció -->
+<div class="o-wrapper o-wrapper--l u-pdb-l u-pdt-xxh" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-title--v1 u-mrb-m">
+        {% for text in texts %}
+            {% if text.key == 'reN-hitos-title' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="c-description--v1" data-aos-delay="300">
+        {% for text in texts %}
+            {% if text.key == 'reN-hitos-content' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    <br/><br/><br/>
+    {% partial 'componentsREN/hitosREN_junts' %}
+</div>
+</div>
+
+<div class="c-contact-banner--no-margin">
+    {% partial 'componentsREN/contactBannerREN' %}
+</div>

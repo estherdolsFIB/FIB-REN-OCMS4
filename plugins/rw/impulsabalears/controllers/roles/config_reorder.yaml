@@ -1,0 +1,4 @@
+title: Roles
+modelClass: Rw\Impulsabalears\Models\Role
+toolbar:
+    buttons: reorder_toolbar

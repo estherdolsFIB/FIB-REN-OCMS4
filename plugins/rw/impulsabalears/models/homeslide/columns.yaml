@@ -1,0 +1,16 @@
+columns:
+    slide:
+        label: Slide
+        type: partial
+        path: $/rw/impulsabalears/controllers/homeslides/partials/_slide_column.htm
+        invisible: false
+        sortable: false
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        type: text
+    is_active:
+        label: 'rw.impulsabalears::lang.impulsabalears.active'
+        type: switch
+    sort_order:
+        label: 'rw.impulsabalears::lang.impulsabalears.order'
+        type: number

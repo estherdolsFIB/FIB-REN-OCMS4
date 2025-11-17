@@ -1,0 +1,48 @@
+{% if results|length > 0 %}
+    {% for result in results %}
+    <div class="o-layout o-layout--gutter-l u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+        <div class="o-layout__item">
+            <div class="c-subdescription">
+                <p>
+                    {% if locale == 'es' %}
+                    ({{ result.from_es }})
+                    {% else %}
+                    ({{ result.from_ca }})
+                    {% endif %}
+                </p>
+            </div>
+            <div class="c-title--mid u-mrv-xs c-line-animation c-line-animation--primary">
+                {% if result.link %}
+                    {% if 'https' in result.link or 'http' in result.link %}
+                    <a target="_blank" href="{{ result.link }}">{{ result.title|striptags }}</a>
+                    {% else %}
+                    <a href="{{ result.page|page({ slug: result.link }) }}">{{ result.title|striptags }}</a>
+                    {% endif %}
+                {% else %}
+                <a href="{{ result.page|page }}{% if result.id %}#{{ result.id }}{% endif %}">{{ result.title|striptags }}</a>
+                {% endif %}
+            </div>
+            {% if result.content %}
+            <div class="c-description--v1 u-font-size-l u-mrv-xs">
+                <p>
+                    {{ result.content }}
+                </p>
+            </div>
+            {% endif %}
+            <div class="c-subdescription ">
+                <p>
+                    {% if result.created_at %}
+                    {{ result.created_at|date("j") }} {{ months[locale][(result.created_at|date("m"))-1] }} {{ 'de'|_ }} {{ result.created_at|date("Y") }}
+                    {% elseif result.date %}
+                    {{ result.date|date("j") }} {{ months[locale][(result.date|date("m"))-1] }} {{ 'de'|_ }} {{ result.date|date("Y") }}
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <h2 class="c-title--v2 c-title__h3 u-pdb-xxh u-pdt-l">
+        {{'No hemos encontrado resultados para'|_}}: "{{ search }}"
+    </h2>
+{% endif %}

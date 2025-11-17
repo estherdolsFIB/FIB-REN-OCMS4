@@ -1,0 +1,4 @@
+parentClass: Rw\Impulsabalears\Models\UsFunction
+members:
+    modelClass: Rw\Impulsabalears\Models\Member
+    pivot: true

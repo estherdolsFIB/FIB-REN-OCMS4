@@ -1,0 +1,63 @@
+<div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+    {% for case in cases %}
+        <div class="o-layout__item u-1/3@m" style="z-index: 1 !important;">
+            <div class="c-prensa__item">
+                {% if case.photo %}
+                <picture class="u-images u-images--75">
+                    <img src="{{ case.photo ? case.photo.thumb(auto,auto)}}" alt="{{ case.title|striptags|raw }}" />
+                </picture>
+                {% endif %}
+
+
+                <div class="u-pd-m u-flex@m u-flex-column@m  c-prensa__container" style="position:relative;">
+                    <div>
+                        <div style="display: inline-grid; column-gap:15px; grid-template-columns: auto auto auto;">
+                            {% for apa in case.apas %}
+                            <div style="background-color: var(--color-secondary); color:#fff; padding:6px;  width: {% if (isMobile) %} 145px {% else %} 150px {% endif %}; text-align: center; font-size: var(--font-size-s);border-radius: 25px;">{{ apa.description }}</div>
+                            {% endfor %}
+                        </div>
+                        <div style="display: inline-grid; column-gap:15px; grid-template-columns: auto auto auto; padding: 10px 0 20px 0">
+                            {% for eje in case.axes %}
+                            <div style="background-color: var(--color-shade-600); color:#fff; padding:6px; width: {% if (isMobile) %} 145px {% else %} 150px {% endif %}; text-align: center; font-size: var(--font-size-s);border-radius: 25px;">{{ eje.description }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="c-prensa__item--text u-mrb-s">
+                            {{ case.title|striptags('<strong><em><u>')|raw }}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="c-prensa__item--text u-mrb-m  c-description--v1" style="font-weight: 400;">
+                            <p>{{ case.statement | striptags('<strong><em><u>')|raw }}</p>
+                        </div>
+                       
+
+                    </div>
+                    <div style="position: absolute; bottom: 0; right:0; margin-right: 30px !important;">
+                        <a href="{{ 'reN/escaparate-caso'|page({slug: case.slug}) }}" class="c-prensa__item--link c-line-animation c-line-animation--primary u-mrb-m"> {{ 'Leer más'|_ }} </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+<div class="u-align-center u-1/1 u-mrt-xxh u-mrb-xl" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-accordion__pagination u-flex u-flex-center u-pdh-l u-mrb-m">
+        {% if cases.hasPages %}
+            {# {% if cases.currentPage > 1 %}
+            <a href="{{ cases.previousPageUrl }}" rel="prev"><</a>
+            {% else %}
+            <span class="disabled"><</span>
+            {% endif %} #}
+            {% for page in range(1, cases.lastPage) %}
+            <a class="{{ cases.currentPage == page ? 'active' : '' }}"  href="{{ cases.url(page) }}">{{ page }}</a>
+            {% endfor %}
+            {# {% if cases.hasMorePages %}
+            <a href="{{ cases.nextPageUrl }}" rel="next" >></a>
+            {% else %}
+            <span class="disabled">></span>
+            {% endif %} #}
+        {% endif %}
+    </div>
+</div>

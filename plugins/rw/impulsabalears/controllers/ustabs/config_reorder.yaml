@@ -1,0 +1,4 @@
+title: UsTabs
+modelClass: Rw\Impulsabalears\Models\UsTab
+toolbar:
+    buttons: reorder_toolbar

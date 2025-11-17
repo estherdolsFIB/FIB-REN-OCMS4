@@ -1,0 +1,10 @@
+name: Meetings
+form: $/rw/impulsabalears/models/meeting/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Meeting
+defaultRedirect: rw/impulsabalears/meetings
+create:
+    redirect: 'rw/impulsabalears/meetings/update/:id'
+    redirectClose: rw/impulsabalears/meetings
+update:
+    redirect: rw/impulsabalears/meetings
+    redirectClose: rw/impulsabalears/meetings

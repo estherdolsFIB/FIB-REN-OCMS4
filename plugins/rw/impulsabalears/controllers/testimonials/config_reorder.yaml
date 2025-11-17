@@ -1,0 +1,4 @@
+title: Testimonials
+modelClass: Rw\Impulsabalears\Models\Testimony
+toolbar:
+    buttons: reorder_toolbar

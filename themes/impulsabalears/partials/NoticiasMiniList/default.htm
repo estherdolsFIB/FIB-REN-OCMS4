@@ -1,0 +1,45 @@
+<div class="o-wrapper o-wrapper--l">
+    <div class="u-pdv-l">
+        <div class="c-title--v1 u-mrb-xxl" data-aos="fade-up" data-aos-duration="1000" id="{{ '#noticias'|_ }}" style="padding-top: 100px; margin-top: -100px;">
+            {% for text in texts %}
+                {% if text.key == 'prensa-noticias-title' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+            {% for article in articles %}
+            <div class="o-layout__item u-1/3@m" style="z-index: 1 !important;">
+                <div class="c-prensa__item">
+                    {% if article.photo or article.photo_ca %}
+                    <picture class="u-images u-images--75">
+                        <img src="{{ this.site.code == 'ca' and article.photo_ca ? article.photo_ca.thumb(auto,auto) : article.photo.thumb(auto,auto) }}" alt="{{ article.title|striptags|raw }}" />
+                    </picture>
+                    {% endif %}
+                    <div class="u-pd-m u-flex@m u-flex-column@m u-flex-between@m c-prensa__container">
+                        <div class="c-prensa__item--text u-mrb-s">
+                            {{ article.title|striptags('<strong><em><u>')|raw }}
+                        </div>
+                        <div>
+                            <div class="c-prensa__item--date u-mrb-m">
+                                {{ article.published_at|date('d/m/Y') }}
+                            </div>
+                            <a href="{{ 'noticia'|page({slug: article.slug}) }}" class="c-prensa__item--link c-line-animation c-line-animation--primary u-mrb-m"> {{ 'Leer más'|_ }} </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="u-align-center u-1/1 u-mrt-xxh u-mrb-xl" data-aos="fade-up" data-aos-duration="1000">
+            <a href="{{ 'noticias'|page }}" class="u-uppercase c-btn c-btn--primary c-btn--big">
+                {% for text in texts %}
+                    {% if text.key == 'prensa-noticias-link-more' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </a>
+        </div>
+    </div>
+</div>

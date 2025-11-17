@@ -1,0 +1,10 @@
+name: AlertSystems
+form: $/rw/impulsabalears/models/alertsystem/fields.yaml
+modelClass: Rw\Impulsabalears\Models\AlertSystem
+defaultRedirect: rw/impulsabalears/alertsystems
+create:
+    redirect: 'rw/impulsabalears/alertsystems/update/:id'
+    redirectClose: rw/impulsabalears/alertsystems
+update:
+    redirect: rw/impulsabalears/alertsystems
+    redirectClose: rw/impulsabalears/alertsystems

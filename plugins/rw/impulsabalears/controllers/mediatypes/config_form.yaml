@@ -1,0 +1,10 @@
+name: MediaTypes
+form: $/rw/impulsabalears/models/mediatype/fields.yaml
+modelClass: Rw\Impulsabalears\Models\MediaType
+defaultRedirect: rw/impulsabalears/mediatypes
+create:
+    redirect: 'rw/impulsabalears/mediatypes/update/:id'
+    redirectClose: rw/impulsabalears/mediatypes
+update:
+    redirect: rw/impulsabalears/mediatypes
+    redirectClose: rw/impulsabalears/mediatypes

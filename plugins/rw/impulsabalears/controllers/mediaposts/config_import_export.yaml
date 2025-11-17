@@ -1,0 +1,8 @@
+# ===================================
+#  Import/Export Behavior Config
+# ===================================
+
+import:
+    title: 'rw.impulsabalears::lang.fields.import_mediaposts'
+    modelClass: rw\impulsabalears\Models\ImportMediaPosts
+    list: $/rw/impulsabalears/models/importmediaposts/columns.yaml

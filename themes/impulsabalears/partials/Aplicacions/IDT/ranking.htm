@@ -1,0 +1,277 @@
+<div class="o-layout o-layout--gutter-l">
+    <div class="o-layout__item u-2/2@s">
+        <div id="filtresIDT" class="u-pdv-xs o-layout o-layout--gutter-l" style="padding-top: 0px;"> 
+            <div class="o-layout__item u-2/2@s" style="padding-bottom: 0px; margin-bottom:-50px;">
+                <div style="position:relative; margin-bottom: 50px;">
+                    <div id="filtre_eixos" class="u-pdt-xs c-description--v1" style="font-weight: 600 !important; margin-left: 4px;">
+                        <p style="margin-bottom: 0px;">{{ idt[0].desc }}</p>
+                    </div>   
+                    <div class="c-icg-filters c-icg-filters__orange">
+                        <label id="FRankingIDT">
+                        <input type="checkbox" name="idt_filters" id="FRankingCBIDT" class="update-data" data-id="IDT"
+                                value="IDT"
+                                ><span style=" cursor: pointer;">IDT</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="o-layout__item u-1/2@s">
+                <div style="position:relative; margin-bottom: 50px;">
+                    <div id="filtre_eixos" class="u-pdt-xs c-description--v1" style="font-weight: 600 !important; margin-top: 50px; margin-left: 4px; ">
+                        <p style="margin-bottom: 0px;">{{ dimensions[0].desc }}</p>
+                    </div>
+                    {% for i in 0..3 %}
+                    <div class="c-icg-filters c-icg-filters__secondary">
+                        <label id="FRankingP{{loop.index}}">
+                        <input type="checkbox" name="idt_filters" class="update-data" data-id="{{pilars[i].code}}"
+                                value="{{pilars[i].code}}"
+                                ><span style=" cursor: pointer;">{{'Pilar'|_}} {{loop.index}}</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div style="position:relative; margin-bottom: 50px;">
+                    <div id="filtre_eixos" class="u-pdt-xs c-description--v1" style="font-weight: 600 !important; margin-top: 50px; margin-left: 4px; ">
+                        <p style="margin-bottom: 0px;">{{ dimensions[2].desc }}</p>
+                    </div>
+                    {% for i in 6..8 %}
+                    <div class="c-icg-filters c-icg-filters__secondary">
+                        <label id="FRankingP{{i+1}}">
+                        <input type="checkbox" name="idt_filters" class="update-data" data-id="{{pilars[i].code}}"
+                                value="{{pilars[i].code}}"
+                                ><span style=" cursor: pointer;">{{'Pilar'|_}} {{i+1}}</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div style="position:relative; margin-bottom: 50px;">
+                    <div id="filtre_eixos" class="u-pdt-xs c-description--v1" style="font-weight: 600 !important; margin-top: 50px; margin-left: 4px; ">
+                        <p style="margin-bottom: 0px;">{{ dimensions[4].desc }}</p>
+                    </div>
+                    {% for i in 12..14 %}
+                    <div class="c-icg-filters c-icg-filters__secondary">
+                        <label id="FRankingP{{i+1}}">
+                        <input type="checkbox" name="idt_filters" class="update-data" data-id="{{pilars[i].code}}"
+                                value="{{pilars[i].code}}"
+                                ><span style=" cursor: pointer;">{{'Pilar'|_}} {{i+1}}</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="o-layout__item u-1/2@s">
+                <div style="position:relative; margin-bottom: 50px;">
+                    <div id="filtre_eixos" class="u-pdt-xs c-description--v1" style="font-weight: 600 !important; margin-top: 50px; margin-left: 4px; ">
+                        <p style="margin-bottom: 0px;">{{ dimensions[1].desc }}</p>
+                    </div>
+                    {% for i in 4..5 %}
+                    <div class="c-icg-filters c-icg-filters__secondary">
+                        <label id="FRankingP{{i+1}}">
+                        <input type="checkbox" name="idt_filters" class="update-data" data-id="{{pilars[i].code}}"
+                                value="{{pilars[i].code}}"
+                                ><span style=" cursor: pointer;">{{'Pilar'|_}} {{i+1}}</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div style="position:relative; margin-bottom: 50px;">
+                    <div id="filtre_eixos" class="u-pdt-xs c-description--v1" style="font-weight: 600 !important; margin-top: 50px; margin-left: 4px; ">
+                        <p style="margin-bottom: 0px;">{{ dimensions[3].desc }}</p>
+                    </div>
+                    {% for i in 9..11 %}
+                    <div class="c-icg-filters c-icg-filters__secondary">
+                        <label id="FRankingP{{i+1}}">
+                        <input type="checkbox" name="idt_filters" class="update-data" data-id="{{pilars[i].code}}"
+                                value="{{pilars[i].code}}"
+                                ><span style=" cursor: pointer;">{{'Pilar'|_}} {{i+1}}</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br/><br/><br/>
+<div class="divrankingIDT">
+    <table id="DTrankingIDT" class="order-column rankingIDT">
+        <thead>
+            {% partial 'Aplicacions/IDT/rankingTableHeader' title=title bgcolor=bgColor  %}
+        </thead>
+        <tbody>
+            {% partial 'Aplicacions/IDT/rankingTableBody' rankingIDT=rankingIDT %}
+        </tbody>
+    </table>
+</div>
+
+<!--descripcions-->
+<div class="hoverRanking c-tooltip-icg c-tooltip-icg--condensed c-tooltip-icg__primary" id="defRankingIDT">
+    <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{idt[0].code}} · {{idt[0].idtdefinition.desc}}</p>
+</div>
+
+{% for dim in dimensions %}
+    <div class="hoverRanking c-tooltip-icg c-tooltip-icg--condensed c-tooltip-icg__grey" id="defRankingD{{loop.index}}">
+        <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{dim.desc}}</p>
+    </div>
+{% endfor %}
+
+{% for pilar in pilars %}
+    <div class="hoverRanking c-tooltip-icg c-tooltip-icg--condensed c-tooltip-icg__secondary" id="defRankingP{{loop.index}}">
+        <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{pilar.idtdefinition.desc|raw}}</p>
+    </div>
+{% endfor %}
+
+{% put scripts %}
+<script>
+    $("input[name='idt_filters']").on('change', function() {
+        $("input[name='idt_filters']").not(this).prop('checked', false);
+    });
+
+    $(document).ready(function(){ 
+        /** DESCRIPCIONS I POSICIÓ DEL RATOLÍ **/
+        $(document).mousemove(function(e){
+            var y = e.pageY-0;
+            var x = e.pageX+20;
+            $('.hoverRanking').css('top', y).css('left', x);
+
+            
+            $("#FRankingIDT").on('mouseenter',function(){
+                $("#defRankingIDT").css('display', 'block');
+
+            });
+            $("#FRankingIDT").on('mouseleave',function(){
+                $("#defRankingIDT").css('display', 'none');
+
+            });
+            for (let i = 1; i <6; i++){
+                $("#FRankingD"+i).on('mouseenter',function(){
+                    $("#defRankingD"+i).css('display', 'block');
+                });
+                $("#FRankingD"+i).on('mouseleave',function(){
+                    $("#defRankingD"+i).css('display', 'none');
+                });
+            }
+            for (let i = 1; i <16; i++){
+                $("#FRankingP"+i).on('mouseenter',function(){
+                    $("#defRankingP"+i).css('display', 'block');
+                });
+                $("#FRankingP"+i).on('mouseleave',function(){
+                    $("#defRankingP"+i).css('display', 'none');
+                });
+            }
+        });
+
+        $("#FRankingCBIDT").prop('checked',true);
+        
+        /*** PROPIETATS DATATABLE ***/
+        $.extend($.fn.dataTable.defaults, {
+            "paging": false,
+            "bLengthChange": false,
+            "searching": true,
+            "showNEntries": false,
+            "bInfo": false
+        });
+
+        if ($.fn.DataTable.isDataTable('#DTrankingIDT')) {
+            $('#DTrankingIDT').DataTable().destroy();
+        }
+
+        let t = $('#DTrankingIDT').DataTable({
+            "order": [[3, "asc"]],
+            "scrollY": "750px",
+            "scrollCollapse": true,
+            "oLanguage": {
+                "sSearch": "",
+                "sSearchPlaceholder": "{{'Buscar'|_}}..."
+            },
+            "columnDefs": [
+                {
+                    "targets": 0, // Columna de Orden
+                    "orderable": false, // Deshabilitar orden para esta columna
+                    "render": function (data, type, row, meta) {
+                        return meta.row + 1; // Calcula el índice dinámico
+                    }
+                },
+                {
+                    "targets": 'no-sort', // Otras columnas no ordenables
+                    "orderable": false,
+                }
+            ],
+            "deferRender": true, // Mejora el rendimiento para tablas ocultas
+            "initComplete": function () {
+                // Forzar ajuste de columnas al inicializar
+                this.api().columns.adjust().draw();
+            },
+            "drawCallback": function () {
+                // Forzar ajuste cada vez que se dibuja
+                this.api().columns.adjust();
+            }
+        });
+
+        // Actualizar la columna de índices después de ordenar
+        t.on('order.dt', function() {
+            t.column(0, { order: 'applied' }).nodes().each(function(cell, i) {
+                cell.innerHTML = i + 1;
+            });
+        }).draw();
+
+        // Ajustar columnas después de dibujar
+        t.columns.adjust().draw();
+
+
+        $('.update-data').click(function () {
+            let code = $(this).data('id'); // Obtener el ID del botón clicado
+
+            // Llamar al handler de October CMS
+            $.request('IdtInfo::onUpdateRankingData', {
+                data: { id: code },
+                success: function (data) {
+                    // Destruir la instancia actual de DataTables
+                    t.destroy();
+
+                    // Actualizar la cabecera de la tabla
+                    $('#DTrankingIDT thead').html(data['#DTrankingIDT thead']);
+
+                    // Actualizar el cuerpo de la tabla
+                    $('#DTrankingIDT tbody').html(data['#DTrankingIDT tbody']);
+
+                    // Re-inicializar DataTables
+                    t = $('#DTrankingIDT').DataTable({
+                        "order": [[3, "asc"]],
+                        "scrollY": "750px",
+                        "scrollCollapse": true,
+                        "oLanguage": {
+                            "sSearch": "",
+                            "sSearchPlaceholder": "Buscar..."
+                        },
+                        "columnDefs": [
+                            {
+                                "targets": 0, // Columna de Orden
+                                "orderable": false, // Deshabilitar orden para esta columna
+                                "render": function (data, type, row, meta) {
+                                    return meta.row + 1; // Calcula el índice dinámico
+                                }
+                            },
+                            {
+                                "targets": 'no-sort', // Otras columnas no ordenables
+                                "orderable": false,
+                            }
+                        ],
+                        "deferRender": true // Mejora el rendimiento para tablas ocultas
+                    });
+
+                    // Ajustar columnas después de reinicializar
+                    t.columns.adjust().draw();
+                }
+            });
+        });
+
+        $('#rankingIDT').click( function (e) {
+            $.fn.dataTable.tables( {visible: true, api: true} ).columns.adjust();
+        });
+    });
+</script>
+
+{%endput%}
+

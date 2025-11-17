@@ -1,0 +1,12 @@
+list: $/rw/impulsabalears/models/treatment/columns.yaml
+modelClass: Rw\Impulsabalears\Models\Treatment
+title: Treatments
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'rw/impulsabalears/treatments/update/:id'

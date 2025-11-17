@@ -1,0 +1,10 @@
+name: Treatments
+form: $/rw/impulsabalears/models/treatment/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Treatment
+defaultRedirect: rw/impulsabalears/treatments
+create:
+    redirect: 'rw/impulsabalears/treatments/update/:id'
+    redirectClose: rw/impulsabalears/treatments
+update:
+    redirect: rw/impulsabalears/treatments
+    redirectClose: rw/impulsabalears/treatments

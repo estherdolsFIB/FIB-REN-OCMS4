@@ -1,0 +1,52 @@
+fields:
+    number:
+        label: 'rw.impulsabalears::lang.fields.newsletter_number'
+        span: auto
+        type: text
+    published_at:
+        label: 'rw.impulsabalears::lang.fields.published_at'
+        mode: datetime
+        span: auto
+        type: datepicker
+    title:
+        label: 'rw.impulsabalears::lang.fields.title'
+        size: small
+        span: full
+        type: richeditor
+        toolbarButtons: italic
+    content:
+        label: 'rw.impulsabalears::lang.fields.content'
+        size: huge
+        span: full
+        type: richeditor
+    html_es:
+        label: 'rw.impulsabalears::lang.fields.newsletter_html_es'
+        mode: file
+        fileTypes: html
+        mimeTypes: html
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    html_ca:
+        label: 'rw.impulsabalears::lang.fields.newsletter_html_ca'
+        mode: file
+        fileTypes: html
+        mimeTypes: html
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    photo:
+        label: 'rw.impulsabalears::lang.fields.photo'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload

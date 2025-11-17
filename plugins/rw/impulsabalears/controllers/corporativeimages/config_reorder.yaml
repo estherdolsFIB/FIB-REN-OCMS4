@@ -1,0 +1,4 @@
+title: CorporativeImages
+modelClass: Rw\Impulsabalears\Models\CorporativeImage
+toolbar:
+    buttons: reorder_toolbar

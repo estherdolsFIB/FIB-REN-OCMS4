@@ -1,0 +1,20 @@
+fields:
+    initiative:
+        label: 'rw.impulsabalears::lang.fields.strategic_initiative'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    name:
+        label: 'rw.impulsabalears::lang.fields.name'
+        size: small
+        span: auto
+        required: 1
+        type: textarea
+    quote:
+        label: 'rw.impulsabalears::lang.fields.quote'
+        size: small
+        span: auto
+        required: 1
+        type: textarea

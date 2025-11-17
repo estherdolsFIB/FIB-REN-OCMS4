@@ -1,0 +1,4 @@
+title: HomeBanners
+modelClass: Rw\Impulsabalears\Models\HomerBanner
+toolbar:
+    buttons: reorder_toolbar

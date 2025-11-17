@@ -1,0 +1,22 @@
+columns:
+    id:
+        label: id
+        type: number
+    activity_branch:
+        label: 'Rama Actividad'
+        type: text
+    companies:
+        label: Empresas
+        type: text
+    workers:
+        label: Trabajadores
+        type: text
+    level1:
+        label: 'Nivel 1'
+        type: text
+    level2:
+        label: 'Nivel 2'
+        type: text
+    level3:
+        label: 'Nivel 3'
+        type: text

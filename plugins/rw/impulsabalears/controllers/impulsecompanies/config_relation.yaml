@@ -1,0 +1,8 @@
+types:
+    label: Types
+    view:
+        list: $/rw/impulsabalears/models/type/columns.yaml
+        toolbarButtons: add|remove
+    manage:
+        list: $/rw/impulsabalears/models/type/columns.yaml
+        form: $/rw/impulsabalears/models/type/fields.yaml

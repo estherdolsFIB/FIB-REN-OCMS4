@@ -1,0 +1,5 @@
+title: HomeSlides
+modelClass: Rw\Impulsabalears\Models\RenVoice
+nameFrom: title
+toolbar:
+    buttons: reorder_toolbar

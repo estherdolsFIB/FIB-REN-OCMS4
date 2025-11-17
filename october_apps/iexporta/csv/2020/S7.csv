@@ -1,0 +1,155 @@
+debtor,creditor,amount,risk
+Illes Balears,Alemania,98383.76982,1
+Illes Balears,Francia,84345.03673,1
+Illes Balears,Italia,70759.94011,1
+Illes Balears,Portugal,36405.92904,1
+Illes Balears,Bélgica,25726.92252,1
+Illes Balears,Grecia,16088.37544,1
+Illes Balears,Países Bajos,14714.17407,1
+Illes Balears,Austria,7662.41865,1
+Illes Balears,Finlandia,6967.37213,1
+Illes Balears,Irlanda,2300.444,1
+Illes Balears,Eslovaquia,928.761,1
+Illes Balears,Lituania,693.935,1
+Illes Balears,Estonia,146.34,1
+Illes Balears,Eslovenia,122.306,1
+Illes Balears,Chipre,75.02703,1
+Illes Balears,Malta,14.33208,1
+Illes Balears,Polonia,9418.52401,2
+Illes Balears,Hungría,7272.952,2
+Illes Balears,Suecia,5370.00662,2
+Illes Balears,República Checa,5339.287,2
+Illes Balears,Dinamarca,4598.80938,2
+Illes Balears,Rumanía,2012.35378,2
+Illes Balears,Croacia,1621.60795,2
+Illes Balears,Bulgaria,301.985,2
+Illes Balears,Reino Unido,20396.06655,3
+Illes Balears,Montenegro,31.02539,3
+Illes Balears,Suiza,25.80955,3
+Illes Balears,Andorra,18.49943,3
+Illes Balears,Gibraltar,11.28322,3
+Illes Balears,Noruega,5.39304,3
+Illes Balears,Georgia,4.6278,3
+Illes Balears,Turquía,0.47166,3
+Illes Balears,Islandia,0.256,3
+Illes Balears,Rusia,0.06999,3
+Illes Balears,Emiratos Árabes Unidos,10.30258,4
+Illes Balears,Omán,0.9804,4
+Illes Balears,Kuwait,0.2352,4
+Illes Balears,Israel,0.10113,4
+Illes Balears,Corea del Sur,10.4127,6
+Illes Balears,Hong-Kong,4.69195,6
+Illes Balears,Taiwán,3.6334,6
+Illes Balears,Japón,1.77178,6
+Illes Balears,Singapur,0.18677,7
+Illes Balears,Indonesia,0.1805,7
+Illes Balears,Tailandia,0.051,7
+Illes Balears,Marruecos,48.0708,8
+Illes Balears,Túnez,22.98892,8
+Illes Balears,Argelia,9.0936,8
+Illes Balears,Senegal,1512.53688,9
+Illes Balears,Cabo Verde,190.84992,9
+Illes Balears,Tanzania,31.4801,9
+Illes Balears,Nigeria,4.104,9
+Illes Balears,Guinea Ecuatorial,1.59,9
+Illes Balears,Mali,0.45,9
+Illes Balears,Estados Unidos,96.51481,10
+Illes Balears,Canadá,0.25,10
+Illes Balears,República Dominicana,819.3117,11
+Illes Balears,Jamaica,524.16927,11
+Illes Balears,México,252.73341,11
+Illes Balears,Cuba,207.40426,11
+Illes Balears,Costa Rica,23.06825,11
+Illes Balears,Panamá,20.998,11
+Illes Balears,Brasil,20.19975,11
+Illes Balears,Chile,14.41079,11
+Illes Balears,Colombia,12.57193,11
+Illes Balears,Argentina,8.32286,11
+Illes Balears,Uruguay,8.0888,11
+Illes Balears,Bolivia,5.04103,11
+Illes Balears,Antigua y Barbuda,4.854,11
+Illes Balears,Dominica,2.62809,11
+Illes Balears,Venezuela,1.75142,11
+Illes Balears,Bahamas,0.9836,11
+Illes Balears,Saint Martin,0.64,11
+Illes Balears,Ecuador,0.09,11
+Illes Balears,Australia,0.96218,12
+Illes Balears,Nueva Zelanda,0.12,12
+Illes Balears,Sin clasificar,1.51071,14
+Alemania,No,0,0
+Francia,No,0,0
+Italia,No,0,0
+Portugal,No,0,0
+Bélgica,No,0,0
+Grecia,No,0,0
+Países Bajos,No,0,0
+Austria,No,0,0
+Finlandia,No,0,0
+Irlanda,No,0,0
+Eslovaquia,No,0,0
+Lituania,No,0,0
+Estonia,No,0,0
+Eslovenia,No,0,0
+Chipre,No,0,0
+Malta,No,0,0
+Polonia,No,0,0
+Hungría,No,0,0
+Suecia,No,0,0
+República Checa,No,0,0
+Dinamarca,No,0,0
+Rumanía,No,0,0
+Croacia,No,0,0
+Bulgaria,No,0,0
+Reino Unido,No,0,0
+Montenegro,No,0,0
+Suiza,No,0,0
+Andorra,No,0,0
+Gibraltar,No,0,0
+Noruega,No,0,0
+Georgia,No,0,0
+Turquía,No,0,0
+Islandia,No,0,0
+Rusia,No,0,0
+Emiratos Árabes Unidos,No,0,0
+Omán,No,0,0
+Kuwait,No,0,0
+Israel,No,0,0
+Corea del Sur,No,0,0
+Hong-Kong,No,0,0
+Taiwán,No,0,0
+Japón,No,0,0
+Singapur,No,0,0
+Indonesia,No,0,0
+Tailandia,No,0,0
+Marruecos,No,0,0
+Túnez,No,0,0
+Argelia,No,0,0
+Senegal,No,0,0
+Cabo Verde,No,0,0
+Tanzania,No,0,0
+Nigeria,No,0,0
+Guinea Ecuatorial,No,0,0
+Mali,No,0,0
+Estados Unidos,No,0,0
+Canadá,No,0,0
+República Dominicana,No,0,0
+Jamaica,No,0,0
+México,No,0,0
+Cuba,No,0,0
+Costa Rica,No,0,0
+Panamá,No,0,0
+Brasil,No,0,0
+Chile,No,0,0
+Colombia,No,0,0
+Argentina,No,0,0
+Uruguay,No,0,0
+Bolivia,No,0,0
+Antigua y Barbuda,No,0,0
+Dominica,No,0,0
+Venezuela,No,0,0
+Bahamas,No,0,0
+Saint Martin,No,0,0
+Ecuador,No,0,0
+Australia,No,0,0
+Nueva Zelanda,No,0,0
+Sin clasificar,No,0,0

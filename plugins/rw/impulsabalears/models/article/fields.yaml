@@ -1,0 +1,74 @@
+fields:
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        size: small
+        span: auto
+        type: richeditor
+    slug:
+        label: 'rw.impulsabalears::lang.fields.slug'
+        span: auto
+        preset:
+            field: title
+            type: slug
+        type: text
+    subtitle:
+        label: 'rw.impulsabalears::lang.fields.subtitle'
+        size: small
+        span: auto
+        type: richeditor
+        toolbarButtons: italic
+    published_at:
+        label: 'rw.impulsabalears::lang.fields.published_at'
+        mode: datetime
+        span: auto
+        type: datepicker
+    content:
+        label: 'rw.impulsabalears::lang.fields.content'
+        size: large
+        span: full
+        type: richeditor
+        comment: 'rw.impulsabalears::lang.comment.color_primary'
+    pdf_es:
+        label: 'rw.impulsabalears::lang.fields.article_pdf_es'
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    pdf_ca:
+        label: 'rw.impulsabalears::lang.fields.article_pdf_ca'
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    photo:
+        label: 'rw.impulsabalears::lang.fields.photo'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    photo_ca:
+        label: 'rw.impulsabalears::lang.fields.photo_ca'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    is_ren:
+        label: '¿Es noticia reN?'
+        span: auto
+        type: checkbox
+    is_meetingx:
+        label: '¿Es noticia 10º aniversario?'
+        span: auto
+        type: checkbox

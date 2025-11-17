@@ -1,0 +1,10 @@
+name: CorporativeImages
+form: $/rw/impulsabalears/models/corporativeimage/fields.yaml
+modelClass: Rw\Impulsabalears\Models\CorporativeImage
+defaultRedirect: rw/impulsabalears/corporativeimages
+create:
+    redirect: 'rw/impulsabalears/corporativeimages/update/:id'
+    redirectClose: rw/impulsabalears/corporativeimages
+update:
+    redirect: rw/impulsabalears/corporativeimages
+    redirectClose: rw/impulsabalears/corporativeimages

@@ -1,0 +1,161 @@
+[StaticTexts]
+
+[pageHeaderDetails]
+
+[sitePicker]
+
+[account]
+paramCode = "code"
+forceSecure = 0
+requirePassword = 0
+
+[authentication]
+
+[registration]
+
+[resetPassword]
+paramCode = "code"
+
+[session]
+
+[ApplicationList]
+
+[FocusAppList]
+
+[PublicationList]
+
+[SearchEngine]
+[captcha]
+[scripts]
+
+[seoPage]
+
+[dynamicSeo]
+urlParam = "slug"
+modelField = "slug"
+==
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    {% component 'seoPage' %}
+    {% component 'dynamicSeo' %}
+    {% if seoContent.title %}
+    {% else %}
+        <title>{{ 'Impulsa Balears'|_ }}</title>
+    {% endif %}
+    <link rel="icon" type="image/png" href="{{ 'assets/images/faviconimpulsa.png'|theme }}">
+    <link href="{{ 'assets/css/app.css'|theme }}" rel="stylesheet">
+    <link href="{{ 'assets/css/custom.css'|theme }}" rel="stylesheet">
+    <link href="{{ 'assets/css/style.css'|theme }}" rel="stylesheet">
+    <link href="{{ 'assets/css/jquery.multiselect.css'|theme }}" rel="stylesheet">
+    <link href="//cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="//unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    {% styles %}
+    <style>
+        .c-title--v3 {
+            color: #383A39;
+        }
+    </style>
+    {% placeholder analytics %}
+</head>
+
+<body>
+    {% placeholder noscripts %}
+    <div>
+        {% partial 'site/header_private' %}
+    </div>
+
+    <div>
+        {% page %}
+        {% partial 'components/chatBot' %}
+    </div>
+
+    <div>
+        {% partial 'site/footer' %}
+    </div>
+
+    <script src="{{ [
+        'assets/js/app.js',
+        'assets/js/custom.js',
+        'assets/js/gdpr-rw-cookie-notice.min.js',
+        'assets/js/jquery.multiselect.js',
+        'assets/js/jquery-searchbox.js',
+    ]|theme }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="//cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    {% put scripts %}
+    <script>
+        $(window).on('load', function () {
+            $('.c-modal').css('display', 'flex');
+        });
+
+        {% if this.environment != 'local' %}
+        gdprCookieNotice({
+            locale: '{{this.site.code}}', // Idioma del aviso de cookies, default: es
+            localeStrings: { // * Opcional Sirve para sobreescribir strings del idioma que indiquemos o para generar uno nuevo.
+            },
+            timeout: 500, // Delay para que aparezca el aviso default: 500
+            expiration: 30, // expiración de la cookie, default: 30
+            domain: document.domain, // SIN ESTO NO FUNCIONA Dominio del aviso de cookies (tiene que empezar con ., por ejemplo .refineriaweb.com
+            statement:'{{"ap-politica-de-cookies"|page}}', // Link a la página de cookies
+            performance: ['preferred_locale'], // Array con las cookies de rendimiento
+            analytics: ['ga'], // Array con las cookies de analítica
+            marketing: ['sharp_cookie'] // Array con las cookies de marketing
+        });
+        {% endif %}
+
+        // --- SISTEMA VIEJO + ANIMACIÓN NUEVA DEL ICONO ---
+        $(document).on('click', '.js-tooltip', function(e){
+            e.preventDefault();
+            var $chatBot = $('.c-chat-bot');
+            var targetnav = $(this).attr('data-tooltip');
+            var $tooltip = $('[data-tooltip-item="' + targetnav + '"]');
+
+            $('[data-tooltip-item]').removeClass('is-active');
+            $tooltip.addClass('is-active');
+
+            // Calcular altura real del tooltip activo
+            var h = $tooltip.outerHeight() || 0;
+
+            // Aplicar la animación de subida del icono
+            if ($chatBot.length) {
+                $chatBot.css('--tooltip-height', h + 'px');
+                $chatBot.addClass('is-open');
+            }
+        });
+
+        // Cerrar tooltip al hacer clic fuera
+        $(document).on('click', function(e) {
+            var $chatBot = $('.c-chat-bot');
+            var $activeTooltips = $('[tooltip-click-outside].is-active');
+            var $clickedBtn = $(e.target).closest('.js-tooltip');
+
+            if ($clickedBtn.length > 0) return; // Si clicas otro tooltip, no cierres aún
+
+            var clickedInsideTooltip = $(e.target).closest('[tooltip-click-outside].is-active').length > 0;
+            if (clickedInsideTooltip) return;
+
+            // Cerrar todos
+            $activeTooltips.removeClass('is-active');
+
+            if ($chatBot.length) {
+                $chatBot.removeClass('is-open');
+                $chatBot.css('--tooltip-height', '');
+            }
+        });
+    </script>
+    {% endput %}
+
+    {% framework extras %}
+    {% scripts %}
+</body>
+</html>

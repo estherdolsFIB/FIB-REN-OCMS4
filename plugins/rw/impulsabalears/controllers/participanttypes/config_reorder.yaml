@@ -1,0 +1,4 @@
+title: ParticipantTypes
+modelClass: Rw\Impulsabalears\Models\ParticipantType
+toolbar:
+    buttons: reorder_toolbar

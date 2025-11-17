@@ -1,0 +1,6 @@
+fields:
+    description:
+        label: Contenido
+        span: auto
+        size: ''
+        type: textarea

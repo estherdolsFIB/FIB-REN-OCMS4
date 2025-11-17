@@ -1,0 +1,161 @@
+<div class="o-wrapper o-wrapper--l u-pdv-l c-account">
+    {% flash %}
+        <p
+            data-control="flash-message"
+            class="flash-message fade {{ type == 'error' ? 'danger' : type }}"
+            data-interval="5">
+            {{ message }}
+        </p>
+    {% endflash %}
+    <div class="u-flex@m">
+        <div class="u-3/4@m">
+            <div class="c-account__title u-mrb-l" data-aos="fade-up" data-aos-duration="1000">{{ 'Información general'|_ }}</div>
+            <div class="c-account__subtitle u-mrb-l" data-aos="fade-up" data-aos-duration="1000">{{ user.email }}</div>
+        </div>
+        <div class="u-1/4@m u-align-right@m u-mrb-m#m" data-aos="fade-up" data-aos-duration="1000">
+            <a href="#" data-request="onLogout" data-request-data="redirect: '{{ 'index'|page }}'" class="c-btn--primary u-uppercase">
+                <i class="fal fa-power-off u-mrr-xs"></i>
+                {{ 'Desconectar'|_ }}
+            </a>
+        </div>
+    </div>
+    <form id="updateForm"
+          method="POST"
+          data-request="onUpdate"
+          data-request-flash
+          class="o-layout o-layout--gutter-m">
+        <div class="o-layout__item u-1/2@m c-account__field" data-aos="fade-up" data-aos-duration="1000">
+            <input type="text"  name="first_name" placeholder="{{ 'Nombre'|_ }}" value="{{ user.first_name }}" disabled>
+            <a class="c-account__field--modify js-modify" href="">{{ 'modificar'|_ }}</a>
+        </div>
+        <div class="o-layout__item u-1/2@m c-account__field" data-aos="fade-up" data-aos-duration="1000">
+            <input type="text"  name="last_name" placeholder="{{ 'Apellidos'|_ }}" value="{{ user.last_name }}" disabled>
+            <a class="c-account__field--modify js-modify" href="">{{ 'modificar'|_ }}</a>
+        </div>
+        <div class="o-layout__item u-1/2@m c-account__field" data-aos="fade-up" data-aos-duration="1000">
+            <input type="text"  name="company" placeholder="{{ 'Empresa'|_ }}" value="{{ user.profile.company }}" disabled>
+            <a class="c-account__field--modify js-modify" href="">{{ 'modificar'|_ }}</a>
+        </div>
+        <div class="o-layout__item u-1/2@m c-account__field" data-aos="fade-up" data-aos-duration="1000">
+            <input type="text"  name="position" placeholder="{{ 'Cargo'|_ }}" value="{{ user.profile.position }}" disabled>
+            <a class="c-account__field--modify js-modify" href="">{{ 'modificar'|_ }}</a>
+        </div>
+        <div class="o-layout__item u-1/2@m c-account__field" data-aos="fade-up" data-aos-duration="1000">
+            <input type="text"  name="phone" placeholder="{{ 'Teléfono'|_ }}" value="{{ user.profile.phone }}" disabled>
+            <a class="c-account__field--modify js-modify" href="">{{ 'modificar'|_ }}</a>
+        </div>
+        <div class="o-layout__item u-1/2@m c-account__field" data-aos="fade-up" data-aos-duration="1000">
+            <input type="password"  name="password" placeholder="{{ 'Contraseña'|_ }}" value="" disabled>
+            <a class="c-account__field--modify js-modify" href="">{{ 'modificar'|_ }}</a>
+        </div>
+        <div id="newsletterOptions" class="c-account__title o-layout__item u-mrt-l" data-aos="fade-up" data-aos-duration="1000">{{ 'Información
+            de las subscripciones'|_ }}</div>
+        <div class="o-layout__item">
+            <div class="c-account__subtitle u-1/2@m" data-aos="fade-up" data-aos-duration="1000">{{ 'Selecciona las
+            iniciativas de tu interés y mantente al día de nuestros últimos resultados'|_ }}</div>
+        </div>
+        <div class="o-layout__item u-1/2@m">
+            <div class="c-account__field u-mrb-xs" data-aos="fade-up" data-aos-duration="1000">
+                <label class="c-account__field--checkbox">
+                    <input type="checkbox" name="is_position" value="1" {{ user.profile.is_position ? 'checked' : '' }}>&nbsp;{{ 'Posicionamiento competitivo y factores críticos'|_ }}<i class="fas fa-check"></i>
+                </label>
+            </div>
+            <div class="c-account__field u-mrb-xs" data-aos="fade-up" data-aos-duration="1000">
+                <label class="c-account__field--checkbox">
+                    <input type="checkbox" name="is_specialisation" value="1" {{ user.profile.is_specialisation ? 'checked' : '' }}>&nbsp;{{ 'Especialización productiva y clusterización'|_ }}<i class="fas fa-check"></i>
+                </label>
+            </div>
+            <div class="c-account__field u-mrb-xs" data-aos="fade-up" data-aos-duration="1000">
+                <label class="c-account__field--checkbox">
+                    <input type="checkbox" name="is_dynamics" value="1" {{ user.profile.is_dynamics ? 'checked' : '' }}>&nbsp;{{ 'Dinámica empresarial'|_ }}<i class="fas fa-check"></i>
+                </label>
+            </div>
+            <div class="c-account__field u-mrb-xs" data-aos="fade-up" data-aos-duration="1000">
+                <label class="c-account__field--checkbox">
+                    <input type="checkbox" name="is_exporter" value="1" {{ user.profile.is_exporter ? 'checked' : '' }}>&nbsp;{{ 'Capacidad exportadora'|_ }}<i class="fas fa-check"></i>
+                </label>
+            </div>
+            <div class="c-account__field u-mrb-xs" data-aos="fade-up" data-aos-duration="1000">
+                <label class="c-account__field--checkbox">
+                    <input type="checkbox" name="is_activation" value="1" {{ user.profile.is_activation ? 'checked' : '' }}>&nbsp;{{ 'Activación de palancas
+                    estratégicas'|_ }}<i class="fas fa-check"></i>
+                </label>
+            </div>
+        </div>
+        <div class="o-layout__item u-flex-self-end u-align-right u-1/2@m">
+            <div class="u-align-center">
+                <div class="u-mrb-l">
+                    <a href="javascript:;"
+                       onclick="
+                        $('#accountDeactivateForm').toggle()
+                        document.getElementById('accountDeletePassword').scrollIntoView({behavior: 'smooth'});
+                        "
+                       class="u-color-shade-500">
+                        {{ 'Deshabilitar mi cuenta'|_ }}
+                    </a>
+                </div>
+                <div>
+                    <button class="c-btn c-btn--text c-btn--mid" type="submit">{{ 'Confirmar'|_ }}</button>
+                </div>
+            </div>
+        </div>
+        <div class="o-layout__item">
+            <div class="c-account__field" data-aos="fade-up" data-aos-duration="1000">
+                <label class="c-account__field--checkbox">
+                    <input type="checkbox" name="is_events" value="1" {{ user.profile.is_events ? 'checked' : '' }}> <b>{{ 'Recibe invitaciones e información sobre nuestros eventos'|_ }}</b>
+                    <i class="fas fa-check"></i>
+                </label>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div id="accountDeactivateForm" class="o-wrapper o-wrapper--l u-pdv-l" style="display: none">
+    <div class="o-layout">
+        <form id="onDeactivateForm"
+              method="POST"
+              data-request="onDeactivate"
+              data-request-flash
+              class="u-pdt-xl">
+            <div class="c-account__title u-mrb-l">{{ 'Desactivar cuenta'|_ }}</div>
+            <p class="c-account__subtitle u-mrb-l">
+                {{ 'Tu cuenta será desactivada y tus datos serán borrados de la web.'|_ }}
+            </p>
+            <div class="form-group c-account__field o-layout__item u-1/2@m u-mrb-l">
+                <label for="accountDeletePassword">{{ 'Para continuar, introduce tu contraseña:'|_ }}</label>
+                <input name="password" type="password" class="form-control u-mrt-m" id="accountDeletePassword" />
+            </div>
+            <button type="submit" class="c-btn c-btn--text c-btn--mid u-mrr-m">
+                {{ 'Confirmar desactivar cuenta'|_ }}
+            </button>
+            <a
+                class="u-color-shade-500"
+                href="javascript:;"
+                onclick="$('#accountDeactivateForm').toggle()">
+                {{ 'Cancelar'|_ }}
+            </a>
+        </form>
+    </div>
+</div>
+
+{% put scripts %}
+    <script>
+        $(document).ready(function() {
+            $('#js-select-all').click(function (e) {
+                let value;
+                value = $(e.target).is(':checked');
+
+                $('.js-checks').each(function () {
+                    $(this).prop('checked', value).trigger('change');
+                })
+            })
+            $('.js-checks').click(function (e) {
+                let value;
+                value = $(e.target).is(':checked');
+                if (!value) {
+                    $('#js-select-all').prop('checked', value).trigger('change');
+                }
+            })
+        });
+    </script>
+{% endput %}

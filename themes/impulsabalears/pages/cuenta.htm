@@ -1,0 +1,25 @@
+title = "Cuenta"
+layout = "default"
+url = "/cuenta"
+
+[session]
+security = "user"
+redirect = "home"
+
+[viewBag]
+localeUrl[ca] = "/compte"
+localeTitle[ca] = "Compte"
+==
+<div class="u-position-relative c-banner-heading-small u-flex u-flex-middle">
+    {% component 'pageHeaderDetails' %}
+    <div class="o-wrapper o-wrapper--l u-pdv-xxh">
+        <div class="u-color-shade-0 c-banner-heading__title u-mrb-xl">{{ 'Mi cuenta'|_ }}</div>
+    </div>
+</div>
+<div class="o-wrapper o-wrapper--l u-pdv-l">
+    <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+        <li><a href="{{ 'index'|page }}">{{ 'Home'|_ }}</a></li>
+        <li class="active">{{ 'Mi cuenta'|_ }}</li>
+    </ul>
+</div>
+{% partial 'account/edit' %}

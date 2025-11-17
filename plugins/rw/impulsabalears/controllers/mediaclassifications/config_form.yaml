@@ -1,0 +1,10 @@
+name: MediaClassifications
+form: $/rw/impulsabalears/models/mediaclassification/fields.yaml
+modelClass: Rw\Impulsabalears\Models\MediaClassification
+defaultRedirect: rw/impulsabalears/mediaclassifications
+create:
+    redirect: 'rw/impulsabalears/mediaclassifications/update/:id'
+    redirectClose: rw/impulsabalears/mediaclassifications
+update:
+    redirect: rw/impulsabalears/mediaclassifications
+    redirectClose: rw/impulsabalears/mediaclassifications

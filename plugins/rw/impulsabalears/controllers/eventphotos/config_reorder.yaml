@@ -1,0 +1,4 @@
+title: EventPhotos
+modelClass: Rw\Impulsabalears\Models\EventPhoto
+toolbar:
+    buttons: reorder_toolbar

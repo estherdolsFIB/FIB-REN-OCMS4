@@ -1,0 +1,12 @@
+list: $/rw/impulsabalears/models/eventphoto/columns.yaml
+modelClass: Rw\Impulsabalears\Models\EventPhoto
+title: EventPhotos
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'rw/impulsabalears/eventphotos/update/:id'

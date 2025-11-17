@@ -1,0 +1,41 @@
+debtor,creditor,amount,risk
+Illes Balears,Alemanya,511.69086,1
+Illes Balears,Portugal,19.05513,1
+Illes Balears,Àustria,14.56632,1
+Illes Balears,Luxemburg,1.85696,1
+Illes Balears,França,1.08005,1
+Illes Balears,Bèlgica,0.20146,1
+Illes Balears,Dinamarca,0.15344,2
+Illes Balears,Suïssa,137.5901,3
+Illes Balears,Noruega,9.68844,3
+Illes Balears,Ucraïna,3.75432,3
+Illes Balears,Regne Unit,1.41272,3
+Illes Balears,Gibraltar,0.16928,3
+Illes Balears,Emirats Àrabs Units,9.18,4
+Illes Balears,Kuwait,2.05416,4
+Illes Balears,Singapur,8.2828,7
+Illes Balears,Tunísia,4.28101,8
+Illes Balears,Cap Verd,43.13305,9
+Illes Balears,Mèxic,3.12674,11
+Illes Balears,Perú,0.684,11
+Illes Balears,Sense classificar,13.57615,14
+Alemanya,No,0,0
+Portugal,No,0,0
+Àustria,No,0,0
+Luxemburg,No,0,0
+França,No,0,0
+Bèlgica,No,0,0
+Dinamarca,No,0,0
+Suïssa,No,0,0
+Noruega,No,0,0
+Ucraïna,No,0,0
+Regne Unit,No,0,0
+Gibraltar,No,0,0
+Emirats Àrabs Units,No,0,0
+Kuwait,No,0,0
+Singapur,No,0,0
+Tunísia,No,0,0
+Cap Verd,No,0,0
+Mèxic,No,0,0
+Perú,No,0,0
+Sense classificar,No,0,0

@@ -1,0 +1,1120 @@
+<!-- Botones -->
+<div class="o-layout o-layout--gutter-xs">
+  <!-- Grupo de ratios -->
+  <div class="o-layout-item u-1/2">
+    <div class="u-flex u-fd-row u-ai-center u-jc-start">
+      {% for group in ratioGroups %}
+      <div class="c-icg-filters c-icg-filters__orange">
+        <label style="cursor: pointer;">
+          <input type="radio" name="ratioGroup" class="ratio-btn" data-group-id="{{ group.id }}" {% if group.id==1
+            %}checked{% endif %}>
+          <span>{{ group.name }}</span>
+        </label>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+ 
+  <!-- Grupo de clasificaciones -->
+  <div class="o-layout-item u-1/2">
+    <div class="u-flex u-fd-row u-ai-center u-jc-end">
+      {% for group in clasificationGroups %}
+      <div class="c-icg-filters c-icg-filters__black">
+        <label style="cursor: pointer;">
+          <input type="radio" name="clasificationGroup" class="clasification-btn" data-group-id="{{ group.id }}" {% if
+            group.id==1 %}checked{% endif %}>
+          <span>{{ group.name }}</span>
+        </label>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<!-- Leyenda dinámica -->
+<div id="legend-container" class="o-layout o-layout--gutter-xs u-mt-xl u-jc-start u-ai-center" style="margin-left: 0.1rem;"></div>
+
+ 
+<!-- Contenedor de todos los gráficos -->
+<div id="chart-container" class="grafico-wrapper o-layout o-layout--gutter-xs">
+  {% for ratio in ratios %}
+  {% if ratio.sub_id == null %}
+  <div class="o-layout-item u-1/1 chart-group" style="display: flex;">
+    <div class="u-2/4 chart-main">
+      <h3 class="chart-title">{{ ratio.name }}</h3>
+      <p class="chart-description">{{ ratio.description }}</p>
+      <div id="chart-{{ ratio.id }}"></div>
+    </div>
+ 
+    <div class="u-2/4 chart-children">
+      {% for child in ratios %}
+      {% if child.sub_id == ratio.id %}
+      <div class="chart-child">
+        <h3 class="chart-title">{{ child.name }}</h3>
+        <p class="chart-description">{{ child.description }}</p>
+        <div id="chart-{{ child.id }}"></div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
+ 
+<!-- Datos en JSON embebido -->
+<div id="chart-data-json" style="display: none;">
+  {{ GestionchartData | raw }}
+</div>
+{% put scripts %}
+<script src="https://code.highcharts.com/modules/variable-pie.js"></script>
+ 
+ 
+<script>
+  function renderLegend(tiposEmpresas, clasGroupName = '') {
+    const container = document.getElementById('legend-container');
+    if (!container) return;
+ 
+    container.innerHTML = '';
+    const mostrados = new Set();
+ 
+    const isSector = clasGroupName.includes('sector');
+    const isTerritorio = clasGroupName.includes('territorio');
+ 
+    if (isSector) {
+      const sectores = [
+        { name: 'Balears', special: true },
+        { name: "{{'Servicios'|_}}", colorVar: '--color-primary' },
+        { name: "{{'Construcción'|_}}", colorVar: '--color-secondary' },
+        { name: "{{'Industria'|_}}", colorVar: '--color-text' }
+      ];
+ 
+      sectores.forEach(sec => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'o-layout-item u-flex u-ai-center';
+        wrapper.style.gap = '0.5rem';
+ 
+        const colorBox = document.createElement('div');
+        colorBox.className = 'u-rounded-sm';
+        colorBox.style.width = '16px';
+        colorBox.style.height = '16px';
+ 
+        const label = document.createElement('span');
+        label.className = 'u-font-sm';
+        label.textContent = sec.name;
+ 
+        if (sec.special) {
+          colorBox.style.backgroundColor = 'transparent';
+          colorBox.style.border = '1px dashed #aaa';
+          colorBox.style.borderRadius = '50%';
+          colorBox.style.pointerEvents = 'none';
+ 
+        } else {
+          const resolvedColor = getComputedStyle(document.documentElement).getPropertyValue(sec.colorVar)?.trim() || '#ccc';
+          colorBox.style.backgroundColor = resolvedColor;
+          colorBox.style.borderRadius = '0';
+        }
+ 
+        wrapper.appendChild(colorBox);
+        wrapper.appendChild(label);
+        container.appendChild(wrapper);
+      });
+ 
+      return;
+    }
+ 
+    // ---- Normal rendering (Territorio, etc.)
+    const ordenIslas = ['balears', 'mallorca', 'menorca', 'eivissa', 'ibiza', 'formentera'];
+    const items = tiposEmpresas.filter(item => {
+      const rawName = item?.name || '';
+      const name = rawName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      if (!name) return false;
+ 
+      const siempreIncluir = ['balears', 'total empresas', 'mallorca', 'menorca', 'eivissa', 'ibiza', 'formentera'];
+      if (siempreIncluir.some(txt => name.includes(txt))) return true;
+ 
+      if (isTerritorio) {
+        return ordenIslas.some(isla => name.includes(isla));
+      }
+ 
+      return true;
+    });
+ 
+    const itemsOrdenados = items.slice().sort((a, b) => {
+      const getIndex = (name) => {
+        const n = name?.toLowerCase()?.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim() || '';
+        if (n.includes('balears') || n.includes('total empresas')) return 0;
+        if (n.includes('mallorca')) return 1;
+        if (n.includes('menorca')) return 2;
+        if (n.includes('eivissa') || n.includes('ibiza')) return 3;
+        if (n.includes('formentera')) return 4;
+        return 99;
+      };
+      return getIndex(a.name) - getIndex(b.name);
+    });
+ 
+    itemsOrdenados.forEach(item => {
+      const name = item?.name?.trim();
+      const punto = item?.data?.[0];
+      if (!name || !punto) return;
+ 
+      const lowerName = name.toLowerCase();
+      if (mostrados.has(lowerName)) return;
+ 
+      const wrapper = document.createElement('div');
+      wrapper.className = 'o-layout-item u-flex u-ai-center';
+      wrapper.style.gap = '0.5rem';
+ 
+      const colorBox = document.createElement('div');
+      colorBox.className = 'u-rounded-sm';
+      colorBox.style.width = '16px';
+      colorBox.style.height = '16px';
+ 
+      const label = document.createElement('span');
+      label.className = 'u-font-sm';
+ 
+      if (lowerName.includes('balears') || lowerName.includes('total empresas')) {
+        label.textContent = 'Balears';
+        colorBox.style.backgroundColor = 'transparent';
+        colorBox.style.border = '1px dashed #aaa';
+        colorBox.style.borderRadius = '50%';
+      } else {
+        label.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+        let color = '#ccc';
+        const rawColor = punto.color?.trim() || '';
+ 
+        if (rawColor.startsWith('--')) {
+          const cssVar = getComputedStyle(document.documentElement).getPropertyValue(rawColor);
+          color = cssVar?.trim() || '#ccc';
+        } else {
+          color = rawColor;
+        }
+ 
+        colorBox.style.backgroundColor = color;
+        colorBox.style.borderRadius = '0';
+      }
+ 
+      wrapper.appendChild(colorBox);
+      wrapper.appendChild(label);
+      container.appendChild(wrapper);
+      mostrados.add(lowerName);
+    });
+  }
+ 
+  function crearGraficAspes(idContainer, valorReferencia, tiposEmpresas, definition = '', tituloGrafico = '') {
+    const container = document.getElementById(idContainer);
+ 
+    const containerHeight = container?.offsetHeight || 300;
+    const isLargeChart = containerHeight >= 500;
+    const dyBalears = isLargeChart ? '25px' : '18px';
+
+ 
+    if (!container) {
+      console.error(`Contenedor con id ${idContainer} no encontrado.`);
+      return;
+    }
+ 
+    Highcharts.chart(idContainer, {
+      chart: {
+        type: 'variablepie',
+        height: null,
+        width: null,
+        events: {
+          render() {
+            const chart = this;
+            const serie = chart.series[0];
+            const center = serie.center;
+            const cx = chart.plotLeft + center[0];
+            const cy = chart.plotTop + center[1];
+            const rMin = center[3] / 2;
+ 
+            if (chart.ghostArcs) {
+              chart.ghostArcs.forEach(el => el.destroy());
+            }
+            chart.ghostArcs = [];
+ 
+            const balearsPoint = serie.points.find(p => p.name?.toLowerCase().includes('balears'));
+            if (!balearsPoint) return;
+ 
+            const outerR = balearsPoint.shapeArgs.r;
+            const innerR = rMin;
+ 
+            const totalPoints = serie.points.filter(p => p.name).length;
+            const anglePerPoint = (2 * Math.PI) / totalPoints;
+ 
+            for (let i = 0; i < totalPoints; i++) {
+              const startAngle = anglePerPoint * i - Math.PI / 2;
+              const endAngle = startAngle + anglePerPoint;
+ 
+              if (chart.ghostArcs) {
+                chart.ghostArcs.forEach(el => el.destroy());
+              }
+              chart.ghostArcs = [];
+ 
+              const circle = chart.renderer
+                .circle(cx, cy, outerR)
+                .attr({
+                  fill: 'none',
+                  stroke: 'gray',
+                  'stroke-width': 1,
+                  dashstyle: 'Dash',
+                  zIndex: 0
+                })
+                .add();
+ 
+              chart.ghostArcs.push(circle);
+            }
+ 
+            if (chart.refLabel) chart.refLabel.destroy();
+ 
+            const unidadMostrar = balearsPoint.custom?.unit?.toLowerCase?.() || '';
+            const valorOriginalBalears = balearsPoint.custom?.zOriginal ?? balearsPoint.z;
+ 
+            chart.refLabel = chart.renderer
+            .text(
+  `<tspan style="font-weight:bold;">Balears</tspan><tspan x="${cx}" dy="${dyBalears}">${formatearValorConUnidad(valorOriginalBalears, unidadMostrar, balearsPoint.custom?.numdec)}</tspan>`,
+  cx,
+  cy + 5
+)
+
+              .attr({
+                align: 'center',
+                'text-anchor': 'middle',
+                zIndex: 2
+              })
+              .css({
+                fontSize: '16px',
+                color: '#666',
+                fontWeight: 'normal'
+              })
+              .add();
+          }
+        }
+      },
+      title: { text: '' },
+      tooltip: {
+  hideDelay: 80,
+  headerFormat: '',
+  useHTML: true,
+  formatter: function () {
+    const p = this.point;
+    if (!p.name || parseFloat(p.z) === 0 || p.isNull || p.name === 'Balears') {
+      return false;
+    }
+
+    const custom = p.options.custom || {};
+    const unit = custom.unit?.toLowerCase?.() || '';
+    const valor = parseFloat(custom.zOriginal ?? p.z);
+    const decimales = custom.numdec ?? 1;
+    const valorFormateado = formatearValorConUnidad(valor, unit, decimales);
+
+    let textoColor = p.color;
+    if (p.borderColor && p.color === 'white') {
+      textoColor = p.borderColor;
+    }
+
+    return `
+      <div style="text-align: center;">
+        <div style="font-weight:bold; color:${textoColor};">${p.name}</div>
+        <div style="margin-top:4px;">${valorFormateado}</div>
+      </div>
+    `;
+  }
+},
+
+      credits: { enabled: false },
+      series: [{
+        name: 'Territorios',
+        size: '100%',
+        innerSize: '30%',
+        sizeBy: 'radius',
+        zMin: 0,
+        zMax: 100,
+    //    center: ['50%', '50%'],
+        dataLabels: { enabled: false },
+        point: {
+          events: {
+            click: function () {
+              const nombre = this.name;
+              const datos = this.custom;
+              if (!datos) return;
+ 
+              const balears = tiposEmpresas.find(item =>
+                item.name?.toLowerCase().includes('balears') || item.name?.toLowerCase().includes('total empresas')
+              );
+              const puntoBalears = balears?.data?.[0] || {};
+              const valorBalears = parseFloat(puntoBalears.custom?.zOriginal ?? puntoBalears.z) || 0;
+ 
+              const dataHistorica = construirSerieHistorica(datos);
+              const dataBalears = construirSerieHistorica(puntoBalears);
+ 
+              const valorAspa = parseFloat(datos.zOriginal ?? datos.z) || 0;
+              const colorAspa = this.color || '#f47c00';
+ 
+              //  Nueva lógica para forzar el color del encabezado
+              let colorEncabezado = colorAspa;
+
+// Si el color es 'transparent' o vacío, usa el borde si está definido
+if (colorAspa === 'transparent' || !colorAspa?.trim()) {
+  colorEncabezado = this.borderColor?.trim() || '#f47c00';
+}
+
+// Extra: si el aspa es blanca y tiene borde (como en tooltip), usa el borde
+if (colorAspa === 'white' && this.borderColor) {
+  colorEncabezado = this.borderColor.trim();
+}
+
+              const unidadMostrar = datos.unit || datos.custom?.unit || puntoBalears.unit || puntoBalears.custom?.unit || '';
+ 
+              mostrarPopupGrafico(tituloGrafico, dataHistorica, dataBalears, datos.definition || '', datos.definition || '', colorEncabezado, valorBalears, valorAspa, nombre, unidadMostrar, colorEncabezado,  datos.numdec ?? 1
+              );
+            }
+          }
+        },
+        data: [
+          ...tiposEmpresas
+            .filter(item => item.name !== 'Total empresas' && item.name !== 'Total Balears')
+            .flatMap(item => {
+ 
+              const punto = item.data[0];
+              const z = parseFloat(punto.z);
+              if (isNaN(z)) return [];
+ 
+              let color = '#ccc';
+              if (punto.color) {
+                const cssVar = getComputedStyle(document.documentElement).getPropertyValue(punto.color);
+                if (cssVar) {
+                  color = cssVar.trim() || '#ccc';
+                }
+              }
+ 
+              return [
+                {
+                  name: item.name,
+                  y: 10,
+                  z: punto.z,
+                  color: punto.custom.zOriginal < 0 ? 'white' : color,
+                  borderColor: punto.custom.zOriginal < 0 ? color : undefined,
+                  borderWidth: punto.custom.zOriginal < 0 ? 1 : undefined,
+                  custom: { ...punto.custom },
+                },
+                {
+                  name: '',
+                  y: 5,
+                  z: 0,
+                  color: 'transparent',
+                  dataLabels: { enabled: false },
+                  showInLegend: false,
+                  enableMouseTracking: false,
+                  tooltip: { enabled: false },
+                  events: {enabled:false},
+                  accessibility: { enabled: false },
+                  isNull: true,
+                  zIndex:0,
+                  className:'ghost-arc'
+                }
+              ];
+            }),
+ 
+          // Añadir Balears como aspa
+          ...(() => {
+            const balears = tiposEmpresas.find(item =>
+              item.name?.toLowerCase().includes('balears') || item.name?.toLowerCase().includes('total empresas')
+            );
+            if (!balears) return [];
+ 
+            const punto = balears.data?.[0];
+            const z = parseFloat(punto.z);
+            if (isNaN(z)) return [];
+ 
+            return [{
+              name: 'Balears',
+              y: 0,
+              z: z,
+              color: '#28a745',
+              custom: {
+  unit: punto.custom?.unit || '',
+  zOriginal: punto.custom?.zOriginal ?? z,
+  numdec: punto.custom?.numdec ?? 1
+}
+
+            }];
+          })()
+        ]
+      }]
+    });
+  }
+ 
+ 
+  function construirSerieHistorica(punto) {
+    const source = punto.custom || punto || {};
+    const safeParse = (val) => { const n = parseFloat(val); return isNaN(n) ? null : n;};
+    return [
+      { año: '2018', valor: safeParse(source.year6) },
+      { año: '2019', valor: safeParse(source.year5) },
+      { año: '2020', valor: safeParse(source.year4) },
+      { año: '2021', valor: safeParse(source.year3) },
+      { año: '2022', valor: safeParse(source.year2) },
+      { año: '2023', valor: safeParse(source.zOriginal ?? source.z) }
+    ];
+  }
+ 
+  function formatearValorConUnidad(valor, unidad = '', numdec = 1) {
+  if (valor === null || valor === undefined || isNaN(valor)) {
+    return '-';
+  }
+
+  const unidadLower = unidad?.trim().toLowerCase();
+  const decimales = Math.max(0, Math.min(2, parseInt(numdec) || 0));
+
+  if (unidadLower === '%') {
+    return `${valor.toFixed(decimales).replace('.', ',')}%`;
+  }
+
+  if (unidadLower === '€' || unidadLower === 'euro' || unidadLower === 'euros') {
+    return `${valor.toLocaleString('es-ES', {
+      minimumFractionDigits: decimales,
+      maximumFractionDigits: decimales
+    })} €`;
+  }
+
+  return valor.toFixed(decimales).replace('.', ',');
+}
+
+  function formatearNumeroPersonalizado(valor) {
+    const tieneDecimales = valor % 1 !== 0;
+    return tieneDecimales
+      ? valor.toFixed(1).replace('.', ',')
+      : valor.toLocaleString('es-ES');
+  }
+
+  function formatearNumeroPersonalizado(valor) {
+    const tieneDecimales = valor % 1 !== 0;
+    return tieneDecimales
+      ? valor.toFixed(1).replace('.', ',')
+      : valor.toLocaleString('es-ES');
+  }
+ 
+  //FUNCION POP UP
+  function mostrarPopupGrafico(
+    tituloGrafico,
+    data,
+    dataBalears = [],
+    descripcion = '',
+    definition = '',
+    colorAspa = '#f47c00',
+    valorBalears = 0,
+    valorAspa = 0,
+    nombreClasificacion = '',
+    unit = '',
+    colorEncabezado = colorAspa, //  valor por defecto
+    numdec = 1 
+  ) {
+    
+    document.querySelector('.popup-datos')?.remove();
+ 
+    const popup = document.createElement('div');
+    popup.className = 'popup-datos';
+    popup.innerHTML = `<div class="popup-content">
+      <button class="popup-close" aria-label="Cerrar">&times;</button>
+ 
+      <div class="o-layout o-layout--gutter-sm popup-header-wrapper">
+ <div class="o-layout-item u-1/1 popup-header" style="background-color: ${colorEncabezado};">
+ 
+ 
+          <h3 class="popup-header-title">${tituloGrafico?.toUpperCase?.() || ''}</h3>
+          <div class="popup-header-desc">${definition}</div>
+        </div>
+      </div>
+ 
+      <div class="o-layout o-layout--gutter-sm popup-values-row">
+        <div class="o-layout-item u-1/2 popup-card">
+          <div class="popup-card-top">${(nombreClasificacion || '').replace(/<br\s*\/?>/gi, ' ')}</div>
+<div class="popup-card-bottom">${formatearValorConUnidad(valorAspa, unit, numdec)}</div>
+ 
+ 
+        </div>
+        <div class="o-layout-item u-1/2 popup-card">
+          <div class="popup-card-top">Balears</div>
+<div class="popup-card-bottom">${formatearValorConUnidad(valorBalears, unit, numdec)}</div>
+ 
+        </div>
+      </div>
+ 
+      <div id="popup-chart" class="popup-chart-area"></div>
+    </div>`;
+    document.body.appendChild(popup);
+ 
+    popup.querySelector('.popup-close').onclick = () => popup.remove();
+    popup.onclick = (e) => { if (e.target === popup) popup.remove(); };
+ 
+    Highcharts.chart('popup-chart', {
+      chart: { type: 'line', backgroundColor: '#fff' },
+      title: { text: '' },
+      xAxis: {
+        categories: data.map(d => d.año),
+        title: { text: null }
+      },
+      yAxis: {
+        title: { text: null },
+        labels: {
+          formatter: function () {
+  const unidadLower = unit?.toLowerCase?.().trim();
+  const decimales = typeof numdec === 'number' ? Math.max(0, Math.min(2, numdec)) : 1;
+  const valor = this.value;
+
+  if (unidadLower === '%') {
+    return valor.toFixed(decimales).replace('.', ',') + '%';
+  }
+
+  if (unidadLower === '€' || unidadLower === 'euro' || unidadLower === 'euros') {
+    return valor.toLocaleString('es-ES', {
+      minimumFractionDigits: decimales,
+      maximumFractionDigits: decimales
+    }) + ' €';
+  }
+
+  return valor.toFixed(decimales).replace('.', ',');
+}
+,
+          style: { color: '#000' }
+        }
+      },
+ 
+      legend: {
+        enabled: true,
+        align: 'center',
+        verticalAlign: 'bottom'
+      },
+      tooltip: {
+        useHTML: true,
+       formatter: function () {
+  const valorFormateado = formatearValorConUnidad(this.y, unit, numdec);
+  return `<span style="font-weight:bold; color:${this.color}">${this.series.name}</span><br>${valorFormateado}`;
+}
+
+      },
+ 
+      series: [
+        {
+          name: nombreClasificacion,
+          data: data.map(d => d.valor),
+          color: colorEncabezado,
+          dashStyle: 'Solid', // Línea normal para empresa
+          marker: { enabled: true }
+        },
+        {
+          name: 'Balears',
+          data: dataBalears.map(d => d.valor),
+          color: '#999',
+          dashStyle: 'Dash', // Línea discontinua para Balears
+          marker: { enabled: true, symbol: 'circle' }
+        }
+      ]
+      ,
+      credits: { enabled: false }
+    });
+  }
+  function formatearNumeroPersonalizado(valor, unidad = '') {
+    const unidadLower = unidad?.toLowerCase?.().trim();
+ 
+    if (unidadLower === '%') {
+      return `${valor.toFixed(1).replace('.', ',')}%`; // fuerza un decimal y añade %
+    }
+ 
+    const tieneDecimales = valor % 1 !== 0;
+    return tieneDecimales
+      ? valor.toFixed(1).replace('.', ',')
+      : valor.toLocaleString('es-ES');
+  }
+ 
+ 
+  function updateChart(clickedButton, type) {
+    if (!clickedButton || !clickedButton.classList) return;
+    const activeClass = type === 'ratio' ? '.ratio-btn' : '.clasification-btn';
+    document.querySelectorAll(activeClass).forEach(btn => btn.classList.remove('active'));
+    clickedButton.classList.add('active');
+  }
+ 
+  function renderCharts(charts) {
+    charts.forEach(chartData => {
+      const containerId = `chart-${chartData.id}`;
+      const chartDiv = document.getElementById(containerId);
+ 
+      let valorReferencia = 0;
+      const totalItem = chartData.series.find(item =>
+        item.name === 'Total empresas' || item.name === 'Total Balears'
+      );
+      if (totalItem?.data?.[0]) {
+        valorReferencia = parseFloat(totalItem.data[0].z) || 0;
+      }
+ 
+      crearGraficAspes(containerId, valorReferencia, chartData.series, chartData.definition, chartData.name);
+    });
+ 
+    const allSeries = charts.flatMap(c => c.series || []);
+    const clasInput = document.querySelector('.clasification-btn:checked');
+    const clasGroupName = clasInput?.nextElementSibling?.textContent?.trim()?.toLowerCase() || '';
+    renderLegend(allSeries, clasGroupName);
+ 
+  }
+ 
+  function updateChartHTML(clickedButton) {
+    const chartDataElement = document.getElementById('chart-data-json');
+    const chartContainer = document.getElementById('chart-container');
+    if (!chartDataElement || !chartContainer) return;
+ 
+    try {
+      const charts = JSON.parse(chartDataElement.textContent || chartDataElement.innerText);
+      chartContainer.innerHTML = ''; // Limpiar HTML previo
+      const chartsSinHijos = charts.filter(c => !c.series[0]?.data?.[0]?.custom?.sub_id);
+ 
+      const chartsConHijos = chartsSinHijos.filter(parent =>
+        charts.some(c => c.series[0]?.data?.[0]?.custom?.sub_id === parent.id)
+      );
+ 
+      const chartsIndividuales = chartsSinHijos.filter(parent =>
+        !chartsConHijos.includes(parent)
+      );
+ 
+      // 1. Gráficos con hijos
+      chartsConHijos.forEach(chartData => {
+        const div = document.createElement('div');
+        div.className = 'o-layout-item u-1/1 chart-group';
+        div.style.display = 'flex';
+ 
+        div.innerHTML = `
+                <div class="u-2/4 chart-main">
+                    <h3 class="chart-title" >${chartData.name}</h3>
+                    <p class="chart-description">${chartData.description}</p>
+                    <div id="chart-${chartData.id}"></div>
+                </div>
+                <div class="u-2/4 chart-children"></div>
+            `;
+ 
+        const childContainer = div.querySelector('.chart-children');
+        charts
+          .filter(c => c.series[0]?.data?.[0]?.custom?.sub_id === chartData.id)
+          .forEach(child => {
+            const childDiv = document.createElement('div');
+            childDiv.className = 'chart-child';
+            childDiv.innerHTML = `
+                        <h3 class="chart-title">${child.name}</h3>
+                        <p class="chart-description">${child.description}</p>
+                        <div id="chart-${child.id}"></div>
+                    `;
+            childContainer.appendChild(childDiv);
+          });
+ 
+        chartContainer.appendChild(div);
+      });
+ 
+      // 2. Gráficos individuales
+      let rowDiv = null;
+      chartsIndividuales.forEach((chartData, index) => {
+        const isLastOdd = chartsIndividuales.length % 2 !== 0 && index === chartsIndividuales.length - 1;
+ 
+        if (!isLastOdd && index % 2 === 0) {
+          rowDiv = document.createElement('div');
+          rowDiv.className = 'o-layout-item u-1/1 chart-group';
+          rowDiv.style.display = 'flex';
+          chartContainer.appendChild(rowDiv);
+        }
+ 
+        const item = document.createElement('div');
+        item.className = `o-layout-item u-1/2 chart-single chart-single--simple`;
+ 
+        item.innerHTML = `
+                <div class="chart-main" style="min-height: 550px;">
+                    <h3 class="chart-title">${chartData.name}</h3>
+                    <p class="chart-description">${chartData.description}</p>
+                    <div id="chart-${chartData.id}"></div>
+                </div>
+            `;
+ 
+        if (isLastOdd) {
+          const singleRow = document.createElement('div');
+          singleRow.className = 'o-layout-item u-1/1 chart-group';
+          singleRow.appendChild(item);
+          chartContainer.appendChild(singleRow);
+        } else {
+          rowDiv.appendChild(item);
+        }
+      });
+ 
+      // Crear los gráficos
+      charts.forEach(chartData => {
+        const containerId = `chart-${chartData.id}`;
+        const container = document.getElementById(containerId);
+        if (!container) return;
+ 
+        let valorReferencia = 0;
+        const totalItem = chartData.series.find(item =>
+          item.name === 'Total empresas' || item.name === 'Total Balears'
+        );
+        if (totalItem?.data?.[0]) {
+          valorReferencia = parseFloat(totalItem.data[0].z) || 0;
+        }
+ 
+        crearGraficAspes(containerId, valorReferencia, chartData.series, chartData.definition, chartData.name);
+      });
+ 
+      //  Aquí está la parte importante para la leyenda
+      const allSeries = charts.flatMap(c => c.series || []);
+      const clasInput = document.querySelector('.clasification-btn:checked');
+      const clasGroupName = clasInput?.nextElementSibling?.textContent?.trim()?.toLowerCase() || '';
+      renderLegend(allSeries, clasGroupName);
+ 
+      // Actualiza estilos activos
+      if (clickedButton && clickedButton.classList) {
+        const isRatio = clickedButton.classList.contains('ratio-btn');
+        updateChart(clickedButton, isRatio ? 'ratio' : 'clasification');
+      }
+ 
+    } catch (e) {
+      console.error("Error generando HTML de gráficos:", e);
+    }
+  }
+ 
+  let selectedRatioGroupId = 1;
+  let selectedClasGroupId = 1;
+ 
+  function lanzarPeticionAJAX() {
+    const ratioInput = document.querySelector('.ratio-btn:checked');
+    const clasInput = document.querySelector('.clasification-btn:checked');
+ 
+    const ratioId = ratioInput ? ratioInput.getAttribute('data-group-id') : 1;
+    const clasId = clasInput ? clasInput.getAttribute('data-group-id') : 1;
+ 
+    selectedRatioGroupId = ratioId;
+    selectedClasGroupId = clasId;
+ 
+ 
+    $.request('onFilterData', {
+      data: {
+        ratios_id: ratioId,
+        clasificationsgroups_id: clasId,
+        ratiogroups_id: ratioId
+      },
+      success: function (response) {
+        const html = response['#chart-data-json'];
+        $('#chart-data-json').replaceWith(html);
+ 
+        updateChartHTML(null);
+ 
+      }
+ 
+    });
+  }
+ 
+  // Listeners
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.ratio-btn, .clasification-btn').forEach(btn => {
+      btn.addEventListener('click', lanzarPeticionAJAX);
+    });
+ 
+    // Render inicial
+    const chartDataElement = document.getElementById('chart-data-json');
+    if (chartDataElement) {
+      const rawData = chartDataElement.textContent || chartDataElement.innerText;
+      try {
+        const charts = JSON.parse(rawData);
+  
+        renderCharts(charts);
+      } catch (e) {
+        console.error("Error al parsear JSON inicial:", e);
+      }
+    }
+    // Forzar redibujado animado al hacer clic en la pestaña "Gestió"
+document.querySelectorAll('[data-tab-toggle="true"]').forEach(tab => {
+  tab.addEventListener('click', function () {
+    const targetId = this.getAttribute('data-target');
+    if (targetId === 'content-46') {
+      requestAnimationFrame(() => {
+        const chartDataElement = document.getElementById('chart-data-json');
+        const chartContainer = document.getElementById('chart-container');
+        if (!chartDataElement || !chartContainer) return;
+
+        try {
+          const rawData = chartDataElement.textContent || chartDataElement.innerText;
+          const charts = JSON.parse(rawData);
+
+          chartContainer.innerHTML = ''; // Limpia contenedor → fuerza animación
+          updateChartHTML(null); // Reconstruye y anima gráficos con el JSON actual
+        } catch (e) {
+          console.error('Error al regenerar gráficos en pestaña Gestió:', e);
+        }
+      });
+    }
+  });
+});
+
+  });
+ 
+
+</script>
+{% endput %}
+{% put styles %}
+<style>
+  /* ========== CONTENEDOR GENERAL ========== */
+  .grafico-wrapper {
+  background: #fff;
+  padding: 5rem 0rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  overflow-x: hidden; /* antes era auto */
+}
+
+ 
+  /* ========== TÍTULOS Y DESCRIPCIONES DE GRÁFICOS ========== */
+  .chart-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+ 
+  .chart-description {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 2px;
+    text-align: center;
+  }
+ 
+  /* ========== ESTRUCTURA DE GRÁFICOS ========== */
+  .chart-group {
+    display: flex;
+    flex-wrap: nowrap;
+    /* Mantiene padre e hijos en una sola línea */
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0;
+    margin-bottom: 4rem;
+  }
+ 
+  .chart-main,
+.chart-children {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+ 
+.chart-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;         /* horizontal */
+  justify-content: center;     /* vertical */
+  padding-right: 2rem;
+  min-height: 550px;
+  text-align: center;         
+}
+
+.chart-main .chart-title {
+  margin-bottom: 0.5rem;
+  margin-top: 0rem;
+}
+
+/* Gráfico padre: más alto */
+.chart-main div[id^="chart-"] {
+  height: 550px !important;
+  min-width: 300px;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Gráficos hijos: más pequeños */
+.chart-child div[id^="chart-"] {
+  height: 350px !important;
+  min-width: 300px;
+  width: 100%;
+  max-width: 100%;
+}
+
+ 
+  .chart-children {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0rem;
+  }
+ 
+  .chart-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+ 
+
+  /* Todos los gráficos individuales (por defecto) */
+  .o-layout-item.chart-single {
+    padding: 0.5rem;
+  }
+ 
+  /* Solo los que no tienen hijos: menos margen inferior */
+  .chart-single--simple {
+    margin-bottom: 0.5rem;
+    /* más compacto */
+  }
+ 
+ 
+  /* ========== POPUP GENERAL ========== */
+  .popup-datos {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+ 
+  .popup-content {
+    background: #fff;
+    border: 1px solid #999;
+    border-radius: 0;
+    width: 700px;
+    max-width: 95%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+  }
+ 
+  /* ========== BOTÓN CIERRE ========== */
+  .popup-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-size: 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #d9534f;
+    font-weight: bold;
+    line-height: 1;
+  }
+ 
+  .popup-close:hover {
+    color: #b52b27;
+  }
+ 
+  /* ========== ENCABEZADO ========== */
+  .popup-header-wrapper {
+    margin: 1.5rem 2rem 0;
+  }
+ 
+  .popup-header {
+    background-color: #d88c0d;
+    padding: 1rem 1.5rem;
+    border-radius: 0;
+    color: white;
+    text-align: center;
+  }
+ 
+  .popup-header-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+ 
+  .popup-header-desc {
+    font-size: 14px;
+    font-style: normal;
+    /* Quita cursiva */
+    margin-top: 0.5rem;
+    max-width: 80%;
+    line-height: 1.2;
+    margin-left: auto;
+    margin-right: auto;
+  }
+ 
+  /* ========== BLOQUES COMPARATIVOS ========== */
+  .popup-values-row {
+    padding: 1.5rem 2rem 1rem;
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+  }
+ 
+  .popup-card {
+    flex: 1;
+    background-color: #e8e8e8;
+    border-radius: 0;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    min-height: 85px;
+  }
+ 
+  .popup-card-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 0.2rem;
+    line-height: 1.3;
+  }
+ 
+  .popup-card-value {
+    font-size: 14px;
+    font-weight: normal;
+    color: #333;
+  }
+ 
+  .popup-card-top {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    line-height: 1;
+    /* Reduce interlineado entre líneas del título */
+    margin-bottom: 0.7rem;
+    /*  Aumenta espacio con el porcentaje */
+    max-width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+ 
+  .popup-card-bottom {
+    font-size: 14px;
+    font-weight: normal;
+    color: #333;
+  }
+ 
+  #legend-container {
+  margin-top: 2rem;
+  margin-left: 0.5rem;
+  gap: 2.2rem;
+}
+
+ 
+  #legend-container .u-rounded-sm {
+    margin-right: 0;
+    /* 0.75rem o 1rem si prefieres más separación */
+  }
+ 
+ 
+  /* ========== ÁREA DEL GRÁFICO ========== */
+  .popup-chart-area {
+    width: 100%;
+    height: 350px;
+    padding: 0 1rem 1rem;
+    box-sizing: border-box;
+  }
+ 
+ 
+  /* ========== ASPA ESPACIADORA ========== */
+  .highcharts-point.ghost-arc {
+  pointer-events: none !important;
+  stroke-width: 0 !important;
+}
+.highcharts-point.ghost-arc:hover {
+  filter: none !important;
+  stroke-width: 0 !important;
+}
+ 
+</style>
+{% endput %}

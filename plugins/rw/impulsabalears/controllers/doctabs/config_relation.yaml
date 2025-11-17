@@ -1,0 +1,8 @@
+sessions:
+    label: 'rw.impulsabalears::lang.menu.sessions'
+    manage:
+        form: '$/rw/impulsabalears/models/docsession/fields_tab.yaml'
+        list: '$/rw/impulsabalears/models/docsession/columns.yaml'
+    view:
+        list: '$/rw/impulsabalears/models/docsession/columns.yaml'
+        toolbarButtons: create|delete

@@ -1,0 +1,276 @@
+<div class="o-layout" id="PDFRes{{ PDFcalc }}" style="width: 100%; height: auto;">
+    <div class="o-layout__item u-1/6@m" style="padding:0px; text-align: center; display: inline-block;">
+        
+    </div>
+    <div class="o-layout__item u-1/6@m c-rating-res c-rating-res--left" style="color: var(--color-primary)">
+        {{'Usuario' |_}}
+    </div>
+    <div class="o-layout__item u-1/6@m c-rating-res">
+        {{'Sector'|_}}
+    </div>
+    <div class="o-layout__item u-1/6@m c-rating-res">
+        {{'Tamaño'|_}}
+    </div>
+    <div class="o-layout__item u-1/6@m c-rating-res">
+        {{'Territorio'|_}}
+    </div>
+    <div class="o-layout__item u-1/6@m c-rating-res c-rating-res--right">
+        {{'Balears'|_}}
+    </div>
+    {% set lastRatio = PDFRes|last %}
+    {% for ratio in PDFRes %}
+        {% set bordercalc1 = "" %}
+        {% if (ratio.name == lastRatio.name) %}
+            {% set bordercalc1 = "border-bottom:1px solid var(--color-text);" %}
+        {% endif %}
+        {% if ratio.format == 1 %}
+                {% set user_val = ratio.user_val|number_format(2,',','.') %}
+                {% set category_val = ratio.category_val|number_format(2,',','.') %}
+                {% set measure_val = ratio.measure_val|number_format(2,',','.') %}
+                {% set island_val = ratio.island_val|number_format(2,',','.') %}
+                {% set balears_val = ratio.balears|number_format(2,',','.') %}
+            {% elseif ratio.format == 2 %}
+                {% set user_val = ratio.user_val|number_format(1,',','.')%}
+                {% set category_val = ratio.category_val|number_format(1,',','.') %}
+                {% set measure_val = ratio.measure_val|number_format(1,',','.') %}
+                {% set island_val = ratio.island_val|number_format(1,',','.') %}
+                {% set balears_val = ratio.balears|number_format(1,',','.') %}
+        {% else %}
+            {% set user_val = ratio.user_val|number_format(0,',','.')  %}
+            {% set category_val = ratio.category_val|number_format(0,',','.') %}
+            {% set measure_val = ratio.measure_val|number_format(0,',','.') %}
+            {% set island_val = ratio.island_val|number_format(0,',','.') %}
+            {% set balears_val = ratio.balears|number_format(0,',','.') %}
+        {% endif %}
+    <div class="o-layout__item u-1/6@m c-rating-ratio" style="line-height: var(--line-height); padding-left:0px; font-size: var(--font-size-s);" >
+       {{ ratio.name }}
+        
+    </div>
+    <div class="o-layout__item u-5/6@m c-rating-res-table" style="{{ bordercalc1 }}">
+        <div class="o-layout o-layout--gutter-m u-align-center c-rating-res-midline">
+            <div class="o-layout__item u-1/5@m c-rating-circle-content" style=" top:-{{ratio.user_width/2}}px;">
+                <div class="c-rating-circle  {% if (ratio.user_val<0) %} c-rating-circle--negorange {%else%} c-rating-circle--orange {% endif %}" style="width: {{ratio.user_width}}px; height: {{ratio.user_width}}px; padding-top:{{ratio.user_width/2}}px" >{{user_val}}{% if ratio.format==2 %}%{% endif %}</div>
+            </div>
+            <div class="o-layout__item u-1/5@m c-rating-circle-content" style=" top:-{{ratio.category_width/2}}px;">
+                <div class="c-rating-circle {% if (ratio.category_val<0) %} c-rating-circle--negblack {% endif %}" style="width: {{ratio.category_width}}px; height: {{ratio.category_width}}px; padding-top:{{ratio.category_width/2}}px">{{category_val}}{% if ratio.format==2 %}%{% endif %}</div>
+            </div>
+            <div class="o-layout__item u-1/5@m c-rating-circle-content" style=" top:-{{ratio.measure_width/2}}px;">
+                <div class="c-rating-circle {% if (ratio.measure_val<0) %} c-rating-circle--negblack {% endif %}" style="width: {{ratio.measure_width}}px; height: {{ratio.measure_width}}px; padding-top:{{ratio.measure_width/2}}px">{{measure_val}}{% if ratio.format==2 %}%{% endif %}</div>
+            </div>
+            <div class="o-layout__item u-1/5@m c-rating-circle-content" style=" top:-{{ratio.island_width/2}}px;">
+                <div class="c-rating-circle {% if (ratio.island_val<0) %} c-rating-circle--negblack {% endif %}" style="width: {{ratio.island_width}}px; height: {{ratio.island_width}}px; padding-top:{{ratio.island_width/2}}px">{{island_val}}{% if ratio.format==2 %}%{% endif %}</div>
+            </div>
+            <div class="o-layout__item u-1/5@m c-rating-circle-content">
+                <div class="c-rating-circle {% if (ratio.balears_val<0) %} c-rating-circle--negblack {% endif %}">{{balears_val}}{% if ratio.format==2 %}%{% endif %}</div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="o-layout" id="PDFPos1{{ PDFcalc }}" style="width: 100%; height: auto;">
+    <div class="o-layout__item u-1/6@m" style="padding:0px; text-align: center; display: inline-block;">
+        
+    </div>
+    <div class="o-layout__item u-5/6@m">
+        <div class="o-layout">
+            <div class="o-layout__item u-1/4@m c-rating-res c-rating-res--left">{{'Cuartil'|_}} 1</div>
+            <div class="o-layout__item u-1/4@m c-rating-res">{{'Cuartil'|_}} 2</div>
+            <div class="o-layout__item u-1/4@m c-rating-res">{{'Cuartil'|_}} 3</div>
+            <div class="o-layout__item u-1/4@m c-rating-res c-rating-res--right">{{'Cuartil'|_}} 4</div>
+        </div>
+    </div>
+    {% set lastRatio = PDFPos1|last %}
+    {% for ratio in PDFPos1 %}
+        {% set bordercalc1 = "" %}
+        {% if (ratio.name == lastRatio.name) %}
+            {% set bordercalc1 = "border-bottom:1px solid var(--color-text);" %}
+        {% endif %}
+        {% if ratio.format == 1 %}
+                {% set user_val = ratio.user_val|number_format(2,',','.') %}
+                {% set category_val = ratio.category_val|number_format(2,',','.') %}
+                {% set measure_val = ratio.measure_val|number_format(2,',','.') %}
+                {% set island_val = ratio.island_val|number_format(2,',','.') %}
+                {% set balears_val = ratio.balears|number_format(2,',','.') %}
+            {% elseif ratio.format == 2 %}
+                {% set user_val = ratio.user_val|number_format(1,',','.')%}
+                {% set category_val = ratio.category_val|number_format(1,',','.') %}
+                {% set measure_val = ratio.measure_val|number_format(1,',','.') %}
+                {% set island_val = ratio.island_val|number_format(1,',','.') %}
+                {% set balears_val = ratio.balears|number_format(1,',','.') %}
+        {% else %}
+            {% set user_val = ratio.user_val|number_format(0,',','.')  %}
+            {% set category_val = ratio.category_val|number_format(0,',','.') %}
+            {% set measure_val = ratio.measure_val|number_format(0,',','.') %}
+            {% set island_val = ratio.island_val|number_format(0,',','.') %}
+            {% set balears_val = ratio.balears|number_format(0,',','.') %}
+        {% endif %}
+
+    <div class="o-layout__item u-1/6@m c-rating-ratio" style="line-height: var(--line-height); padding-left: 0px; font-size: var(--font-size-s);">
+        <b>{{ ratio.name }}</b><br/>
+        <p style="font-size:var(--font-size-xs); font-style: italic;">{{'Anotas un valor'|_ }} {% if ratio.missatge == 0 %} {{'inferior al'|_}} {% else %} {{'superior al'|_}} {% endif %} {{ ratio.valor_tooltip }}% {{'de las unidades de tu sector'|_ }}</p>
+    </div>
+    <div class="o-layout__item u-5/6@m c-rating-res-table" style="{{ bordercalc1 }}; border-bottom:1px solid var(--color-text);">
+        <div class="o-layout o-layout--gutter-m u-align-left" style="height: 100%; z-index:0;">
+            <div class="o-layout__item u-1/4@m " style="border-right:1px solid var(--color-text); padding-bottom:0px;">
+                <div class="c-rating-circle  {% if (ratio.user_val<0) %} c-rating-circle--negorange {%else%} c-rating-circle--orange {% endif %}" data-aos="fade-right" data-aos-duration="1000" style="cursor:pointer; position:relative; z-index:9; text-align:center; width: {{ratio.user_width}}px; height: {{ratio.user_width}}px; padding-top:{{ratio.user_width/2-5}}px;margin-top:{{(180 - ratio.user_width)/2}}px; margin-left:{{ ratio.circle_margin }}">{{user_val}}{% if ratio.format==2 %}%{% endif %}</div>
+            </div>
+            <div class="o-layout__item u-1/4@m" style="border-right:1px solid var(--color-text); padding-bottom:0px;">
+            </div>
+            <div class="o-layout__item u-1/4@m" style="border-right:1px solid var(--color-text); padding-bottom:0px;">
+            </div>
+            <div class="o-layout__item u-1/4@m" style=" padding-bottom:0px;">
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    
+    <div class="o-layout__item u-1/6@m" style="padding:0px; text-align: center; display: inline-block;">
+        
+    </div>
+    <div class="o-layout__item u-5/6@m">
+        <div class="o-layout">
+            <div class="o-layout__item u-1/3@m c-rating-res c-rating-res--left" style="text-align: left; border-top: 0px !important;">{{'Mínimos'|_}}</div>
+            <div class="o-layout__item u-1/3@m c-rating-res" style="border-top: 0px;">{{'Distribución valores'|_}}</div>
+            <div class="o-layout__item u-1/3@m c-rating-res c-rating-res--right" style="text-align: right; border-top: 0px !important;">{{'Máximos'|_}}</div>
+        </div>
+    </div>
+</div>
+
+<div class="o-layout" id="PDFPos2{{ PDFcalc }}" style="width: 100%; height: auto;">
+    <div class="o-layout__item u-1/6@m" style="padding:0px; text-align: center; display: inline-block;">
+        
+    </div>
+    <div class="o-layout__item u-5/6@m">
+        <div class="o-layout">
+            <div class="o-layout__item u-1/4@m c-rating-res c-rating-res--left">{{'Cuartil'|_}} 1</div>
+            <div class="o-layout__item u-1/4@m c-rating-res">{{'Cuartil'|_}} 2</div>
+            <div class="o-layout__item u-1/4@m c-rating-res">{{'Cuartil'|_}} 3</div>
+            <div class="o-layout__item u-1/4@m c-rating-res c-rating-res--right">{{'Cuartil'|_}} 4</div>
+        </div>
+    </div>
+    {% set lastRatio = PDFPos2|last %}
+    {% for ratio in PDFPos2 %}
+        {% set bordercalc1 = "" %}
+        {% if (ratio.name == lastRatio.name) %}
+            {% set bordercalc1 = "border-bottom:1px solid var(--color-text);" %}
+        {% endif %}
+        {% if ratio.format == 1 %}
+                {% set user_val = ratio.user_val|number_format(2,',','.') %}
+                {% set category_val = ratio.category_val|number_format(2,',','.') %}
+                {% set measure_val = ratio.measure_val|number_format(2,',','.') %}
+                {% set island_val = ratio.island_val|number_format(2,',','.') %}
+                {% set balears_val = ratio.balears|number_format(2,',','.') %}
+            {% elseif ratio.format == 2 %}
+                {% set user_val = ratio.user_val|number_format(1,',','.')%}
+                {% set category_val = ratio.category_val|number_format(1,',','.') %}
+                {% set measure_val = ratio.measure_val|number_format(1,',','.') %}
+                {% set island_val = ratio.island_val|number_format(1,',','.') %}
+                {% set balears_val = ratio.balears|number_format(1,',','.') %}
+        {% else %}
+            {% set user_val = ratio.user_val|number_format(0,',','.')  %}
+            {% set category_val = ratio.category_val|number_format(0,',','.') %}
+            {% set measure_val = ratio.measure_val|number_format(0,',','.') %}
+            {% set island_val = ratio.island_val|number_format(0,',','.') %}
+            {% set balears_val = ratio.balears|number_format(0,',','.') %}
+        {% endif %}
+
+    <div class="o-layout__item u-1/6@m c-rating-ratio" style="line-height: var(--line-height); padding-left: 0px; font-size: var(--font-size-s);">
+        <b>{{ ratio.name }}</b><br/>
+        <p style="font-size:var(--font-size-xs); font-style: italic;">{{'Anotas un valor'|_ }} {% if ratio.missatge == 0 %} {{'inferior al'|_}} {% else %} {{'superior al'|_}} {% endif %} {{ ratio.valor_tooltip }}% {{'de las unidades de tu tramo empresarial'|_ }}</p>
+    </div>
+    <div class="o-layout__item u-5/6@m c-rating-res-table" style="{{ bordercalc1 }}; border-bottom:1px solid var(--color-text);">
+        <div class="o-layout o-layout--gutter-m u-align-left" style="height: 100%; z-index:0;">
+            <div class="o-layout__item u-1/4@m " style="border-right:1px solid var(--color-text); padding-bottom:0px; ">
+                <div class="c-rating-circle  {% if (ratio.user_val<0) %} c-rating-circle--negorange {%else%} c-rating-circle--orange {% endif %}" data-aos="fade-right" data-aos-duration="1000" style="cursor:pointer; position:relative; z-index:9; text-align:center; width: {{ratio.user_width}}px; height: {{ratio.user_width}}px; padding-top:{{ratio.user_width/2-5}}px;margin-top:{{(180 - ratio.user_width)/2}}px; margin-left:{{ ratio.circle_margin }}">{{user_val}}{% if ratio.format==2 %}%{% endif %}</div>
+            </div>
+            <div class="o-layout__item u-1/4@m" style="border-right:1px solid var(--color-text); padding-bottom:0px;">
+            </div>
+            <div class="o-layout__item u-1/4@m" style="border-right:1px solid var(--color-text); padding-bottom:0px;">
+            </div>
+            <div class="o-layout__item u-1/4@m" style=" padding-bottom:0px;">
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    
+    <div class="o-layout__item u-1/6@m" style="padding:0px; text-align: center; display: inline-block;">
+        
+    </div>
+    <div class="o-layout__item u-5/6@m">
+        <div class="o-layout">
+            <div class="o-layout__item u-1/3@m c-rating-res c-rating-res--left" style="text-align: left; border-top: 0px !important;">{{'Mínimos'|_}}</div>
+            <div class="o-layout__item u-1/3@m c-rating-res" style="border-top: 0px;">{{'Distribución valores'|_}}</div>
+            <div class="o-layout__item u-1/3@m c-rating-res c-rating-res--right" style="text-align: right; border-top: 0px !important;">{{'Máximos'|_}}</div>
+        </div>
+    </div>
+</div>
+
+<div class="o-layout" id="PDFPos3{{ PDFcalc }}" style="width: 100%; height: auto;">
+    <div class="o-layout__item u-1/6@m" style="padding:0px; text-align: center; display: inline-block;">
+        
+    </div>
+    <div class="o-layout__item u-5/6@m">
+        <div class="o-layout">
+            <div class="o-layout__item u-1/4@m c-rating-res c-rating-res--left">{{'Cuartil'|_}} 1</div>
+            <div class="o-layout__item u-1/4@m c-rating-res">{{'Cuartil'|_}} 2</div>
+            <div class="o-layout__item u-1/4@m c-rating-res">{{'Cuartil'|_}} 3</div>
+            <div class="o-layout__item u-1/4@m c-rating-res c-rating-res--right">{{'Cuartil'|_}} 4</div>
+        </div>
+    </div>
+    {% set lastRatio = PDFPos3|last %}
+    {% for ratio in PDFPos3 %}
+        {% set bordercalc1 = "" %}
+        {% if (ratio.name == lastRatio.name) %}
+            {% set bordercalc1 = "border-bottom:1px solid var(--color-text);" %}
+        {% endif %}
+        {% if ratio.format == 1 %}
+                {% set user_val = ratio.user_val|number_format(2,',','.') %}
+                {% set category_val = ratio.category_val|number_format(2,',','.') %}
+                {% set measure_val = ratio.measure_val|number_format(2,',','.') %}
+                {% set island_val = ratio.island_val|number_format(2,',','.') %}
+                {% set balears_val = ratio.balears|number_format(2,',','.') %}
+            {% elseif ratio.format == 2 %}
+                {% set user_val = ratio.user_val|number_format(1,',','.')%}
+                {% set category_val = ratio.category_val|number_format(1,',','.') %}
+                {% set measure_val = ratio.measure_val|number_format(1,',','.') %}
+                {% set island_val = ratio.island_val|number_format(1,',','.') %}
+                {% set balears_val = ratio.balears|number_format(1,',','.') %}
+        {% else %}
+            {% set user_val = ratio.user_val|number_format(0,',','.')  %}
+            {% set category_val = ratio.category_val|number_format(0,',','.') %}
+            {% set measure_val = ratio.measure_val|number_format(0,',','.') %}
+            {% set island_val = ratio.island_val|number_format(0,',','.') %}
+            {% set balears_val = ratio.balears|number_format(0,',','.') %}
+        {% endif %}
+
+    <div class="o-layout__item u-1/6@m c-rating-ratio" style="line-height: var(--line-height); padding-left: 0px; font-size: var(--font-size-s);">
+        <b>{{ ratio.name }}</b><br/>
+        <p style="font-size:var(--font-size-xs); font-style: italic;">{{'Anotas un valor'|_ }} {% if ratio.missatge == 0 %} {{'inferior al'|_}} {% else %} {{'superior al'|_}} {% endif %} {{ ratio.valor_tooltip }}% {{'de las unidades de tu territorio'|_ }}</p>
+    </div>
+    <div class="o-layout__item u-5/6@m c-rating-res-table" style="{{ bordercalc1 }}; border-bottom:1px solid var(--color-text);">
+        <div class="o-layout o-layout--gutter-m u-align-left" style="height: 100%; z-index:0; padding-bottom:0px;">
+            <div class="o-layout__item u-1/4@m " style="border-right:1px solid var(--color-text); ">
+                <div class="c-rating-circle  {% if (ratio.user_val<0) %} c-rating-circle--negorange {%else%} c-rating-circle--orange {% endif %}" data-aos="fade-right" data-aos-duration="1000" style="cursor:pointer; position:relative; z-index:9; text-align:center; width: {{ratio.user_width}}px; height: {{ratio.user_width}}px; padding-top:{{ratio.user_width/2-5}}px;margin-top:{{(180 - ratio.user_width)/2}}px; margin-left:{{ ratio.circle_margin }}">{{user_val}}{% if ratio.format==2 %}%{% endif %}</div>
+            </div>
+            <div class="o-layout__item u-1/4@m" style="border-right:1px solid var(--color-text); padding-bottom:0px;">
+            </div>
+            <div class="o-layout__item u-1/4@m" style="border-right:1px solid var(--color-text); padding-bottom:0px;">
+            </div>
+            <div class="o-layout__item u-1/4@m" style=" padding-bottom:0px;">
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    
+    <div class="o-layout__item u-1/6@m" style="padding:0px; text-align: center; display: inline-block;">
+        
+    </div>
+    <div class="o-layout__item u-5/6@m">
+        <div class="o-layout">
+            <div class="o-layout__item u-1/3@m c-rating-res c-rating-res--left" style="text-align: left; border-top: 0px !important;">{{'Mínimos'|_}}</div>
+            <div class="o-layout__item u-1/3@m c-rating-res" style="border-top: 0px;">{{'Distribución valores'|_}}</div>
+            <div class="o-layout__item u-1/3@m c-rating-res c-rating-res--right" style="text-align: right; border-top: 0px !important;">{{'Máximos'|_}}</div>
+        </div>
+    </div>
+</div>

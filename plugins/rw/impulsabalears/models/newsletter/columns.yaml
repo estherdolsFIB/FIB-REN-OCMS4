@@ -1,0 +1,29 @@
+columns:
+    number:
+        label: 'rw.impulsabalears::lang.fields.newsletter_number'
+        type: text
+        searchable: true
+        sortable: true
+    title:
+        label: 'rw.impulsabalears::lang.fields.title'
+        type: text
+        searchable: true
+        sortable: true
+    published_at:
+        label: 'rw.impulsabalears::lang.fields.published_at'
+        type: datetime
+        searchable: false
+        sortable: true
+    content:
+        label: 'rw.impulsabalears::lang.fields.content'
+        type: text
+        searchable: true
+        sortable: true
+    created_at:
+        label: 'rw.impulsabalears::lang.fields.created_at'
+        type: datetime
+        sortable: true
+    updated_at:
+        label: 'rw.impulsabalears::lang.fields.updated_at'
+        type: datetime
+        sortable: true

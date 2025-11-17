@@ -1,0 +1,169 @@
+if(d.sname=='Alemania'){d.stotal=372165,26933;}
+else if(d.sname=='Francia'){d.stotal=240371,28057;}
+else if(d.sname=='Italia'){d.stotal=198854,69325;}
+else if(d.sname=='Irlanda'){d.stotal=106625,35691;}
+else if(d.sname=='Portugal'){d.stotal=103712,76639;}
+else if(d.sname=='Bélgica'){d.stotal=101864,20118;}
+else if(d.sname=='Países Bajos'){d.stotal=87560,63028;}
+else if(d.sname=='Grecia'){d.stotal=33277,90556;}
+else if(d.sname=='Austria'){d.stotal=18956,75473;}
+else if(d.sname=='Finlandia'){d.stotal=8706,3813;}
+else if(d.sname=='Eslovenia'){d.stotal=3732,57416;}
+else if(d.sname=='Estonia'){d.stotal=2244,646;}
+else if(d.sname=='Eslovaquia'){d.stotal=1667,46671;}
+else if(d.sname=='Lituania'){d.stotal=1626,75914;}
+else if(d.sname=='Chipre'){d.stotal=1158,70917;}
+else if(d.sname=='Malta'){d.stotal=735,64959;}
+else if(d.sname=='Luxemburgo'){d.stotal=301,62474;}
+else if(d.sname=='Letonia'){d.stotal=243,69861;}
+else if(d.sname=='Polonia'){d.stotal=39098,65192;}
+else if(d.sname=='Dinamarca'){d.stotal=30083,89768;}
+else if(d.sname=='República Checa'){d.stotal=21951,14898;}
+else if(d.sname=='Suecia'){d.stotal=18308,12756;}
+else if(d.sname=='Hungría'){d.stotal=16546,87488;}
+else if(d.sname=='Rumanía'){d.stotal=8842,50789;}
+else if(d.sname=='Croacia'){d.stotal=2098,14932;}
+else if(d.sname=='Bulgaria'){d.stotal=837,71844;}
+else if(d.sname=='Reino Unido'){d.stotal=61255,50849;}
+else if(d.sname=='Suiza'){d.stotal=13772,15531;}
+else if(d.sname=='Gibraltar'){d.stotal=4549,26367;}
+else if(d.sname=='Turquía'){d.stotal=4169,04383;}
+else if(d.sname=='Andorra'){d.stotal=3024,92347;}
+else if(d.sname=='Noruega'){d.stotal=1481,54424;}
+else if(d.sname=='Montenegro'){d.stotal=319,681;}
+else if(d.sname=='Islas Feroe'){d.stotal=289,60693;}
+else if(d.sname=='Rusia'){d.stotal=177,07152;}
+else if(d.sname=='Serbia'){d.stotal=149,53303;}
+else if(d.sname=='San Marino'){d.stotal=132,15349;}
+else if(d.sname=='Georgia'){d.stotal=122,66484;}
+else if(d.sname=='Moldavia'){d.stotal=91,51533;}
+else if(d.sname=='Azerbaiján'){d.stotal=77,91249;}
+else if(d.sname=='Islandia'){d.stotal=60,74202;}
+else if(d.sname=='Bosnia-Herzegovina'){d.stotal=52,6918;}
+else if(d.sname=='Ucrania'){d.stotal=39,95036;}
+else if(d.sname=='Albania'){d.stotal=28,8109;}
+else if(d.sname=='Armenia'){d.stotal=21,22;}
+else if(d.sname=='Kosovo'){d.stotal=13,17932;}
+else if(d.sname=='Bielorusia'){d.stotal=8,76298;}
+else if(d.sname=='Macedonia del Norte'){d.stotal=8,52362;}
+else if(d.sname=='Liechtenstein'){d.stotal=5,4;}
+else if(d.sname=='Emiratos Árabes Unidos'){d.stotal=5758,98644;}
+else if(d.sname=='Israel'){d.stotal=2030,11408;}
+else if(d.sname=='Arabia Saudí'){d.stotal=890,93103;}
+else if(d.sname=='Líbano'){d.stotal=579,28397;}
+else if(d.sname=='Kuwait'){d.stotal=372,58318;}
+else if(d.sname=='Jordania'){d.stotal=149,94355;}
+else if(d.sname=='Qatar'){d.stotal=126,337;}
+else if(d.sname=='Bahrein'){d.stotal=63,98359;}
+else if(d.sname=='Omán'){d.stotal=49,92078;}
+else if(d.sname=='Irak'){d.stotal=44,74721;}
+else if(d.sname=='Kazajstán'){d.stotal=249,32606;}
+else if(d.sname=='India'){d.stotal=172,37027;}
+else if(d.sname=='Sri Lanka'){d.stotal=92,91489;}
+else if(d.sname=='Kirguistán'){d.stotal=39,70634;}
+else if(d.sname=='Pakistán'){d.stotal=12,12;}
+else if(d.sname=='Nepal'){d.stotal=6,65336;}
+else if(d.sname=='Hong-Kong'){d.stotal=14241,10867;}
+else if(d.sname=='Japón'){d.stotal=12579,15642;}
+else if(d.sname=='China'){d.stotal=8933,6374;}
+else if(d.sname=='Corea del Sur'){d.stotal=3464,47375;}
+else if(d.sname=='Taiwán'){d.stotal=694,496;}
+else if(d.sname=='Macao'){d.stotal=56,89469;}
+else if(d.sname=='Mongolia'){d.stotal=3,68895;}
+else if(d.sname=='Singapur'){d.stotal=1521,94167;}
+else if(d.sname=='Malasia'){d.stotal=605,84391;}
+else if(d.sname=='Islas Maldivas'){d.stotal=258,07734;}
+else if(d.sname=='Tailandia'){d.stotal=143,63413;}
+else if(d.sname=='Vietnam'){d.stotal=116,70285;}
+else if(d.sname=='Myanmar'){d.stotal=83,7697;}
+else if(d.sname=='Indonesia'){d.stotal=35,49001;}
+else if(d.sname=='Filipinas'){d.stotal=24,65068;}
+else if(d.sname=='Camboya'){d.stotal=3,21697;}
+else if(d.sname=='Brunei Darussalam'){d.stotal=1,11539;}
+else if(d.sname=='Túnez'){d.stotal=5988,9655;}
+else if(d.sname=='Argelia'){d.stotal=4182,10192;}
+else if(d.sname=='Marruecos'){d.stotal=1849,1741;}
+else if(d.sname=='Egipto'){d.stotal=698,51602;}
+else if(d.sname=='Libia'){d.stotal=48,0886;}
+else if(d.sname=='Sáhara Occidental'){d.stotal=1;}
+else if(d.sname=='Cabo Verde'){d.stotal=26508,25669;}
+else if(d.sname=='Tanzania'){d.stotal=4911,32786;}
+else if(d.sname=='Senegal'){d.stotal=2117,77157;}
+else if(d.sname=='Mauritania'){d.stotal=1056,73462;}
+else if(d.sname=='Mauricio'){d.stotal=585,72556;}
+else if(d.sname=='Ghana'){d.stotal=522,94302;}
+else if(d.sname=='Nigeria'){d.stotal=277,07938;}
+else if(d.sname=='Sudáfrica'){d.stotal=275,29809;}
+else if(d.sname=='Madagascar'){d.stotal=216,40871;}
+else if(d.sname=='Ruanda'){d.stotal=133,28018;}
+else if(d.sname=='Costa de Marfil'){d.stotal=92,29494;}
+else if(d.sname=='Guinea Ecuatorial'){d.stotal=72,80428;}
+else if(d.sname=='Seychelles'){d.stotal=72,02399;}
+else if(d.sname=='Gabón'){d.stotal=63,95253;}
+else if(d.sname=='Etiopía'){d.stotal=52,56472;}
+else if(d.sname=='Camerún'){d.stotal=50,57851;}
+else if(d.sname=='Eritrea'){d.stotal=21,41241;}
+else if(d.sname=='Kenia'){d.stotal=15,65138;}
+else if(d.sname=='Mali'){d.stotal=13,43497;}
+else if(d.sname=='Gambia'){d.stotal=12,945;}
+else if(d.sname=='Guinea'){d.stotal=11,87;}
+else if(d.sname=='Angola'){d.stotal=11,52142;}
+else if(d.sname=='Benin'){d.stotal=10,45;}
+else if(d.sname=='R.D. del Congo'){d.stotal=8,20176;}
+else if(d.sname=='Burkina Faso'){d.stotal=3,414;}
+else if(d.sname=='Namibia'){d.stotal=1,435;}
+else if(d.sname=='Uganda'){d.stotal=1,3423;}
+else if(d.sname=='Níger'){d.stotal=0,92035;}
+else if(d.sname=='Djibouti'){d.stotal=0,44254;}
+else if(d.sname=='Mozambique'){d.stotal=0,23358;}
+else if(d.sname=='Zambia'){d.stotal=0,1963;}
+else if(d.sname=='Botswana'){d.stotal=0,125;}
+else if(d.sname=='Estados Unidos'){d.stotal=50054,15511;}
+else if(d.sname=='Canadá'){d.stotal=2892,73384;}
+else if(d.sname=='República Dominicana'){d.stotal=33823,67886;}
+else if(d.sname=='México'){d.stotal=30125,8024;}
+else if(d.sname=='Cuba'){d.stotal=16857,76825;}
+else if(d.sname=='Jamaica'){d.stotal=11105,23741;}
+else if(d.sname=='Granada'){d.stotal=2450,69343;}
+else if(d.sname=='Chile'){d.stotal=1910,75771;}
+else if(d.sname=='Panamá'){d.stotal=585,47265;}
+else if(d.sname=='Argentina'){d.stotal=581,12539;}
+else if(d.sname=='Perú'){d.stotal=468,97057;}
+else if(d.sname=='Brasil'){d.stotal=409,55462;}
+else if(d.sname=='Antigua y Barbuda'){d.stotal=397,93887;}
+else if(d.sname=='El Salvador'){d.stotal=293,541;}
+else if(d.sname=='Aruba'){d.stotal=270,91713;}
+else if(d.sname=='Colombia'){d.stotal=255,23092;}
+else if(d.sname=='Costa Rica'){d.stotal=181,61881;}
+else if(d.sname=='Ecuador'){d.stotal=154,16241;}
+else if(d.sname=='Paraguay'){d.stotal=141,86424;}
+else if(d.sname=='Uruguay'){d.stotal=98,39447;}
+else if(d.sname=='Guatemala'){d.stotal=69,15094;}
+else if(d.sname=='Venezuela'){d.stotal=57,09312;}
+else if(d.sname=='San Martín'){d.stotal=55,80925;}
+else if(d.sname=='Bahamas'){d.stotal=49,60715;}
+else if(d.sname=='Bolivia'){d.stotal=49,41014;}
+else if(d.sname=='Curaçao'){d.stotal=47,20853;}
+else if(d.sname=='Dominica'){d.stotal=35,52892;}
+else if(d.sname=='Honduras'){d.stotal=26,96882;}
+else if(d.sname=='Islas Virgenes (GB)'){d.stotal=26,0352;}
+else if(d.sname=='Islas Turcas y Caicos'){d.stotal=25,9441;}
+else if(d.sname=='Nicaragua'){d.stotal=18,60425;}
+else if(d.sname=='San Vicente y Granadinas'){d.stotal=7,40025;}
+else if(d.sname=='Sant Bartolomé'){d.stotal=6,65207;}
+else if(d.sname=='Trinidad y Tobago'){d.stotal=3,11493;}
+else if(d.sname=='Bermudas'){d.stotal=2,67066;}
+else if(d.sname=='Barbados'){d.stotal=2,64905;}
+else if(d.sname=='San Cristóbal y Nieves'){d.stotal=2,088;}
+else if(d.sname=='Islas Caimán'){d.stotal=1,157;}
+else if(d.sname=='Islas Virgenes (EEUU)'){d.stotal=0,9822;}
+else if(d.sname=='Haití'){d.stotal=0,2;}
+else if(d.sname=='Australia'){d.stotal=5744,12461;}
+else if(d.sname=='Islas Marshall'){d.stotal=1200;}
+else if(d.sname=='Nueva Zelanda'){d.stotal=393,83649;}
+else if(d.sname=='Polinesia Francesa'){d.stotal=17,66207;}
+else if(d.sname=='Islas Fiyi(Fidji)'){d.stotal=2,26;}
+else if(d.sname=='Nueva Caledonia y dependencias'){d.stotal=0,86;}
+else if(d.sname=='Vanuatu'){d.stotal=0,39018;}
+else if(d.sname=='Islas Marianas del Norte'){d.stotal=0,075;}
+else if(d.sname=='Sin clasificar'){d.stotal=375122,58051;}

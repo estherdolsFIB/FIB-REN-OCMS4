@@ -1,0 +1,60 @@
+
+
+<div class="c-title--small-v2 c-title__h3 u-mrb-m" >{{'Retos y oportunidades'|_ }}</div>
+    <div style="float:right; margin-left: 50px; max-width: 150px;">
+    
+    </div>
+    <div class="c-description--v1" data-aos-delay="300">
+        <p>
+        {{ case.challenges|striptags('<strong><em><u><ul><li></li>')|raw }}
+        </p>
+    </div>
+    
+
+    <div class="o-layout o-layout--gutter-xh@m u-pdv-l">
+        <div class="o-layout__item u-1/4@m u-mrb-xl u-mrb-none@m aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000">
+
+        </div>
+        <div class="o-layout__item u-3/4@m aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+            <div class="c-patronato__quote u-flex">
+                <p class=" c-title__h3" style="font-weight:500 !important;">{{ case.phrase|striptags('<strong><em><u><ul><li>')|raw }}</p>
+            </div>
+        </div>
+
+    </div>
+    <div class="c-title--small-v2 c-title__h3 u-mrb-m" >{{'Líneas de actuación y soluciones'|_ }}</div>
+    <div class="c-description--v1" data-aos-delay="300">
+        <p>
+        {{ case.solutions|striptags('<strong><em><u><ul><li></li>')|raw }}
+        </p>
+    </div>
+
+    <br/><br/>
+        <div class="c-title--small-v2 c-title__h3 u-mrb-m" >{{'Resultados y desempeño'|_ }}</div>
+        <div class="c-description--v1" data-aos-delay="300">
+            <p>
+            {{ case.results|striptags('<strong><em><u><ul><li>')|raw }}
+            </p>
+        </div>
+   
+    <br/><br/>
+
+    
+    
+    <!--RECURSOS RELACIONADES (ENLACES VIDEOS) -->
+    {% if (case.url1!='') %}
+    <div style="text-align: center; width:100%; height:100%;">
+        {% if 'themes/impulsabalears/assets/' in case.url1 %}
+        <video style="height:100%; width:100%; background-color:#444; min-height:300px;"  controls>
+            <source src="{{ case.url1}}" type="video/mp4">
+        </video>
+        {% else %}
+        <iframe style="height:100%; width:100%; min-height:300px; " allowfullscreen src="{{ case.url1}}" frameBorder="0" autoplay=0>
+        </iframe>
+        {% endif %}
+    </div>
+    
+    {% endif %}
+
+
+

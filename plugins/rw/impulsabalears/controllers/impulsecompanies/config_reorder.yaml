@@ -1,0 +1,4 @@
+title: ImpulseCompanies
+modelClass: Rw\Impulsabalears\Models\ImpulseCompany
+toolbar:
+    buttons: reorder_toolbar

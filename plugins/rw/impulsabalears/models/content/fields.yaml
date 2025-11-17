@@ -1,0 +1,16 @@
+fields:
+    type:
+        label: 'rw.impulsabalears::lang.impulsabalears.type_content'
+        options:
+            legal: 'Aviso Legal'
+            politic: 'Política de privacidad'
+            politic_cookies: 'Política de cookies'
+            CIH_bases: 'Bases CIH'
+        showSearch: true
+        span: auto
+        type: dropdown
+    content:
+        label: 'rw.impulsabalears::lang.impulsabalears.legal_content'
+        size: giant
+        span: full
+        type: richeditor

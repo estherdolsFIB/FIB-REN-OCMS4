@@ -1,0 +1,865 @@
+<div class="o-layout o-layout--gutter-m">
+    
+    <div class="o-layout__item u-2/2@l u-flex">
+    <select class="selector-rama" id="selectorSankey" style="width: 100%; margin-left: 0px;" name="selectorSankey" 
+            data-request="TalentDetails::onFilterSankey" 
+            data-trigger=".selectorSankey" 
+            data-trigger-condition="selected" 
+            data-request-update="Aplicacions/talent/inadequacioDetail: '#detailInadequacio'"
+            data-request-success="updateSankey();">
+        <!--<option value="">{{'Selecciona una opción'|_}}</option>-->
+          
+        {% for sel in talentSankeySelect3 %}
+            <option value="{{ sel.id }}">{{ sel.profile_name }}</option>
+        {% endfor %}    
+        <optgroup label="{{'Ámbito productivo'|_}}">     
+            {% for sel in talentSankeySelect0 %}
+                <option value="{{ sel.id }}">{{ sel.profile_name }}</option>
+            {% endfor %}    
+        </optgroup>
+        <optgroup label="{{'Perfil sociodemográfico'|_}}">     
+            {% for sel in talentSankeySelect1 %}
+                <option value="{{ sel.id }}">{{ sel.profile_name }}</option>
+            {% endfor %}    
+        </optgroup> 
+        
+        <optgroup label="{{'Condiciones laborales'|_}}">     
+            {% for sel in talentSankeySelect2 %}
+                <option value="{{ sel.id }}">{{ sel.profile_name }}</option>
+            {% endfor %}    
+        </optgroup>                                                                           
+    </select>
+    </div>
+    <!-- gràfic -->
+    <div class="o-layout__item u-2/2@l u-flex" style="padding-bottom: 0px !important;">
+        <div class="c-carousel__item"  style="background-color: var(--color-text); ">
+            <div class="c-carousel__title"> 
+                {{'Estructura de cualificaciones' |_}}
+            </div>
+        </div>  
+    </div>
+    <div class="o-layout__item u-2/2@l u-flex" style="padding: 0px !important; margin-bottom: -10px !important;">
+        <div class="c-carousel__item">
+            <div class="c-carousel__content" style="color:var(--color-text)"> 
+                {{'Oferta de cualificaciones (según nivel formativo)' |_}}
+            </div>
+        </div>  
+    </div>
+    <div class="o-layout__item u-3/3@s" id="nameSankey1" style="display:none; padding-bottom: 0px;">
+        <div class="c-carousel__item" style="padding: var(--space-xs)">
+            <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)" id="cnameSankey1"> 
+            </div>
+        </div>  
+    </div>
+    <div class="o-layout__item u-3/3@s" id="nameSankey2" style="display:none; padding-bottom: 0px;">
+        <div class="c-carousel__item" style="padding: var(--space-xs)">
+            <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)" id="cnameSankey2"> 
+            </div>
+        </div>  
+    </div>
+    <div class="o-layout__item u-3/3@s" id="nameSankey3" style="display:none; padding-bottom: 0px;">
+        <div class="c-carousel__item" style="padding: var(--space-xs)">
+            <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)" id="cnameSankey3"> 
+            </div>
+        </div>  
+    </div>
+    <div class="o-layout__item u-2/2@l" style="padding-top: 0px; padding-bottom: 0px;" id="sankey1" >
+        <div id="inadequacioChart"></div>
+    </div>
+    <div class="o-layout__item u-2/2@l" style="padding-top: 0px; padding-bottom: 0px; display:none; padding-left: 0px;" id="sankey2" >
+        <div id="inadequacioChart2"></div>
+    </div>
+    <div class="o-layout__item u-2/2@l" style="padding-top: 0px; padding-bottom: 0px; display:none; padding-left: 0px;" id="sankey3" >
+        <div id="inadequacioChart3"></div>
+    </div>
+    <div class="o-layout__item u-2/2@l u-flex" style="margin-top: -10px !important;">
+        <div class="c-carousel__item">
+            <div class="c-carousel__content" style="color:var(--color-text)"> 
+                {{'Demanda de cualificaciones (según categoría profesional)' |_}}
+            </div>
+        </div>  
+    </div>
+</div>
+  <!-- dades -->
+  <div class="o-layout o-layout--gutter-m" id="detailInadequacio">
+    {% partial 'Aplicacions/talent/inadequacioDetail'  %}
+    
+</div>
+
+
+<div class="c-modal" data-toggle-class-item="modal-temp" data-clickoutside-target>
+    <div class="c-modal__container" data-clickoutside id="containerTemp"><!--<a href="#close" title="Close" class="close">X</a><p style="color:#ffffff#444; font-weight:bold; font-size:15px; padding:10px; margin-bottom:10px"></p>-->
+        <a class="c-modal__close c-modal__close--fit" data-toggle-class="is-active" data-toggle-class-item="modal-temp" data-toggle-class-not-this href="#">
+            <i class="fal fa-times"></i>
+        </a>
+        <div class="o-layout o-layout--gutter-m">
+            <div class="o-layout__item u-3/3@s" id="nameTemp1" style="display:none; padding-bottom: 0px;">
+                <div class="c-carousel__item" style="padding: var(--space-xs)">
+                    <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)" id="cnameTemp1"> 
+                    </div>
+                </div>  
+            </div>
+            <div class="o-layout__item u-3/3@s" id="nameTemp2" style="display:none; padding-bottom: 0px;">
+                <div class="c-carousel__item" style="padding: var(--space-xs)">
+                    <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)" id="cnameTemp2"> 
+                    </div>
+                </div>  
+            </div>
+            <div class="o-layout__item u-3/3@s" id="nameTemp3" style="display:none; padding-bottom: 0px;">
+                <div class="c-carousel__item" style="padding: var(--space-xs)">
+                    <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)" id="cnameTemp3"> 
+                    </div>
+                </div>  
+            </div>
+            <div class="o-layout__item u-2/2@l" style="padding-top: 0px; padding-bottom: 0px;" id="talentTemp1" >
+                <div id="inadequacioTemp"></div>
+            </div>
+            <div class="o-layout__item u-2/2@l" style="padding-top: 0px; padding-bottom: 0px; padding-left: 0px; display: none;" id="talentTemp2" >
+                <div id="inadequacioTemp2"></div>
+            </div>
+            <div class="o-layout__item u-2/2@l" style="padding-top: 0px; padding-bottom: 0px; padding-left: 0px; display: none;" id="talentTemp3" >
+                <div id="inadequacioTemp3"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<br/><br/><br/><br/><br/><br/>
+{% put scripts %}
+<script src="https://code.highcharts.com/modules/sankey.js"></script>
+<script type="text/javascript">
+
+Highcharts.setOptions({
+    lang: {
+        decimalPoint: ',',
+        thousandsSep: '.'
+    }
+});
+
+const sankey = Highcharts.chart('inadequacioChart', {
+    chart: {
+        type: 'sankey',
+        inverted: true,
+        height: 650
+    },
+    title: {
+        text: ""
+    },
+    credits: {
+        enabled: false
+    },
+    accessibility: {
+        point: {
+            valueDescriptionFormat: '{index}. {point.from} to {point.to}, {point.weight}, {point.custom.patata}.'
+        }
+    },
+    plotOptions: {
+        sankey: {
+            states: {
+                inactive: {
+                    enabled: false
+                }
+            }
+        }
+    },
+    tooltip: {
+        valueSuffix: ' ',
+        shared: true,
+        useHTML: true,
+        formatter: function () {
+            if (this.point.formatPrefix =="point"){
+                label1 = "{{'Nivel' |_}}";
+                label2 = "{{'Categoría' |_}}";
+                return '<table style=" border:0px; font-size:14px;">'
+                        +'<tr style=" background-color:#fff;">'
+                            +"<td style=\" color:#444; font-weight:bold; width:250px; padding:5px; color:var(--color-primary); text-transform: uppercase;\">{{'Asignación'|_}}</td>"
+                            +'<td style=" color:#444; font-weight:bold; padding:5px; color:var(--color-primary); text-transform: uppercase;">'+ this.point.from +' \u2192 '+ this.point.to +'</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +"<td style=\" color:#444; padding:5px;\">{{'Ocupados'|_}}</td>"
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat(this.point.weight,0,',','.') +'</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +"<td style=\" color:#444; padding:5px;\">% Oferta \""+label1+" <span style=\"text-transform: lowercase\">"+ this.point.from +"</span>\"</td>"
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat((this.point.weight/this.point.options.custom.totalOffer)*100,1, ',', '.') +'%</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +"<td style=\" color:#444; padding:5px;\">% Demanda \""+label2+" <span style=\"text-transform: lowercase\">"+ this.point.to +"</span>\"</td>"
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat((this.point.weight/this.point.options.custom.totalDemand)*100,1, ',', '.') +'%</td>'
+                        +'</tr>'
+                        //+'<span style="color:#f00">{point.from}</span> {point.to}: <b>{point.weight} / {point.weight}, {point.options.custom.patata}} y</b><br/>'+
+                    +'</table>';
+            }else{
+                total = $("#totalOferta1").text();
+                label = "Oferta";
+                label2 = "{{'Nivel' |_}}";
+                if (this.point.level==1) {
+                    //Oferta
+                    total = $("#totalDemanda1").text();
+                    label = "Demanda";
+                    label2 = "{{'Categoría' |_}}";
+                    //return 'Global: '+this.point.name+': <b>'+ this.point.sum+'/ '+this.series.options.custom.totalOferta + '</b><br/>';
+                }
+                return '<table style=" border:0px; font-size:14px;">'
+                        +'<tr style=" background-color:#fff;">'
+                            +'<td style=" color:#444; font-weight:bold; width:250px; padding:5px; color:var(--color-primary); text-transform: uppercase;"">'+ label +'</td>'
+                            +'<td style=" color:#444; font-weight:bold; padding:5px; color:var(--color-primary); text-transform: uppercase;">'+ label2 +' '+ this.point.name +'</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +"<td style=\" color:#444; padding:5px;\">{{'Ocupados'|_}}</td>"
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat(this.point.sum,0,',','.') +'</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +'<td style=" color:#444; padding:5px;">% '+ label +' total</td>'
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat((this.point.sum/total)*100,1, ',', '.') +'%</td>'
+                        +'</tr>'
+                        //+'<span style="color:#f00">{point.from}</span> {point.to}: <b>{point.weight} / {point.weight}, {point.options.custom.patata}} y</b><br/>'+
+                    +'</table>';
+            }
+            },
+    },
+    series: [{
+        name: [],
+        groupPadding: 0,
+        pointPadding: 0,
+        dataLabels: {
+            nodeFormatter() {
+                const maxLetters = this.point.shapeArgs.height / 8,
+                    name = this.point.name,
+                    firstWord = name.slice(0, maxLetters);
+
+                if (firstWord.length >= name.length) {
+                    return firstWord.toUpperCase();
+                }
+                return name.toUpperCase();
+            },
+            style: {
+                textOutline: 'none',
+                color: '#fff'
+            }
+        },
+        borderRadius: 0,
+        nodeWidth: 50,
+        linkOpacity: 0.9,
+        opacity:1,
+        //linkColorMode: 'gradient',
+       nodes: [
+                {id: "{{'Bajo'|_}}", color: "#DC911B",},
+                {id: "{{'Medio'|_}}", color: "#666666",},
+                {id: "{{'Alto'|_}}", color: "#CD5B1C",},
+                {id: "{{'Baja'|_}}", color: "#DC911B",},
+                {id: "{{'Media'|_}}", color: "#666666",},
+                {id: "{{'Alta'|_}}", color: "#CD5B1C",}
+            ],
+        keys: ['from', 'to', 'weight','custom.totalOffer','custom.totalDemand'],
+        data: JSON.parse($("#sankeyNodes1").text().replaceAll('"','').replaceAll('Bajo','"Bajo"').replaceAll('Medio','"Medio"').replaceAll('Alto','"Alto"')
+                    .replaceAll('Baja','"Baja"').replaceAll('Media','"Media"').replaceAll('Alta','"Alta"')
+                    .replaceAll('\\u00e0','à')
+                    .replaceAll('Baix,','"Baix",').replaceAll('Mitjà','"Mitjà"').replaceAll('Alt,','"Alt",')
+                    .replaceAll('Baixa','"Baixa"').replaceAll('Mitjana','"Mitjana"')),
+    }]
+});
+
+
+const sankey2 = Highcharts.chart('inadequacioChart2', {
+    chart: {
+        type: 'sankey',
+        inverted: true,
+        height: 650
+    },
+    title: {
+        text: ""
+    },
+    credits: {
+        enabled: false
+    },
+    accessibility: {
+        point: {
+            valueDescriptionFormat: '{index}. {point.from} to {point.to}, {point.weight}, {point.custom.patata}.'
+        }
+    },
+    plotOptions: {
+        sankey: {
+            states: {
+                inactive: {
+                    enabled: false
+                }
+            }
+        }
+    },
+    tooltip: {
+        valueSuffix: ' ',
+        shared: true,
+        useHTML: true,
+        formatter: function () {
+            if (this.point.formatPrefix =="point"){
+                label1 = "{{'Nivel' |_}}";
+                label2 = "{{'Categoría' |_}}";
+                return '<table style=" border:0px; font-size:14px;">'
+                        +'<tr style=" background-color:#fff;">'
+                            +"<td style=\" color:#444; font-weight:bold; width:250px; padding:5px; color:var(--color-primary); text-transform: uppercase;\">{{'Asignación'|_}}</td>"
+                            +'<td style=" color:#444; font-weight:bold; padding:5px; color:var(--color-primary); text-transform: uppercase;">'+ this.point.from +' \u2192 '+ this.point.to +'</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +"<td style=\" color:#444; padding:5px;\">{{'Ocupados'|_}}</td>"
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat(this.point.weight,0,',','.') +'</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +"<td style=\" color:#444; padding:5px;\">% Oferta \""+label1+" <span style=\"text-transform: lowercase\">"+ this.point.from +"</span>\"</td>"
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat((this.point.weight/this.point.options.custom.totalOffer)*100,1, ',', '.') +'%</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +"<td style=\" color:#444; padding:5px;\">% Demanda \""+label2+" <span style=\"text-transform: lowercase\">"+ this.point.to +"</span>\"</td>"
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat((this.point.weight/this.point.options.custom.totalDemand)*100,1, ',', '.') +'%</td>'
+                        +'</tr>'
+                        //+'<span style="color:#f00">{point.from}</span> {point.to}: <b>{point.weight} / {point.weight}, {point.options.custom.patata}} y</b><br/>'+
+                    +'</table>';
+            }else{
+                total = $("#totalOferta2").text();
+                label = "Oferta";
+                label2 = "{{'Nivel' |_}}";
+                if (this.point.level==1) {
+                    //Oferta
+                    total = $("#totalDemanda2").text();
+                    label = "Demanda";
+                    label2 = "{{'Categoría' |_}}";
+                    //return 'Global: '+this.point.name+': <b>'+ this.point.sum+'/ '+this.series.options.custom.totalOferta + '</b><br/>';
+                }
+                return '<table style=" border:0px; font-size:14px;">'
+                        +'<tr style=" background-color:#fff;">'
+                            +'<td style=" color:#444; font-weight:bold; width:250px; padding:5px; color:var(--color-primary); text-transform: uppercase;"">'+ label +'</td>'
+                            +'<td style=" color:#444; font-weight:bold; padding:5px; color:var(--color-primary); text-transform: uppercase;">'+ label2 +' '+ this.point.name +'</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +"<td style=\" color:#444; padding:5px;\">{{'Ocupados' |_}}</td>"
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat(this.point.sum,0,',','.') +'</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +'<td style=" color:#444; padding:5px;">% '+ label +' total</td>'
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat((this.point.sum/total)*100,1, ',', '.') +'%</td>'
+                        +'</tr>'
+                        //+'<span style="color:#f00">{point.from}</span> {point.to}: <b>{point.weight} / {point.weight}, {point.options.custom.patata}} y</b><br/>'+
+                    +'</table>';
+            }
+            },
+    },
+    series: [{
+        name: [],
+        groupPadding: 0,
+        pointPadding: 0,
+        dataLabels: {
+            nodeFormatter() {
+                const maxLetters = this.point.shapeArgs.height / 8,
+                    name = this.point.name,
+                    firstWord = name.slice(0, maxLetters);
+
+                if (firstWord.length >= name.length) {
+                    return firstWord.toUpperCase();
+                }
+                return name.toUpperCase();
+            },
+            style: {
+                textOutline: 'none',
+                color: '#fff'
+            }
+        },
+        borderRadius: 0,
+        nodeWidth: 50,
+        linkOpacity: 0.9,
+        opacity:1,
+        //linkColorMode: 'gradient',
+        nodes: [
+                {id: "{{'Bajo'|_}}", color: '#DC911B',},
+                {id: "{{'Medio'|_}}", color: '#666666',},
+                {id: "{{'Alto'|_}}", color: '#CD5B1C',},
+                {id: "{{'Baja'|_}}", color: '#DC911B',},
+                {id: "{{'Media'|_}}", color: '#666666',},
+                {id: "{{'Alta'|_}}", color: '#CD5B1C',}
+            ],
+        keys: ['from', 'to', 'weight','custom.totalOffer','custom.totalDemand'],
+        data: JSON.parse($("#sankeyNodes2").text().replaceAll('"','').replaceAll('Bajo','"Bajo"').replaceAll('Medio','"Medio"').replaceAll('Alto','"Alto"')
+                    .replaceAll('Baja','"Baja"').replaceAll('Media','"Media"').replaceAll('Alta','"Alta"')
+                    .replaceAll('\\u00e0','à')
+                    .replaceAll('Baix,','"Baix",').replaceAll('Mitjà','"Mitjà"').replaceAll('Alt,','"Alt",')
+                    .replaceAll('Baixa','"Baixa"').replaceAll('Mitjana','"Mitjana"')),
+    }]
+});
+
+const sankey3 = Highcharts.chart('inadequacioChart3', {
+    chart: {
+        type: 'sankey',
+        inverted: true,
+        height: 650
+    },
+    title: {
+        text: ""
+    },
+    credits: {
+        enabled: false
+    },
+    accessibility: {
+        point: {
+            valueDescriptionFormat: '{index}. {point.from} to {point.to}, {point.weight}, {point.custom.patata}.'
+        }
+    },
+    plotOptions: {
+        sankey: {
+            states: {
+                inactive: {
+                    enabled: false
+                }
+            }
+        }
+    },
+    tooltip: {
+        valueSuffix: ' ',
+        shared: true,
+        useHTML: true,
+        formatter: function () {
+            if (this.point.formatPrefix =="point"){
+                label1 = "{{'Nivel' |_}}";
+                label2 = "{{'Categoría' |_}}";
+                return '<table style=" border:0px; font-size:14px;">'
+                        +'<tr style=" background-color:#fff;">'
+                            +"<td style=\" color:#444; font-weight:bold; width:250px; padding:5px; color:var(--color-primary); text-transform: uppercase;\">{{'Asignación'|_}}</td>"
+                            +'<td style=" color:#444; font-weight:bold; padding:5px; color:var(--color-primary); text-transform: uppercase;">'+ this.point.from +' \u2192 '+ this.point.to +'</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +"<td style=\" color:#444; padding:5px;\">{{'Ocupados' |_}}</td>"
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat(this.point.weight,0,',','.') +'</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +'<td style=" color:#444; padding:5px;">% Oferta "'+label1+' <span style="text-transform: lowercase">'+ this.point.from +'</span>"</td>'
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat((this.point.weight/this.point.options.custom.totalOffer)*100,1, ',', '.') +'%</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +'<td style=" color:#444; padding:5px;">% Demanda "'+label2+' <span style="text-transform: lowercase">'+ this.point.to +'</span>"</td>'
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat((this.point.weight/this.point.options.custom.totalDemand)*100,1, ',', '.') +'%</td>'
+                        +'</tr>'
+                        //+'<span style="color:#f00">{point.from}</span> {point.to}: <b>{point.weight} / {point.weight}, {point.options.custom.patata}} y</b><br/>'+
+                    +'</table>';
+            }else{
+                total = $("#totalOferta3").text();
+                label = "Oferta";
+                label2 = "{{'Nivel' |_}}";
+                if (this.point.level==1) {
+                    //Oferta
+                    total = $("#totalDemanda3").text();
+                    label = "Demanda";
+                    label2 = "{{'Categoría' |_}}";
+                    //return 'Global: '+this.point.name+': <b>'+ this.point.sum+'/ '+this.series.options.custom.totalOferta + '</b><br/>';
+                }
+                return '<table style=" border:0px; font-size:14px;">'
+                        +'<tr style=" background-color:#fff;">'
+                            +'<td style=" color:#444; font-weight:bold; width:250px; padding:5px; color:var(--color-primary); text-transform: uppercase;"">'+ label +'</td>'
+                            +'<td style=" color:#444; font-weight:bold; padding:5px; color:var(--color-primary); text-transform: uppercase;">'+ label2 +' '+ this.point.name +'</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +"<td style=\" color:#444; padding:5px;\">{{'Ocupados' |_}}</td>"
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat(this.point.sum,0,',','.') +'</td>'
+                        +'</tr>'
+                        +'<tr style=" background-color:#fff;">'
+                            +'<td style=" color:#444; padding:5px;">% '+ label +' total</td>'
+                            +'<td style=" color:#444; text-align:center; padding:5px;">'+ Highcharts.numberFormat((this.point.sum/total)*100,1, ',', '.') +'%</td>'
+                        +'</tr>'
+                        //+'<span style="color:#f00">{point.from}</span> {point.to}: <b>{point.weight} / {point.weight}, {point.options.custom.patata}} y</b><br/>'+
+                    +'</table>';
+            }
+            },
+    },
+    series: [{
+        name: [],
+        groupPadding: 0,
+        pointPadding: 0,
+        dataLabels: {
+            nodeFormatter() {
+                const maxLetters = this.point.shapeArgs.height / 8,
+                    name = this.point.name,
+                    firstWord = name.slice(0, maxLetters);
+
+                if (firstWord.length >= name.length) {
+                    return firstWord.toUpperCase();
+                }
+                return name.toUpperCase();
+            },
+            style: {
+                textOutline: 'none',
+                color: '#fff'
+            }
+        },
+        borderRadius: 0,
+        nodeWidth: 50,
+        linkOpacity: 0.9,
+        opacity:1,
+        //linkColorMode: 'gradient',
+        nodes: [
+                {id: "{{'Bajo'|_}}", color: '#DC911B',},
+                {id: "{{'Medio'|_}}", color: '#666666',},
+                {id: "{{'Alto'|_}}", color: '#CD5B1C',},
+                {id: "{{'Baja'|_}}", color: '#DC911B',},
+                {id: "{{'Media'|_}}", color: '#666666',},
+                {id: "{{'Alta'|_}}", color: '#CD5B1C',}
+            ],
+        keys: ['from', 'to', 'weight','custom.totalOffer','custom.totalDemand'],
+        data: JSON.parse($("#sankeyNodes3").text().replaceAll('"','').replaceAll('Bajo','"Bajo"').replaceAll('Medio','"Medio"').replaceAll('Alto','"Alto"')
+                    .replaceAll('Baja','"Baja"').replaceAll('Media','"Media"').replaceAll('Alta','"Alta"')
+                    .replaceAll('\\u00e0','à')
+                    .replaceAll('Baix,','"Baix",').replaceAll('Mitjà','"Mitjà"').replaceAll('Alt,','"Alt",')
+                    .replaceAll('Baixa','"Baixa"').replaceAll('Mitjana','"Mitjana"')),
+    }]
+});
+
+const mismatches1 = Highcharts.chart('inadequacioTemp', {
+    title: {
+        text: '',
+    },
+    credits: {
+        enabled: false
+    },
+
+    legend: {
+        layout: 'horizontal',
+        align: 'center',
+    },
+    tooltip: {
+        headerFormat: '<b>{series.name}</b><br>',
+        formatter: function() {
+            return '<b>'+this.series.name+'</b><br>'+Highcharts.numberFormat(this.y, 1, ',', '.') + '%';
+            }
+    },
+
+    xAxis: {
+        categories: [2020,2021,2022,2023,2024]
+    },
+
+    yAxis: {
+        labels: {
+            enabled: true,
+            format: "{value}%"
+        },
+        title:{
+            text:false
+        }
+    },
+
+    series: [{
+        name: 'Total',
+        data: JSON.parse($("#mismatches1_1").text().replaceAll("'","").replaceAll('"','')),
+        color:'var(--color-text)',
+        marker: {
+            symbol: 'cirlce',
+            width: 25,
+            height: 25
+        }
+    }, {
+        name: "{{'Infracualificación' |_}}",
+        data: JSON.parse($("#mismatches1_2").text().replaceAll("'","").replaceAll('"','')),
+        color:'var(--color-soft-grey)',
+        marker: {
+            symbol: 'cirlce',
+            width: 16,
+            height: 16
+        }
+    }, {
+        name: "{{'Sobrecualificación' |_}}",
+        data: JSON.parse($("#mismatches1_3").text().replaceAll("'","").replaceAll('"','')),
+        color:'var(--color-primary)',
+        marker: {
+            symbol: 'cirlce',
+            width: 16,
+            height: 16
+        }
+    }],
+});
+
+const mismatches2 = Highcharts.chart('inadequacioTemp2', {
+    title: {
+        text: '',
+    },
+    credits: {
+        enabled: false
+    },
+
+    legend: {
+        layout: 'horizontal',
+        align: 'center',
+    },
+    tooltip: {
+        headerFormat: '<b>{series.name}</b><br>',
+        formatter: function() {
+            return '<b>'+this.series.name+'</b><br>'+Highcharts.numberFormat(this.y, 1, ',', '.') + '%';
+            }
+    },
+
+    xAxis: {
+        categories: [2020,2021,2022,2023,2024]
+    },
+
+    yAxis: {
+        labels: {
+            enabled: true,
+            format: "{value}%"
+        },
+        title:{
+            text:false
+        }
+    },
+
+    series: [{
+        name: 'Total',
+        data: JSON.parse($("#mismatches2_1").text().replaceAll("'","").replaceAll('"','')),
+        color:'var(--color-text)',
+        marker: {
+            symbol: 'cirlce',
+            width: 25,
+            height: 25
+        }
+    }, {
+        name: "{{'Infracualificación' |_}}",
+        data: JSON.parse($("#mismatches2_2").text().replaceAll("'","").replaceAll('"','')),
+        color:'var(--color-soft-grey)',
+        marker: {
+            symbol: 'cirlce',
+            width: 16,
+            height: 16
+        }
+    }, {
+        name: "{{'Sobrecualificación' |_}}",
+        data: JSON.parse($("#mismatches2_3").text().replaceAll("'","").replaceAll('"','')),
+        color:'var(--color-primary)',
+        marker: {
+            symbol: 'cirlce',
+            width: 16,
+            height: 16
+        }
+    }],
+});
+
+const mismatches3 = Highcharts.chart('inadequacioTemp3', {
+    title: {
+        text: '',
+    },
+    credits: {
+        enabled: false
+    },
+
+    legend: {
+        layout: 'horizontal',
+        align: 'center',
+    },
+    tooltip: {
+        headerFormat: '<b>{series.name}</b><br>',
+        formatter: function() {
+            return '<b>'+this.series.name+'</b><br>'+Highcharts.numberFormat(this.y, 1, ',', '.') + '%';
+            }
+    },
+
+    xAxis: {
+        categories: [2020,2021,2022,2023,2024]
+    },
+
+    yAxis: {
+        labels: {
+            enabled: true,
+            format: "{value}%"
+        },
+        title:{
+            text:false
+        }
+    },
+
+    series: [{
+        name: 'Total',
+        data: JSON.parse($("#mismatches3_1").text().replaceAll("'","").replaceAll('"','')),
+        color:'var(--color-text)',
+        marker: {
+            symbol: 'cirlce',
+            width: 25,
+            height: 25
+        }
+    }, {
+        name: "{{'Infracualificación' |_}}",
+        data: JSON.parse($("#mismatches3_2").text().replaceAll("'","").replaceAll('"','')),
+        color:'var(--color-soft-grey)',
+        marker: {
+            symbol: 'cirlce',
+            width: 16,
+            height: 16
+        }
+    }, {
+        name: "{{'Sobrecualificación' |_}}",
+        data: JSON.parse($("#mismatches3_3").text().replaceAll("'","").replaceAll('"','')),
+        color:'var(--color-primary)',
+        marker: {
+            symbol: 'cirlce',
+            width: 16,
+            height: 16
+        }
+    }],
+});
+
+
+$(document).ready(function(){
+    $("#selectorSankey").val(11);
+    $("#nameTemp1").attr("class","o-layout__item u-2/2@l");
+    $("#cnameTemp1").text($("#selectorSankey option:selected").text());
+    $("#nameTemp1").show();
+});
+
+function updateSankey() {
+
+    var dataUpdated1  = JSON.parse($("#sankeyNodes1").text().replaceAll('"','').replaceAll('Bajo','"Bajo"').replaceAll('Medio','"Medio"').replaceAll('Alto','"Alto"')
+                    .replaceAll('Baja','"Baja"').replaceAll('Media','"Media"').replaceAll('Alta','"Alta"')
+                    .replaceAll('\\u00e0','à')
+                    .replaceAll('Baix,','"Baix",').replaceAll('Mitjà','"Mitjà"').replaceAll('Alt,','"Alt",')
+                    .replaceAll('Baixa','"Baixa"').replaceAll('Mitjana','"Mitjana"').replaceAll(',0',',null'));
+    console.log(dataUpdated1);
+    var dataUpdated2  = JSON.parse($("#sankeyNodes2").text().replaceAll('"','').replaceAll('Bajo','"Bajo"').replaceAll('Medio','"Medio"').replaceAll('Alto','"Alto"')
+                    .replaceAll('Baja','"Baja"').replaceAll('Media','"Media"').replaceAll('Alta','"Alta"')
+                    .replaceAll('\\u00e0','à')
+                    .replaceAll('Baix,','"Baix",').replaceAll('Mitjà','"Mitjà"').replaceAll('Alt,','"Alt",')
+                    .replaceAll('Baixa','"Baixa"').replaceAll('Mitjana','"Mitjana"').replaceAll(',0',',null'));
+    var dataUpdated3  = JSON.parse($("#sankeyNodes3").text().replaceAll('"','').replaceAll('Bajo','"Bajo"').replaceAll('Medio','"Medio"').replaceAll('Alto','"Alto"')
+                    .replaceAll('Baja','"Baja"').replaceAll('Media','"Media"').replaceAll('Alta','"Alta"')
+                    .replaceAll('\\u00e0','à')
+                    .replaceAll('Baix,','"Baix",').replaceAll('Mitjà','"Mitjà"').replaceAll('Alt,','"Alt",')
+                    .replaceAll('Baixa','"Baixa"').replaceAll('Mitjana','"Mitjana"').replaceAll(',0',',null'));
+
+    sankey.update({
+        series: [{
+            keys: ['from', 'to', 'weight','custom.totalOffer','custom.totalDemand'],
+            nodes: [
+                {id: "{{'Bajo'|_}}", color: '#DC911B',},
+                {id: "{{'Medio'|_}}", color: '#666666',},
+                {id: "{{'Alto'|_}}", color: '#CD5B1C',},
+                {id: "{{'Baja'|_}}", color: '#DC911B',},
+                {id: "{{'Media'|_}}", color: '#666666',},
+                {id: "{{'Alta'|_}}", color: '#CD5B1C',}
+            ],
+            data: dataUpdated1
+            }]
+    }, true);
+
+    sankey2.update({
+        series: [{
+            keys: ['from', 'to', 'weight','custom.totalOffer','custom.totalDemand'],
+            nodes: [
+                {id: "{{'Bajo'|_}}", color: '#DC911B',},
+                {id: "{{'Medio'|_}}", color: '#666666',},
+                {id: "{{'Alto'|_}}", color: '#CD5B1C',},
+                {id: "{{'Baja'|_}}", color: '#DC911B',},
+                {id: "{{'Media'|_}}", color: '#666666',},
+                {id: "{{'Alta'|_}}", color: '#CD5B1C',}
+            ],
+            data: dataUpdated2
+            }]
+    }); 
+    
+    sankey3.update({
+        series: [{
+            keys: ['from', 'to', 'weight','custom.totalOffer','custom.totalDemand'],
+            nodes: [
+                {id: "{{'Bajo'|_}}", color: '#DC911B',},
+                {id: "{{'Medio'|_}}", color: '#666666',},
+                {id: "{{'Alto'|_}}", color: '#CD5B1C',},
+                {id: "{{'Baja'|_}}", color: '#DC911B',},
+                {id: "{{'Media'|_}}", color: '#666666',},
+                {id: "{{'Alta'|_}}", color: '#CD5B1C',}
+            ],
+            data: dataUpdated3
+            }]
+    });
+
+    //update temp charts
+    mismatches1.series[0].setData(JSON.parse($("#mismatches1_1").text().replaceAll("'","").replaceAll('"','')),true);
+    mismatches1.series[1].setData(JSON.parse($("#mismatches1_2").text().replaceAll("'","").replaceAll('"','')),true);
+    mismatches1.series[2].setData(JSON.parse($("#mismatches1_3").text().replaceAll("'","").replaceAll('"','')),true);
+
+    mismatches2.series[0].setData(JSON.parse($("#mismatches2_1").text().replaceAll("'","").replaceAll('"','')),true);
+    mismatches2.series[1].setData(JSON.parse($("#mismatches2_2").text().replaceAll("'","").replaceAll('"','')),true);
+    mismatches2.series[2].setData(JSON.parse($("#mismatches2_3").text().replaceAll("'","").replaceAll('"','')),true);
+
+    mismatches3.series[0].setData(JSON.parse($("#mismatches3_1").text().replaceAll("'","").replaceAll('"','')),true);
+    mismatches3.series[1].setData(JSON.parse($("#mismatches3_2").text().replaceAll("'","").replaceAll('"','')),true);
+    mismatches3.series[2].setData(JSON.parse($("#mismatches3_3").text().replaceAll("'","").replaceAll('"','')),true);
+
+    //sankey1.refresh();
+
+    /** ACTUALITZAM DIV CONTENIDOR EN FUNCIÓ DEL NÚMERO DE SANKEYS **/
+    var num_sankeys = $("#numSankeys").text();
+    if (num_sankeys==1){
+        $("#sankey1").attr("class","o-layout__item u-2/2@l");
+        $("#sankey2").hide();
+        $("#sankey3").hide();
+        $("#talentTemp1").attr("class","o-layout__item u-2/2@l");
+        $("#talentTemp2").hide();
+        $("#talentTemp3").hide();
+        $("#nameSankey1").hide();
+        $("#nameSankey2").hide();
+        $("#nameSankey3").hide();
+        $("#nameTemp1").attr("class","o-layout__item u-2/2@l");
+        $("#cnameTemp1").text($("#selectorSankey option:selected").text());
+        $("#nameTemp1").show();
+        $("#nameTemp2").hide();
+        $("#nameTemp3").hide();
+        $("#containerTemp").removeAttr("style");
+    }else if (num_sankeys==2) {
+        $("#sankey1").attr("class","o-layout__item u-1/2@l");
+        $("#sankey2").attr("class","o-layout__item u-1/2@l");
+        $("#sankey2").show();
+        $("#sankey3").hide();
+        $("#talentTemp1").attr("class","o-layout__item u-1/2@l");
+        $("#talentTemp2").attr("class","o-layout__item u-1/2@l");
+        $("#talentTemp2").show();
+        $("#talentTemp3").hide();
+        $("#nameSankey1").attr("class","o-layout__item u-1/2@l");
+        $("#nameSankey2").attr("class","o-layout__item u-1/2@l");
+        $("#cnameSankey1").text($("#sankeyName1").text());
+        $("#cnameSankey2").text($("#sankeyName2").text());
+        $("#nameSankey1").show();
+        $("#nameSankey2").show();
+        $("#nameSankey3").hide();
+        $("#nameTemp1").attr("class","o-layout__item u-1/2@l");
+        $("#nameTemp2").attr("class","o-layout__item u-1/2@l");
+        $("#cnameTemp1").text($("#sankeyName1").text());
+        $("#cnameTemp2").text($("#sankeyName2").text());
+        $("#nameTemp1").show();
+        $("#nameTemp2").show();
+        $("#nameTemp3").hide();
+        $("#containerTemp").attr("style","width:70%");
+    }else{
+        $("#sankey1").attr("class","o-layout__item u-1/3@l");
+        $("#sankey2").attr("class","o-layout__item u-1/3@l");
+        $("#sankey3").attr("class","o-layout__item u-1/3@l");
+        $("#sankey2").show();
+        $("#sankey3").show();
+        $("#talentTemp1").attr("class","o-layout__item u-1/3@l");
+        $("#talentTemp2").attr("class","o-layout__item u-1/3@l");
+        $("#talentTemp3").attr("class","o-layout__item u-1/3@l");
+        $("#talentTemp2").show();
+        $("#talentTemp3").show();
+        $("#nameSankey1").attr("class","o-layout__item u-1/3@l");
+        $("#nameSankey2").attr("class","o-layout__item u-1/3@l");
+        $("#nameSankey3").attr("class","o-layout__item u-1/3@l");
+        $("#cnameSankey1").text($("#sankeyName1").text());
+        $("#cnameSankey2").text($("#sankeyName2").text());
+        $("#cnameSankey3").text($("#sankeyName3").text());
+        $("#nameSankey1").show();
+        $("#nameSankey2").show();
+        $("#nameSankey3").show();
+        $("#nameTemp1").attr("class","o-layout__item u-1/3@l");
+        $("#nameTemp2").attr("class","o-layout__item u-1/3@l");
+        $("#nameTemp3").attr("class","o-layout__item u-1/3@l");
+        $("#cnameTemp1").text($("#sankeyName1").text());
+        $("#cnameTemp2").text($("#sankeyName2").text());
+        $("#cnameTemp3").text($("#sankeyName3").text());
+        $("#nameTemp1").show();
+        $("#nameTemp2").show();
+        $("#nameTemp3").show();
+        $("#containerTemp").attr("style","width:100%");
+    }
+}
+
+</script>
+{% endput %}

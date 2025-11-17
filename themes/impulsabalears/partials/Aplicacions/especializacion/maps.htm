@@ -1,0 +1,369 @@
+<div id="map-wrapper" class="c-map__wrapper">
+  <div id="map" class="c-map__canvas"></div>
+
+  <!-- Leyenda abajo-derecha -->
+  <div class="c-map__legend">
+    <div class="c-map__title" style=" text-transform: uppercase;">{{'Peso sobre el VAB regional'|_}}</div>
+    <div class="c-map__controls">
+      <div class="c-map__symbol">−</div>
+      <div class="c-map__dots">
+        <span class="c-map__dot c-map__dot--1"></span>
+        <span class="c-map__dot c-map__dot--2"></span>
+        <span class="c-map__dot c-map__dot--3"></span>
+        <span class="c-map__dot c-map__dot--4"></span>
+        <span class="c-map__dot c-map__dot--5"></span>
+      </div>
+      <div class="c-map__symbol">+</div>
+    </div>
+
+    <div class="c-map__title" style="margin-top:8px; text-transform: uppercase;">{{'Índice de especialización'|_}}</div>
+    <div class="c-map__controls">
+      <div class="c-map__symbol">−</div>
+      <div class="c-map__bar">
+        <div class="c-map__segment c-map__segment--1"></div>
+        <div class="c-map__segment c-map__segment--2"></div>
+        <div class="c-map__segment c-map__segment--3"></div>
+        <div class="c-map__segment c-map__segment--4"></div>
+        <div class="c-map__segment c-map__segment--5"></div>
+      </div>
+      <div class="c-map__symbol">+</div>
+    </div>
+  </div>
+</div>
+
+<div id="map-info" class="c-map__tooltip" style="display:none;"></div>
+
+{% put scripts %}
+<script>
+  (function () {
+    // ------------ CONFIG ------------
+    const BALEARIC_BOUNDS_COORDS = [[38.45, 0.90], [40.85, 4.90]];
+    const ARCHI_MAXZOOM = 9;
+
+    // Padding asimétrico para que el mapa "suba" visualmente
+    const PAD_LEFT = 40, PAD_RIGHT = 8, PAD_TOP = 8, PAD_BOTTOM = 640;
+
+    const NOANIM = { animate: false, duration: 0 };
+
+    let map, choropleth, bubbles, geojsonData;
+    let currentMapa = 1;
+    let modo = 'municipios';
+    let ignoreNextMapClick = false;
+    let didInitialFit = false;   // encuadre sólo 1 vez
+
+    const colorByCategory = {
+      "E": "var(--color-text)", "D": "var(--color-grey)", "C": "var(--color-primary-light)",
+      "B": "var(--color-primary)", "A": "var(--color-secondary)"
+    };
+
+    const getColorCat = p => p?.[`Mapa_${currentMapa}_color`] ?? p?.[`${currentMapa}_color`];
+    const getDiamRaw = p => p?.[`Mapa_${currentMapa}_diametre`] ?? p?.[`${currentMapa}_diametre`];
+    const getIndice = p => p?.[`Mapa_${currentMapa}_indice`] ?? p?.[`${currentMapa}_indice`] ?? p?.ind_esp;
+
+    const nameOf = p => (modo === 'islas')
+      ? (p.territorio ?? p.nom_illa ?? p.nombre ?? '—')
+      : (p.nom_municipi ?? p.municipio ?? p.nombre ?? '—');
+
+    const idOf = p => (modo === 'islas')
+      ? (p.island_id ?? p.id ?? p.codi ?? null)
+      : (p.id_municipality ?? p.id ?? p.codi ?? null);
+
+    const hasData = p => {
+      const v = getIndice(p);
+      const n = Number(String(v ?? '').replace(',', '.'));
+      return Number.isFinite(n) && n > 0;
+    };
+
+    const fmtIndice = val => {
+      if (val == null || val === '') return '—';
+      const num = (typeof val === 'string') ? parseFloat(val.replace(',', '.')) : Number(val);
+      if (!isFinite(num)) return '—';
+      return new Intl.NumberFormat('es-ES', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(num);
+    };
+
+    function getFillColor(f) {
+      const cat = getColorCat(f.properties || {});
+      return colorByCategory[cat] || "#ffffff";
+    }
+    function getBubbleRadius(f) {
+      const raw = getDiamRaw(f.properties || {}); if (raw == null) return 0;
+      const n = (typeof raw === 'string') ? parseFloat(String(raw).replace(',', '.')) : parseFloat(raw);
+      return (isNaN(n) || n <= 0) ? 0 : Math.max(4, Math.round(n));
+    }
+
+    function attachHover(layer, feature) {
+      const p = feature.properties || {};
+      if (!hasData(p)) {
+        layer.options.interactive = false;
+        const el = layer.getElement?.(); if (el) el.style.cursor = 'default';
+        return;
+      }
+      layer.on('mousemove', e => {
+        const el = document.getElementById('map-info'); if (!el) return;
+        el.style.display = 'block';
+        el.style.left = (e.originalEvent.clientX + 6) + 'px';
+        el.style.top = (e.originalEvent.clientY + 6) + 'px';
+        el.innerHTML = `<strong>${nameOf(p)}</strong><br>{{'Índice de especialización:'|_}} ${fmtIndice(getIndice(p))}`;
+      });
+      layer.on('mouseout', () => { const el = document.getElementById('map-info'); if (el) el.style.display = 'none'; });
+      layer.on('click', () => {
+        ignoreNextMapClick = true;
+        window.dispatchEvent(new CustomEvent('IESP:municipioClick', { detail: { nombre: nameOf(p), id_muni: idOf(p), mapa: currentMapa, modo } }));
+        setTimeout(() => { ignoreNextMapClick = false; }, 0);
+      });
+      layer.on('add', () => { const el = layer.getElement?.(); if (el) el.style.cursor = 'pointer'; });
+    }
+
+    function drawLayers() {
+      if (!geojsonData) return;
+      if (choropleth) { choropleth.remove(); choropleth = null; }
+      if (bubbles) { bubbles.remove(); bubbles = null; }
+
+      choropleth = L.geoJSON(geojsonData, {
+        style: f => ({ fillColor: getFillColor(f), color: "#333", weight: 1, fillOpacity: 1 }),
+        onEachFeature: (feature, layer) => attachHover(layer, feature)
+      }).addTo(map);
+
+      bubbles = L.featureGroup().addTo(map);
+      choropleth.eachLayer(layer => {
+        const r = getBubbleRadius(layer.feature);
+        if (r > 0) {
+          L.circleMarker(layer.getBounds().getCenter(), {
+            radius: r, fillColor: "#000", fillOpacity: 0.18, color: "#000", opacity: 0.25, weight: 1, interactive: false
+          }).addTo(bubbles);
+        }
+      });
+    }
+
+    function initialFitNoAnim() {
+      if (didInitialFit) return;
+      const archiBounds = L.latLngBounds(BALEARIC_BOUNDS_COORDS);
+      map.stop();
+      map.fitBounds(archiBounds, {
+        ...NOANIM,
+        maxZoom: ARCHI_MAXZOOM,
+        paddingTopLeft: [PAD_LEFT, PAD_TOP],
+        paddingBottomRight: [PAD_RIGHT, PAD_BOTTOM]
+      });
+      didInitialFit = true;
+    }
+
+    function ensureSize() {
+      map.invalidateSize();
+      setTimeout(() => map.invalidateSize(), 200);
+    }
+
+    function loadData() {
+      const fd = new FormData(); fd.append('modo', modo); fd.append('mapa', currentMapa);
+      fetch(window.location.href, {
+        method: 'POST',
+        headers: { 'X-OCTOBER-REQUEST-HANDLER': 'EspecializacionIntraregionalInfo::onGetGeojson', 'X-Requested-With': 'XMLHttpRequest' },
+        body: fd, credentials: 'same-origin'
+      })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(data => {
+          geojsonData = data;
+          drawLayers();
+          ensureSize(); // conservar vista, sólo aseguramos tamaño
+        })
+        .catch(err => {
+          const el = document.getElementById('map-info');
+          if (el) { el.style.display = 'block'; el.textContent = 'Error mapa: ' + err.message; }
+        });
+    }
+
+    function boot() {
+      if (window.__MAP_BOOTED__) return; window.__MAP_BOOTED__ = true;
+
+      const archiBounds = L.latLngBounds(BALEARIC_BOUNDS_COORDS);
+      map = L.map('map', {
+        attributionControl: false,
+        zoomSnap: 0.1,
+        minZoom: 6,
+        maxZoom: 13,
+        maxBounds: archiBounds.pad(0.5),     // más holgura para que quepa el padding
+        maxBoundsViscosity: 0.85,
+        zoomAnimation: false,
+        fadeAnimation: false,
+        markerZoomAnimation: false,
+        inertia: false,
+        scrollWheelZoom: false
+      });
+
+      // Encadre inicial (una única vez)
+      initialFitNoAnim();
+
+      map.on('click', () => {
+        if (ignoreNextMapClick) return;
+        if (window.__ESP_HIDE_PANEL__) { window.__ESP_HIDE_PANEL__(); }
+        else { const p = document.getElementById('panel-datos'); if (p) { p.style.display = 'none'; p.innerHTML = ''; } }
+        window.dispatchEvent(new CustomEvent('IESP:blankClick'));
+      });
+
+      // API pública
+      window.espeMap = {
+        setModo(newMode) { modo = (newMode === 'islas') ? 'islas' : 'municipios'; map.stop(); loadData(); },
+        setMapa(n) { const num = parseInt(n, 10); if (!isNaN(num)) { currentMapa = num; map.stop(); loadData(); } }
+      };
+
+      const obs = new IntersectionObserver((entries) => entries.forEach(e => e.isIntersecting && ensureSize()), { threshold: 0.1 });
+      obs.observe(document.getElementById('map'));
+      window.addEventListener('resize', ensureSize);
+
+      loadData();
+    }
+
+    document.addEventListener('DOMContentLoaded', boot);
+  })();
+</script>
+{% endput %}
+
+<style>
+  .c-map__wrapper {
+    position: relative;
+  }
+
+  .c-map__canvas {
+    width: 100%;
+    height: 560px;
+    background: #fff;
+  }
+
+  /* Leyenda */
+  .c-map__legend {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    pointer-events: none;
+  }
+
+  .c-map__title {
+    font-weight: 600;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  .c-map__controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .c-map__symbol {
+    user-select: none;
+  }
+
+  .c-map__dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .c-map__dot {
+    display: inline-block;
+    background: transparent;
+    border: 2px solid var(--color-grey, #c8c8c8);
+    border-radius: 50%;
+  }
+
+  .c-map__dot--1 {
+    width: 6px;
+    height: 6px;
+  }
+
+  .c-map__dot--2 {
+    width: 10px;
+    height: 10px;
+  }
+
+  .c-map__dot--3 {
+    width: 14px;
+    height: 14px;
+  }
+
+  .c-map__dot--4 {
+    width: 18px;
+    height: 18px;
+  }
+
+  .c-map__dot--5 {
+    width: 24px;
+    height: 24px;
+  }
+
+  .c-map__bar {
+    flex: 1 1 auto;
+    height: 20px;
+    border-radius: 4px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .c-map__segment--1 {
+    background: var(--color-text);
+  }
+
+  .c-map__segment--2 {
+    background: var(--color-grey);
+  }
+
+  .c-map__segment--3 {
+    background: var(--color-primary-light);
+  }
+
+  .c-map__segment--4 {
+    background: var(--color-primary);
+  }
+
+  .c-map__segment--5 {
+    background: var(--color-secondary);
+  }
+
+  /* Sin transiciones visuales de Leaflet */
+  .leaflet-fade-anim .leaflet-tile,
+  .leaflet-zoom-anim .leaflet-zoom-animated,
+  .leaflet-zoom-anim .leaflet-zoom-animated .leaflet-tile {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* ===== Switch Intraregional (sin naranja) ===== */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 64px;
+    height: 30px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: #ccc;
+    transition: .25s;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+
+  .slider:before {
+    content: "";
+    position: absolute;
+    height: 24px;
+    width: 24px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+  }
+
+  input:checked+.slider:before {
+    transform: translateX(34px);
+  }
+</style>

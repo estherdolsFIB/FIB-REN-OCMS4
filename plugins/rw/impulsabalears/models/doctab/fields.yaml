@@ -1,0 +1,18 @@
+fields:
+    category:
+        label: 'rw.impulsabalears::lang.fields.category'
+        nameFrom: title
+        span: auto
+        type: relation
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        span: auto
+        type: text
+    sessions:
+        label: 'rw.impulsabalears::lang.menu.sessions'
+        span: full
+        context:
+            - update
+            - preview
+        path: field_sessions
+        type: partial

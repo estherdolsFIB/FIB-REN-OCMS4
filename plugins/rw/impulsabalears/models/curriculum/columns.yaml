@@ -1,0 +1,17 @@
+columns:
+    member_id:
+        label: 'rw.impulsabalears::lang.impulsabalears.governance_member'
+        relation: member
+        select: name
+        searchable: true
+        sortable: true
+    introduction:
+        label: 'rw.impulsabalears::lang.fields.introduction'
+        type: text
+        searchable: false
+        sortable: true
+    email:
+        label: 'rw.impulsabalears::lang.fields.email'
+        type: text
+        searchable: true
+        sortable: true

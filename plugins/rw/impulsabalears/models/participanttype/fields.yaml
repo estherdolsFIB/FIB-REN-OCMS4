@@ -1,0 +1,5 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.fields.participant_type'
+        span: auto
+        type: text

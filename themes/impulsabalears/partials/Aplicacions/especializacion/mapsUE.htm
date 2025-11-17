@@ -1,0 +1,313 @@
+<div id="map-wrapper-ue" class="c-map__wrapper" style="position:relative; margin-bottom:50px;">
+    <div id="map-ue" class="c-map__canvas" style="background:#fff;"></div>
+
+    <!-- Leyenda -->
+    <div class="c-map__legend">
+        <div class="c-map__title" style="margin-top:8px; text-transform: uppercase;">{{'Índice de especialización'|_}}</div>
+        <div class="c-map__controls">
+            <div class="c-map__symbol">−</div>
+            <div class="c-map__bar">
+                <div class="c-map__segment c-map__segment--1"></div>
+                <div class="c-map__segment c-map__segment--2"></div>
+                <div class="c-map__segment c-map__segment--3"></div>
+                <div class="c-map__segment c-map__segment--4"></div>
+                <div class="c-map__segment c-map__segment--5"></div>
+            </div>
+            <div class="c-map__symbol">+</div>
+        </div>
+    </div>
+</div>
+
+<!-- Tooltip -->
+<div id="map-info-ue" class="c-map__tooltip" style="display:none;"></div>
+
+{% put scripts %}
+<script>
+    (function () {
+        let map, choropleth;
+        let currentMapa = 1;
+        let modo = 'regiones';
+        let inflight = null;
+        let ignoreNextMapClick = false;
+
+        // índice para repintado rápido
+        const layerById = new Map();
+        let geomMode = null;
+
+        const INITIAL_CENTER = [53, 15];
+        const INITIAL_ZOOM = 4.5;
+
+        const colorByCategory = {
+            "E": "var(--color-text)", "D": "var(--color-grey)", "C": "var(--color-primary-light)",
+            "B": "var(--color-primary)", "A": "var(--color-secondary)"
+        };
+
+        // resuelve var(--color-*) a color real
+        function resolveCssVar(s) {
+            if (!s) return s;
+            const m = String(s).trim().match(/^var\(\s*([^)\s]+)\s*\)$/);
+            if (!m) return s;
+            const val = getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim();
+            return val || s;
+        }
+
+        const getColorCat = p =>
+            p?.[`${currentMapa}_color`] ??
+            p?.[`Mapa_${currentMapa}_color`] ??
+            p?.[`Mapa_eu_${currentMapa}_color`] ??
+            p?.[`${currentMapa}_cat`] ??
+            p?.[`Mapa_${currentMapa}_cat`] ??
+            p?.[`Mapa_eu_${currentMapa}_cat`];
+
+        const getIndice = p =>
+            p?.[`${currentMapa}_indice`] ??
+            p?.[`Mapa_${currentMapa}_indice`] ??
+            p?.[`Mapa_eu_${currentMapa}_indice`] ??
+            p?.ind_esp;
+
+        function pickColor(v) {
+            if (!v) return "#ffffff";
+            const raw = String(v).trim();
+            if (raw.startsWith('#') || raw.startsWith('rgb')) return raw;
+            const mapped = colorByCategory[raw.toUpperCase()] || raw;
+            const resolved = resolveCssVar(mapped);
+            return resolved || "#ffffff";
+        }
+
+        const idOf = p => p?.nuts ?? p?.NUTS ?? p?.NUTS_ID ?? p?.ISO2 ?? p?.iso2 ?? p?.id ?? null;
+        const nameOf = p => {
+  const raw = p?.nombre ?? p?.label ?? p?.name ?? p?.title ?? p?.NUTS_NAME ?? idOf(p) ?? '—';
+  return /balear/i.test(raw) ? 'Balears' : raw;
+};
+
+        const hasData = p => { const n = Number(String(getIndice(p) ?? '').replace(',', '.')); return Number.isFinite(n) && n > 0; };
+        const getFillColor = f => pickColor(getColorCat(f.properties || {}));
+        const fmtIndice = v => {
+            if (v == null || v === '') return '—';
+            const num = (typeof v === 'string') ? parseFloat(v.replace(',', '.')) : Number(v);
+            return isFinite(num) ? num.toLocaleString('es-ES', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) : '—';
+        };
+
+        function attachHover(layer, feature) {
+            const p = feature.properties || {};
+            if (!hasData(p)) { layer.options.interactive = false; return; }
+            layer.on('mousemove', e => {
+                const t = document.getElementById('map-info-ue'); if (!t) return;
+                t.style.display = 'block'; t.style.left = (e.originalEvent.clientX + 5) + 'px'; t.style.top = (e.originalEvent.clientY + 5) + 'px';
+                t.innerHTML = `<strong>${nameOf(p)}</strong><br>{{'Índice de especialización:'|_}} ${fmtIndice(getIndice(p))}`;
+            });
+            layer.on('mouseout', () => { const t = document.getElementById('map-info-ue'); if (t) t.style.display = 'none'; });
+            layer.on('click', () => {
+                ignoreNextMapClick = true;
+                window.dispatchEvent(new CustomEvent('IESPUE:regionClick', { detail: { id_nuts: idOf(p), nombre: nameOf(p), mapa: currentMapa, modo } }));
+                setTimeout(() => { ignoreNextMapClick = false; }, 0);
+            });
+        }
+
+        function fitToLayer() {
+            // No hacemos fitBounds para que no “aleje” el mapa.
+            map.setView(INITIAL_CENTER, INITIAL_ZOOM);
+            map.invalidateSize();
+            setTimeout(() => map.invalidateSize(), 150);
+        }
+
+        function firstPaint(geojson) {
+            layerById.clear();
+            if (choropleth) { choropleth.remove(); choropleth = null; }
+
+            choropleth = L.geoJSON(geojson, {
+                style: f => ({ fillColor: getFillColor(f), color: "#333", weight: 1, fillOpacity: 1 }),
+                onEachFeature: (feature, layer) => {
+                    attachHover(layer, feature);
+                    const id = idOf(feature.properties || {});
+                    if (id != null) layerById.set(String(id), layer);
+                }
+            }).addTo(map);
+
+            fitToLayer();
+        }
+
+        function fastRepaint(geojson) {
+            const feats = Array.isArray(geojson?.features) ? geojson.features : [];
+            const propsById = new Map();
+            for (const f of feats) {
+                const id = idOf(f.properties || {});
+                if (id != null) propsById.set(String(id), f.properties || {});
+            }
+            layerById.forEach((layer, id) => {
+                const p = layer.feature.properties || {};
+                const incoming = propsById.get(id) || {};
+                Object.assign(p, incoming);
+                layer.setStyle({ fillColor: getFillColor(layer.feature), color: "#333", weight: 1, fillOpacity: 1 });
+            });
+        }
+
+        const cache = new Map();
+        let loadPending = null;
+        function scheduleLoad() { if (loadPending) cancelAnimationFrame(loadPending); loadPending = requestAnimationFrame(() => { loadPending = null; loadEnriched(); }); }
+
+        function loadEnriched() {
+            const key = modo + ':' + currentMapa;
+            const use = (json) => {
+                const sameGeom = (geomMode === modo) && choropleth;
+                if (!choropleth || !sameGeom) { geomMode = modo; firstPaint(json); }
+                else { fastRepaint(json); }
+            };
+
+            if (cache.has(key)) { use(cache.get(key)); return; }
+
+            if (inflight) inflight.abort();
+            inflight = new AbortController();
+
+            const data = new FormData();
+            data.append('modo', modo);
+            data.append('mapa', currentMapa);
+
+            fetch(window.location.href, {
+                method: 'POST',
+                headers: { 'X-OCTOBER-REQUEST-HANDLER': 'EspecializacionInterregionalInfo::onGetGeojson', 'X-Requested-With': 'XMLHttpRequest' },
+                body: data,
+                credentials: 'same-origin',
+                signal: inflight.signal
+            })
+                .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                .then(json => { cache.set(key, json); use(json); })
+                .catch(err => {
+                    if (err.name === 'AbortError') return;
+                    const el = document.getElementById('map-info-ue');
+                    if (el) { el.style.display = 'block'; el.textContent = 'Error mapa: ' + err.message; }
+                });
+        }
+
+        function boot() {
+            if (window.__MAP_UE_BOOTED__) return; window.__MAP_UE_BOOTED__ = true;
+
+            const el = document.getElementById('map-ue'); if (!el) return;
+            if (window.__MAP_UE_INSTANCE__) { try { window.__MAP_UE_INSTANCE__.remove(); } catch (e) { } }
+            if (el._leaflet_id) el._leaflet_id = null;
+
+            // Canvas + resolver de variables CSS
+            map = L.map(el, {
+                attributionControl: false,
+                zoomSnap: 0.1,
+                minZoom: 2,
+                maxZoom: 12,
+                preferCanvas: true,
+                scrollWheelZoom: false   // ← desactivado
+            });
+            map.setView(INITIAL_CENTER, INITIAL_ZOOM);
+            window.__MAP_UE_INSTANCE__ = map;
+
+            window.espeUEMap = {
+                setModo(newMode) { const m = (newMode === 'paises') ? 'paises' : 'regiones'; if (m !== modo) { modo = m; scheduleLoad(); } },
+                setMapa(n) { const num = parseInt(n, 10); if (!isNaN(num) && num !== currentMapa) { currentMapa = num; scheduleLoad(); } },
+                initFromDOM() {
+                    const btnIni = document.querySelector('#ue-sector-buttons .sector-button[aria-pressed="true"], #ue-sector-buttons .sector-button.is-active, #ue-sector-buttons .sector-button');
+                    const mapIni = btnIni ? parseInt(btnIni.dataset.mapa, 10) : NaN;
+                    if (!isNaN(mapIni)) currentMapa = mapIni;
+                    const tgl = document.getElementById('toggle-selector-ue');
+                    modo = (tgl && tgl.checked) ? 'paises' : 'regiones';
+                    loadEnriched(); // única petición inicial
+                }
+            };
+
+            map.on('click', () => {
+                if (ignoreNextMapClick) return;
+                if (window.__ESP_UE_HIDE_PANEL__) { window.__ESP_UE_HIDE_PANEL__(); }
+                else { const panel = document.getElementById('panel-datos-ue'); if (panel) { panel.style.display = 'none'; panel.innerHTML = ''; } }
+                window.dispatchEvent(new CustomEvent('IESPUE:blankClick'));
+            });
+
+            const obs = new IntersectionObserver((entries) => entries.forEach(e => e.isIntersecting && map.invalidateSize()), { threshold: 0.1 });
+            obs.observe(el);
+            window.addEventListener('resize', () => map.invalidateSize());
+
+            window.espeUEMap.initFromDOM();
+        }
+
+        document.addEventListener('DOMContentLoaded', boot);
+    })();
+</script>
+{% endput %}
+
+<style>
+    html {
+        font-family: var(--font-family-primary);
+    }
+
+    .c-map__wrapper {
+        position: relative;
+    }
+
+    .c-map__canvas {
+        width: 100%;
+        height: 560px;
+        background: #fff;
+    }
+
+    .c-map__legend {
+        position: absolute;
+        right: 12px;
+        bottom: 65px !important;
+        /* se sobreescribe desde el FRONT para bajarla más */
+        pointer-events: none;
+    }
+
+    .c-map__title {
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .c-map__controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+    }
+
+    .c-map__symbol {
+        user-select: none;
+    }
+
+    /* ===== Switch Interregional (sin naranja) ===== */
+    .mode-toggle .switch {
+        position: relative;
+        display: inline-block;
+        width: 64px;
+        height: 30px;
+    }
+
+    .mode-toggle .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .mode-toggle .slider {
+        position: absolute;
+        inset: 0;
+        background: #ccc;
+        transition: .25s;
+        border-radius: 30px;
+        cursor: pointer;
+    }
+
+    .mode-toggle .slider:before {
+        content: "";
+        position: absolute;
+        height: 24px;
+        width: 24px;
+        left: 3px;
+        bottom: 3px;
+        background: #fff;
+        /* ← antes #f3aa21 */
+        border-radius: 50%;
+        transition: .25s;
+    }
+
+    /* Eliminado el background naranja del estado checked */
+    /* .mode-toggle input:checked + .slider { background: #bd6f00; } */
+    .mode-toggle input:checked+.slider:before {
+        transform: translateX(34px);
+    }
+</style>

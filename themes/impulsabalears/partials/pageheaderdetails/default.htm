@@ -1,0 +1,15 @@
+{% set header = __SELF__.header %}
+
+{% if (header.image and this.site.code == 'es') or (this.site.code == 'ca' and not header.imageCA) %}
+<picture class="u-images u-images--background">
+    <img src="{{header.image.getThumb(auto, auto, 'fit')}}" alt="{{header.title}}">
+</picture>
+{% elseif this.site.code == 'ca' and header.imageCA  %}
+<picture class="u-images u-images--background">
+    <img src="{{header.imageCA.getThumb(auto, auto, 'fit')}}" alt="{{header.title}}">
+</picture>
+{% else %}
+<picture class="u-images u-images--background">
+    <img src="https://source.unsplash.com/1920x1080/?office" alt="cabecera">
+</picture>
+{% endif %}

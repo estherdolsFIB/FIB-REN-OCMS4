@@ -1,0 +1,10 @@
+name: RenCases
+form: $/rw/impulsabalears/models/rencase/fields.yaml
+modelClass: Rw\Impulsabalears\Models\RenCase
+defaultRedirect: rw/impulsabalears/rencases
+create:
+    redirect: 'rw/impulsabalears/rencases/update/:id'
+    redirectClose: rw/impulsabalears/rencases
+update:
+    redirect: rw/impulsabalears/rencases
+    redirectClose: rw/impulsabalears/rencases

@@ -1,0 +1,99 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.fields.name'
+        size: tiny
+        span: full
+        type: richeditor
+        toolbarButtons: fullscreen|bold|italic|underline|undo|redo|clearFormatting|selectAll|html
+    organizers:
+        label: 'rw.impulsabalears::lang.fields.organizers'
+        span: auto
+        type: text
+    location:
+        label: 'rw.impulsabalears::lang.fields.location'
+        span: auto
+        type: text
+    date:
+        label: 'rw.impulsabalears::lang.fields.date'
+        mode: datetime
+        span: auto
+        type: datepicker
+    date_end:
+        label: 'rw.impulsabalears::lang.fields.date_end'
+        mode: datetime
+        span: auto
+        type: datepicker
+    initiative:
+        label: 'rw.impulsabalears::lang.fields.strategic_initiative'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: dropdown
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    intervention:
+        label: 'rw.impulsabalears::lang.fields.intervention'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: dropdown
+        dependsOn:
+            - initiative
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    image:
+        label: 'rw.impulsabalears::lang.fields.image_next'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    is_list:
+        label: 'rw.impulsabalears::lang.fields.is_list'
+        span: auto
+        type: switch
+    invitation:
+        label: Invitación
+        span: auto
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        type: fileupload
+    is_register:
+        label: 'rw.impulsabalears::lang.acceptRegister'
+        span: auto
+        type: switch
+    page_url:
+        label: 'rw.impulsabalears::lang.pageURL'
+        span: full
+        type: text
+tabs:
+    fields:
+        video_url:
+            label: 'rw.impulsabalears::lang.fields.video'
+            span: full
+            type: text
+            comment: 'rw.impulsabalears::lang.comment.tab_video'
+            tab: 'rw.impulsabalears::lang.tab.past_meeting'
+        images_past:
+            label: 'rw.impulsabalears::lang.fields.images_past'
+            mode: image
+            useCaption: true
+            thumbOptions:
+                mode: crop
+                extension: auto
+            span: auto
+            type: fileupload
+            tab: 'rw.impulsabalears::lang.tab.past_meeting'
+        files_past:
+            label: 'rw.impulsabalears::lang.fields.files_past'
+            mode: file
+            useCaption: true
+            thumbOptions:
+                mode: crop
+                extension: auto
+            span: auto
+            type: fileupload
+            tab: 'rw.impulsabalears::lang.tab.past_meeting'

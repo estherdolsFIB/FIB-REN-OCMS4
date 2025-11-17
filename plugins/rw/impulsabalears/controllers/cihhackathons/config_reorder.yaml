@@ -1,0 +1,4 @@
+title: CIHHackathons
+modelClass: Rw\Impulsabalears\Models\CIHHackathon
+toolbar:
+    buttons: reorder_toolbar

@@ -1,0 +1,4 @@
+title: InterventionEvents
+modelClass: Rw\Impulsabalears\Models\InterventionEvent
+toolbar:
+    buttons: reorder_toolbar

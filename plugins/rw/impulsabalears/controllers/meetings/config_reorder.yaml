@@ -1,0 +1,4 @@
+title: Meetings
+modelClass: Rw\Impulsabalears\Models\Meeting
+toolbar:
+    buttons: reorder_toolbar

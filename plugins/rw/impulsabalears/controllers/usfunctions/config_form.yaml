@@ -1,0 +1,10 @@
+name: UsFunctions
+form: $/rw/impulsabalears/models/usfunction/fields.yaml
+modelClass: Rw\Impulsabalears\Models\UsFunction
+defaultRedirect: rw/impulsabalears/usfunctions
+create:
+    redirect: 'rw/impulsabalears/usfunctions/update/:id'
+    redirectClose: rw/impulsabalears/usfunctions
+update:
+    redirect: rw/impulsabalears/usfunctions
+    redirectClose: rw/impulsabalears/usfunctions

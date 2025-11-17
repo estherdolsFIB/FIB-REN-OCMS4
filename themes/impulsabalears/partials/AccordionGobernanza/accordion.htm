@@ -1,0 +1,59 @@
+    {% for type in govTypes %}
+    <div class="o-wrapper c-accordion">
+        <div class="c-accordion__item js-accordion js-accordion-gobernanza"> {{ type.name }} <span>+</span>
+        </div>
+        <div class="c-accordion__content {% if type.id == 1 %}c-accordion__content-gobernanza{% endif %}">
+            <div class="c-description--v1">
+                <p> {{ type.description }}</p>
+            </div>
+            <div class="c-description--v1 u-pdh-l@m c-description--underlined-links c-description--underlined-links-secondary">
+                {% set vocales = true %}
+                {% set vocalesC = true %}
+                {% if loop.index == 1 %}
+                    {% for company in patronatoCompanies %}
+                    {% if company.role_id != 7 %}
+                    <p> {{ company.role.name }} <br>
+                    {% elseif company.role_id == 7 and vocales %}
+                        <p> {{ company.role.name }} <br>
+                        {% set vocales = false %}
+                    {% else %}
+                    <p>
+                    {% endif %}
+                        {% for member in company.members %}
+                            <b>{{ member.treatment.name }} {{ member.name }} {{ member.surname }}</b>
+                            {% if company.members|length > 1 and not loop.last %} / {% endif %}
+                        {% endfor %}
+                        <br> {{ company.position }} <a href="{{ 'patronos'|page({ slug: company.company.slug }) }}">{{ company.company.name }}</a>
+                    </p>
+                    {% endfor %}
+                    <!-- Pagination -->
+                    <div class="c-accordion__pagination u-flex u-mrt-m" id="patronato_pagination">
+                        {% if patronatoCompanies.hasPages %}
+                            {% for page in range(1, patronatoCompanies.lastPage) %}
+                                <a class="{{ patronatoCompanies.currentPage == page ? 'active' : '' }}"  href="{{ patronatoCompanies.url(page) }}">{{ page }}</a>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                {% elseif loop.index == 2 %}
+                    {% for company in comiteCompanies %}
+                    {% if company.role_id != 7 %}
+                        <p> {{ company.role.name }} <br>
+                    {% elseif company.role_id == 7 and vocalesC %}
+                        <p> {{ company.role.name }} <br>
+                        {% set vocalesC = false %}
+                    {% else %}
+                        <p>
+                    {% endif %}
+                        {% for member in company.members %}
+                        <b>{{ member.treatment.name }} {{ member.name }} {{ member.surname }}</b>
+                        {% if company.members|length > 1 and not loop.last %} / {% endif %}
+                        {% endfor %}
+                        <br> {{ company.position }} {{ company.company.name }}
+                    </p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+

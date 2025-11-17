@@ -1,0 +1,10 @@
+name: DocTabs
+form: $/rw/impulsabalears/models/doctab/fields.yaml
+modelClass: Rw\Impulsabalears\Models\DocTab
+defaultRedirect: rw/impulsabalears/doctabs
+create:
+    redirect: 'rw/impulsabalears/doctabs/update/:id'
+    redirectClose: rw/impulsabalears/doctabs
+update:
+    redirect: rw/impulsabalears/doctabs
+    redirectClose: rw/impulsabalears/doctabs

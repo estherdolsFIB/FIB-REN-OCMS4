@@ -1,0 +1,332 @@
+title = "Prensa"
+layout = "default"
+url = "/sala-prensa"
+
+[viewBag]
+localeUrl[ca] = "/sala-premsa"
+
+[NoticiasMiniList]
+
+[NewslettersLastList]
+==
+<div class="u-position-relative c-banner-heading u-flex u-flex-middle">
+    {% component 'pageHeaderDetails' %}
+    <div class="o-wrapper o-wrapper--l u-pdv-xxh">
+        <div class="u-color-shade-0 c-banner-heading__title u-mrb-xl"> <h1>{{ 'Sala de prensa'|_ }}</h1> </div>
+        <div class="u-flex u-flex-column u-flex-row@m c-banner-heading__subitems">
+            <a href="#{{ 'noticias'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdr-m">
+                {% for text in texts %}
+                    {% if text.key == 'prensa-noticias-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </a>
+            <a href="#{{ 'newsletters'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdh-m">
+                {% for text in texts %}
+                    {% if text.key == 'prensa-newsletters-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </a>
+            <a href="#{{ 'medios'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdh-m">
+                {% for text in texts %}
+                    {% if text.key == 'prensa-medios-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </a>
+            <a href="#{{ 'recursos'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdh-m">
+                {% for text in texts %}
+                    {% if text.key == 'prensa-recursos-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </a>
+        </div>
+    </div>
+    <div class="c-grid-items__patron c-grid-items__patron--gray c-grid-items__patron--right">
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="550.567px" height="309.788px" viewBox="0 0 667.567 309.788" style="enable-background:new 0 0 667.567 309.788;" xml:space="preserve">
+            <path style="fill:#C3C2C2;" d="M433.146,9.1c0,5.025,4.074,9.1,9.1,9.1s9.1-4.075,9.1-9.1c0-5.025-4.074-9.1-9.1-9.1
+S433.146,4.075,433.146,9.1" />
+            <path style="fill:#6F6F6F;" d="M496.612,47.289c5.024,0,9.1-4.075,9.1-9.1c0-5.025-4.075-9.1-9.1-9.1H344.556
+c-5.024,0-9.1,4.075-9.1,9.1c0,5.025,4.075,9.1,9.1,9.1H496.612" />
+            <path style="fill:#9D9D9C;" d="M471.801,0c-5.025,0-9.101,4.075-9.101,9.1s4.075,9.1,9.101,9.1h83.116
+c5.027,0,9.103-4.075,9.103-9.1S559.944,0,554.917,0H471.801" />
+            <path style="fill:#6F6F6F;" d="M432.912,58.722c-5.025,0-9.101,4.075-9.101,9.1s4.075,9.1,9.101,9.1h83.116
+c5.027,0,9.103-4.075,9.103-9.1s-4.075-9.1-9.103-9.1H432.912" />
+            <path style="fill:#6F6F6F;" d="M261.879,87.577c-5.025,0-9.101,4.075-9.101,9.1c0,5.025,4.075,9.101,9.101,9.101h83.116
+c5.027,0,9.103-4.075,9.103-9.101c0-5.024-4.075-9.1-9.103-9.1H261.879" />
+            <path style="fill:#9D9D9C;" d="M376.912,87.577c-5.025,0-9.101,4.075-9.101,9.1c0,5.025,4.075,9.101,9.101,9.101h200.2
+c5.025,0,9.1-4.075,9.1-9.101c0-5.024-4.074-9.1-9.1-9.1H376.912" />
+            <path style="fill:#C3C2C2;" d="M205.801,58.722c-5.024,0-9.1,4.075-9.1,9.1s4.075,9.1,9.1,9.1h200.2c5.026,0,9.1-4.075,9.1-9.1
+s-4.073-9.1-9.1-9.1H205.801" />
+            <path style="fill:#C3C2C2;" d="M249.435,184.021c0-5.024-4.074-9.1-9.101-9.1c-5.024,0-9.1,4.075-9.1,9.1
+c0,5.025,4.075,9.101,9.1,9.101C245.36,193.122,249.435,189.047,249.435,184.021" />
+            <path style="fill:#C3C2C2;" d="M440.224,213.11c0-5.025-4.075-9.1-9.101-9.1c-5.024,0-9.1,4.074-9.1,9.1s4.075,9.1,9.1,9.1
+C436.148,222.21,440.224,218.136,440.224,213.11" />
+            <path style="fill:#6F6F6F;" d="M280.157,125.532c0-5.024-4.075-9.1-9.101-9.1c-5.024,0-9.1,4.075-9.1,9.1
+c0,5.025,4.075,9.101,9.1,9.101C276.082,134.633,280.157,130.558,280.157,125.532" />
+            <path style="fill:#C3C2C2;" d="M322.591,154.388c0,5.025,4.074,9.101,9.1,9.101s9.1-4.075,9.1-9.101c0-5.024-4.074-9.1-9.1-9.1
+S322.591,149.363,322.591,154.388" />
+            <path style="fill:#6F6F6F;" d="M267.55,174.921c-5.024,0-9.1,4.076-9.1,9.101s4.075,9.101,9.1,9.101h83.117
+c5.027,0,9.103-4.076,9.103-9.101s-4.075-9.101-9.103-9.101H267.55" />
+            <path style="fill:#6F6F6F;" d="M376.757,174.921c-5.025,0-9.101,4.076-9.101,9.101s4.075,9.101,9.101,9.101h152.056
+c5.024,0,9.1-4.076,9.1-9.101s-4.075-9.101-9.1-9.101H376.757" />
+            <path style="fill:#9D9D9C;" d="M304.475,163.488c5.024,0,9.1-4.075,9.1-9.1c0-5.025-4.075-9.101-9.1-9.101h-83.117
+c-5.026,0-9.102,4.075-9.102,9.101c0,5.024,4.075,9.1,9.102,9.1H304.475" />
+            <path style="fill:#9D9D9C;" d="M401.567,222.21c5.025,0,9.101-4.074,9.101-9.1s-4.075-9.1-9.101-9.1H318.45
+c-5.026,0-9.102,4.074-9.102,9.1s4.075,9.1,9.102,9.1H401.567" />
+            <path style="fill:#6F6F6F;" d="M440.456,163.488c5.025,0,9.101-4.075,9.101-9.1c0-5.025-4.075-9.101-9.101-9.101H357.34
+c-5.027,0-9.103,4.075-9.103,9.101c0,5.024,4.075,9.1,9.103,9.1H440.456" />
+            <path style="fill:#C3C2C2;" d="M196.856,155.399c0-5.025-4.074-9.1-9.1-9.1s-9.1,4.074-9.1,9.1s4.074,9.1,9.1,9.1
+S196.856,160.425,196.856,155.399" />
+            <path style="fill:#C3C2C2;" d="M110.335,96.677c0,5.025,4.074,9.101,9.101,9.101c5.024,0,9.1-4.075,9.1-9.101
+c0-5.024-4.075-9.1-9.1-9.1C114.409,87.577,110.335,91.652,110.335,96.677" />
+            <path style="fill:#6F6F6F;" d="M90.612,117.21c-5.025,0-9.1,4.076-9.1,9.101s4.074,9.101,9.1,9.101h152.056
+c5.025,0,9.101-4.076,9.101-9.101s-4.075-9.101-9.101-9.101H90.612" />
+            <path style="fill:#9D9D9C;" d="M92.22,105.777c5.024,0,9.1-4.075,9.1-9.1c0-5.025-4.075-9.101-9.1-9.101H9.103
+C4.075,87.577,0,91.652,0,96.678c0,5.024,4.075,9.1,9.103,9.1H92.22" />
+            <path style="fill:#9D9D9C;" d="M158.201,164.499c5.025,0,9.101-4.074,9.101-9.1s-4.075-9.1-9.101-9.1H75.084
+c-5.026,0-9.102,4.074-9.102,9.1s4.075,9.1,9.102,9.1H158.201" />
+            <path style="fill:#6F6F6F;" d="M228.201,105.777c5.024,0,9.1-4.075,9.1-9.1c0-5.025-4.075-9.101-9.1-9.101h-83.117
+c-5.026,0-9.102,4.075-9.102,9.101c0,5.024,4.075,9.1,9.102,9.1H228.201" />
+            <path style="fill:#9D9D9C;" d="M496.456,134.633c5.025,0,9.101-4.075,9.101-9.1c0-5.025-4.075-9.101-9.101-9.101h-200.2
+c-5.025,0-9.1,4.075-9.1,9.101c0,5.024,4.074,9.1,9.1,9.1H496.456" />
+            <path style="fill:#C3C2C2;" d="M667.567,145.288h-200.2c-5.026,0-9.101,4.075-9.101,9.101c0,5.024,4.074,9.1,9.101,9.1h200.2" />
+            <path style="fill:#6F6F6F;" d="M597.567,251.3c5.025,0,9.1-4.075,9.1-9.1c0-5.025-4.074-9.101-9.1-9.101H514.45
+c-5.027,0-9.102,4.075-9.102,9.101c0,5.024,4.074,9.1,9.102,9.1H597.567" />
+            <path style="fill:#6F6F6F;" d="M488.361,251.3c5.024,0,9.1-4.075,9.1-9.1c0-5.025-4.075-9.101-9.1-9.101H336.306
+c-5.025,0-9.101,4.075-9.101,9.101c0,5.024,4.075,9.1,9.101,9.1H488.361" />
+            <path style="fill:#9D9D9C;" d="M463.55,204.011c-5.024,0-9.1,4.074-9.1,9.1s4.075,9.1,9.1,9.1h83.117c5.027,0,9.103-4.074,9.103-9.1
+s-4.075-9.1-9.103-9.1H463.55" />
+            <path style="fill:#6F6F6F;" d="M424.661,262.732c-5.024,0-9.1,4.075-9.1,9.101c0,5.024,4.075,9.1,9.1,9.1h83.117
+c5.027,0,9.102-4.075,9.102-9.1c0-5.025-4.074-9.101-9.102-9.101H424.661" />
+            <path style="fill:#9D9D9C;" d="M368.661,291.588c-5.024,0-9.1,4.075-9.1,9.101c0,5.024,4.075,9.1,9.1,9.1h200.2
+c5.026,0,9.1-4.075,9.1-9.1c0-5.025-4.073-9.101-9.1-9.101H368.661" />
+            <path style="fill:#C3C2C2;" d="M197.551,262.732c-5.025,0-9.101,4.075-9.101,9.101c0,5.024,4.075,9.1,9.101,9.1h200.2
+c5.025,0,9.1-4.075,9.1-9.1c0-5.025-4.074-9.101-9.1-9.101H197.551" />
+            <path style="fill:#C3C2C2;" d="M139.218,291.588c-5.025,0-9.101,4.075-9.101,9.101c0,5.024,4.075,9.1,9.101,9.1h200.199
+c5.026,0,9.101-4.075,9.101-9.1c0-5.025-4.074-9.101-9.101-9.101H139.218" />
+        </svg>
+    </div>
+</div>
+<div class="c-prensa u-bg-color-shade-200 u-position-relative">
+    <div class="o-wrapper o-wrapper--l">
+        <div class="u-pdv-l">
+            <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+                <li><a href="{{ 'index'|page }}">{{ 'Home'|_ }}</a></li>
+                <li class="active">{{ 'Sala de prensa'|_ }}</li>
+            </ul>
+        </div>
+    </div>
+    {% component 'NoticiasMiniList' %}
+</div>
+{% component 'NewslettersLastList' %}
+<div id="{{ 'medios'|_ }}" style="padding-top: 100px; margin-top: -100px;"></div>
+<div class="o-wrapper o-wrapper--l u-pdt-xxh u-pdb-l" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-title--v1 u-mrb-m">
+        {% for text in texts %}
+            {% if text.key == 'prensa-medios-title' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="c-description--v1">
+        {% for text in texts %}
+            {% if text.key == 'prensa-medios-content' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="o-layout o-layout--gutter-m u-mrb-xxl u-mrt-xl">
+        <div class="o-layout__item u-1/3@l u-1/2@s" data-aos="fade-up" data-aos-duration="1000">
+            <a class="c-btn c-btn--huge c-btn--primary" href="{{ 'articulos'|page }}">
+                {% for text in texts %}
+                {% if text.key == 'articles-prensa-title' %}
+                {{ text.content|raw }}
+                {% endif %}
+                {% endfor %}
+            </a>
+        </div>
+        <div class="o-layout__item u-1/3@l u-1/2@s" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+            <a class="c-btn c-btn--huge c-btn--primary" href="{{ 'entrevistas'|page }}">
+                {% for text in texts %}
+                {% if text.key == 'interviews-prensa-title' %}
+                {{ text.content|raw }}
+                {% endif %}
+                {% endfor %}
+            </a>
+        </div>
+        <div class="o-layout__item u-1/3@l u-1/2@s" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+            <a class="c-btn c-btn--huge c-btn--primary" href="{{ 'menciones'|page }}">
+                {% for text in texts %}
+                {% if text.key == 'mentions-prensa-title' %}
+                {{ text.content|raw }}
+                {% endif %}
+                {% endfor %}
+            </a>
+        </div>
+    </div>
+</div>
+<span class="anchor-offset-header" ></span>
+<div id="{{ 'recursos'|_ }}" class="u-bg-color-shade-200 u-pdv-xxh">
+    <div class="o-wrapper o-wrapper--l" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m"  style="padding-top: 100px; margin-top: -100px;">
+            {% for text in texts %}
+                {% if text.key == 'prensa-recursos-title' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-description--v1 u-mrb-xl">
+            {% for text in texts %}
+                {% if text.key == 'prensa-recursos-content' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-grid-items">
+            <div class="c-grid-items__item-alternative u-bg-color-secondary" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <div class="c-grid-items__item-content">
+                    <div class="c-grid-items__title-v2 c-banner-prensa__title">
+                        {% for text in texts %}
+                            {% if text.key == 'prensa-recursos-grid-1-title' %}
+                                {{ text.content|raw }}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <div class="c-grid-items__patron c-grid-items__patron--right" style="z-index: -1 !important;">
+                        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="389.603px" height="222.263px" viewBox="0 0 389.603 222.263" style="enable-background: new 0 0 389.603 222.263" xml:space="preserve">
+                            <path style="fill: #fbbc33" d="M336.857,38.198c0,5.026,4.076,9.102,9.103,9.102s9.103-4.076,9.103-9.102
+    c0-5.027-4.076-9.102-9.103-9.102S336.857,33.171,336.857,38.198" />
+                            <path style="fill: #ef7926" d="M306.128,96.7c0,5.026,4.076,9.102,9.102,9.102c5.027,0,9.102-4.076,9.102-9.102
+    c0-5.026-4.074-9.102-9.102-9.102C310.205,87.599,306.128,91.674,306.128,96.7" />
+                            <path style="fill: #fbbc33" d="M263.684,67.838c0-5.027-4.076-9.102-9.103-9.102s-9.102,4.075-9.102,9.102
+    c0,5.026,4.075,9.102,9.102,9.102S263.684,72.864,263.684,67.838" />
+                            <path style="fill: #ef7926" d="M318.738,47.299c5.026,0,9.102-4.075,9.102-9.102c0-5.026-4.075-9.102-9.102-9.102H235.6
+    c-5.028,0-9.103,4.076-9.103,9.102c0,5.027,4.074,9.102,9.103,9.102H318.738" />
+                            <path style="fill: #ef7926" d="M209.505,47.299c5.027,0,9.102-4.075,9.102-9.102c0-5.026-4.074-9.102-9.102-9.102H57.414
+    c-5.026,0-9.102,4.076-9.102,9.102c0,5.027,4.076,9.102,9.102,9.102H209.505" />
+                            <path style="fill: #ea5b0c" d="M281.804,58.736c-5.027,0-9.102,4.075-9.102,9.102c0,5.026,4.074,9.102,9.102,9.102h83.137
+    c5.028,0,9.104-4.076,9.104-9.102c0-5.027-4.075-9.102-9.104-9.102H281.804" />
+                            <path style="fill: #ea5b0c" d="M184.688,0c-5.027,0-9.102,4.075-9.102,9.102c0,5.026,4.075,9.102,9.102,9.102h83.138
+    c5.027,0,9.103-4.076,9.103-9.102c0-5.027-4.075-9.102-9.103-9.102H184.688" />
+                            <path style="fill: #ef7926" d="M145.791,58.736c-5.026,0-9.102,4.075-9.102,9.102c0,5.026,4.076,9.102,9.102,9.102h83.137
+    c5.027,0,9.104-4.076,9.104-9.102c0-5.027-4.076-9.102-9.104-9.102H145.791" />
+                            <path style="fill: #ea5b0c" d="M89.777,87.598c-5.027,0-9.102,4.076-9.102,9.102c0,5.026,4.075,9.102,9.102,9.102h200.248
+    c5.025,0,9.102-4.076,9.102-9.102c0-5.026-4.076-9.102-9.102-9.102H89.777" />
+                            <path style="fill: #ef7926" d="M89.622,174.963c-5.027,0-9.102,4.076-9.102,9.102c0,5.027,4.075,9.103,9.102,9.103h152.092
+    c5.026,0,9.103-4.075,9.103-9.103c0-5.025-4.076-9.102-9.103-9.102H89.622" />
+                            <path style="fill: #ea5b0c" d="M209.349,134.664c5.027,0,9.103-4.075,9.103-9.102c0-5.025-4.075-9.102-9.103-9.102H9.102
+    c-5.026,0-9.102,4.076-9.102,9.102c0,5.026,4.076,9.102,9.102,9.102H209.349" />
+                            <path style="fill: #fbbc33" d="M380.501,163.527c5.025,0,9.102-4.075,9.102-9.102c0-5.027-4.076-9.103-9.102-9.103H180.253
+    c-5.027,0-9.102,4.075-9.102,9.103c0,5.026,4.075,9.102,9.102,9.102H380.501" />
+                            <path style="fill: #ea5b0c" d="M176.436,204.059c-5.026,0-9.102,4.076-9.102,9.102c0,5.027,4.076,9.103,9.102,9.103h83.137
+    c5.028,0,9.103-4.075,9.103-9.103c0-5.025-4.074-9.102-9.103-9.102H176.436" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="c-grid-items__item-alternative u-bg-color-text" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                 <svg class='c-grid-items__info-icon' version="1.1" baseProfile="tiny" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                     x="0px" y="0px" viewBox="0 0 595.3 841.9" overflow="visible" xml:space="preserve">
+                    <g>
+                        <path fill="#9B9B9A" d="M296.1,602.8c-12.8,0-22.6-3.4-29.2-10.2c-3.9-4-8.4-9.6-8.4-17.1V386.8c0-6.3,2.5-11.9,7.3-16.4l0.7-0.6
+                            c4.3-4.1,13.3-12.5,29.6-12.5c17.3,0,28.7,11.3,30.5,13.2c4.8,4.5,7.2,9.7,7.2,15.6v189.3c0,2.9-0.3,5.8-0.9,8.5
+                            c-1.1,4.5-7,9.6-8.2,10.5c-1.9,1.8-4.4,4.1-10,5.4c-0.8,0.2-1.5,0.4-2.4,0.6C308.3,601.5,303.3,602.8,296.1,602.8z M296,367.5
+                            c-12.3,0-18.8,6.1-22.6,9.7l-0.7,0.7c-2.8,2.6-4.1,5.4-4.1,8.9v188.7c0,3.8,2.8,7.2,5.5,10c4.5,4.6,12.1,7.1,21.9,7.1
+                            c6,0,10.1-1,13.7-1.9c0.9-0.2,1.8-0.4,2.6-0.6c2.9-0.7,3.9-1.5,5.2-2.9l0.4-0.3c2.1-1.7,4.5-4.5,5-5.4c0.4-1.6,0.6-3.7,0.6-5.9
+                            V386.2c0-3.1-1.3-5.8-4.1-8.3l-0.3-0.3C318.8,377.2,309.7,367.5,296,367.5z"/>
+                        <path fill="#9B9B9A" d="M297.6,336.8c-16.4,0-28.8-5.1-37-15.1l-0.1-0.1c-7.8-10.2-11.8-21.5-11.8-33.6c0-12.2,4-23.2,11.9-32.9
+                            c8-10.5,20.5-15.9,37-15.9c16.5,0,28.9,5.4,37.1,16c7.8,9.6,11.8,20.6,11.8,32.8c0,12.1-4,23.4-11.8,33.6
+                            C326.5,331.7,314,336.8,297.6,336.8z M268.6,315.4c6.2,7.6,15.7,11.3,29,11.3c13.4,0,22.9-3.7,29.1-11.3c6.4-8.4,9.6-17.4,9.6-27.3
+                            c0-9.9-3.1-18.6-9.6-26.5c-6.3-8.2-15.8-12.2-29.1-12.2c-13.3,0-22.8,3.9-29,12c-6.5,8.1-9.7,16.7-9.7,26.6
+                            C259,297.9,262.1,306.9,268.6,315.4z"/>
+                    </g>
+                 </svg>
+
+                <div class="c-grid-items__item-content">
+                    <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
+                        {% for text in texts %}
+                            {% if text.key == 'prensa-recursos-grid-2-title' %}
+                                {{ text.content|raw }}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <a class="c-grid-items__link-v2 c-banner-prensa__link" href="{{ 'recursos'|page }}#{{ 'logotipos'|_}}">
+                        {% for text in texts %}
+                            {% if text.key == 'prensa-recursos-grid-2-link' %}
+                                {{ text.content|raw }}
+                            {% endif %}
+                        {% endfor %}
+                    </a>
+                    <div class="
+                        c-grid-items__patron
+                        c-grid-items__patron--gray
+                        c-grid-items__patron--right
+                    "
+                    ></div>
+                </div>
+            </div>
+            <div class="c-grid-items__item-alternative">
+                <div class="c-grid-items__item-content" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                    <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
+                        {% for text in texts %}
+                            {% if text.key == 'prensa-recursos-grid-3-title' %}
+                                {{ text.content|raw }}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <a class="c-grid-items__link-v2 c-banner-prensa__link" href="{{ 'recursos'|page }}#{{ 'imagenes'|_}}">
+                        {% for text in texts %}
+                            {% if text.key == 'prensa-recursos-grid-3-link' %}
+                                {{ text.content|raw }}
+                            {% endif %}
+                        {% endfor %}
+                    </a>
+                    <picture class="u-images u-images--background u-images--zoom">
+                        <img src="{{ 'assets/images/banner-sala_prensa-02.png'|theme }}" />
+                    </picture>
+                </div>
+            </div>
+            <div class="c-grid-items__item-alternative" data-aos="fade-up" data-aos-duration="1000">
+                <div class="c-grid-items__item-content">
+                    <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
+                        {% for text in texts %}
+                            {% if text.key == 'prensa-recursos-grid-4-title' %}
+                                {{ text.content|raw }}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <a class="c-grid-items__link-v2 c-banner-prensa__link" href="{{ 'recursos'|page }}#{{ 'videos'|_ }}">
+                        {% for text in texts %}
+                            {% if text.key == 'prensa-recursos-grid-4-link' %}
+                                {{ text.content|raw }}
+                            {% endif %}
+                        {% endfor %}
+                    </a>
+                    <picture class="u-images u-images--background">
+                        <img src="{{ 'assets/images/banner-sala_prensa-01.png'|theme }}" />
+                    </picture>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="c-contact-banner--no-margin">
+    {% partial 'components/contactBanner' %}
+</div>
+
+<style>
+    .c-grid-items__title-v2 {
+        font-weight: 400;
+    }
+
+    .c-grid-items__title-v2 a {
+        font-weight: bold;
+    }
+
+    .u-font-weight-bold {
+        font-weight: bold !important;
+    }
+</style>

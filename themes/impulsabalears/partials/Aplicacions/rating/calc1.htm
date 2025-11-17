@@ -1,0 +1,585 @@
+<div id="filtresRatingCalc1" class="u-pdv-xs">
+    <input type="hidden"  id="calc1_totalRatis" value="{{ ratingTempc1|length }}">
+    <input type="hidden" id="calc1_temp" value="{{ratingTemporal}}"/>
+    {% for t in ratingTempc1 %}
+        <div id="calc1_r{{t.ratio_id}}_name" style="display: none;">{{ t.ratio_name }}</div>
+        <div id="calc1_r{{t.ratio_id}}_def" style="display: none;">{{ t.ratio_def }}</div>
+        <div id="calc1_r{{t.ratio_id}}_ncategory" style="display: none;">{{ t.category_name }}</div>
+        <div id="calc1_r{{t.ratio_id}}_nmeasure" style="display: none;">{{ t.measure_name }}</div>
+        <div id="calc1_r{{t.ratio_id}}_nisland" style="display: none;">{{ t.island_name }}</div>
+        <div id="calc1_r{{t.ratio_id}}_format" style="display: none;">{{ t.format }}</div>
+        <div id="calc1_r{{t.ratio_id}}_user" style="display: none;">{{ t.user|json_encode() }}</div>
+        <div id="calc1_r{{t.ratio_id}}_category" style="display: none;">{{ t.category|json_encode() }}</div>
+        <div id="calc1_r{{t.ratio_id}}_measure" style="display: none;">{{ t.measure|json_encode() }}</div>
+        <div id="calc1_r{{t.ratio_id}}_island" style="display: none;">{{ t.island|json_encode() }}</div>
+        <div id="calc1_r{{t.ratio_id}}_balears" style="display: none;">{{ t.balears|json_encode() }}</div>
+        
+
+        <!-- tooltips definicions -->
+        <div class="hover c-tooltip-icg c-tooltip-icg__grey" id="c1defr{{t.ratio_id}}" style="z-index:10">
+            <p class="c-tooltip-icg__title" style="font-size:var(--font-size-m)">{{ t.ratio_name }}</p>
+            <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{ t.ratio_def }}</p>
+        </div>
+    {% endfor %}
+    {% for ratio in PDFPos1c1 %}
+        <!-- tooltips posició -->
+        <div class="hover c-tooltip-icg c-tooltip-icg__primary" id="c1pos1{{ratio.ratio_id}}" style="z-index:10">
+            <p class="c-tooltip-icg__title" style="font-size:var(--font-size-m)">{{ ratio.name }}</p>
+            <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{'Anotas un valor'|_ }} {% if ratio.missatge == 0 %} {{'inferior al'|_}} {% else %} {{'superior al'|_}} {% endif %} {{ ratio.valor_tooltip }}% {{'de las unidades de tu sector'|_ }}</p>
+        </div>
+    {% endfor %}
+    {% for ratio in PDFPos2c1 %}
+        <!-- tooltips posició -->
+        <div class="hover c-tooltip-icg c-tooltip-icg__primary" id="c1pos2{{ratio.ratio_id}}" style="z-index:10">
+            <p class="c-tooltip-icg__title" style="font-size:var(--font-size-m)">{{ ratio.name }}</p>
+            <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{'Anotas un valor'|_ }} {% if ratio.missatge == 0 %} {{'inferior al'|_}} {% else %} {{'superior al'|_}} {% endif %} {{ ratio.valor_tooltip }}% {{'de las unidades de tu tramo empresarial'|_ }}</p>
+        </div>
+    {% endfor %}
+    {% for ratio in PDFPos3c1 %}
+        <!-- tooltips posició -->
+        <div class="hover c-tooltip-icg c-tooltip-icg__primary" id="c1pos3{{ratio.ratio_id}}" style="z-index:10">
+            <p class="c-tooltip-icg__title" style="font-size:var(--font-size-m)">{{ ratio.name }}</p>
+            <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{'Anotas un valor'|_ }} {% if ratio.missatge == 0 %} {{'inferior al'|_}} {% else %} {{'superior al'|_}} {% endif %} {{ ratio.valor_tooltip }}% {{'de las unidades de tu territorio'|_ }}</p>
+        </div>
+    {% endfor %}
+    <div class="o-layout__item u-2/2@s">
+        <!-- margin-top: calc(var(--space-l)*-1.5);margin-bottom: calc(var(--space-m)*-1);  -->
+        <div  class=" u-pdv-xs c-description--v1" style="font-weight: 600 !important; text-transform: uppercase; margin-left: 8px; margin-bottom: calc(var(--space-m)*-1);">
+            <p>{{'Resultados' |_}}</p>
+        </div>   
+        <div class="c-icg-filters c-icg-filters__orange" style="position:relative; z-index:5">
+            <label id="rating_c1r" style="width:13em;">
+                <!--name="apas_list" id="{{ apa.id}}"
+                onclick="$(this).data('request-data', {
+                    checked: getApasEjesValues()
+                    })"
+                data-request="EscaparateCasesList::onChangeFilters"
+                data-trigger=".apas_list input[type=checkbox]"
+                data-trigger-condition="checked"
+                data-request-update="EscaparateCasesList/list: '#js-content'"
+                value="{{ apa.id |raw }}"-->
+            <input type="checkbox" 
+                name="rating_filtersc1" id="FRankingC1Rating" value="c1res"
+                data-request-data="calculadora: 1" 
+                data-request="RatingResultInfo::onChangeFilters"
+                data-trigger-condition="checked"
+                data-request-complete="changePartialC(1);"
+                    ><span style=" cursor: pointer;">{{'Resultados' |_}}</span>
+            </label>
+        </div>
+        <div style="position:relative; margin-bottom: 80px; margin-top: 50px;">
+            <!-- margin-top: calc(var(--space-l)*-1.5);margin-bottom: calc(var(--space-m)*-1);  -->
+            <div  class=" u-pdv-xs c-description--v1" style="font-weight: 600 !important; text-transform: uppercase; margin-left: 8px; margin-bottom: calc(var(--space-m)*-1);">
+                <p>{{'Posición' |_}}</p>
+            </div> 
+            <div class="c-icg-filters c-icg-filters__black" style="position:relative; z-index:5">
+                <label id="rating_c1p1" style="width:13em;">
+                <input type="checkbox" name="rating_filtersc1"
+                        value="c1pos1"
+                        data-request-data="calculadora: 1" 
+                        data-request="RatingResultInfo::onChangeFilters"
+                        data-trigger-condition="checked"
+                        data-request-update="Aplicacions/rating/calc1_pos: '#posC1'"
+                        data-request-complete="changePartialC(1);"
+                        ><span style=" cursor: pointer;">{{'Sector de actividad'|_}}</span>
+                </label>
+            </div>
+            
+            <div class="c-icg-filters c-icg-filters__black" style="position:relative; z-index:5">
+                <label id="rating_c1p2" style="width:13em;">
+                <input type="checkbox" name="rating_filtersc1"
+                        value="c1pos2"
+                        data-request-data="calculadora: 1" 
+                        data-request="RatingResultInfo::onChangeFilters"
+                        data-trigger-condition="checked"
+                        data-request-update="Aplicacions/rating/calc1_pos: '#posC1'"
+                        data-request-complete="changePartialC(1);"
+                        ><span style=" cursor: pointer;">{{'Tamaño empresarial'|_}}</span>
+                </label>
+            </div>
+            
+            <div class="c-icg-filters c-icg-filters__black" style="position:relative; z-index:5">
+                <label id="rating_c1p3"  style="width:13em;">
+                <input type="checkbox" name="rating_filtersc1"
+                        value="c1pos3"
+                        data-request-data="calculadora: 1" 
+                        data-request="RatingResultInfo::onChangeFilters"
+                        data-trigger-condition="checked"
+                        data-request-update="Aplicacions/rating/calc1_pos: '#posC1'"
+                        data-request-complete="changePartialC(1);"
+                        ><span style=" cursor: pointer;">{{'Territorio'|_}}</span>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+    <div  class=" u-pdv-xs c-description--v1" style="margin-left: 8px; margin-bottom: calc(var(--space-m)*-1);">
+        <p><span style="font-weight: 700; text-transform: uppercase;">{{'Datos básicos' |_}}</span><br/>
+            <b>{{'Sector de actividad' |_}}</b>: {{ ratingCategory.name }}<br/>
+            <b>{{'Tamaño empresarial' |_}}</b>: {{ ratingMeasure.name }}<br/>
+            <b>{{'Territorio' |_}}</b>: {{ ratingIsland.name }}
+        </p>
+    </div> 
+<div class="o-wrapper o-wrapper--xl u-pdv-xl" id="resultatsC1" style="position: relative;"> 
+    {% partial 'Aplicacions/rating/calc_res' ratingRatios=ratingRatiosc1 calcPartial=1 %}   
+    <div id="tapadera_calc1" style="width:100%; height: 100%; background-color:#fff; position:absolute; top:0; left:0; display: none; text-align: center;">
+        <img src="//i.imgur.com/QnRSWrr.gif" style="width:500px; margin-top:30%;"><br><div style="margin-top:-70px; text-align: center;">{{'Generando informe...'|_}}</div>
+    </div>
+</div>
+<div class="o-wrapper o-wrapper--xl u-pdv-xl" id="posC1" style="display: none; position: relative;">
+    {% partial 'Aplicacions/rating/calc1_pos'%}
+</div>
+<div class="o-wrapper o-wrapper--xl u-pdv-xl" style="position:absolute; top:-5000px; left:0; z-index:-1000; opacity: 0;"> <!-- -->
+    {% partial 'Aplicacions/rating/calc1_pdf' PDFcalc="c1" PDFRes=PDFResc1 PDFPos1=PDFPos1c1 PDFPos2=PDFPos2c1 PDFPos3=PDFPos3c1 PDFTemp=PDFTempc1 %}    
+</div>
+
+<div class="o-wrapper o-wrapper--xl u-pdv-xl u-align-right">
+    <button class="c-btn c-btn--text" type="submit" 
+        data-request-data="form_id: {{ form_id }}" 
+        data-request="RatingResultInfo::onReturnForm"
+        data-request-redirect="/area-privada/{{'aplicaciones'|_}}/rating">{{ 'Recuperar formulario'|_ }}</button>
+    <button class="c-btn c-btn--primary" onclick="return generar_pdf(1);">{{ 'Generar PDF'|_ }}</button>
+    <!--<a class="c-btn c-btn--text" id="calc1-pdf">{{ 'Generar PDF Test'|_ }}</a>-->
+</div>
+<div class="c-modal" data-toggle-class-item="modal-temp-c1">
+    <div class="c-modal__container" data-clickoutside id="modal-temp-c1" style="width: 65%;">
+        <a class="c-modal__close c-modal__close--fit" data-toggle-class="is-active" data-toggle-class-item="modal-temp-c1" data-toggle-class-not-this href="#">
+            <i class="fal fa-times"></i>
+        </a>
+        <div class="o-layout o-layout--gutter-m">
+            <div class="o-layout__item u-3/3@s" id="nameTemp1" style="display:block; padding-bottom: 0px;">
+                <div class="c-carousel__item" style="padding: var(--space-xs); line-height: var(--line-height);">
+                    <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-primary)" id="modalc1-name"> 
+                        
+                    </div>
+                    <div class="c-description--v2" style="color:var(--color-text); font-size: var(--font-size-xs); line-height: var(--line-height); text-align: left; font-style: italic;" id="modalc1-def"> 
+                        
+                    </div>
+                </div>  
+            </div>
+            <div class="o-layout__item u-3/3@s" style="display:block; padding-bottom: 0px;">&nbsp;</div>
+            <div class="o-layout__item u-1/2@s" style="padding-bottom: 0px;">
+                <div class="c-carousel__item" style="padding: var(--space-xs)">
+                    <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)" id="modalc1-sname"> 
+                        {{'Sector'|_}}
+                    </div>
+                </div>  
+            </div>
+            <div class="o-layout__item u-1/2@s" style="padding-bottom: 0px;">
+                <div class="c-carousel__item" style="padding: var(--space-xs)">
+                    <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)" id="modalc1-mname"> 
+                        {{'Tamaño'|_}}
+                    </div>
+                </div>  
+            </div>
+            <div class="o-layout__item u-1/2@l" style="padding-top: 0px; padding-bottom: 0px;" id="c1_sector" >
+                <div id="c1_sectorG"></div>
+            </div>
+            <div class="o-layout__item u-1/2@l" style="padding-top: 0px; padding-bottom: 0px;" id="c1_mida" >
+                <div id="c1_midaG"></div>
+            </div>
+            <div class="o-layout__item u-3/3@s" style="display:block; padding-bottom: 0px;">&nbsp;</div>
+            <div class="o-layout__item u-1/2@s" style="padding-bottom: 0px;">
+                <div class="c-carousel__item" style="padding: var(--space-xs)">
+                    <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)" id="modalc1-iname"> 
+                        {{'Territorio'|_}}
+                    </div>
+                </div>  
+            </div>
+            <div class="o-layout__item u-1/2@s" style="padding-bottom: 0px;">
+                <div class="c-carousel__item" style="padding: var(--space-xs)">
+                    <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)">
+                        {{'Balears'|_}} 
+                    </div>
+                </div>  
+            </div>
+            <div class="o-layout__item u-1/2@l" style="padding-top: 0px; padding-bottom: 0px;" id="c1_territori" >
+                <div id="c1_territoriG"></div>
+            </div>
+            <div class="o-layout__item u-1/2@l" style="padding-top: 0px; padding-bottom: 0px;" id="c1_balears" >
+                <div id="c1_balearsG"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% put scripts %}
+
+<script type="text/javascript">
+
+var chart1_sector, chart1_mida, chart1_territori, chart1_balears;
+
+function actualitza_chart1(ratio_id){
+    $('#modalc1-name').text($("#calc1_r"+ratio_id+"_name").text());
+    $('#modalc1-def').text($("#calc1_r"+ratio_id+"_def").text());
+
+    $('#modalc1-sname').text($("#calc1_r"+ratio_id+"_ncategory").text());
+    $('#modalc1-iname').text($("#calc1_r"+ratio_id+"_nisland").text());
+    $('#modalc1-mname').text($("#calc1_r"+ratio_id+"_nmeasure").text());
+
+    var format = $("#calc1_r"+ratio_id+"_format").text();
+
+    var userData =JSON.parse($("#calc1_r"+ratio_id+"_user").text().replaceAll("'","").replaceAll('"',''))
+    var categoryData =JSON.parse($("#calc1_r"+ratio_id+"_category").text().replaceAll("'","").replaceAll('"',''));
+    var measureData =JSON.parse($("#calc1_r"+ratio_id+"_measure").text().replaceAll("'","").replaceAll('"',''));
+    var islandData =JSON.parse($("#calc1_r"+ratio_id+"_island").text().replaceAll("'","").replaceAll('"',''));
+    var balearsData =JSON.parse($("#calc1_r"+ratio_id+"_balears").text().replaceAll("'","").replaceAll('"',''));
+
+    var perc = '';
+    var decimals = 1;
+    if (format==2) perc = '%';
+    if (format==1) decimals = 2; else if (format==3) decimals = 0; else decimals = 1;
+    if (chart1_sector) {
+        // Actualiza las series del gráfico
+        chart1_sector.update(
+            { 
+                yAxis: {
+                    labels: {
+                        enabled: true,
+                        formatter: function() {
+                            return Highcharts.numberFormat(this.value, decimals, ',', '.')+perc;
+                        }
+                    },
+                    title:{
+                        text:false
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<b>{series.name}</b><br>',
+                    formatter: function() {
+                        return '<b>'+this.series.name+'</b><br>'+ Highcharts.numberFormat(this.y, decimals, ',', '.')+perc;
+                        }
+                },
+            });
+        chart1_sector.series[0].setData(userData,true);
+        chart1_sector.series[1].setData(categoryData,true);
+        // Redibuja el gráfico
+        chart1_sector.redraw();
+    } else {
+        console.error("chart1_sector no está definido.");
+    }
+    if (chart1_mida) {
+        // Actualiza las series del gráfico
+        chart1_mida.update(
+            { 
+                yAxis: {
+                    labels: {
+                        enabled: true,
+                        formatter: function() {
+                            return Highcharts.numberFormat(this.value, decimals, ',', '.')+perc;
+                        }
+                    },
+                    title:{
+                        text:false
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<b>{series.name}</b><br>',
+                    formatter: function() {
+                        return '<b>'+this.series.name+'</b><br>'+ Highcharts.numberFormat(this.y, decimals, ',', '.')+perc;
+                        }
+                },
+            });
+        chart1_mida.series[0].setData(userData,true);
+        chart1_mida.series[1].setData(measureData,true);
+
+        // Redibuja el gráfico
+        chart1_mida.redraw();
+    } else {
+        console.error("chart1_mida no está definido.");
+    }
+    if (chart1_territori) {
+        // Actualiza las series del gráfico
+        chart1_territori.update(
+            { 
+                yAxis: {
+                    labels: {
+                        enabled: true,
+                        formatter: function() {
+                            return Highcharts.numberFormat(this.value, decimals, ',', '.')+perc;
+                        }
+                    },
+                    title:{
+                        text:false
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<b>{series.name}</b><br>',
+                    formatter: function() {
+                        return '<b>'+this.series.name+'</b><br>'+ Highcharts.numberFormat(this.y, decimals, ',', '.')+perc;
+                        }
+                },
+            });
+        chart1_territori.series[0].setData(userData,true);
+        chart1_territori.series[1].setData(islandData,true);
+
+        // Redibuja el gráfico
+        chart1_territori.redraw();
+    } else {
+        console.error("chart1_territori no está definido.");
+    }
+    if (chart1_balears) {
+        // Actualiza las series del gráfico
+        chart1_balears.update(
+            { 
+                yAxis: {
+                    labels: {
+                        enabled: true,
+                        formatter: function() {
+                            return Highcharts.numberFormat(this.value, decimals, ',', '.')+perc;
+                        }
+                    },
+                    title:{
+                        text:false
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<b>{series.name}</b><br>',
+                    formatter: function() {
+                        return '<b>'+this.series.name+'</b><br>'+ Highcharts.numberFormat(this.y, decimals, ',', '.')+perc;
+                        }
+                },
+            });
+        chart1_balears.series[0].setData(userData,true);
+        chart1_balears.series[1].setData(balearsData,true);
+
+        // Redibuja el gráfico
+        chart1_balears.redraw();
+    } else {
+        console.error("chart1_balears no está definido.");
+    }
+}
+
+$(document).ready(function(){
+        
+    Highcharts.setOptions({
+        lang: {
+            decimalPoint: ',',
+            thousandsSep: '.'
+        }
+    });
+    chart1_sector = Highcharts.chart('c1_sectorG', {
+        title: {
+            text: '',
+        },
+        credits: {
+            enabled: false
+        },
+
+        legend: {
+            layout: 'horizontal',
+            align: 'center',
+        },
+        tooltip: {
+            headerFormat: '<b>{series.name}</b><br>',
+            formatter: function() {
+                return '<b>'+this.series.name+'</b><br>'+Highcharts.numberFormat(this.y, 1, ',', '.') + '%';
+                }
+        },
+        navigator: {
+            enabled: true
+        },
+
+        xAxis: {
+            categories: [2019,2020,2021,2022,2023]
+        },
+
+        yAxis: {
+            labels: {
+                enabled: true,
+                format: "{value}%"
+            },
+            title:{
+                text:false
+            }
+        },
+
+        series: [{
+            name: "{{'Usuario' |_}}",
+            data: JSON.parse($("#calc1_r1_user").text().replaceAll("'","").replaceAll('"','')),
+            color:'var(--color-primary)',
+            marker: {
+                symbol: 'cirlce',
+                width: 16,
+                height: 16
+            }
+        }, {
+            name: "{{'Sector' |_}}",
+            data: JSON.parse($("#calc1_r1_category").text().replaceAll("'","").replaceAll('"','')),
+            color:'var(--color-text)',
+            marker: {
+                symbol: 'cirlce',
+                width: 16,
+                height: 16
+            }
+        }],
+    });
+
+    
+    chart1_mida = Highcharts.chart('c1_midaG', {
+        title: {
+            text: '',
+        },
+        credits: {
+            enabled: false
+        },
+
+        legend: {
+            layout: 'horizontal',
+            align: 'center',
+        },
+        tooltip: {
+            headerFormat: '<b>{series.name}</b><br>',
+            formatter: function() {
+                return '<b>'+this.series.name+'</b><br>'+Highcharts.numberFormat(this.y, 1, ',', '.') + '%';
+                }
+        },
+
+        xAxis: {
+            categories: [2019,2020,2021,2022,2023]
+        },
+
+        yAxis: {
+            labels: {
+                enabled: true,
+                format: "{value}%"
+            },
+            title:{
+                text:false
+            }
+        },
+
+        series: [{
+            name: "{{'Usuario' |_}}",
+            data: JSON.parse($("#calc1_r1_user").text().replaceAll("'","").replaceAll('"','')),
+            color:'var(--color-primary)',
+            marker: {
+                symbol: 'cirlce',
+                width: 16,
+                height: 16
+            }
+        }, {
+            name: "{{'Tamaño empresarial' |_}}",
+            data: JSON.parse($("#calc1_r1_measure").text().replaceAll("'","").replaceAll('"','')),
+            color:'var(--color-text)',
+            marker: {
+                symbol: 'cirlce',
+                width: 16,
+                height: 16
+            }
+        }],
+    });
+
+    
+    chart1_territori = Highcharts.chart('c1_territoriG', {
+        title: {
+            text: '',
+        },
+        credits: {
+            enabled: false
+        },
+
+        legend: {
+            layout: 'horizontal',
+            align: 'center',
+        },
+        tooltip: {
+            headerFormat: '<b>{series.name}</b><br>',
+            formatter: function() {
+                return '<b>'+this.series.name+'</b><br>'+Highcharts.numberFormat(this.y, 1, ',', '.') + '%';
+                }
+        },
+
+        xAxis: {
+            categories: [2019,2020,2021,2022,2023]
+        },
+
+        yAxis: {
+            labels: {
+                enabled: true,
+                format: "{value}%"
+            },
+            title:{
+                text:false
+            }
+        },
+
+        series: [{
+            name: "{{'Usuario' |_}}",
+            data: JSON.parse($("#calc1_r1_user").text().replaceAll("'","").replaceAll('"','')),
+            color:'var(--color-primary)',
+            marker: {
+                symbol: 'cirlce',
+                width: 16,
+                height: 16
+            }
+        }, {
+            name: "{{'Territorio' |_}}",
+            data: JSON.parse($("#calc1_r1_island").text().replaceAll("'","").replaceAll('"','')),
+            color:'var(--color-text)',
+            marker: {
+                symbol: 'cirlce',
+                width: 16,
+                height: 16
+            }
+        }],
+    });
+            
+    chart1_balears = Highcharts.chart('c1_balearsG', {
+        title: {
+            text: '',
+        },
+        credits: {
+            enabled: false
+        },
+
+        legend: {
+            layout: 'horizontal',
+            align: 'center',
+        },
+        tooltip: {
+            headerFormat: '<b>{series.name}</b><br>',
+            formatter: function() {
+                return '<b>'+this.series.name+'</b><br>'+Highcharts.numberFormat(this.y, 1, ',', '.') + '%';
+                }
+        },
+
+        xAxis: {
+            categories: [2019,2020,2021,2022,2023]
+        },
+
+        yAxis: {
+            labels: {
+                enabled: true,
+                format: "{value}%"
+            },
+            title:{
+                text:false
+            }
+        },
+
+        series: [{
+            name: "{{'Usuario' |_}}",
+            data: JSON.parse($("#calc1_r1_user").text().replaceAll("'","").replaceAll('"','')),
+            color:'var(--color-primary)',
+            marker: {
+                symbol: 'cirlce',
+                width: 16,
+                height: 16
+            }
+        }, {
+            name: "{{'Balears' |_}}",
+            data: JSON.parse($("#calc1_r1_balears").text().replaceAll("'","").replaceAll('"','')),
+            color:'var(--color-text)',
+            marker: {
+                symbol: 'cirlce',
+                width: 16,
+                height: 16
+            }
+        }],
+    }); 
+});
+
+</script>
+{% endput %}

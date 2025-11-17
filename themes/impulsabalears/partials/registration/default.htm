@@ -1,0 +1,131 @@
+<div class="c-modal " data-toggle-class-item="register" data-clickoutside-target>
+    {% flash %}
+        <p
+            data-control="flash-message"
+            class="flash-message fade {{ type == 'error' ? 'danger' : type }}"
+            data-interval="5">
+            {{ message }}
+        </p>
+    {% endflash %}
+    <div class="c-modal__container c-modal__container--m" data-clickoutside>
+        <a class="c-modal__close" data-toggle-class="is-active" data-toggle-class-item="register" data-toggle-close-all
+            data-toggle-class-not-this href="#">
+            <i class="fal fa-times"></i>
+        </a>
+        <a class="c-login__back" href="#" data-toggle-class="is-active" data-toggle-close-all="true"
+            data-toggle-class-item="login"><img class="svg" src="{{ 'assets/images/arrow.svg'|theme }}" /></a>
+        <div class="c-login__title u-align-center">{{'Registro de usuario'|_}}</div>
+        <form id="registerForm"
+              method="POST"
+              data-request="onRegister"
+              data-request-flash
+              data-request-redirect="{{ 'area-privada'|page(false) }}"
+              class="u-pdt-xl">
+            <div class="c-login__container">
+                <div class="c-login__required u-align-right u-mrb-s">* {{'Campos requeridos'|_}}</div>
+                <div class="o-layout o-layout--gutter-m">
+                    <div class="o-layout__item u-1/2@m">
+                        <input class="c-login__input" type="text"  name="first_name" placeholder="{{'Nombre'|_}}*"  />
+                    </div>
+                    <div class="o-layout__item u-1/2@m">
+                        <input class="c-login__input" type="text"  name="last_name" placeholder="{{'Apellidos'|_}}*"  />
+                    </div>
+                    <div class="o-layout__item u-1/2@m">
+                        <input class="c-login__input" type="text"  name="company" placeholder="{{'Empresa'|_}}*"  />
+                    </div>
+                    <div class="o-layout__item u-1/2@m">
+                        <input class="c-login__input" type="text"  name="position" placeholder="{{'Cargo'|_}}*"  />
+                    </div>
+                    <div class="o-layout__item">
+                        <input class="c-login__input" type="text" name="phone" placeholder="{{'Teléfono de contacto'|_}}" />
+                    </div>
+                    <div class="o-layout__item">
+                        <input class="c-login__input" type="text"  name="email" placeholder="{{'Email'|_}}*"  />
+                    </div>
+                    <div class="o-layout__item">
+                        <input class="c-login__input" type="text"  name="email_confirmation" placeholder="{{'Confirmar email'|_}}*"  />
+                    </div>
+                    <div class="o-layout__item">
+                        <input class="c-login__input" type="password"  name="password" placeholder="{{'Contraseña'|_}}*"  />
+                    </div>
+                    <div class="o-layout__item">
+                        <input class="c-login__input" type="password"  name="password_confirmation" placeholder="{{'Confirmar contraseña'|_}}*"  />
+                    </div>
+                    <div class="o-layout__item u-align-right">
+                        {% component 'captcha' %}
+                    </div>
+                    <div class="o-layout__item u-5/6@m u-mrt-l">
+                        <div class="c-login__subtitle">{{'Selecciona las iniciativas de tu interés y mantente al día de
+                            nuestros últimos resultados'|_}}</div>
+                        <div class="c-login__section">
+                            <label class="c-login__check c-login__check--big u-mrt-m u-mrb-s">
+                                <input id="js-select-all" type="checkbox" name="is_newsletter"> <span>{{ 'Acepto recibir todos los boletines periódicos'|_ }}<a
+                                href="{{ 'newsletters'|page }}" class="c-btn--link-arrow c-line-animation--primary c-line-animation c-btn--register-modal-text"> {{'newsletter'|_}}</a></span>
+                            </label>
+                        </div>
+                        <div class="c-login__section u-mrt-m">
+                            <label class="c-login__check c-login__check--big">
+                                <input type="checkbox" name="is_accepted"> {{'Acepto recibir única y exclusivamente los boletines vinculados a los
+                                siguientes intereses'|_}}: </label>
+                            <div class="u-pdl-l u-mrv-s">
+                                <label class="c-login__check c-login__check--big u-mrb-xs">
+                                    <input type="checkbox" name="is_position" class="js-checks"> {{'Posicionamiento competitivo y factores críticos'|_}} </label>
+                                <label class="c-login__check c-login__check--big  u-mrb-xs">
+                                    <input type="checkbox" name="is_specialisation" class="js-checks"> {{'Especialización productiva y clusterización'|_}} </label>
+                                <label class="c-login__check c-login__check--big  u-mrb-xs">
+                                    <input type="checkbox" name="is_dynamics" class="js-checks"> {{'Dinámica empresarial'|_}} </label>
+                                <label class="c-login__check c-login__check--big  u-mrb-xs">
+                                    <input type="checkbox" name="is_exporter" class="js-checks"> {{'Capacidad exportadora'|_}} </label>
+                                <label class="c-login__check c-login__check--big  u-mrb-xs">
+                                    <input type="checkbox" name="is_activation" class="js-checks"> {{'Activación de palancas estratégicas'|_}} </label>
+                            </div>
+                        </div>
+                        <label class="c-login__check c-login__check--big u-mrt-s">
+                            <input type="checkbox" name="is_events"> <b>{{'Recibe invitaciones e información sobre nuestros eventos'|_}}</b>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="c-login__bottom o-layout u-flex-middle u-mrt-l">
+                <div class="o-layout__item u-1/2 u-1/3@m">
+                    <input class="c-btn--text c-btn--mid" type="submit" value="{{'Registrarse'|_}}" />
+                </div>
+                <div class="o-layout__item u-1/2 u-2/3@m u-flex u-flex-right">
+                    <label class="c-login__check">
+                        <input type="checkbox" name="legal"> <span>{{'He leido y acepto la'|_}} <a class="c-btn--link-arrow c-line-animation--primary c-line-animation c-btn--register-modal" href="{{ 'politica-privacidad'|page }}" target="_blank">{{'Política de privacidad'|_}}</a></span>
+                    </label>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% put scripts %}
+    <script>
+        $(document).ready(function() {
+            $('#js-select-all').click(function (e) {
+                let value;
+                value = $(e.target).is(':checked');
+
+                $('.js-checks').each(function () {
+                    $(this).prop('checked', value).trigger('change');
+                })
+            })
+            $('.js-checks').click(function (e) {
+                let value;
+                value = $(e.target).is(':checked');
+                if (!value) {
+                    $('#js-select-all').prop('checked', value).trigger('change');
+                }
+            })
+        });
+        $(window).on('ajaxInvalidField', function(event, fieldElement, fieldName, errorMsg, isFirst) {
+            let count = 0
+            $(".g-recaptcha").each(function () {
+                grecaptcha.reset(count)
+                count++
+            });
+        });
+    </script>
+{% endput %}

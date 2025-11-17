@@ -1,0 +1,21 @@
+url = "/area-privada/aplicaciones/empresa"
+layout = "area-privada"
+title = "Aplicación"
+
+[ApplicationDetails]
+slug='empresa-info'
+
+[EmpresaGestionInfo]
+[EmpresaEstructuraInfo]
+[EmpresaDinamicaInfo]
+
+[viewBag]
+localeUrl[ca] = "/area-privada/aplicacions/empresa"
+localeTitle[ca] = "Aplicació"
+
+==
+
+{% component 'ApplicationDetails' %}
+{% partial 'components/contactBannerAp' %}
+
+

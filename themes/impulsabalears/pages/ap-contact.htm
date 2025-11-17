@@ -1,0 +1,20 @@
+url = "/area-privada/contacto"
+layout = "area-privada"
+title = "Contacto - Area Privada"
+
+[MailContact]
+
+[viewBag]
+localeUrl[ca] = "/area-privada/contacte"
+localeTitle[ca] = "Contacte"
+==
+<div class="o-wrapper o-wrapper--l u-pdt-xxxh u-mrt-s u-mrt-xxxh@s">
+    <div class="c-title--v7 u-mrb-xxxl" style="padding-top: 100px; margin-top: -100px;">
+        <h1>{{ 'Contacto'|_ }}</h1>
+    </div>
+    <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+        <li><a href="{{ 'area-privada' | page }}">{{ 'Área Privada'|_ }}</a></li>
+        <li class="active">{{ 'Contacto'|_ }}</li>
+    </ul>
+</div>
+{% component 'MailContact' %}

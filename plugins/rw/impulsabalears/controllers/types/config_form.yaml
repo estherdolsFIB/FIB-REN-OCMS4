@@ -1,0 +1,10 @@
+name: Types
+form: $/rw/impulsabalears/models/type/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Type
+defaultRedirect: rw/impulsabalears/types
+create:
+    redirect: 'rw/impulsabalears/types/update/:id'
+    redirectClose: rw/impulsabalears/types
+update:
+    redirect: rw/impulsabalears/types
+    redirectClose: rw/impulsabalears/types

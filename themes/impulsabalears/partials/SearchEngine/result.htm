@@ -1,0 +1,28 @@
+<div class="o-wrapper o-wrapper--l">
+    <form method="POST"
+          data-request="onSearchWithRedirect"
+          data-request-update="SearchEngine/searchResult: '#search-results'"
+          data-request-redirect="{{ 'resultados-busqueda'|page }}"
+          data-request-flash
+          class="u-mrv-xl">
+        <div class="c-login__input c-modal__group u-pd-none">
+            <img class='svg' src="{{'assets/images/search.svg'|theme}}">
+            <input name="search" type="text" placeholder="Buscar" value="{{ search }}" />
+            <input type="submit" hidden />
+        </div>
+<!--        <div class="c-login__section u-flex u-flex-inline u-flex-between u-mrt-m">
+                <label class="c-login__check c-login__check&#45;&#45;big u-mrh-m u-mrb-xs">
+                    <input type="checkbox" name="is_position"> {{ 'Eventos'|_ }} </label>
+                <label class="c-login__check c-login__check&#45;&#45;big  u-mrh-m u-mrb-xs">
+                    <input type="checkbox" name="is_specialisation"> {{ 'Notícias'|_ }} </label>
+                <label class="c-login__check c-login__check&#45;&#45;big  u-mrh-m u-mrb-xs">
+                    <input type="checkbox" name="is_dynamics"> {{ 'En los medios'|_ }} </label>
+                <label class="c-login__check c-login__check&#45;&#45;big  u-mrh-m u-mrb-xs">
+                    <input type="checkbox" name="is_exporter"> {{ 'Iniciativas estratégicas'|_ }} </label>
+        </div>-->
+    </form>
+
+    <div id="search-results">
+        {% partial 'SearchEngine/searchResult' %}
+    </div>
+</div>

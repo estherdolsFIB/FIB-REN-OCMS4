@@ -1,0 +1,7 @@
+{% set header = __SELF__.header %}
+
+{% if header.image %}
+    <img src="{{header.image.getThumb(1500, 400, 'crop')}}" alt="{{header.title}}">
+{% endif %}
+<h2>{{header.title}}</h2>
+<h3>{{header.subtitle}}</h3>

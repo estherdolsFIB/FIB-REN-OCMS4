@@ -1,0 +1,45 @@
+<div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+    {% for voice in voices %}
+        <div class="o-layout__item u-1/3@m" style="z-index: 1 !important;">
+            <div class="c-prensa__item">
+                {% if voice.voice_foto %}
+                <picture class="u-images u-images--75">
+                    <img src="{{ voice.voice_foto.thumb(auto,auto) }}" alt="{{ voice.title|striptags|raw }}" />
+                </picture>
+                {% endif %}
+                <div class="u-pd-m u-flex@m u-flex-column@m u-flex-between@m c-prensa__container">
+                    <div>
+                        <p class="c-prensa__item--text u-mrb-s">{{ voice.voice|striptags('<strong><em><u>')|raw }} · {{ voice.company.name|striptags('<strong><em><u>')|raw }}</p>
+                        <p class="c-prensa__item--subtext u-mrb-s">{{ voice.title|striptags('<strong><em><u>')|raw }}</p>
+                    </div>
+                    <div>
+                        {% if voice.is_soon %}
+                        <p class="c-prensa__item--date u-mrb-m"> {{ 'Próximamente'|_ }} </p>
+                        {% else %}
+                        <a class="c-prensa__item--link c-line-animation c-line-animation--primary u-mrb-m" href="{{ 'reN/voz-circular'|page({slug: voice.slug}) }}"> {{ 'Descubrir'|_ }} </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+<div class="u-align-center u-1/1 u-mrt-xxh u-mrb-xl" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-accordion__pagination u-flex u-flex-center u-pdh-l u-mrb-m">
+        {% if voices.hasPages %}
+            {# {% if voices.currentPage > 1 %}
+            <a href="{{ voices.previousPageUrl }}" rel="prev"><</a>
+            {% else %}
+            <span class="disabled"><</span>
+            {% endif %} #}
+            {% for page in range(1, voices.lastPage) %}
+            <a class="{{ voices.currentPage == page ? 'active' : '' }}"  href="{{ voices.url(page) }}">{{ page }}</a>
+            {% endfor %}
+            {# {% if voices.hasMorePages %}
+            <a href="{{ voices.nextPageUrl }}" rel="next" >></a>
+            {% else %}
+            <span class="disabled">></span>
+            {% endif %} #}
+        {% endif %}
+    </div>
+</div>

@@ -1,0 +1,59 @@
+fields:
+    apa_id:
+        label: APA
+        options:
+            - '-'
+            - Agua
+            - Energía
+            - Alimentos
+            - Materiales
+            - Movilidad
+            - Territorio-mar
+        showSearch: true
+        span: auto
+        type: dropdown
+    last_update:
+        label: 'Última Actualización'
+        span: auto
+        type: text
+    direction:
+        label: Dirección
+        options:
+            - n.d.
+            - 'No adecuada'
+            - Neutra
+            - Adecuada
+        showSearch: true
+        span: auto
+        type: dropdown
+    speed:
+        label: Velocidad
+        span: auto
+        options:
+            - n.d.
+            - 'No adecuada'
+            - Neutra
+            - Adecuada
+        showSearch: true
+        type: dropdown
+    title:
+        label: Título
+        span: full
+        type: text
+    dashboard:
+        label: Dashboard
+        size: large
+        span: full
+        type: textarea
+    status:
+        label: Activa
+        span: auto
+        type: checkbox
+    in_list:
+        label: '¿Debe aparecer en la lista?'
+        span: auto
+        type: checkbox
+    subtitle:
+        label: 'Subtítulo [ID para ocultos]'
+        span: full
+        type: text

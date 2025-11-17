@@ -1,0 +1,32 @@
+<div class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary" data-aos="fade-up" data-aos-duration="1000">
+    <p>
+        {{ 'Conoce la actuación anual a través de nuestras'|_ }}
+        <a  href="#" data-toggle-class="is-active" data-toggle-class-item="modal-memories" data-toggle-class-not-this>{{ 'memorias'|_ }}</a>.
+    </p>
+    <p class="u-flex u-flex-middle">
+        <img class="u-images u-images--svg u-mrr-xs" src="{{ 'assets/images/nube-secondary.svg'|theme }}" alt="">
+        <!--<a class="bold u-flex u-flex-middle u-color-secondary c-line-animation c-line-animation--secondary" href="{% if this.site.code == 'es' %}{{current_memory.pdf_es.path}}{% elseif this.site.code == 'ca' %}{{current_memory.pdf_ca.path}}{% endif %}" target="_blank"> {{ 'Descarga la Memoria 2021'|_ }}</a>-->
+        <a class="bold u-flex u-flex-middle u-color-secondary c-line-animation c-line-animation--secondary" href="{{ 'memorias/memoria-2024'|page }}" target="_blank"> {{ 'Accede la Memoria 2024'|_ }}</a>
+    </p>
+</div>
+
+<!-- Memorias -->
+<div class="c-modal" data-toggle-class-item="modal-memories" data-clickoutside-target>
+    <div class="c-modal__container" data-clickoutside>
+        <a class="c-modal__close" data-toggle-class="is-active" data-toggle-class-item="modal-memories" data-toggle-class-not-this href="#">
+            <i class="fal fa-times"></i>
+        </a>
+        <div class="o-wrapper o-wrapper--l u-pdv-l u-mrb-xs">
+            <div class="c-title--v1 u-font-size-xxl u-mrb-l">{{ 'Nuestras memorias'|_ }}</div>
+            <div>
+                <ul class="c-memories__list">
+                    {% for memory in memories %}
+                    <li class="u-mrb-s"> <a href="{% if this.site.code == 'es' %}{{ memory.pdf_es.path }}{% elseif this.site.code == 'ca' %}{{ memory.pdf_ca.path }}{% endif %}" target="_blank">{{ memory.name }}</a>  </li>
+                    {% endfor %}
+                    <li class="u-mrb-s"> <a href="{{ 'memorias/memoria-2023'|page }}" target="_blank">{{'Memoria' |_}} 2023</a>  </li>
+                    <li class="u-mrb-s"> <a href="{{ 'memorias/memoria-2024'|page }}" target="_blank">{{'Memoria' |_}} 2024</a>  </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

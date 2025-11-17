@@ -1,0 +1,10 @@
+name: ContactMails
+form: $/rw/impulsabalears/models/contactmail/fields.yaml
+modelClass: Rw\Impulsabalears\Models\ContactMail
+defaultRedirect: rw/impulsabalears/contactmails
+create:
+    redirect: 'rw/impulsabalears/contactmails/update/:id'
+    redirectClose: rw/impulsabalears/contactmails
+update:
+    redirect: rw/impulsabalears/contactmails
+    redirectClose: rw/impulsabalears/contactmails

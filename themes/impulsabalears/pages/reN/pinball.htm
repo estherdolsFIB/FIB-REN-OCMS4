@@ -1,0 +1,105 @@
+title = "Pinball turístico"
+layout = "default"
+url = "/reN/pinball"
+
+[viewBag]
+localeUrl[ca] = "/reN/pinball"
+
+[RenPinballDetails]
+==
+
+<div class="u-position-relative c-banner-heading u-flex u-flex-middle">
+    {% component 'pageHeaderDetails' %}
+    <div class="o-wrapper o-wrapper--l u-pdv-xxh">
+        <div class="u-color-shade-0 c-banner-heading__title u-mrb-xl">
+            {% for text in texts %}
+                {% if text.key == 'reN-pinball-title' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <div style="position: absolute; top: 0; right:0; z-index: -1; max-width: 40%;  margin-bottom: 0px;  width: 100%; margin-top: 280px; margin-right: -320px; opacity: 0.5;" >
+        {% partial 'componentsREN/headerSvgREN' %}
+        </div>
+</div>
+
+<div class="u-pdb-xxh">
+    <div class="o-wrapper o-wrapper--l u-pdt-l u-pdb-xxh">
+        <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+            <li><a href="{{ 'index'|page }}">{{ 'Home'|_ }}</a></li>
+            <li><a href="{{ 'reN/reN'|page }}" style="text-transform: none;">{{ 're<sup>N</sup>'|_ }}</a></li>
+            <li class="active" >{{ 'Pinball turístico'|_ }}</li>
+        </ul>
+    </div>
+    <div class="o-wrapper o-wrapper--l " data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m">
+            {% for text in texts %}
+                {% if text.key == 'reN-pinball-title' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-description--v1" data-aos-delay="300">
+            {% for text in texts %}
+                {% if text.key == 'reN-pinball-content' %}
+                    {{ text.content|raw }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-description--v1" data-aos-delay="300">&nbsp;</div>
+        <div  data-aos-delay="300">
+
+            <iframe id="circhotframe" style="width:1170px" height="700" src="{% if this.site.code == 'es' %} /october_apps/pinball/pinball_def.html {% else %} /october_apps/pinball_ca/pinball_def.html {% endif %}" frameborder="0" scrolling="no" allowfullscreen="allowfullscreen"></iframe>
+        </div>
+        <div class="c-description--v1">
+            <div class="c-box-pinballDetail c-box-pinballDetail__container" style="max-width: 1170px;">
+                <div class="c-box-pinballDetail__container-inside">
+                    <div class="u-bg-color-shade-0 u-pd-l" style="text-align: left;">
+                        <hr class="lineaHoritzontal lineaHoritzontal__left">
+                        <span class=" c-title--v1 pinballDetail__title">{{ 'Y tú, ¿A qué te dedicas?' |_ }}</span>
+                        <hr class="lineaHoritzontal lineaHoritzontal__right">
+                        <br/><br/>
+                        <p style="font-weight: normal;margin-bottom: 50px;">{{ 'Descubre la partida de tu rama de actividad:'|_ }}
+                            <select class="selector-rama" id="selector_rama" name="selector_rama"
+                                data-request="RenPinballDetails::onFilter"
+                                data-trigger=".selector_rama"
+                                data-trigger-condition="selected"
+                                data-request-update="componentsREN/pinballResults: '#resultsPinball'">
+                                <option value="">{{ 'Selecciona tu rama de actividad' |_ }}</option>
+                                {% for branch in branches %}
+                                {% set companies = branch.companies %}
+                                    <option value="{{ branch.id }}">{{ branch.activity_branch |raw}}</option>
+                                {% endfor %}
+                            </select>
+                        </p>
+                        <div id="resultsPinball">
+                            {% partial 'componentsREN/pinballResults' %}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <ul class="c-box-icg__list">
+        <li class="u-mrb-xs c-doc--resources"><a href="{% if this.site.code == 'es' %} https://impulsabalears.org/pdf/reN/PINBALL_Metodologia_es.pdf {% else %} https://impulsabalears.org/pdf/reN/PINBALL_Metodologia_ca.pdf {% endif %}" target="_blank">{{ 'Sobre el Pinball turístico de IMPULSA BALEARS' |_ }}</a></li>
+    </ul>
+    </div>
+
+    </div>
+
+<div class="c-contact-banner--no-margin">
+    {% partial 'componentsREN/contactBannerRENEscaparate' %}
+    </div>
+
+{% put scripts %}
+<script>
+    $.request('RenPinballDetails::onFilter', {
+        update: {
+            'componentsREN/pinballResults': '#resultsPinball'
+        }
+    });
+
+</script>
+{% endput %}

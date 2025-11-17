@@ -1,0 +1,26 @@
+fields:
+    hackathon:
+        label: Hackathon
+        nameFrom: id
+        descriptionFrom: title
+        span: auto
+        type: relation
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+    type:
+        label: Tipo
+        span: auto
+        options:
+            - '-'
+            - 'Innovation partner'
+            - Sponsor
+        showSearch: true
+        type: dropdown
+    sponsor_type:
+        label: 'Tipo colaboración'
+        span: auto
+        type: text

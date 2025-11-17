@@ -1,0 +1,4 @@
+title: MeetingxEventPhotos
+modelClass: Rw\Impulsabalears\Models\MeetingxEventPhoto
+toolbar:
+    buttons: reorder_toolbar

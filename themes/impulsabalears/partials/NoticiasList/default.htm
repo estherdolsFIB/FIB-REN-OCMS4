@@ -1,0 +1,57 @@
+
+<div class="o-wrapper o-wrapper--l u-pdv-l">
+    <div class="js-tab-container u-font-size-m">
+        <ul class="js-years-list c-tabs__list u-align-center js-tab-selector u-flex">
+            {% for year in years %}
+                <li class="u-mrr-s">
+                    <a class="{% if loop.index == 1 %}is-active{% endif %}"
+                       data-request="NoticiasList::onChangeYear"
+                       data-request-data="year: '{{ year }}'"
+                       data-request-update="NoticiasList/list: '#js-content'"
+                       href="#"
+                       data-target="tab{{ year }}"
+                    >{{ year }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+        <div class="u-pdv-xl">
+            <div class="{% if loop.index == 1 %}is-active{% endif %}" id="js-content">
+                {% partial '@list' %}
+            </div>
+        </div>
+    </div>
+</div>
+<div class="
+    c-grid-items__patron
+    c-grid-items__patron--gray
+    c-grid-items__patron--left
+    c-prensa__patron
+"></div>
+
+{% put scripts %}
+    <script>
+        $('body').on('click', '.c-accordion__pagination a', function (event) {
+            var page = $(this).text();
+            let year = $('.js-years-list').find('.is-active').text();
+            console.log(year);
+            event.preventDefault();
+
+            if ($(this).attr('href') != '#') {
+                $.request('onPartialPagination', {
+                    data: {
+                        page: page,
+                        year: year
+                    },
+                    update: { 'NoticiasList/list': '#js-content'},
+                });
+
+                setTimeout(function () {
+                        let offset = $('.c-newsletter__years').offset().top - 100;
+                        $("html, body").animate({
+                            scrollTop: offset
+                        }, 500);
+                }, 200);
+            }
+        });
+    </script>
+{% endput %}

@@ -1,0 +1,25 @@
+fields:
+    voice:
+        label: 'Voz circular'
+        nameFrom: voice
+        descriptionFrom: voice
+        span: auto
+        type: relation
+    number:
+        label: 'Num. pregunta'
+        span: auto
+        type: number
+    question:
+        label: Pregunta
+        size: large
+        span: full
+        type: richeditor
+    response:
+        label: Respuesta
+        size: large
+        span: full
+        type: richeditor
+    is_download:
+        label: '¿Acceso descarga?'
+        span: auto
+        type: checkbox

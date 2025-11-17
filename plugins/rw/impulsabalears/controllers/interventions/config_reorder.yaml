@@ -1,0 +1,4 @@
+title: Interventions
+modelClass: Rw\Impulsabalears\Models\Intervention
+toolbar:
+    buttons: reorder_toolbar

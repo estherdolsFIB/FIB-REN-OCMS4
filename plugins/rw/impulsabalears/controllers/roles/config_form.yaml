@@ -1,0 +1,10 @@
+name: Roles
+form: $/rw/impulsabalears/models/role/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Role
+defaultRedirect: rw/impulsabalears/roles
+create:
+    redirect: 'rw/impulsabalears/roles/update/:id'
+    redirectClose: rw/impulsabalears/roles
+update:
+    redirect: rw/impulsabalears/roles
+    redirectClose: rw/impulsabalears/roles

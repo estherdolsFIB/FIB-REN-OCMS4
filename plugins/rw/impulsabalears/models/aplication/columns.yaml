@@ -1,0 +1,63 @@
+columns:
+    id:
+        label: id
+        type: number
+        searchable: true
+        invisible: true
+        sortable: true
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        type: text
+        searchable: true
+        invisible: false
+        sortable: true
+    slug:
+        label: 'rw.impulsabalears::lang.fields.slug'
+        type: text
+        searchable: true
+        sortable: true
+    short_description:
+        label: 'rw.impulsabalears::lang.fields.short_description'
+        type: text
+        searchable: true
+        invisible: true
+        sortable: true
+    definition:
+        label: 'rw.impulsabalears::lang.fields.definition'
+        type: text
+        searchable: true
+        invisible: true
+        sortable: true
+    offering:
+        label: 'rw.impulsabalears::lang.fields.offering'
+        type: text
+        searchable: true
+        invisible: true
+        sortable: true
+    comment:
+        label: 'rw.impulsabalears::lang.fields.aplication_comment'
+        type: text
+        searchable: true
+        invisible: true
+        sortable: true
+    is_patrono:
+        label: 'rw.impulsabalears::lang.fields.aplication_is_patrono'
+        type: switch
+        searchable: true
+        sortable: true
+    is_new:
+        label: 'rw.impulsabalears::lang.fields.is_new'
+        type: switch
+        searchable: true
+        sortable: true
+    is_active:
+        label: 'rw.impulsabalears::lang.fields.is_active'
+        type: switch
+        searchable: true
+        sortable: true
+    sort_order:
+        label: 'rw.impulsabalears::lang.impulsabalears.sort_order'
+        type: number
+        searchable: true
+        invisible: true
+        sortable: true

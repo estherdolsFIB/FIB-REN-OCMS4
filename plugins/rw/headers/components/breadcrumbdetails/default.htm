@@ -1,0 +1,8 @@
+{% set breadCrumbs = __SELF__.breadCrumbs %}
+<nav class="c-breadcrumbs js-breadcrumbs" data-rw-breadcrumbs='{{richSnippet|raw}}'>
+    <ol class="c-breadcrumbs__list o-wrapper o-wrapper--l">
+        {% if breadCrumbs %}
+            {% partial __SELF__ ~ '::' ~ 'breadcrumb' item=breadCrumbs %}
+        {% endif %}
+    </ol>
+</nav>

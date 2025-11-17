@@ -1,0 +1,4 @@
+title: CorporativeColors
+modelClass: Rw\Impulsabalears\Models\CorporativeColor
+toolbar:
+    buttons: reorder_toolbar

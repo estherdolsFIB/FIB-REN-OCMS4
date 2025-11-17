@@ -1,0 +1,33 @@
+# ===================================
+#  Column Definitions
+# ===================================
+
+columns:
+    classification:
+        label: Clasificación
+        searchable: true
+    type:
+        label: Tipo
+        searchable: true
+    year:
+        label: Año
+        searchable: true
+    published_at:
+        label: Fecha
+        searchable: true
+    media:
+        label: Medio de comunicación
+        searchable: true
+    title:
+        label: Título
+        searchable: true
+    author:
+        label: Autor
+        searchable: true
+    link:
+        label: LINK
+        searchable: true
+    timing:
+        label: Minutaje
+        searchable: true
+

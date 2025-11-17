@@ -1,0 +1,254 @@
+<!-- test radarchart-->
+
+<div class="o-layout o-layout--gutter-l">
+
+    <div class="o-layout__item u-2/2@s">
+        <!--<form method="POST" id="ICGSpiderSel"
+              data-request="IcgRadarInfo::onFilter"
+              data-request-update="'Aplicacions/ICG/spiderChartDetail': '#radarChartICG'"
+              data-request-success="addDataset()"
+              class="
+                o-layout o-layout--gutter-l
+                c-contact-form
+                u-flex-right@m u-flex-center
+            ">-->
+            <select style="float: left;" class="selector-rama" id="SelRegionsICG" name="SelRegionsICG" multiple
+            data-request="IcgRadarInfo::onFilter"
+            data-trigger=".selector_rama"
+            data-trigger-condition="selected"
+            data-request-update="Aplicacions/ICG/spiderChartDetail: '#radarChartICG'"
+            data-request-success="addDataset()">
+                <optgroup label="{{'Sets competitivos'|_}}">
+                {% for set in ICGSetSelector %}
+                        <option value="{{ set.set_code }}">{{ set.set_name }}</option>
+                    {% endfor %}
+                </optgroup>
+            <!--<option disabled selected value="">{{ 'Selecciona una región' |_ }}</option>-->
+            {% set country= ICGRegionsSelector[0].icgcountry.country_code %}
+            {% set i = 0 %}
+                {% for regio in ICGRegionsSelector %}
+                    {% if (regio.icgcountry.country_code !=country) %}
+                        </optgroup>
+                    {% endif %}
+                    {% if (regio.icgcountry.country_code !=country or i==0) %}
+                    <optgroup label="{{ regio.icgcountry.country_desc }}">
+                    {% endif %}
+                    <option value="{{ regio.nuts }}">{{ regio.region }}</option>
+                    {% set country = regio.icgcountry.country_code %}
+                     {% set  i = i + 1 %}
+                {% endfor %}
+                </optgroup>
+            </select>
+            <!--<select class="selector-rama" id="SelRegionsICG" name="SelRegionsICG">
+                <option disabled selected value="">{{ 'Selecciona una región' |_ }}</option>
+                {% for regio in ICGRegionsSelector %}
+                    <option value="{{ regio.nuts }}">{{ regio.region }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="u-uppercase c-btn c-btn--primary u-mrh-xs">Filtrar</button>
+        </form>-->
+    </div>
+        <div  id="radarLabels" style="display: none;">{{ ICGSpiderLabels[this.site.code]|json_encode() }}</div>
+        <div  id="radarBalears" style="display: none;">{{ ICGSpiderBalears|json_encode() }}</div>
+    <div class="o-layout__item u-1/2@s" style="min-height: 650px;">
+        <canvas id="radarChart"></canvas>
+    </div>
+
+    <div class="o-layout__item u-1/2@s" id="radarChartICG">
+        {% partial 'Aplicacions/ICG/spiderChartDetail' ICGspiderBalearsDetail=ICGspiderBalearsDetail  %}
+    </div>
+</div>
+
+{% put scripts %}
+    <script>
+         //$(document).ready(function(){
+            var labels = JSON.parse($("#radarLabels").text());
+
+            const dades = {
+                    labels:labels,
+                    datasets: [{
+                        label: 'Balears',
+                        data: JSON.parse($("#radarBalears").text()),//[42.3, 41.6, 67.8, 67.6, 56.5, 40, 49.5, 25.2, 62.6, 43.1, 37.1],//@json($data['data']),
+                        borderColor: '#ffa101',
+                        backgroundColor: 'transparent',
+                        pointBackgroundColor: '#FFA101',
+                        borderWidth: 1
+                    },
+                    /*{
+                        label: 'Patata',
+                        data: [43.4, 41.6, 52.3, 58.5, 56.5, 46.7, 26.4, 32.7, 57.7, 21, 24.8],//@json($data['data']),
+                        backgroundColor: 'transparent',
+                        borderColor: '#999999',
+                        pointBackgroundColor: '#999999',
+                        borderWidth: 1
+                    }*/]
+                };
+
+            var ctx = document.getElementById('radarChart').getContext('2d');
+            var myChart = new Chart(ctx, {
+                type: 'radar',
+                data: dades,
+                options: {
+                    scales: {
+                        r: {
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            angleLines:{
+                                color:['black','#dedede','#dedede','#dedede','#dedede','#dedede','black','#dedede','#dedede','#dedede','black','#dedede','#dedede','#dedede'],
+                            },
+                            pointLabels:{
+                            font: labels.map(l => ({
+                                weight: l == 'Subíndice I' || l == 'Subíndice II' || l == 'Subíndice III' ? 'bold' : 'normal'
+                            })),
+                            //centerPointLabels: true,
+                            },
+                            ticks: {
+                                font:{
+                                    size:10
+                                },
+                                //stepSize: 20,
+                                display:false
+                            },
+                            alignToPixels:true
+                        }
+                    },
+
+                    interaction: {
+                        mode:'index'
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                // This more specific font property overrides the global property
+                                font: {
+                                    size: 12,
+                                    family:'Inter,Arial,sans-serif'
+                                },
+                                boxWidth: 10,
+                                boxHeight: 10,
+                                usePointStyle: true,
+                                pointStyle: 'circle',
+                                padding: 10,
+                            },
+                            position:'bottom',
+                        },
+                        tooltip: {
+                            backgroundColor:'#fff',
+                            bodyColor: '#444',
+                            titleColor: '#444',
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            borderWidth: 1,
+                            borderColor: '#444',
+                            yAlign: 'center',
+                            xAlign: 'center',
+                            callbacks:{
+                                label:function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label = context.dataset.label + ": " + context.raw.toFixed(1);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                /*** selector múltiple ***/
+            });
+
+
+        $(document).ready(function(){
+            $("#SelRegionsICG").multiselect({
+                columns:1,
+                search:true,
+                texts:{
+                    placeholder : "{{'Selecciona tus regiones/sets competitivos (máximo 2)'|_}}",
+                    search: "{{'Buscar'|_}}"
+                },
+                selectAll: false,
+                maxItems:true,
+                maxItemCount:2,
+                onOptionClick: function( element, option ) {
+                    var maxSelect = 2;
+
+                    // too many selected, deselect this option
+                    if( $(element).val().length > maxSelect ) {
+                        if( $(option).is(':checked') ) {
+                            var thisVals = $(element).val();
+
+                            thisVals.splice(
+                                thisVals.indexOf( $(option).val() ), 1
+                            );
+
+                            $(element).val( thisVals );
+
+                            $(option).prop( 'checked', false ).closest('li')
+                                .toggleClass('selected');
+                        }
+                    }
+                    // max select reached, disable non-checked checkboxes
+                    else if( $(element).val().length == maxSelect ) {
+                        $(element).next('.ms-options')
+                            .find('li:not(.selected)').addClass('disabled')
+                            .find('input[type="checkbox"]')
+                                .attr( 'disabled', 'disabled' );
+                    }
+                    // max select not reached, make sure any disabled
+                    // checkboxes are available
+                    else {
+                        $(element).next('.ms-options')
+                            .find('li.disabled').removeClass('disabled')
+                            .find('input[type="checkbox"]')
+                                .removeAttr( 'disabled' );
+                    }
+                }
+            });
+        });
+
+
+
+        function addDataset(){
+            var dadesRegio1 = JSON.parse($("#radarRegion").text());
+            var dadesRegio2 = JSON.parse($("#radarRegion2").text());
+            //var seleccio = $( "#SelRegionsICG option:selected" );
+          //  console.log(seleccio);
+            var newDataset=null, newDataset2=null;
+            if (dadesRegio1!="" && dadesRegio1!="[]"){
+                newDataset={
+                    label: $("#ICGspiderRegionDetail").text(),
+                    data: JSON.parse($("#radarRegion").text()),//[42.3, 41.6, 67.8, 67.6, 56.5, 40, 49.5, 25.2, 62.6, 43.1, 37.1],//@json($data['data']),
+                    borderColor: '#666',
+                    borderDash:[4],
+                    backgroundColor: 'transparent',
+                    pointBackgroundColor: '#666',
+                    borderWidth: 1
+                };
+            }
+            if (dadesRegio2!="" && dadesRegio2!=null && dadesRegio2!="[]"){
+                newDataset2={
+                    label: $("#ICGspiderRegionDetail2").text(),
+                    data: JSON.parse($("#radarRegion2").text()),//[42.3, 41.6, 67.8, 67.6, 56.5, 40, 49.5, 25.2, 62.6, 43.1, 37.1],//@json($data['data']),
+                    borderColor: '#cd5b1c',
+                    borderDash:[4],
+                    backgroundColor: 'transparent',
+                    pointBackgroundColor: '#cd5b1c',
+                    borderWidth: 1
+                };
+            }
+            myChart.data.datasets.splice(1, 2);
+            myChart.data.datasets.push(newDataset);
+
+            if (dadesRegio2!="" && dadesRegio2!=null && dadesRegio2!="[]"){
+                myChart.data.datasets.push(newDataset2);
+            }
+            myChart.update();
+
+        }
+
+    </script>
+{% endput %}

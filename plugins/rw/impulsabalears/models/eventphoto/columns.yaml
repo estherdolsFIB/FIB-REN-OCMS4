@@ -1,0 +1,11 @@
+columns:
+    id:
+        label: id
+        type: number
+    name:
+        label: 'rw.impulsabalears::lang.plugin.name'
+        type: text
+    event_id:
+        label: evento
+        type: number
+        select: 'case when (event_id = ''1'') then ''ICM 2025'' when (event_id = ''2'') then ''Sabadell · Industrias creativas'' END'

@@ -1,0 +1,119 @@
+
+<div id="tableAPA">
+    
+    <div id="llegenda" class="c-circular-llegenda">
+        {{ 'Valoración: +' |_ }}
+        <div style="margin-left: 10px;" class="c-circular-legend c-circular-legend--taronja"></div>
+        <div style="margin-left: 10px;" class="c-circular-legend c-circular-legend--gris"></div>
+        <div style="margin-left: 10px; margin-right: 10px;" class="c-circular-legend c-circular-legend--negre"></div> 
+        -
+    </div>
+
+    <table class="c-circular-table">
+        <thead>
+            <th colspan="2" class="u-align-left">
+                <span data-tooltip="APAs" class="c-tooltip-info js-tooltip u-uppercase">
+                    {{ 'Ámbitos prioritarios de acción' |_ }}
+                    <img data-tooltip="APAs" class="js-tooltip" style="width:20px;" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" />
+                </span>
+            </th>
+            <th>
+                <span data-tooltip="direccionCircular" class="c-tooltip-info js-tooltip u-uppercase">
+                    {{ 'Dirección' |_ }} 
+                    <img data-tooltip="direccionCircular" class="js-tooltip" style="width:20px;" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" />
+                </span>
+            </th>
+            <th>
+                <span data-tooltip="velocidadCircular" class="c-tooltip-info js-tooltip u-uppercase">
+                    {{ 'Velocidad' |_ }}
+                    <img data-tooltip="velocidadCircular" class="js-tooltip" style="width:20px;" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" />
+                </span>
+            </th>
+            <th>
+                <span class="c-tooltip-info js-tooltip">{{ 'Última actualización' |_ }}</span>
+                
+            </th>
+            <th style="width:50px;"></th>
+        </thead>
+        <tbody>
+            {% for apa in circularApas %}
+                {% if apa.in_list %}
+                    {% set icon = 'assets/images/apas/apa' ~ apa.apa_id ~'.svg' %}
+                    
+                    {% set direction = '<div class="c-circular-marcador c-circular-marcador--taronja" onmouseover="show(\'tooltip_3\');" onmouseout="hide(\'tooltip_3\');"></div>' %}
+                    {% if apa.direction == 0 %}
+                        {% set direction = '<span style="cursor:default" onmouseover="show(\'tooltip_4\');" onmouseout="hide(\'tooltip_4\');">-</span>' %}
+                    {% elseif apa.direction == '1' %}
+                        {% set direction = '<div class="c-circular-marcador c-circular-marcador--negre" onmouseover="show(\'tooltip_1\');" onmouseout="hide(\'tooltip_1\');"></div>' %}
+                    {%  elseif apa.direction ==  '2' %}
+                        {% set direction = '<div class="c-circular-marcador c-circular-marcador--gris" onmouseover="show(\'tooltip_2\');" onmouseout="hide(\'tooltip_2\');"></div>' %}
+                    {% endif %}
+
+                        {% set speed = '<div class="c-circular-marcador c-circular-marcador--taronja" onmouseover="show(\'tooltip_3\');" onmouseout="hide(\'tooltip_3\');"></div>' %}
+                    {% if apa.speed == 0 %}
+                        {% set speed = '<span style="cursor:default" onmouseover="show(\'tooltip_4\');" onmouseout="hide(\'tooltip_4\');">-</span>' %}
+                    {% elseif apa.speed == '1' %}
+                        {% set speed = '<div class="c-circular-marcador c-circular-marcador--negre" onmouseover="show(\'tooltip_1\');" onmouseout="hide(\'tooltip_1\');"></div>' %}
+                    {%  elseif apa.speed ==  '2' %}
+                        {% set speed = '<div class="c-circular-marcador c-circular-marcador--gris" onmouseover="show(\'tooltip_2\');" onmouseout="hide(\'tooltip_2\');"></div>' %}
+                    {% endif %}
+
+                    <tr>
+                        <td style="width:70px;"><img style="width:50px" src="{{ icon |theme }}" alt="" /></td>
+                        <td class="u-align-left">{{ apas[apa.apa_id-1].description }}</td>
+                        <td>{{ direction |raw }}</td>
+                        <td>{{ speed |raw }}</td>
+                        <td>{{ apa.last_update | raw }}</td>
+                        <td>
+                            <img onclick="changeDiv('APA', '{{apa.dashboard}}')"
+                                style="width:30px; cursor:pointer;" 
+                                src="{{ 'assets/images/areaPrivada/go_in.svg'|theme }}" alt="" />
+                        </td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+           
+        </tbody>
+    </table>
+</div>
+
+<div id="frameAPA" style="display:none;">
+    <div style="text-align: right; margin-top:15px; margin-bottom:15px; margin-right: 5px;">
+        <a class="c-btn c-btn--APA c-btn--fw-mb u-mrb-xs u-mrb-none@s" style="font-size:var(--font-size-s)" onclick="changeDiv('CA','')">
+            {{ 'Vuelve al cuadro de mandos' |_ }}
+        </a>
+    </div>
+    <iframe id="frame_powerBI" width="1346" height="1171"  frameborder="0" allowFullScreen="true"></iframe>
+</div>
+<!--{% for apa in circularApas %}
+    <input type="hidden" id="url_APA{{apa.id}}" value="{{apa.dashboard}}"/>
+    <div id="frameAPA{{ apa.id }}" style="display:none;">
+        {{ apa.dashboard | raw }}
+        <div style="text-align: right; margin-top:15px; margin-bottom:15px;">
+            <a class="c-btn c-btn--primary c-btn--fw-mb u-mrb-xs u-mrb-none@s" style="font-size:var(--font-size-s)" onclick="changeDiv('CA', '{{apa.id}}')">
+                {{ 'Vuelve al cuadro de mandos' |_ }}
+            </a>
+        </div>
+    </div>
+{%endfor %}-->
+
+
+{% put scripts %}
+<script>
+    function changeDiv(tipo, url) {
+        if (tipo=='CA'){ 
+            $('#tableAPA').show();
+            $('#frameAPA').hide();
+            $('#frame_powerBI').attr('src',''); 
+            document.getElementById("tableAPA").scrollIntoView();
+        }else{  
+            $('#tableAPA').hide();
+            $('#frame_powerBI').attr('src',url);
+            $('#frameAPA').show(); 
+
+        }          
+    }
+
+</script>
+{% endput %}
+

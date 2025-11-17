@@ -1,0 +1,10 @@
+name: AplicationContents
+form: $/rw/impulsabalears/models/aplicationcontent/fields.yaml
+modelClass: Rw\Impulsabalears\Models\AplicationContent
+defaultRedirect: rw/impulsabalears/aplicationcontents
+create:
+    redirect: 'rw/impulsabalears/aplicationcontents/update/:id'
+    redirectClose: rw/impulsabalears/aplicationcontents
+update:
+    redirect: rw/impulsabalears/aplicationcontents
+    redirectClose: rw/impulsabalears/aplicationcontents

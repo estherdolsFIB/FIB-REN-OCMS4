@@ -1,0 +1,14 @@
+subject = "Canviar contrasenya"
+==
+
+<p><strong>Hola {{ name }} {{ lastname }},</strong></p>
+</br>
+<p>T’enviam aquest correu en resposta a la teva sol·licitud per canviar la contrasenya.</p>
+</br>
+<p>Per continuar, accedeix a través de l’enllaç següent:</p>
+
+{% partial 'button' url=link type='positive' body %}
+Canviar contrasenya
+{% endpartial %}
+
+<small>Ignora aquest correu electrònic si no ets tu qui ha sol·licitat aquest canvi.</small>

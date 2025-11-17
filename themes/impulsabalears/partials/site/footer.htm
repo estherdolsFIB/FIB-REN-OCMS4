@@ -1,0 +1,92 @@
+<div class="c-info-banner u-pdv-xxxl">
+    <div class="o-wrapper o-wrapper--l">
+        <div class="o-layout o-layout--gutter-l o-layout--gutter-h@m">
+            {% if not user %}
+            <div class="o-layout__item u-1/2@m">
+                <div class="c-info-banner__title">{{ 'Iniciar sesión'|_ }}</div>
+                <form class="u-mrt-m" data-request="onSignin" data-request-flash>
+                    <div class="o-layout o-layout--gutter-s o-layout--gutter-l@m">
+                        <div class="o-layout__item u-4/7 u-3/5@m">
+                            <input class="c-input u-mrb-s" name="email" placeholder="{{ 'Correo electrónico'|_ }}" type="text">
+                            <input class="c-input u-mrb-xl" name="password" placeholder="{{ 'Contraseña'|_ }}" type="password">
+                        </div>
+                        <div class="o-layout__item u-3/7 u-2/5@m">
+                            <input class="c-btn--primary c-btn--fw u-uppercase" type="submit" value="{{ 'Acceder'|_ }}">
+                            <div class="c-info-banner__links u-mrt-s u-mrt-s@m">
+                                <a class=" c-line-animation  c-line-animation--primary" href="#" data-toggle-class="is-active" data-toggle-class-item="register">{{ 'Crear una cuenta'|_ }}</a><br>
+                                <a class=" c-line-animation  c-line-animation--primary" href="#" data-toggle-class="is-active" data-toggle-class-item="password">{{ 'Recordar contraseña'|_ }}</a></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            {% endif %}
+            <div class="o-layout__item {{ user ? '' : 'u-1/2@m' }}">
+                <div class="c-info-banner__title">{{ 'Contacto'|_ }}</div>
+                <div class="o-layout {{ user ? 'u-mrt-xs' : 'u-mrt-s' }}">
+                    <div class="o-layout__item u-1/2@s u-flex u-flex-bottom">
+                        <div class="c-info-banner__description">
+                            <div class="{{ user ? 'u-flex u-flex-wrap' : '' }}">
+                                {% for text in texts %}
+                                    {% if text.key == 'footer-direccion' %}
+                                        {{ text.content|raw }}
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <div class="{{ user ? 'u-flex u-flex-wrap' : '' }}">
+                                <a class="{{ user ? 'u-mrr-xs' : 'c-info-banner__phone'}}" href="tel:+34971439774"> <img class="u-images u-images--svg" src="{{ 'assets/images/telefono.svg'|theme }}">
+                                    <div class="c-line-animation c-line-animation--text">+34 971 43 97 74</div>
+                                </a>
+                                <a class="c-info-banner__mail" href="mailto:info@impulsabalears.org"> <img class="u-mrr-xs" src="{{ 'assets/images/mail.svg'|theme }}">
+                                    <div class="c-line-animation c-line-animation--primary"> info@impulsabalears.org </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="o-layout__item u-1/2@s {{ user ? 'u-flex u-flex-wrap@m u-flex-column#m u-flex-between@m' : '' }}">
+                        <div class="c-info-banner__description u-mrt-m">
+                            <b>{{ 'Horario'|_ }}:</b>
+                            <div class="{{ user ? 'u-flex u-flex-wrap' : '' }}">
+                                {% for text in texts %}
+                                    {% if text.key == 'footer-horario' %}
+                                        {{ text.content|raw }}
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <ul class="c-footer__social {{ user ? 'u-flex-middle u-mrt-m@m u-mrv-xs' : 'u-mrt-xs' }}">
+                            <li>
+                                <a href="https://twitter.com/ImpulsaBalears" target="_blank"><i class="fab fa-twitter"></i></a>
+                            </li>
+                            <li>
+                                <a href="https://www.youtube.com/channel/UC83rBNCu34txM6wRUquSLig" target="_blank"><i class="fab fa-youtube"></i></a>
+                            </li>
+                            <li>
+                                <a href="https://www.linkedin.com/company/impulsa-balears" target="_blank"><i class="fab fa-linkedin"></i></a>
+                            </li>
+                            <li>
+                                <a href="https://www.instagram.com/impulsabalears/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="c-footer u-pdv-m">
+    <div class="o-wrapper o-wrapper--l u-flex@m u-flex-middle u-flex-between">
+        <div><strong>{{ 'Fundación Impulsa Balears'|_ }}</strong> ©{{ 'now' | date('Y') }}.<br> {{ 'Todos los derechos reservados'|_ }}</div>
+        <div class="u-flex@m u-flex-middle">
+            <div class="u-mrl-xl@m">
+                <a class="c-line-animation c-line-animation--white" href="{{ this.layout.id is same as('area-privada') ? 'ap-politica-privacidad'|page : 'politica-privacidad'|page }}">{{ 'Política de privacidad'|_ }}</a> |
+                <a class="c-line-animation c-line-animation--white" href="{{ this.layout.id is same as('area-privada') ? 'ap-politica-de-cookies'|page : 'politica-de-cookies'|page }}">{{ 'Política de cookies'|_ }}</a> |
+                <a class="c-line-animation c-line-animation--white" href="{{ this.layout.id is same as('area-privada') ? 'ap-aviso-legal'|page : 'aviso-legal'|page }}">{{ 'Aviso legal'|_ }}</a></div>
+        </div>
+    </div>
+</div>
+
+
+{% partial 'authentication/signin' %}
+{% partial 'authentication/resetPassword' %}
+{% component 'registration' %}
+{% partial 'SearchEngine/default' %}

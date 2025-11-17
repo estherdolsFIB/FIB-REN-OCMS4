@@ -1,0 +1,27 @@
+{% if not user %}
+    <a href="#" class="c-header__register c-btn--primary u-uppercase" data-toggle-class="is-active" data-toggle-class-item="register">{{ 'Regístrate'|_ }}</a>
+{% else %}
+    {% if this.layout.id != 'area-privada' %}
+        <a href="{{ 'area-privada'|page }}" class="c-header__register c-btn--primary u-uppercase">{{ 'Área trabajo'|_ }}</a>
+    {% else %}
+        <a href="{{ 'index'|page }}" class="c-header__register c-btn--white">{{ 'impulsabalears.org'|_ }}</a>
+    {% endif %}
+{% endif %}
+
+<div class="c-modal " data-toggle-class-item="connected">
+    <div class="c-modal__container c-modal__container--l">
+        <a class="c-modal__close" data-toggle-class="is-active" data-toggle-class-item="connected" data-toggle-class-not-this href="#">
+            <i class="fal fa-times"></i>
+        </a>
+        <div class="u-flex u-flex-center">
+            <a href="#" class="c-btn--primary u-uppercase u-mrr-xxh">
+                <i class="fal fa-user u-mrr-xs"></i>
+                {{ 'Área cliente'|_ }}
+            </a>
+            <a href="#" data-request="session::onLogout" data-request-data="redirect: '/'" class="c-btn--primary u-uppercase">
+                <i class="fal fa-power-off u-mrr-xs"></i>
+                {{ 'Desconectar'|_ }}
+            </a>
+        </div>
+    </div>
+</div>

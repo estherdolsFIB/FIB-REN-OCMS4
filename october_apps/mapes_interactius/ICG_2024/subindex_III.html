@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+	<head>
+		<style type="text/css">
+		.cartodb-popup.v2:before {
+		display:none;
+		}
+		</style>
+	
+		
+            <meta name="viewport" content="initial-scale=1.0, user-scalable=no" />
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+		<link rel="stylesheet" type="text/css" href="../css/component.css" />
+		<link rel="stylesheet" href="../css/cartodb.css" />
+		<style type="text/css">
+			div.cartodb-popup.v2 {
+				border: 1px solid #666;
+				box-shadow: none;
+			}
+			div.cartodb-popup.v2 a.cartodb-popup-close-button {
+				border: 1px solid #666;
+				box-shadow: none;
+			}
+		.cartodb-popup.v2:before {
+		display:none;
+		}
+		.cartodb-searchbox:before {
+		box-shadow: none;
+		-webkit-box-shadow: none;
+		-moz-box-shadow: none;
+		}
+		div.cartodb-legend-stack {
+			box-shadow:none;
+			border:1px solid #444;
+			width:250px;
+			bottom: 20px;
+			right: 13px;
+		}
+		div.cartodb-legend.choropleth ul{
+		min-width:100px;
+		}
+
+		/*CARTODB CLICK POPUP*/
+		div.cartodb-popup-content-wrapper h4{
+			font-family: Inter,Arial,sans-serif;
+			font-size: 12px;
+			font-weight: normal;
+			color:#dc911b;
+		}
+		div.cartodb-popup-content-wrapper p{
+			font-family: Inter,Arial,sans-serif;
+			font-size: 12px;
+			font-weight: normal;
+			color:#444;
+		}
+		div.cartodb-popup.v2 a.cartodb-popup-close-button:before, div.cartodb-popup.v2 a.cartodb-popup-close-button:after {
+			background: #dc911b;
+		}
+
+
+		/*CARTODB HOVER POPUP*/
+		div.dark h4{
+			font-family: Inter,Arial,sans-serif;
+			font-size: 11px;
+			font-weight: normal;
+			margin-bottom:0px;
+			padding-bottom: 0px;
+		}
+		div.dark p{
+			margin-top:0px;
+			font-family: Inter,Arial,sans-serif;
+			font-size: 12px;
+			font-weight: normal;
+		}
+		</style>
+		
+	</head>
+	<body>
+    
+     <div id="map"></div>
+     <!-- REQUADRES PETITS-->
+     <div id="guyana_petit"></div>
+     <a href="#guayana" class="gn-icon gn-icon-earth" onMouseOver="document.getElementById('legend_guayana').style.display = 'block';" onMouseOut="document.getElementById('legend_guayana').style.display = 'none'";><div id="guyana_petit_damunt"></div></a>
+     
+     <div id="martinica_petit"></div>
+     <a href="#guayana2" class="gn-icon gn-icon-earth" onMouseOver="document.getElementById('legend_martinica').style.display = 'block'; document.getElementById('legend_guadalupe').style.display = 'block';" onMouseOut="document.getElementById('legend_martinica').style.display = 'none'; document.getElementById('legend_guadalupe').style.display = 'none'";><div id="martinica_petit_damunt"></div></a>
+     
+     <div id="reunion_petit"></div>
+     <a href="#guayana3" class="gn-icon gn-icon-earth" onMouseOver="document.getElementById('legend_reunion').style.display = 'block';" onMouseOut="document.getElementById('legend_reunion').style.display = 'none'";><div id="reunion_petit_damunt"></div></a>
+     
+     <div id="canarias_petit"></div>
+     <a href="#guayana4" class="gn-icon gn-icon-earth" onMouseOver="document.getElementById('legend_canarias').style.display = 'block';" onMouseOut="document.getElementById('legend_canarias').style.display = 'none'";><div id="canarias_petit_damunt"></div></a>
+     
+     <div id="ceuta_petit"></div>
+     <a href="#guayana5" class="gn-icon gn-icon-earth" onMouseOver="document.getElementById('legend_ceuta').style.display = 'block';" onMouseOut="document.getElementById('legend_ceuta').style.display = 'none'";><div id="ceuta_petit_damunt"></div></a>
+     
+     <div id="melilla_petit"></div>
+     <a href="#guayana6" class="gn-icon gn-icon-earth" onMouseOver="document.getElementById('legend_melilla').style.display = 'block';" onMouseOut="document.getElementById('legend_melilla').style.display = 'none'";><div id="melilla_petit_damunt"></div></a>
+     
+     <div id="madeira_petit"></div>
+     <a href="#guayana7" class="gn-icon gn-icon-earth" onMouseOver="document.getElementById('legend_madeira').style.display = 'block';" onMouseOut="document.getElementById('legend_madeira').style.display = 'none'";><div id="madeira_petit_damunt"></div></a>
+     
+     <div id="azores_petit"></div>
+     <a href="#guayana8" class="gn-icon gn-icon-earth" onMouseOver="document.getElementById('legend_azores').style.display = 'block';" onMouseOut="document.getElementById('legend_azores').style.display = 'none'";><div id="azores_petit_damunt"></div></a>
+
+<!-- LLEGENDES-->
+
+  <div id="legend_guayana" class="cartodb-infowindow" style="z-index:100; position:absolute; display:none; top:100px; right:260px">
+	  	<div class="cartodb-tooltip-content-wrapper dark">
+		  <div class="cartodb-tooltip-content">
+			<h4>Región/Regió</h4>
+			<p>Guayana</p>
+			<h4>Subíndex III &middot;  Impulsores de la innovación<br/>Subíndex III &middot;  Impulsors de la innovació</h4>
+			<p>208</p>
+		  </div>
+		</div>
+	</div>
+  
+  <div id="legend_martinica" class="cartodb-infowindow" style="z-index:100; position:absolute; display:none; top:100px; right:260px">
+	  <div class="cartodb-tooltip-content-wrapper dark">
+		  <div class="cartodb-tooltip-content">
+			<h4>Región/Regió</h4>
+			<p>Martinica</p>
+			<h4>Subíndex III &middot;  Impulsores de la innovación<br/>Subíndex III &middot;  Impulsors de la innovació</h4>
+			<p>149</p>
+		  </div>
+		</div>
+  </div>
+  
+    <div id="legend_guadalupe" class="cartodb-infowindow" style="z-index:100; position:absolute; display:none; top:200px; right:260px">
+		<div class="cartodb-tooltip-content-wrapper dark">
+		  <div class="cartodb-tooltip-content">
+			<h4>Región/Regió</h4>
+			<p>Guadalupe</p>
+			<h4>Subíndex III &middot;  Impulsores de la innovación<br/>Subíndex III &middot;  Impulsors de la innovació</h4>
+			<p>206</p>
+		  </div>
+		</div>
+		</div>
+  
+ 
+  
+  	<div id="legend_reunion" class="cartodb-infowindow" style="z-index:100; position:absolute; display:none; top:220px; right:260px">
+		<div class="cartodb-tooltip-content-wrapper dark">
+		  <div class="cartodb-tooltip-content">
+			<h4>Región/Regió</h4>
+			<p>Reunión</p>
+			<h4>Subíndex III &middot;  Impulsores de la innovación<br/>Subíndex III &middot;  Impulsors de la innovació</h4>
+			<p>157</p>
+		  </div>
+		</div>
+	</div>
+  
+  	<div id="legend_canarias" class="cartodb-infowindow" style="z-index:100; position:absolute; display:none; top:220px; right:260px">
+		<div class="cartodb-tooltip-content-wrapper dark">
+		  <div class="cartodb-tooltip-content">
+			<h4>Región/Regió</h4>
+			<p>Canarias</p>
+			<h4>Subíndex III &middot;  Impulsores de la innovación<br/>Subíndex III &middot;  Impulsors de la innovació</h4>
+			<p>139</p>
+		  </div>
+		</div>
+	</div>
+  
+  <div id="legend_ceuta" class="cartodb-infowindow" style="z-index:100; position:absolute; display:none; top:340px; right:260px">
+	<div class="cartodb-tooltip-content-wrapper dark">
+	  <div class="cartodb-tooltip-content">
+		<h4>Región/Regió</h4>
+		<p>Ceuta</p>
+		<h4>Subíndex III &middot;  Impulsores de la innovación<br/>Subíndex III &middot;  Impulsors de la innovació</h4>
+		<p>204</p>
+	  </div>
+	</div>
+	</div>
+  
+  <div id="legend_melilla" class="cartodb-infowindow" style="z-index:100; position:absolute; display:none; top:340px; right:260px">
+	  <div class="cartodb-tooltip-content-wrapper dark">
+		  <div class="cartodb-tooltip-content">
+			<h4>Región/Regió</h4>
+			<p>Melilla</p>
+			<h4>Subíndex III &middot;  Impulsores de la innovación<br/>Subíndex III &middot;  Impulsors de la innovació</h4>
+			<p>170</p>
+		  </div>
+		</div>
+      
+	  </div>
+  
+  	<div id="legend_madeira" class="cartodb-infowindow" style="z-index:100; position:absolute; display:none; top:460px; right:260px">
+		<div class="cartodb-tooltip-content-wrapper dark">
+		  <div class="cartodb-tooltip-content">
+			<h4>Región/Regió</h4>
+			<p>Región Autónoma de Madeira</p>
+			<h4>Subíndex III &middot;  Impulsores de la innovación<br/>Subíndex III &middot;  Impulsors de la innovació</h4>
+			<p>216</p>
+		  </div>
+		</div>
+	</div>
+  
+  	<div id="legend_azores" class="cartodb-infowindow" style="z-index:100; position:absolute; display:none; top:460px; right:260px">
+		<div class="cartodb-tooltip-content-wrapper dark">
+		  <div class="cartodb-tooltip-content">
+			<h4>Región/Regió</h4>
+			<p>Región Autónoma de las Azores</p>
+			<h4>Subíndex III &middot;  Impulsores de la innovación<br/>Subíndex III &middot;  Impulsors de la innovació</h4>
+			<p>220</p>
+		  </div>
+		</div>	
+	</div>
+
+<!--MODALS-->
+<div id="guayana" class="guayana">
+	<div>
+		<a href="#close" title="Close" class="close">x</a>
+		<h2>Guayana</h2>
+		<div id="guyana"></div>
+	</div>
+</div>
+
+<div id="guayana2" class="guayana">
+	<div>
+		<a href="#close" title="Close" class="close">x</a>
+		<h2>Martinica y Guadalupe</h2>
+		<div id="martinica"></div>
+	</div>
+</div>
+
+<div id="guayana3" class="guayana">
+	<div>
+		<a href="#close" title="Close" class="close">x</a>
+		<h2>Reuni&oacute;n</h2>
+		<div id="reunion"></div>
+	</div>
+</div>
+
+<div id="guayana4" class="guayana">
+	<div>
+		<a href="#close" title="Close" class="close">x</a>
+		<h2>Islas Canarias</h2>
+		<div id="canarias"></div>
+	</div>
+</div>
+
+<div id="guayana5" class="guayana">
+	<div>
+		<a href="#close" title="Close" class="close">x</a>
+		<h2>Ceuta</h2>
+		<div id="ceuta"></div>
+	</div>
+</div>
+
+<div id="guayana6" class="guayana">
+	<div>
+		<a href="#close" title="Close" class="close">x</a>
+		<h2>Melilla</h2>
+		<div id="melilla"></div>
+	</div>
+</div>
+
+<div id="guayana7" class="guayana">
+	<div>
+		<a href="#close" title="Close" class="close">x</a>
+		<h2>Regi&oacute;n Aut&oacute;noma de Madeira</h2>
+		<div id="madeira"></div>
+	</div>
+</div>
+
+<div id="guayana8" class="guayana">
+	<div>
+		<a href="#close" title="Close" class="close">x</a>
+		<h2>Regi&oacute;n Aut&oacute;noma de las Azores</h2>
+		<div id="azores"></div>
+	</div>
+</div>
+
+    
+    
+
+    <!-- include cartodb.js library -->
+    <script src="//libs.cartocdn.com/cartodb.js/v3/3.11/cartodb.js"></script>
+
+    <script>
+      function main() {
+
+        cartodb.createVis('map', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: true,
+            search: false,
+            tiles_loader: true,
+			zoomControl: false,
+			cartodb_logo:false,
+			scrollwheel:false,
+			fullscreen:true,
+            center: [58,27],
+            zoom: 4,
+			https: true
+        });
+		
+		cartodb.createVis('guyana', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl: false,
+			cartodb_logo:false,
+			legends:false,
+			scrollwheel:false,
+            center: [4,307],
+            zoom: 5,
+			https: true
+        });
+		
+		cartodb.createVis('guyana_petit', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [4,307],
+            zoom: 5,
+			https: true
+        });
+		
+		cartodb.createVis('martinica', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [15,299],
+            zoom: 6,
+			https: true
+        });
+		
+		cartodb.createVis('martinica_petit', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [15.5,298.8],
+            zoom: 6,
+			https: true
+        });
+		
+		cartodb.createVis('reunion', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [-21,56],
+            zoom: 7,
+			https: true
+        });
+		
+		cartodb.createVis('reunion_petit', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [-21.1,55.6],
+            zoom: 7,
+			https: true
+        });
+		
+		cartodb.createVis('canarias', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [28,-16],
+            zoom: 6,
+			https: true
+        });
+		
+		cartodb.createVis('canarias_petit', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [28,-16],
+            zoom: 5,
+			https: true
+        });
+		
+		cartodb.createVis('ceuta', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [36.1,-5],
+            zoom: 9,
+			https: true
+        });
+		
+		cartodb.createVis('ceuta_petit', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [35.89,-5.325],
+            zoom: 10,
+			https: true
+        });
+		
+		cartodb.createVis('melilla', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [35.5,-2.7],
+            zoom: 9,
+			https: true
+        });
+		
+		cartodb.createVis('melilla_petit', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [35.29,-2.94],
+            zoom: 10,
+			https: true
+        });
+		
+		cartodb.createVis('madeira', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [33.2,-16.8],
+            zoom: 8,
+			https: true
+        });
+		
+		cartodb.createVis('madeira_petit', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [32.8,-17],
+            zoom: 7
+        });
+		
+		cartodb.createVis('azores', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+
+
+
+            center: [39.8,-26.6],
+            zoom: 6,
+			https: true
+        });
+		
+		cartodb.createVis('azores_petit', 'https://impulsa.carto.com/api/v2/viz/14308690-33bf-42cf-8e80-0585365567f7/viz.json', {
+            shareable: false,
+            title: false,
+            description: false,
+            search: false,
+            tiles_loader: true,
+			infowindow:true,
+			loaderControl:false,
+			zoomControl:false,
+			legends:false,
+			scrollwheel:false,
+			scrollWheelZoom:false,
+			cartodb_logo:false,
+            center: [38,-26.9],
+            zoom: 5,
+			https: true
+        });
+		
+		
+      }
+      window.onload = main;
+    </script>
+   
+	</body>
+</html>

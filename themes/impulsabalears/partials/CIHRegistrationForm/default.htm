@@ -1,0 +1,155 @@
+<div class="o-wrapper o-wrapper--l u-pdv-l c-contact-form" id="formContacto">
+    <div class="c-contact-form__title u-mrb-l" data-aos="fade-up" data-aos-duration="1000"> {{'Inscripciones cerradas'|_}} </div>
+    <div class="o-layout u-mrb-m aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-description--v4 o-layout__item  u-5/7@m ">
+            <p>
+                {% for text in texts %}
+                    {% if text.key == 'CIH-Register-content' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </p>
+        </div>
+        <div class="o-layout__item u-2/7@m u-align-center">
+            <a target="_blank" href="https://hunger4innovation.com/"><img src="{{'assets/images/logo-H4I.png'|theme}}" alt="Hunger4Innovation" style="max-width: 180px; position:relative; top:45%;"></a>
+        </div>    
+    </div>
+    <!--<form id="contacto"
+    method="POST"
+    data-request="CIHRegistrationForm::onSend"
+    data-request-success="this.reset()"
+    data-request-files data-request-flash
+    class="o-layout o-layout--gutter-m">
+        <div class="o-layout__item u-align-right c-contact-form__advise" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100"> * {{'Campos requeridos'|_}} </div>
+        <input type="hidden" name="type" value="contacto">
+        <div class="o-layout__item u-2/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+            <input type="text" name="complet_name" placeholder="{{ 'Nombre y apellidos'|_ }} *">
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+            <input type="text" name="educational_institution" placeholder="{{ 'Institución educativa'|_ }} *">
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+            <input type="text" name="degree" placeholder="{{ 'Grado'|_ }} *">
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
+            <input type="text" name="course" placeholder="{{ 'Curso'|_ }} *">
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+            <input type="text" name="email" placeholder="{{ 'Correo electrónico'|_ }} *">
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="700">
+            <input type="text" name="phone" placeholder="{{ 'Teléfono'|_ }} *">
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="700">
+            <input type="text" name="rrpp_contact" placeholder="{{ 'RRPP (nombre y apellidos)'|_ }}">
+        </div>
+        <div id="button_students" class="c-description--v1 o-layout__item u-2/2@m c-description--v4">>
+            <button class="c-btn c-btn--primary" type="button" onclick="add_students();">{{ 'Crear grupo'|_ }}</button>
+        </div>
+        ALUMNE 2 
+        <p class="grup_alumnes o-layout__item u-2/2@m c-contact-form__field" style="font-size:var(--font-size-l); line-height: var(--line-height-m); font-weight: 700;">{{'Alumno'|_}} 2</p>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+            <input type="text" name="complet_name2" placeholder="{{ 'Nombre y apellidos'|_ }}">
+        </div>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+            <input type="text" name="educational_institution2" placeholder="{{ 'Institución educativa'|_ }}">
+        </div>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+            <input type="text" name="degree2" placeholder="{{ 'Grado'|_ }}">
+        </div>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
+            <input type="text" name="course2" placeholder="{{ 'Curso'|_ }}">
+        </div>
+
+         ALUMNE 3 
+        <p class="grup_alumnes o-layout__item u-2/2@m c-contact-form__field" style="font-size:var(--font-size-l); line-height: var(--line-height-m); font-weight: 700;">{{'Alumno'|_}} 3</p>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+            <input type="text" name="complet_name3" placeholder="{{ 'Nombre y apellidos'|_ }}">
+        </div>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+            <input type="text" name="educational_institution3" placeholder="{{ 'Institución educativa'|_ }}">
+        </div>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+            <input type="text" name="degree3" placeholder="{{ 'Grado'|_ }}">
+        </div>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
+            <input type="text" name="course3" placeholder="{{ 'Curso'|_ }}">
+        </div>
+
+         ALUMNE 4 
+        <p class="grup_alumnes o-layout__item u-2/2@m c-contact-form__field" style="font-size:var(--font-size-l); line-height: var(--line-height-m); font-weight: 700;">{{'Alumno'|_}} 4</p>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+            <input type="text" name="complet_name4" placeholder="{{ 'Nombre y apellidos'|_ }}">
+        </div>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+            <input type="text" name="educational_institution4" placeholder="{{ 'Institución educativa'|_ }}">
+        </div>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+            <input type="text" name="degree4" placeholder="{{ 'Grado'|_ }}">
+        </div>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
+            <input type="text" name="course4" placeholder="{{ 'Curso'|_ }}">
+        </div>
+
+         ALUMNE 5 
+        <p class="grup_alumnes o-layout__item u-2/2@m c-contact-form__field" style="font-size:var(--font-size-l); line-height: var(--line-height-m); font-weight: 700;">{{'Alumno'|_}} 5</p>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+            <input type="text" name="complet_name5" placeholder="{{ 'Nombre y apellidos'|_ }}">
+        </div>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+            <input type="text" name="educational_institution5" placeholder="{{ 'Institución educativa'|_ }}">
+        </div>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+            <input type="text" name="degree5" placeholder="{{ 'Grado'|_ }}">
+        </div>
+        <div class="grup_alumnes o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
+            <input type="text" name="course5" placeholder="{{ 'Curso'|_ }}">
+        </div>
+
+        <div class="o-layout__item u-1/2@m c-contact-form__field u-flex-self-end@m u-mrb-s@m" data-aos="fade-up" data-aos-duration="1000">
+            <label class="c-contact-form__field--checkbox" for="legal">
+                <input type="checkbox" name="legal" id="legal">
+                <i class="fas fa-check"></i> {{ 'He leído y acepto la'|_ }}
+                <a class="u-color-secondary c-line-animation c-line-animation--secondary" href="{{ this.layout.id is same as('area-privada') ? 'ap-politica-privacidad'|page : 'politica-privacidad'|page }}" target="_blank"> {{ 'Política de Privacidad'|_ }}</a>
+                 {{'y el'|_}}
+                <a class="u-color-secondary c-line-animation c-line-animation--secondary" href="{{ this.layout.id is same as('area-privada') ? 'ap-aviso-legal'|page : 'aviso-legal'|page }}" target="_blank">{{ 'Aviso Legal'|_ }}</a>
+            </label><br/>
+            <label class="c-contact-form__field--checkbox" for="bases">
+                <input type="checkbox" name="bases" id="bases">
+                <i class="fas fa-check"></i> {{ 'He leído y acepto las'|_ }}
+                <a class="u-color-secondary c-line-animation c-line-animation--secondary" href="{{ 'bases-CIH'|page }}" target="_blank"> {{ 'Bases de la competición'|_ }}</a>
+            </label><br/>
+            <label class="c-contact-form__field--checkbox" for="bases">
+                <input type="checkbox" name="terceros" id="terceros">
+                <i class="fas fa-check"></i> {{ 'Autorizo la cesión de mis datos a Hunger4Innovation'|_ }}
+            </label>
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field u-align-right" data-aos="fade-up" data-aos-duration="1000">
+            <button class="c-btn c-btn--text c-btn--mid" style="width: 270px;" type="submit">{{ 'Enviar'|_ }}</button>
+        </div>
+    </form>-->
+</div>
+
+{% put scripts %}
+    <script>
+        $('#file-upload-label').on('mouseleave', () => {
+            if ($('#file-upload-label').html() == '') {
+                $('#file-upload-label').html("Adjuntar archivo")
+            }
+        })
+        $('#legal').on('click', () => {
+            $('#legal').val('1');
+        }) 
+
+        $('document').ready(function(){
+            $('.grup_alumnes').hide();
+        })
+
+        function add_students(){
+            $('document').ready(function(){
+            $('.grup_alumnes').show();
+            $("#button_students").hide();
+        })
+        }
+    </script>
+{% endput %}

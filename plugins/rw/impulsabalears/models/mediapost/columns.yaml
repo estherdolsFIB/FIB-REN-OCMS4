@@ -1,0 +1,36 @@
+columns:
+    classification_id:
+        label: 'rw.impulsabalears::lang.fields.classification_id'
+        type: text
+        searchable: true
+        sortable: true
+        select: name
+        relation: classification
+    type_id:
+        label: 'rw.impulsabalears::lang.fields.media_type_id'
+        type: text
+        searchable: true
+        sortable: true
+        select: name
+        relation: type
+    media_id:
+        label: 'rw.impulsabalears::lang.fields.media_id'
+        type: text
+        searchable: true
+        sortable: true
+        select: name
+        relation: media
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        type: text
+        searchable: true
+        sortable: true
+    author:
+        label: 'rw.impulsabalears::lang.fields.author'
+        type: text
+        searchable: true
+        sortable: true
+    published_at:
+        label: 'rw.impulsabalears::lang.fields.published_at'
+        type: text
+        sortable: true

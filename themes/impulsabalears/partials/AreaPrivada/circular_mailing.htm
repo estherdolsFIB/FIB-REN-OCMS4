@@ -1,0 +1,64 @@
+<form id="formRating"
+method="POST"
+data-request="CircularSubscribers::onSubmit"
+data-request-success="window.location.reload();">
+<table class="c-circular-table">
+    <tbody>
+        {% for apa in circularApas %}
+            {% if apa.in_list %}
+                {% set icon = 'assets/images/apas/apa' ~ apa.apa_id ~'.svg' %}
+                {% set dash_id = 'APA_' ~ apa.apa_id %}
+                <tr class="APA-row">
+                    <td style="width:60px;"><img style="width:50px" src="{{ icon |theme }}" alt=""></td>
+                    <td class="u-align-left" style="color:var(--color-primary); font-weight: 600;">
+                        <span>
+                            {{ apas[apa.apa_id-1].description }}
+                        </span>
+                    </td>
+                    <td style="text-align: right;">
+                        <label class="c-contact-form__field--checkbox" for="APA">
+                            <input type="checkbox" name="APA[]" value="APA_{{apa.id}}" style {% if dash_id in circularSubscribers %} checked {%endif%}>
+                            <i class="fas fa-check" style="pointer-events: none;"></i>
+                        </label>
+                    </td>
+                </tr>
+                {% for la in circularLAs %}
+                {% set dash_id = 'LA_' ~ la.id %}
+                    {% if la.in_list %}
+                        {%if la.apa_id == apa.apa_id %}
+                        <tr class="APA-rowDetail">
+                            <td style="width:70px;"></td>
+                            <td class="u-align-left">{{ la.title }}</td>
+                            <td style="text-align: right;">
+                                <label class="c-contact-form__field--checkbox" for="LA">
+                                    <input type="checkbox" name="LA[]" value="LA_{{la.id}}" {% if dash_id in circularSubscribers %} checked {%endif%}>
+                                    <i class="fas fa-check" style="pointer-events: none;"></i>
+                                </label>
+                            </td>
+                        </tr> 
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        {% endfor %}             
+    </tbody>
+</table>
+<div class="c-circular-table" style="text-align: right; margin-bottom: 0px;">
+    {{'¿Cuál es tu idioma de preferencia?'|_}}&nbsp;&nbsp;&nbsp;&nbsp; 
+    <label class="c-contact-form__field--checkbox" for="idioma">
+        <input type="radio" name="idioma" id="es" value="ES" {% if circularSubscribersInfo[0].language=="ES" or circularSubscribersInfo[0].language is null  %} checked {% endif %}>
+        <i class="fas fa-check"></i> {{'Castellano'|_}}
+    </label>
+    <label class="c-contact-form__field--checkbox" for="idioma">
+        <input type="radio" name="idioma" id="ca" value="CA" {% if circularSubscribersInfo[0].language=="CA" %} checked {% endif %}>
+        <i class="fas fa-check"></i> {{'Catalán'|_}}
+    </label>
+</div>
+<br/><br/>
+<div style="text-align: right; margin-top:15px; margin-bottom:15px;">
+    <button type="submit" class="c-btn c-btn--primary c-btn--fw-mb u-mrb-xs u-mrb-none@s" style="font-size:var(--font-size-s)">
+        {{ 'Guardar preferencias' |_ }}
+    </button>
+</div>
+</form>
+

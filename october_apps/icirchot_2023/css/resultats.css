@@ -1,0 +1,99 @@
+/* CSS Document */
+
+body{
+	width: 1140px;
+	max-width: 1140px;
+}
+
+.contingut_res{
+	background:#fff; 
+	width:420px; 
+	position:absolute; 
+	top: "80px"; 
+	float:right;
+	right:1px;
+	padding-left:10px;
+	/*padding-right:10px;*/
+	padding-bottom:10px;
+	display: block;
+}
+	
+.caselles{
+	/*top:43%;*/
+	background-color: #fff;
+	padding: 5px;
+	/*display: flex;*/
+	position: relative;
+	font-size: 12px;
+	color:#444;
+	justify-content: center;
+	align-items: center;
+	border: 1px solid #ffa101;
+	border-radius: 5px;
+	width: 300px;
+}
+table{
+	width: 100%;
+	margin: 5px 0 0px 0;
+	
+	
+}
+
+table td, table th {
+	font-size: 14px;
+}
+
+table th{
+	text-align: center;
+	/*background-color: #444;*/
+	color: #444;
+	font-weight: bold;
+	padding: 5px;
+}
+
+table tr{
+	text-align: center;
+	color: #444;
+	padding: 10px;
+}
+
+.boto_hotel{
+	width: 35px;
+	height: 35px;
+	background-color: #ffa101;
+	display: block;
+	margin: 0 0 0 3px;
+	border-radius: 0px 20px 20px 0px;
+	position: relative;
+	top: 150px;
+	
+}
+.BB1, .BB2, .BB3, .icona_central{
+	cursor: pointer;
+}
+
+.btn-paginacio{
+	background-color: #fff;
+	color: #ffa101;
+}
+
+.btn-paginacio:hover{
+	background-color: #eee;
+}
+
+.btn_scorecard{
+	background-color: #ffa101; 
+	color: #fff; 
+	width: 200px; 
+	height: 32px; 
+	font-size: 15px; 
+	padding: 7px; 
+	text-align: center; 
+	margin-left: 270px; 
+	cursor: pointer;
+	border-radius: 35px !important;
+}
+
+.btn_scorecard:hover{
+	background-color: #444;
+}

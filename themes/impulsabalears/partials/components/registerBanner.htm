@@ -1,0 +1,68 @@
+<div class="c-signin u-position-relative u-pdv-l u-pdv-xxxl@m u-flex u-flex-middle" style="height: auto !important;">
+    <picture class="u-images u-images--background">
+        <img src="{{ 'assets/images/banner-ser_impulso-03.png'|theme }}" />
+    </picture>
+    <div class="c-signin__content o-wrapper o-wrapper--l">
+        <div class="o-layout o-layout--gutter-l u-flex-top@xl u-flex-middle">
+            <div class="o-layout__item u-3/4@m" data-aos="fade-up" data-aos-duration="1000">
+                <h2 class="c-signin__title u-mrb-l">
+                    {% for text in texts %}
+                    {% if text.key == 'register-banner-title' %}
+                    {{ text.content|raw }}
+                    {% endif %}
+                    {% endfor %}
+                </h2>
+                <div class="c-signin__description u-mrb-xl">
+                    {% for text in texts %}
+                    {% if text.key == 'register-banner-content' %}
+                    {{ text.content|raw }}
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                <a href="#" class="c-btn c-btn--white c-btn--mid c-btn--white u-uppercase" data-toggle-class="is-active" data-toggle-class-item="register">
+                    {% for text in texts %}
+                    {% if text.key == 'register-banner-link' %}
+                    {{ text.content|raw }}
+                    {% endif %}
+                    {% endfor %}
+                </a>
+            </div>
+            <div class="o-layout__item u-1/4@m" data-aos="fade-up" data-aos-duration="1000">
+                <div class="u-pd-m c-signin__card">
+                    <div class="c-signin__card--title u-mrb-m">
+                        {% for text in texts %}
+                        {% if text.key == 'register-banner-advantages-title' %}
+                        {{ text.content|raw }}
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                    <ul class="c-banner-register__table-list u-mrb-m u-align-left">
+                        {% for text in texts %}
+                        {% set keys = [
+                        'register-banner-advantages-item-1',
+                        'register-banner-advantages-item-2',
+                        'register-banner-advantages-item-3',
+                        'register-banner-advantages-item-4',
+                        'register-banner-advantages-item-5',
+                        'register-banner-advantages-item-6',
+                        'register-banner-advantages-item-7'
+                        ] %}
+                        {% for i in keys %}
+                        {% if text.key == i %}
+                        <li>{{ text.content|raw }}</li>
+                        {% endif %}
+                        {% endfor %}
+                        {% endfor %}
+                    </ul>
+                    <a class="c-signin__card--link c-line-animation u-color-text" style="margin: auto" href="#" data-toggle-class="is-active" data-toggle-class-item="register">
+                        {% for text in texts %}
+                        {% if text.key == 'register-banner-advantages-link' %}
+                        {{ text.content|raw }}
+                        {% endif %}
+                        {% endfor %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

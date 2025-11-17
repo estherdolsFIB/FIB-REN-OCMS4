@@ -1,0 +1,5 @@
+title: FocusApps
+modelClass: Rw\Impulsabalears\Models\FocusApp
+nameFrom: title
+toolbar:
+    buttons: reorder_toolbar

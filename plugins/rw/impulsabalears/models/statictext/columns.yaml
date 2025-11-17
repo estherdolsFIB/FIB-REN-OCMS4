@@ -1,0 +1,14 @@
+columns:
+    key:
+        label: 'rw.impulsabalears::lang.fields.key'
+        type: text
+        searchable: true
+        sortable: true
+    content:
+        label: 'rw.impulsabalears::lang.fields.content'
+        type: text
+        searchable: true
+        sortable: true
+    updated_at:
+        label: 'rw.impulsabalears::lang.fields.updated_at'
+        type: datetime

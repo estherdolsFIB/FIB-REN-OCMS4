@@ -1,0 +1,4 @@
+title: CIHChallenges
+modelClass: Rw\Impulsabalears\Models\CIHChallenge
+toolbar:
+    buttons: reorder_toolbar

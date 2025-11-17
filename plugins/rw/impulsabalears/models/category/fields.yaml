@@ -1,0 +1,19 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        span: auto
+        required: 1
+        type: text
+    slug:
+        label: 'rw.impulsabalears::lang.fields.slug'
+        span: auto
+        required: 1
+        preset:
+            field: name
+            type: slug
+        type: text
+    description:
+        label: 'rw.impulsabalears::lang.fields.description'
+        size: small
+        span: full
+        type: textarea

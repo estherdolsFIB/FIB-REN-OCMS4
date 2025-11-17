@@ -1,0 +1,80 @@
+<div class="js-tab-container u-font-size-m">
+<ul class="c-tabs__list u-align-center js-tab-selector u-flex">
+    {% for year in years %}
+        <li class="{% if loop.index == 1 %}u-pdr-s{% else %}u-pdh-s{% endif %}"><a class="{% if loop.index == 1 %}is-active{% endif %}" href="#" data-target="tab{{ year }}" id="tab{{ year }}">{{ year }}</a></li>
+    {% endfor %}
+</ul>
+<div class="c-tabs__container u-pdv-xl">
+    {% for year in years %}
+    <div class="c-tabs__item {% if loop.index == 1 %}is-active{% endif %}" data-tab="tab{{ year }}">
+        {% for meeting in meetings %}
+        {% if meeting.date|date('Y') == year %}
+        <div class="o-layout o-layout--gutter-l u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+            {% if meeting.images_past is not empty %}
+            <img class="o-layout__item u-1/3@s u-images--fixed-height" src="{{ meeting.images_past.first.thumb(auto,auto) }}" alt="{{ meeting.name|raw }}" />
+            {% elseif meeting.image %}
+            <img class="o-layout__item u-1/3@s u-images--fixed-height" src="{{ meeting.image.thumb(auto,auto) }}" alt="{{ meeting.name|raw }}" />
+            {% endif %}
+            <div class="o-layout__item u-2/3@m">
+                <div class="c-title--mid u-mrb-s">
+                    {{ meeting.name|raw }}
+                </div>
+                <div class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary">
+                    <p>
+                        {% if meeting.date_end %}
+                            {% if meeting.date_end|date('Y-m-d') == meeting.date|date_modify("+1 day")|date('Y-m-d') %}
+                            <b>{{ 'Fecha'|_ }}:</b>{{ meeting.date|date('j') }} {{ 'y'|_ }} {{ meeting.date_end|date('j') }} {{ months[this.site.code][(meeting.date_end|date('m'))-1] }} {{ 'de'|_ }} {{ meeting.date|date('Y') }}
+                            {% else %}
+                            <b>{{ 'Fecha'|_ }}:</b> {{ meeting.date|date('j') }} {{ months[this.site.code][(meeting.date|date('m'))-1] }} {{ 'al'|_ }} {{ meeting.date_end|date('j') }} {{ months[this.site.code][(meeting.date_end|date('m'))-1] }} {{meeting.date_end|date('Y')}} <br/>
+                            {% endif %}
+                        {% else %}
+                            <b>{{ 'Fecha'|_ }}:</b> {{ meeting.date|date('j') }} {{ months[this.site.code][(meeting.date|date('m'))-1] }} {{meeting.date|date('Y')}}{% if meeting.date|date('G') != '00' and meeting.date >= 'now'|date %}, {{ meeting.date|date('G:i') }}h {% endif %}  <br/>
+                        {% endif %}
+                        {% if meeting.location %}
+                        <b>{{ 'Lugar'|_ }}:</b> {{ meeting.location }}<br />
+                        {% endif %}
+                        {% if meeting.initiative %}
+                        <b>{{ 'Iniciativa estratégica'|_ }}:</b> <a href="{{ 'iniciativas'|page({ slug:meeting.initiative.slug })}}">{{ meeting.initiative.name }}</a> <br />
+                        {% endif %}
+                        {% if meeting.intervention %}
+                        <b>{{ 'Actuación'|_ }}:</b> {{ meeting.intervention.name }}<br />
+                        {% endif %}
+                        {% if meeting.organizers %}
+                        <b>{{ 'Con el apoyo de'|_ }}:</b> {{ meeting.organizers }} <br />
+                        {% endif %}
+                        {% if meeting.video_url %}
+                        <a href="{{ meeting.video_url }}" target="_blank">{{ 'Ver vídeo'|_ }}</a>
+                        {% endif %}
+                        {% if meeting.page_url!="" %}
+                        <a href="{{ meeting.page_url }}" target="_blank">{{ 'Accede a la web del evento'|_ }}</a>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+</div>
+
+{% put scripts %}
+    <script>
+        $('document').ready( function () {
+            if ($(document.location.hash).length) {
+                let anchor = document.location.hash;
+                $(anchor).addClass('is-active');
+                let tab = $(anchor).attr('data-target');
+                $('a[data-target!=' + tab + ']').each(function () {
+                    let element = $(this)
+                    if (element.hasClass('is-active')) {
+                        element.removeClass('is-active');
+                        $('.js-tab-container').find("div[data-tab='" + element.attr('data-target') + "']").hide().removeClass('is-active');
+                    }
+                })
+                $('.js-tab-container').find("div[data-tab='" + tab + "']").show().addClass('is-active');
+            }
+        });
+    </script>
+{% endput %}

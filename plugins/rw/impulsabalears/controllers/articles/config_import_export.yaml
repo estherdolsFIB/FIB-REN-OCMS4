@@ -1,0 +1,9 @@
+# ===================================
+#  Import/Export Behavior Config
+# ===================================
+
+import:
+    title: 'rw.impulsabalears::lang.fields.import_articles'
+    modelClass: rw\impulsabalears\Models\ImportArticles
+    list: $/rw/impulsabalears/models/importarticles/columns.yaml
+    # redirect: rw/kalcudoku/materials

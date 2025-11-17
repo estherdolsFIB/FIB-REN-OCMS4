@@ -1,0 +1,16 @@
+title = "Menciones"
+layout = "default"
+url = "/sala-prensa/menciones"
+
+[viewBag]
+localeUrl[ca] = "/sala-premsa/mencions"
+
+[MentionsList]
+
+[MediaFilter]
+==
+{% component 'MentionsList' %}
+
+<div class="c-contact-banner--no-margin">
+    {% partial 'components/contactBanner' %}
+</div>

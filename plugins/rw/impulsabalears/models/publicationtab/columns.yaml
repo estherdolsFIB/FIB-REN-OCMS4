@@ -1,0 +1,66 @@
+columns:
+    id:
+        label: id
+        type: number
+        searchable: true
+        invisible: true
+        sortable: true
+    publication_id:
+        label: 'rw.impulsabalears::lang.fields.publication'
+        type: number
+        searchable: true
+        sortable: true
+        select: name
+        relation: publication
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        type: text
+        searchable: true
+        sortable: true
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        type: text
+        searchable: true
+        invisible: true
+        sortable: true
+    subtitle:
+        label: 'rw.impulsabalears::lang.fields.subtitle'
+        type: text
+        searchable: true
+        invisible: true
+        sortable: true
+    text:
+        label: 'rw.impulsabalears::lang.impulsabalears.content'
+        type: text
+        searchable: true
+        invisible: true
+        sortable: true
+    footer:
+        label: 'rw.impulsabalears::lang.fields.footer'
+        type: text
+        searchable: true
+        invisible: true
+        sortable: true
+    anchor:
+        label: 'rw.impulsabalears::lang.fields.anchor'
+        type: text
+        searchable: true
+        sortable: true
+    sort_order:
+        label: 'rw.impulsabalears::lang.impulsabalears.sort_order'
+        type: number
+        searchable: true
+        invisible: true
+        sortable: true
+    is_read_more:
+        label: 'rw.impulsabalears::lang.fields.is_read_more'
+        type: switch
+        searchable: true
+        invisible: true
+        sortable: true
+    date:
+        label: 'rw.impulsabalears::lang.fields.publication_date'
+        type: date
+        default: '-'
+        searchable: true
+        sortable: true

@@ -1,0 +1,10 @@
+name: CorporativeVideos
+form: $/rw/impulsabalears/models/corporativevideo/fields.yaml
+modelClass: Rw\Impulsabalears\Models\CorporativeVideo
+defaultRedirect: rw/impulsabalears/corporativevideos
+create:
+    redirect: 'rw/impulsabalears/corporativevideos/update/:id'
+    redirectClose: rw/impulsabalears/corporativevideos
+update:
+    redirect: rw/impulsabalears/corporativevideos
+    redirectClose: rw/impulsabalears/corporativevideos

@@ -1,0 +1,26 @@
+<div class="c-modal " data-toggle-class-item="searcher" data-clickoutside-target>
+    <div class="c-modal__container c-modal__container--s" data-clickoutside>
+        <a class="c-modal__close" data-toggle-class="is-active" data-toggle-class-item="searcher" data-toggle-class-not-this href="#">
+            <i class="fal fa-times"></i>
+        </a>
+        <form method="POST"
+              data-request="onSearchWithRedirect"
+              data-request-update="SearchEngine/searchResult: '#search-results'"
+              data-request-flash
+              class="u-mrt-xl">
+            <div class="c-login__input c-modal__group u-pd-none">
+                <img class='svg' src="{{'assets/images/search.svg'|theme}}">
+                <input name="search" type="text" placeholder="{{ 'Buscar'|_ }}" />
+                <input type="submit" hidden />
+            </div>
+        </form>
+        {# <ul class="c-modal__results u-pdt-xxl">
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Mostrar resultado de lorem ipsum</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Mostrar resultado de lorem ipsum</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Mostrar resultado de lorem ipsum</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Mostrar resultado de lorem ipsum</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Mostrar resultado de lorem ipsum</a></li>
+        </ul> #}
+    </div>
+</div>
+

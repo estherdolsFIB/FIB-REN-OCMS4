@@ -1,0 +1,18 @@
+fields:
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        span: auto
+        type: text
+    is_active:
+        label: 'rw.impulsabalears::lang.impulsabalears.active'
+        span: auto
+        type: switch
+    banner:
+        label: 'rw.impulsabalears::lang.impulsabalears.uploader'
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload

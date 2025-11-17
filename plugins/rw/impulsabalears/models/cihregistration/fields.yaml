@@ -1,0 +1,101 @@
+fields:
+    complet_name:
+        label: 'Nombre y apellidos'
+        span: auto
+        type: text
+    educational_institution:
+        label: 'Institución educativa'
+        span: auto
+        type: text
+    degree:
+        label: Grado
+        span: auto
+        type: text
+    course:
+        label: Curso
+        span: auto
+        type: text
+    email:
+        label: Email
+        span: auto
+        type: text
+    phone:
+        label: Teléfono
+        span: auto
+        type: text
+    rrpp_contact:
+        label: 'Contacto RRPP'
+        span: full
+        type: text
+    complet_name2:
+        label: 'Nombre y apellidos 2º'
+        span: auto
+        type: text
+    educational_institution2:
+        label: 'Institución educativa 2º'
+        span: auto
+        type: text
+    degree2:
+        label: 'Grado 2º'
+        span: auto
+        type: text
+    course2:
+        label: 'Curso 2º'
+        span: auto
+        type: text
+    complet_name3:
+        label: 'Nombre y apellidos 3º'
+        span: auto
+        type: text
+    educational_institution3:
+        label: 'Institución educativa 3º'
+        span: auto
+        type: text
+    degree3:
+        label: 'Grado 3º'
+        span: auto
+        type: text
+    course3:
+        label: 'Curso 3º'
+        span: auto
+        type: text
+    complet_name4:
+        label: 'Nombre y apellidos 4º'
+        span: auto
+        type: text
+    educational_institution4:
+        label: 'Institución educativa 4º'
+        span: auto
+        type: text
+    degree4:
+        label: 'Grado 4º'
+        span: auto
+        type: text
+    course4:
+        label: 'Curso 4º'
+        span: auto
+        type: text
+    complet_name5:
+        label: 'Nombre y apellidos 5º'
+        span: auto
+        type: text
+    educational_institution5:
+        label: 'Institución educativa 5º'
+        span: auto
+        type: text
+    degree5:
+        label: 'Grado 5º'
+        span: auto
+        type: text
+    course5:
+        label: 'Curso 5º'
+        span: auto
+        type: text
+    created_at:
+        label: 'Created at'
+        span: auto
+        type: datepicker
+    updated_at:
+        label: 'Updated at'
+        span: auto
+        type: datepicker

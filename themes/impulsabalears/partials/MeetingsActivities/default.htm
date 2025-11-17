@@ -1,0 +1,122 @@
+<div class="o-wrapper o-wrapper--l u-pdb-l" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-title--small-v2 c-title__h2 u-mrb-m"> {{ 'Meetings'|_ }}
+    </div>
+    <div class="c-description--v1" data-aos-delay="100">
+        {% for text in texts %}
+        {% if text.key == 'activities-meetings-content' %}
+        {{ text.content|raw }}
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+<div class="o-wrapper o-wrapper--l" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-title--v1 c-title__h3 u-mrb-m">
+        {{ 'Próximos meetings'|_ }}
+    </div>
+    {% for meeting in meetings %}
+    <div class="o-layout o-layout--gutter-l u-mrb-m">
+        {% if meeting.image %}
+        <img class="o-layout__item u-1/3@s u-images--fixed-height" src="{{ meeting.image.thumb(auto,auto) }}" alt="" />
+        {% endif %}
+        <div class="o-layout__item u-2/3@m">
+            <div class="c-title--mid u-mrb-s">
+                {{ meeting.name|raw }}
+            </div>
+            <div class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary">
+                <p>
+                    {% if meeting.date_end %}
+                        {% if meeting.date_end|date('Y-m-d') == meeting.date|date_modify("+1 day")|date('Y-m-d') %}
+                        <b>{{ 'Fecha'|_ }}:</b>{{ meeting.date|date('j') }} {{ 'y'|_ }} {{ meeting.date_end|date('j') }} {{ months[this.site.code][(meeting.date_end|date('m'))-1] }} {{ 'de'|_ }} {{ meeting.date|date('Y') }} · <a href="#" data-toggle-class="is-active" data-toggle-class-item="modal-meeting{{ meeting.id }}" data-toggle-class-not-this>{{ 'Inscríbete'|_ }}</a>
+                        {% else %}
+                        <b>{{ 'Fecha'|_ }}:</b> {{ meeting.date|date('j') }} {{ months[this.site.code][(meeting.date|date('m'))-1] }} {{ 'al'|_ }} {{ meeting.date_end|date('j') }} {{ months[this.site.code][(meeting.date_end|date('m'))-1] }} {{meeting.date_end|date('Y')}} <br/>
+                        {% endif %}
+                    {% else %}
+                        <b>{{ 'Fecha'|_ }}:</b> {{ meeting.date|date('j') }} {{ months[this.site.code][(meeting.date|date('m'))-1] }} {{meeting.date|date('Y')}}{% if meeting.date|date('G') != '00' %}, {{ meeting.date|date('G:i') }}h {% endif %}
+                            {% if meeting.invitation.path!=""  %}
+                            · <a href="{{ meeting.invitation.path }}" target="_blank">{{ 'Ver invitación'|_ }}</a>
+                            {% endif %}
+                            {% if meeting.is_register %}
+                            · <a href="#" data-toggle-class="is-active" data-toggle-class-item="modal-meeting{{ meeting.id }}" data-toggle-class-not-this>{{ 'Inscríbete'|_ }}</a>
+                            {% endif %}
+                            <br/>
+                        {% endif %}
+                    {% if meeting.location %}
+                        <b>{{ 'Lugar'|_ }}:</b> {{ meeting.location }} <br/>
+                    {% endif %}
+                    {% if meeting.initiative %}
+                    <b>{{ 'Iniciativa estratégica'|_ }}:</b> <a href="{{ 'iniciativas'|page({ slug:meeting.initiative.slug })}}">{{ meeting.initiative.name }}</a> <br/>
+                    {% endif %}
+                    {% if meeting.intervention %}
+                    <b>{{ 'Actuación'|_ }}:</b> {{ meeting.intervention.name }}<br/>
+                    {% endif %}
+                    {% if meeting.organizers %}
+                    <b>{{ 'Con el apoyo de'|_ }}:</b> {{ meeting.organizers }}
+                    {% endif %}
+                    {% if meeting.page_url!="" %}
+                    <br/><a href="{{ meeting.page_url }}" target="_blank">{{ 'Accede a la web del evento'|_ }}</a>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="c-modal" data-toggle-class-item="modal-meeting{{ meeting.id }}" data-clickoutside-target>
+        <div class="c-modal__container c-modal__container--m" data-clickoutside>
+            <a class="c-modal__close" data-toggle-class="is-active" data-toggle-class-item="modal-meeting{{ meeting.id }}" data-toggle-close-all
+               data-toggle-class-not-this href="#">
+                <i class="fal fa-times"></i>
+            </a>
+            <div class="c-login__title u-align-center"> {{ 'Inscríbete en'|_ }}: {{ meeting.name|striptags }} </div>
+            <form id="meetingInscription"
+                  method="POST"
+                  data-request="MeetingsActivities::onSend"
+                  data-request-success="document.getElementById('meetingInscription').reset();"
+                  data-request-files data-request-flash
+                  class="u-pdt-s u-pdt-xl@m">
+                <div class="c-login__container u-pdb-l">
+                    <div class="c-login__required u-align-right u-mrb-s">* {{'Campos requeridos'|_}}</div>
+                    <div class="o-layout o-layout--gutter-m u-pdb-h u-pdb-none@m">
+                        <input type="hidden" name="event_type" value="meeting">
+                        <input type="hidden" name="event_id" value="{{ meeting.id }}">
+                        <div class="o-layout__item u-1/2@m">
+                            <input class="c-login__input" type="text" name="name" placeholder="{{'Nombre'|_}}*" />
+                        </div>
+                        <div class="o-layout__item u-1/2@m">
+                            <input class="c-login__input" type="text" name="surname" placeholder="{{'Apellidos'|_}}*" />
+                        </div>
+                        <div class="o-layout__item u-1/2@m">
+                            <input class="c-login__input" type="text" name="company" placeholder="{{'Empresa'|_}}*" />
+                        </div>
+                        <div class="o-layout__item u-1/2@m">
+                            <input class="c-login__input" type="text" name="position" placeholder="{{'Cargo'|_}}*" />
+                        </div>
+                        <div class="o-layout__item">
+                            <input class="c-login__input" type="text" name="phone" placeholder="{{'Teléfono de contacto'|_}}*" />
+                        </div>
+                        <div class="o-layout__item">
+                            <input class="c-login__input" type="text" name="email" placeholder="{{'Email'|_}}*" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="c-login__bottom u-pdh-none u-pdb-none o-layout u-flex-middle u-mrt-s">
+                    <div class="o-layout__item u-1/2 u-1/3@m">
+                        <input class="c-btn--text c-btn--mid" type="submit" value="{{'Inscribirse'|_}}" />
+                    </div>
+                    <div class="o-layout__item u-1/2 u-2/3@m u-flex u-flex-right">
+                        <label class="c-login__check">
+                            <input type="checkbox" name="legal" /> <span>{{'He leido y acepto la'|_}} <a class="c-btn--link-arrow c-line-animation--primary c-line-animation c-btn--register-modal" href="{{ 'politica-privacidad'|page }}">{{'Política de privacidad'|_}}</a></span>
+                        </label>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<div class="o-wrapper o-wrapper--l u-pdb-xxh" data-aos="fade-up" data-aos-duration="1000">
+    <a href="{{ 'calendario'|page }}" class="c-title--small-v2 u-block-mb c-line-animation c-line-animation--primary c-und u-font-size-l u-mrb-m@m u-font-size-m" data-aos="fade-up"
+        data-aos-duration="1000">{{ 'Ver calendario'|_ }} </a>
+        &nbsp;<span class="u-mb-hidden u-color-primary">|</span>&nbsp;
+    <a href="{{ 'meetings'|page }}" class="c-title--small-v2 u-block-mb c-line-animation c-line-animation--primary  u-font-size-l u-mrb-m@m u-font-size-m" data-aos="fade-up"
+        data-aos-duration="1000"> {{ 'Ver meetings anteriores'|_ }} </a>
+</div>

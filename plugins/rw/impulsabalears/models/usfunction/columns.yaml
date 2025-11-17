@@ -1,0 +1,10 @@
+columns:
+    name:
+        label: 'rw.impulsabalears::lang.fields.name'
+        type: text
+        searchable: true
+        sortable: true
+    description:
+        label: 'rw.impulsabalears::lang.impulsabalears.description'
+        type: text
+        searchable: false

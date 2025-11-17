@@ -1,0 +1,17 @@
+1.0.1:
+    - 'Initialize plugin.'
+1.0.2:
+    - 'Create table rw_headers_page_headers'
+    - builder_table_create_rw_headers_page_headers.php
+1.0.3:
+    - 'Created table rw_headers_breadcrumbs'
+    - builder_table_create_rw_headers_breadcrumbs.php
+1.0.4:
+    - 'Created table rw_headers_sliders'
+    - builder_table_create_rw_headers_sliders.php
+1.0.5:
+    - 'Created table rw_headers_slides'
+    - builder_table_create_rw_headers_slides.php
+1.0.6:
+    - 'Created table rw_headers_slide_slider'
+    - builder_table_create_rw_headers_slide_slider.php

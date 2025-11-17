@@ -1,0 +1,95 @@
+<div class="u-pdt-xxxl u-pdb-xl u-pdv-xxxl@m u-pdv-xxxh@l" >
+    <div class="o-wrapper o-wrapper--l u-pdt-xl u-pdt-xxxh@xl">
+        <h1 class="c-title--v6">i|{{ publication.name }}</h1>
+        <div class="c-box-icg c-box-icg--v2 c-box-icg--grey u-mrt-h">
+            <div class="c-box-icg__column">
+                <div class="c-box-icg__title">{{ '¿Qué es?'|_ }}</div>
+                <div class="c-box-icg__description u-mrt-s u-mrb-xl u-mrb-xxh@m">{{ publication.definition|raw }}</div>
+                <div class="c-box-icg__sub-description">{{ publication.copy|raw }}</div>
+            </div>
+        </div>
+        {% if not user %}
+        <div class="u-mrt-xl u-mrt-xxxl@m u-mrt-xxxh@xl">
+            <div class="c-tabs-docs c-tabs-docs--visitant">
+                {% for tab in publication.tabs %}
+                <h3 class="c-tabs-docs__head">{{ loop.index }}. {{ tab.name }}</h3>
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+        <div class="u-mrt-xl u-mrt-xxxl@m u-mrt-xxxh@xl">
+            <div class="c-tabs-docs js-accordion-ap">
+                {% for tab in publication.tabs|sort((a, b) => b.sort_order <=> a.sort_order) %}
+                    <h3 {% if tab.anchor %}id="{{ tab.anchor }}"{% endif %} class="c-tabs-docs__head">{{ loop.revindex }}. {{ tab.name }}</h3>
+                    <div class="c-tabs-docs__body">
+                        <div class="c-tabs-docs__body-has-more {% if not tab.is_read_more %}open{% endif %}" data-toggle-class-item="tab-more-{{ loop.revindex }}">
+                            <div class="c-tabs-docs__body-content u-color-text">
+                                <div class="c-tabs-docs__body-head">
+                                    {% if tab.title %}
+                                    <div class="c-tabs-docs__body-title">{{ tab.title }}</div>
+                                    {% endif %}
+                                    <div class="c-tabs-docs__body-quote u-color-grey {% if tab.title %}u-mrt-xl{% endif %}">{{ tab.subtitle }}</div>
+                                </div>
+                                <div class="c-tabs-docs__body-description u-mrt-l">
+                                    {{ tab.text|raw }}
+                                </div>
+                                <div class="c-tabs-docs__body-footer u-mrt-xxl">
+                                    {{ tab.footer|raw }}
+                                </div>
+                                <div class="u-flex@m u-flex-between u-flex-bottom u-mrt-xl">
+                                    <div class="u-flex@s">
+                                        <div class="u-flex-shrink-0">
+                                            <img width="24" src="{{ 'assets/images/chat-bot.svg'|theme }}" alt=""/>
+                                        </div>
+                                        <div class="u-pdh-xs@s u-line-height-s">
+                                            <div class="u-font-size-xs u-font-weight-500">{{ '¿Quieres citar este
+                                                contenido?'|_ }}</div>
+                                            <div class="u-font-size-xxs u-overflow-wrap-break">{{ 'Fundación'|_ }} IMPULSA BALEARS. {{ tab.name }}. i|{{ publication.name }}, {{ 'número'|_ }} {{ loop.revindex }}. {{ tab.date|date('F')|_ }} {{ tab.date|date('Y') }} <br>
+                                                {{ 'Disponible en'|_ }}: <a href="{{ 'publicacion'|page({slug: publication.slug}) }}#{{ tab.anchor }}">{{ 'publicacion'|page({slug: publication.slug}) }}#{{ tab.anchor }}</a></div>
+                                        </div>
+                                    </div>
+                                    {% if tab.pdf_es or tab.pdf_ca %}
+                                        <div class="u-flex u-flex-right u-mrt-m u-mrt-none@m">
+                                            <a class="c-btn c-btn--primary" href="{{ this.site.code == 'es' ? tab.pdf_es.getPath() : tab.pdf_ca.getPath() }}">
+                                                {{ '¿Quieres guardar la publicación?'|_ }}
+                                            </a>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% if tab.is_read_more %}
+                            <div class="c-tabs-docs__body-has-more-btn">
+                                <a class="c-btn c-btn--primary" href="{{ this.site.code == 'es' ? tab.pdf_es.getPath() : tab.pdf_ca.getPath() }}" target="_blank">{{ 'Descargar'|_ }}</a>
+                                <a class="c-btn c-btn--primary" data-toggle-class="open" data-toggle-class-item="tab-more-{{ loop.revindex }}" href="">{{ 'Seguir
+                                leyendo'|_ }}</a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        <div class="u-align-right u-mrt-m u-mrt-xxl@m u-mrt-xh@xl">
+            <a class="c-btn c-btn--primary" href="{{ 'index'|page }}">{{ 'Volver a web impulsa'|_ }}</a>
+            {% if not user %}
+                <a class="c-btn c-btn--grey c-btn--fw-mb u-mrl-s@s" data-toggle-class="is-active" data-toggle-class-item="login" href="#">{{ 'Accede o regístrate como usuario'|_ }}</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% put scripts %}
+    <script>
+        $('document').ready( function () {
+            let hash = document.location.hash;
+            if (hash.length) {
+                if (hash.includes('?')) {
+                    hash = hash.split('?')[0];
+                }
+                $(hash).addClass('ui-accordion-header-active ui-state-active');
+                let tab = $(hash).attr('aria-controls');
+                $('.c-tabs-docs').find('#' + tab).show().addClass('ui-accordion-content-active');
+            }
+        });
+    </script>
+{% endput %}

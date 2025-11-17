@@ -1,0 +1,72 @@
+url = "/circhot-update2022"
+layout = "header_dark"
+title = "i|CIRCHOT · 2023"
+meta_title = "i|CIRCHOT - Actualización 2023"
+
+[viewBag]
+
+[PublicationList]
+==
+<div class="o-wrapper o-wrapper--xl u-pdt-xxxh u-mrt-s u-mrt-xxxh@s">
+    <div class="o-wrapper o-wrapper--l u-pdt-xl u-pdt-xxxh@xl">
+        <h1 class="c-title--v6">i|CIRCHOT</h1>
+        <div class="u-mrt-xl u-mrt-xxxl@m u-mrt-xxxh@xl">
+            <div class="o-layout o-layout--gutter-m">
+                <div class="o-layout__item u-2/2@m u-flex">
+                    <div class="c-box-icg c-box-icg--primary">
+                        <div class="c-box-icg__title">Nueva edición · Actualización del <i>benchmark</i> regional</div>
+                        <div class="c-box-icg__description u-mrt-s u-mrb-xl@m">
+
+                            <p>El índice de progreso circular para compañías hoteleras se nutre del <i>benchmark</i> que construyen las ‘compañías referente’ de IMPULSA BALEARS. Su participación es, pues, clave para disponer de una herramienta, útil y pionera, orientada a fijar y seguir una estrategia de economía circular en las empresas del sector hotelero de las islas. </p>
+
+                            <p><br/>En esta edición, forman parte del <i>set</i> de ‘compañías referente’: Arabella Hospitality España, Artiem, Garden Hotels, Grupo Barceló, Grupo Iberostar, Grupotel Hotels & Resorts, HM Hotels, Mac Hotels, Meliá Hotels International, Palladium Group Hotel, Protur Hotels, Riu Hotels & Resorts, THB Hotels y Zafiro Hotels.</p> 
+                            
+                            <p><br/>Introduciendo en el cuadro inferior las credenciales que se le han facilitado por correo electrónico, accederá directamente a su formulario de introducción de datos. En esta ocasión, le solicitamos información referente al ejercicio 2022, únicamente, para los establecimientos e instalaciones, servicios centrales incluidos, que la compañía dispone en Balears. </p>
+                            
+                            <p><br/>Esperamos que su experiencia de respuesta sea positiva. Le recordamos que la fecha límite para completar el formulario es el <b>15 de junio</b>. </p>
+                                <p> <br/>¡Muchas gracias por su participación!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="u-mrt-h u-display-none#l">
+            <div class="o-layout c-box-icg__tabs u-flex u-flex-center">
+                <div class="c-box-icg__container c-box-icg--primary c-tabs__item is-active single-iframe {#u-1/1 u-mrh-none#}">
+                    <div class="c-box-icg__container-inside">
+                        <div class="u-bg-color-shade-0 u-pd-l" style="text-align: center;"> 
+                            <iframe id="circhotframe" width="100%" height="100%" style="max-width:1100px;" src="/october_apps/icirchot_2023/login.php" frameborder="0" scrolling="no" allowfullscreen="allowfullscreen"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<div class="c-contact-banner--no-margin">
+    {% partial 'components/contactBannerAp' %}
+</div>
+
+
+<style>
+    .c-btn-especialito {
+        background: #FDB940;
+    }
+
+    .c-btn-especialito:hover {
+        border: 1px solid #FDB940;
+        background: white;
+        color: #FDB940;
+    }
+</style>
+
+{% put scripts %}
+<script>
+         window.onload = function() {
+            var iframe = document.getElementById("circhotframe");
+            iframe.height = iframe.contentWindow.document.body.scrollHeight+50;
+         }
+</script>
+{%endput %}

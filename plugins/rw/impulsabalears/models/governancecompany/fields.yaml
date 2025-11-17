@@ -1,0 +1,30 @@
+fields:
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    governance:
+        label: 'rw.impulsabalears::lang.impulsabalears.type_governance'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    role:
+        label: 'rw.impulsabalears::lang.impulsabalears.roles'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    position:
+        label: 'rw.impulsabalears::lang.impulsabalears.position'
+        span: auto
+        type: text
+    members:
+        span: auto
+        path: field_members
+        type: partial

@@ -1,0 +1,24 @@
+columns:
+    name:
+        label: 'rw.impulsabalears::lang.fields.name'
+        type: text
+        searchable: true
+        sortable: true
+    context_of:
+        label: 'rw.impulsabalears::lang.fields.context_of'
+        type: text
+        searchable: true
+        sortable: true
+    date:
+        label: 'rw.impulsabalears::lang.fields.date'
+        type: text
+        sortable: true
+    location:
+        label: 'rw.impulsabalears::lang.fields.location'
+        type: text
+        searchable: true
+        sortable: true
+    organizers:
+        label: 'rw.impulsabalears::lang.fields.organizers'
+        type: text
+        sortable: true

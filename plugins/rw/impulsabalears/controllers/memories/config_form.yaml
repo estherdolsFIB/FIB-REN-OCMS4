@@ -1,0 +1,10 @@
+name: Memories
+form: $/rw/impulsabalears/models/memory/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Memory
+defaultRedirect: rw/impulsabalears/memories
+create:
+    redirect: 'rw/impulsabalears/memories/update/:id'
+    redirectClose: rw/impulsabalears/memories
+update:
+    redirect: rw/impulsabalears/memories
+    redirectClose: rw/impulsabalears/memories

@@ -1,0 +1,415 @@
+<div style="display: flex; gap: 0.75rem;" id="rate-switch">
+  {% for rate in rates %}
+    <div class="c-icg-filters c-icg-filters__orange">
+      <label style="cursor: pointer; text-transform: capitalize;">
+        <input 
+          type="radio"
+          name="rateSwitch"
+          class="rate-radio"
+          value="{{ rate.id }}"
+          {% if loop.first %}checked{% endif %}>
+        <span>{{ rate.name }}</span>
+      </label>
+    </div>
+  {% endfor %}
+</div>
+
+<div id="legend" style="display: flex; gap: 1.5rem; align-items: center; margin: 1rem 0; margin-left: 5px;">
+  <div style="display: flex; align-items: center; gap: 0.5rem;">
+    <div style="width: 14px; height: 14px; background-color: var(--color-primary);"></div>
+    <span>{{ 'Servicios'|_ }}</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 0.5rem;">
+    <div style="width: 14px; height: 14px; background-color: var(--color-secondary);"></div>
+    <span>{{ 'Construcción'|_ }}</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 0.5rem;">
+    <div style="width: 14px; height: 14px; background-color: var(--color-text);"></div>
+    <span>{{ 'Industria'|_ }}</span>
+  </div>
+</div>
+
+<div style="display: flex; justify-content: center; overflow: visible; position: relative;">
+  <svg id="chart" width="1100" height="1000" style="overflow: visible;"></svg>
+  <div id="chart-tooltip"></div>
+</div>
+
+<div id="hover-popup" style="display: none; position: absolute; z-index: 99999;"></div>
+
+{% put scripts %}
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script>
+  // Paleta (con variables CSS)
+  const colors = {
+    1: 'var(--color-primary)',   // Servicios
+    2: 'var(--color-secondary)', // Construcción
+    4: 'var(--color-text)'       // Industria
+  };
+
+  // Resuelve var(--*) a su valor computado (rgb/hex)
+  function cssVarColor(token) {
+    if (!token || !token.startsWith('var(')) return token;
+    const name = token.slice(4, -1); // "--color-xxx"
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || token;
+  }
+
+  function fetchData(rateId) {
+    return new Promise((resolve, reject) => {
+      $('[data-component="EmpresaDinamicaInfo"]').request('EmpresaDinamicaInfo::onGetRankings', {
+        data: { rate_id: rateId },
+        success: function(response) { resolve(response); },
+        error: function(error) {
+          console.error("Error en la petición AJAX:", error);
+          reject(error);
+        }
+      });
+    });
+  }
+
+  let currentRateId = "1"; // por defecto Rotación
+
+  function getLabels(rateId) {
+    switch (rateId) {
+      case "2":
+        return {
+          titulo: "{{'Natalidad'|_}}",
+          tasa: "{{'Tasa de natalidad'|_}}",
+          total: "{{'% Total tejido'|_}}",
+          sector: "{{'% Total '|_}}"
+        };
+      case "3":
+        return {
+          titulo: "{{'Mortalidad'|_}}",
+          tasa: "{{'Tasa de mortalidad'|_}}",
+          total: "{{'% Total tejido'|_}}",
+          sector: "{{'% Total '|_}}"
+        };
+      default:
+        return {
+          titulo: "{{'Rotación'|_}}",
+          tasa: "{{'Tasa de rotación'|_}}",
+          total: "{{'% Total tejido'|_}}",
+          sector: "{{'% Total '|_}}"
+        };
+    }
+  }
+
+  function drawChart(data) {
+  const svg = d3.select("#chart");
+  svg.selectAll("*").remove();
+
+  const margin = { top: 80, right: 300, bottom: 40, left: 300 };
+  const width  = +svg.attr("width")  - margin.left - margin.right;
+  const height = +svg.attr("height") - margin.top  - margin.bottom;
+
+  const g = svg.append("g")
+    .attr("transform", `translate(${margin.left},${margin.top})`)
+    .style("opacity", 0)
+    .transition().duration(350).style("opacity", 1).selection();
+
+  g.on("mouseleave", resetHighlight);
+
+  function rankWithTies(arr, key) {
+    let rank = 1; const ranks = {};
+    for (let i = 0; i < arr.length; i++) {
+      const v  = +arr[i][key] || 0;
+      const pv = +arr[i-1]?.[key] || 0;
+      if (i > 0 && v < pv) rank = i + 1;
+      ranks[arr[i].name] = rank;
+    }
+    return ranks;
+  }
+
+  const microOrder = [...data].sort((a,b)=> (+b.tasa_micro||0) - (+a.tasa_micro||0));
+  const restaOrder = [...data].sort((a,b)=> (+b.tasa_resta||0) - (+a.tasa_resta||0));
+
+  const yMicro = {}, yResta = {};
+  microOrder.forEach((d,i)=> yMicro[d.name] = i+1);
+  restaOrder.forEach((d,i)=> yResta[d.name] = i+1);
+
+  const yRestaLabels = rankWithTies(restaOrder, 'tasa_resta');
+
+  // Un poquito más compactado verticalmente también se ve mejor
+  const yScale = d3.scalePoint()
+    .domain(d3.range(1, data.length + 1))
+    .range([0, height])
+    .padding(0.7);
+
+  // 🔹 Menos espacio entre columnas (ligero)
+  const GAP = Math.max(200, Math.min(260, width * 0.25)); // antes 240–300 y 0.28
+  const x = d3.scalePoint()
+    .domain(["Microempresa", "Resta"])
+    .range([width / 2 - GAP / 2, width / 2 + GAP / 2]);
+
+  const microX = x("Microempresa");
+  const restoX = x("Resta");
+
+  // 🔹 Más margen inferior a los títulos (subimos los títulos)
+  g.append("text")
+    .attr("x", microX).attr("y", -18)   // antes: 5
+    .attr("text-anchor", "middle")
+    .attr("font-weight", "bold")
+    .style("font-size", "16px")
+    .text("Microempresa");
+
+  g.append("text")
+    .attr("x", restoX).attr("y", -18)   // antes: 5
+    .attr("text-anchor", "middle")
+    .attr("font-weight", "bold")
+    .style("font-size", "16px")
+    .text("{{'Resto'|_}}");
+
+  const RADIUS = 20;
+
+  // Líneas
+  g.selectAll(".link")
+    .data(data)
+    .join("line")
+    .attr("class", "link")
+    .attr("x1", microX + RADIUS)
+    .attr("y1", d => yScale(yMicro[d.name]))
+    .attr("x2", restoX  - RADIUS)
+    .attr("y2", d => yScale(yResta[d.name]))
+    .attr("stroke", d => cssVarColor(colors[d.color]))
+    .attr("stroke-width", 1)
+    .attr("opacity", 0)
+    .transition().duration(450).attr("opacity", 1);
+
+  // Microempresa (hover)
+  const microGroups = g.selectAll(".group-micro")
+    .data(data)
+    .join("g")
+    .attr("class", "group-micro")
+    .on("mouseover", (event, d) => { highlight(d.name); showHoverPopup(event, d, data, true); })
+    .on("mousemove", (event, d) => showHoverPopup(event, d, data, true))
+    .on("mouseout", () => { resetHighlight(); hideHoverPopup(); });
+
+  microGroups.append("circle")
+    .attr("cx", microX)
+    .attr("cy", d => yScale(yMicro[d.name]))
+    .attr("r", RADIUS)
+    .attr("fill", d => cssVarColor(colors[d.color]))
+    .attr("opacity", 0)
+    .transition().duration(350).attr("opacity", 1);
+
+  microGroups.append("text")
+    .attr("class", "text-micro")
+    .attr("x", microX)
+    .attr("y", d => yScale(yMicro[d.name]))
+    .attr("fill", "white")
+    .attr("text-anchor", "middle")
+    .attr("dominant-baseline", "middle")
+    .style("font-size", "var(--font-size-s)")
+    .text(d => yMicro[d.name]);
+
+  // Resto (hover)
+  const restaGroups = g.selectAll(".group-resta")
+    .data(data)
+    .join("g")
+    .attr("class", "group-resta")
+    .on("mouseover", (event, d) => { highlight(d.name); showHoverPopup(event, d, data, false); })
+    .on("mousemove", (event, d) => showHoverPopup(event, d, data, false))
+    .on("mouseout", () => { resetHighlight(); hideHoverPopup(); });
+
+  restaGroups.append("circle")
+    .attr("cx", restoX)
+    .attr("cy", d => yScale(yResta[d.name]))
+    .attr("r", RADIUS)
+    .attr("fill", d => cssVarColor(colors[d.color]))
+    .attr("opacity", 0)
+    .transition().duration(350).attr("opacity", 1);
+
+  restaGroups.append("text")
+    .attr("class", "text-resta")
+    .attr("x", restoX)
+    .attr("y", d => yScale(yResta[d.name]))
+    .attr("fill", "white")
+    .attr("text-anchor", "middle")
+    .attr("dominant-baseline", "middle")
+    .style("font-size", "var(--font-size-s)")
+    .text(d => yRestaLabels[d.name]);
+
+  // Etiquetas
+  g.selectAll(".label-left")
+    .data(data)
+    .join("text")
+    .attr("class", "label-left")
+    .attr("x", microX - 40)
+    .attr("y", d => yScale(yMicro[d.name]))
+    .attr("text-anchor", "end")
+    .attr("dominant-baseline", "middle")
+    .text(d => d.name.replace(/<br\s*\/?>/gi, ' '));
+
+  g.selectAll(".label-right")
+    .data(data)
+    .join("text")
+    .attr("class", "label-right")
+    .attr("x", restoX + 40)
+    .attr("y", d => yScale(yResta[d.name]))
+    .attr("text-anchor", "start")
+    .attr("dominant-baseline", "middle")
+    .text(d => d.name.replace(/<br\s*\/?>/gi, ' '));
+
+  // Highlight / reset
+  function highlight(name) {
+    g.selectAll(".link")
+      .transition().duration(300)
+      .attr("opacity", d => d.name === name ? 1 : 0.1);
+
+    g.selectAll("circle, .text-micro, .text-resta, .label-left, .label-right")
+      .transition().duration(300)
+      .attr("opacity", d => d.name === name ? 1 : 0.15);
+  }
+
+  function resetHighlight() {
+    g.selectAll(".link, circle, .text-micro, .text-resta, .label-left, .label-right")
+      .transition().duration(400).attr("opacity", 1);
+  }
+}
+  // ===== Hover popup =====
+  function formatPercent(val) {
+    if (val === null || val === undefined) return "-";
+    const num = parseFloat(val);
+    if (isNaN(num) || !isFinite(num)) return "-";
+    if (num === 0) return "0,0%";
+    if (num > 0 && num < 0.1) return "<0,1%";
+    return num.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+  }
+
+  function formatNumber(val) {
+    const num = Number(val);
+    if (!isFinite(num)) return "-";
+    return num.toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 0, useGrouping: true });
+  }
+
+  function showHoverPopup(event, d, data, isLeftSide) {
+    const popup = document.getElementById("hover-popup");
+
+    const raw = colors[d.color] || '#444';
+    const color = cssVarColor(raw);
+
+    const labels = getLabels(currentRateId);
+
+    // Sector textual
+    let sectorLabel = "{{'servicios'|_}}";
+    if (d.color === 2) sectorLabel = "{{'construcción'|_}}";
+    else if (d.color === 4) sectorLabel = "{{'industria'|_}}";
+
+    // Agregados para %s
+    const sameSectorData = data.filter(item => item.color === d.color);
+    const totalSectorMicro = sameSectorData.reduce((s, it) => s + (+it.emp_micro || 0), 0);
+    const totalSectorResta = sameSectorData.reduce((s, it) => s + (+it.emp_resta || 0), 0);
+
+    const totalMicro = data.reduce((s, it) => s + (+it.emp_micro || 0), 0);
+    const totalResta = data.reduce((s, it) => s + (+it.emp_resta || 0), 0);
+
+    const empMicro = +d.emp_micro || 0;
+    const empResta = +d.emp_resta || 0;
+
+    function formatZeroAsDash(v) { return v === 0 ? "-" : formatPercent(v); }
+
+    const pctMicroRaw       = empMicro === 0 || totalMicro       === 0 ? null : (empMicro / totalMicro) * 100;
+    const pctRestaRaw       = empResta === 0 || totalResta       === 0 ? null : (empResta / totalResta) * 100;
+    const pctSectorMicroRaw = empMicro === 0 || totalSectorMicro === 0 ? null : (empMicro / totalSectorMicro) * 100;
+    const pctSectorRestaRaw = empResta === 0 || totalSectorResta === 0 ? null : (empResta / totalSectorResta) * 100;
+
+    const pctMicro       = pctMicroRaw       === null ? "-" : formatZeroAsDash(pctMicroRaw);
+    const pctResta       = pctRestaRaw       === null ? "-" : formatZeroAsDash(pctRestaRaw);
+    const pctSectorMicro = pctSectorMicroRaw === null ? "-" : formatZeroAsDash(pctSectorMicroRaw);
+    const pctSectorResta = pctSectorRestaRaw === null ? "-" : formatZeroAsDash(pctSectorRestaRaw);
+
+    popup.innerHTML = `
+      <div style="background:${color};color:white;padding:10px 16px;font-weight:bold;text-align:center;font-size:14px;margin-bottom:6px;">
+        ${d.name}
+      </div>
+      <div style="display: table; width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed;">
+        <div style="display: table-row;">
+          <div style="display: table-cell; padding: 6px;">&nbsp;</div>
+          <div style="display: table-cell; padding: 6px; font-weight: bold; width: 120px; text-align: center;">{{'Microempresa'|_}}</div>
+          <div style="display: table-cell; padding: 6px; font-weight: bold; width: 80px; text-align: center;">{{'Resto'|_}}</div>
+        </div>
+        <div style="display: table-row; border-bottom: 1px solid #ccc;">
+          <div style="display: table-cell; padding: 6px;font-weight: bold;">${labels.tasa}</div>
+          <div style="display: table-cell; padding: 6px; text-align: center;font-weight: bold;">${formatPercent(d.tasa_micro)}</div>
+          <div style="display: table-cell; padding: 6px; text-align: center;font-weight: bold;">${formatPercent(d.tasa_resta)}</div>
+        </div>
+        <div style="height: 8px;"></div>
+        <div style="display: table-row;">
+          <div style="display: table-cell; padding: 6px;">${labels.titulo}</div>
+          <div style="display: table-cell; padding: 6px; text-align: center;">${formatNumber(d.emp_micro)}</div>
+          <div style="display: table-cell; padding: 6px; text-align: center;">${formatNumber(d.emp_resta)}</div>
+        </div>
+        <div style="display: table-row;">
+          <div style="display: table-cell; padding: 6px;">${labels.total}</div>
+          <div style="display: table-cell; padding: 6px;text-align: center;">${pctMicro}</div>
+          <div style="display: table-cell; padding: 6px;text-align: center;">${pctResta}</div>
+        </div>
+        <div style="display: table-row;">
+          <div style="display: table-cell; padding: 6px; line-height: 1.2;">${labels.sector} ${sectorLabel}</div>
+          <div style="display: table-cell; padding: 6px;text-align: center;">${pctSectorMicro}</div>
+          <div style="display: table-cell; padding: 6px;text-align: center;">${pctSectorResta}</div>
+        </div>
+      </div>
+    `;
+
+    const popupWidth  = 260;
+    const offsetLeft  = 160;
+    const offsetRight = 40;
+    const mouseX = event.pageX;
+    const mouseY = event.pageY;
+
+    const left = isLeftSide ? (mouseX - popupWidth - offsetLeft) : (mouseX + offsetRight);
+
+    popup.style.display = "block";
+    popup.style.left = `${left}px`;
+    popup.style.top  = `${mouseY - 20}px`;
+  }
+
+  function hideHoverPopup() {
+    document.getElementById("hover-popup").style.display = "none";
+  }
+
+  // ===== Render solo cuando el SVG es visible (evita transiciones interrumpidas) =====
+  async function renderIfVisible() {
+    const el = document.getElementById('chart');
+    if (el && el.offsetParent !== null) {
+      const data = await fetchData(currentRateId);
+      drawChart(data);
+    }
+  }
+
+  // Radios
+  document.querySelectorAll('.rate-radio').forEach(radio => {
+    radio.addEventListener('change', async (e) => {
+      currentRateId = e.target.value;
+      await renderIfVisible();
+    });
+  });
+
+  // Tabs (si existen): redibuja al hacerse visible
+  document.querySelectorAll('[data-tab-toggle="true"]').forEach(tab => {
+    tab.addEventListener('click', () => setTimeout(renderIfVisible, 120));
+  });
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    const defaultInput = document.querySelector('.rate-radio[value="1"]');
+    if (defaultInput) defaultInput.checked = true;
+    await renderIfVisible();
+  });
+</script>
+{% endput %}
+
+{% put styles %}
+<style>
+  #hover-popup {
+    background: white;
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+    border-radius: 5px;
+    pointer-events: none;
+    max-width: 380px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+    border: none;
+  }
+</style>
+{% endput %}

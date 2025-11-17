@@ -1,0 +1,17 @@
+url = "/sala-prensa/articulos"
+layout = "default"
+title = "Articulos"
+
+[viewBag]
+localeUrl[ca] = "/sala-premsa/articles"
+
+[ArticlesList]
+
+[MediaFilter]
+==
+{% component 'ArticlesList' %}
+
+<div class="c-contact-banner--no-margin">
+    {% partial 'components/contactBanner' %}
+</div>
+

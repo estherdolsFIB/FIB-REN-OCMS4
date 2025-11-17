@@ -1,0 +1,12 @@
+list: $/rw/impulsabalears/models/docsession/columns.yaml
+modelClass: Rw\Impulsabalears\Models\DocSession
+title: DocSessions
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'rw/impulsabalears/docsessions/update/:id'

@@ -1,0 +1,30 @@
+fields:
+    page:
+        label: 'rw.utils::lang.fields.page'
+        span: auto
+        type: dropdown
+    parentPage:
+        label: 'rw.utils::lang.fields.parent_page'
+        nameFrom: page
+        descriptionFrom: description
+        emptyOption: '-- Selecciona página padre --'
+        span: auto
+        type: relation
+    breadcrumb:
+        label: 'rw.utils::lang.fields.title'
+        span: auto
+        type: text
+    type:
+        label: 'rw.headers::lang.fields.type'
+        span: auto
+        emptyOption: 'rw.utils::lang.options.select_type'
+        type: dropdown
+    dom_element:
+        label: 'rw.utils::lang.fields.dom_element'
+        span: auto
+        type: text
+        comment: 'rw.utils::lang.comments.dom_element'
+    is_active:
+        label: 'rw.utils::lang.fields.is_active'
+        span: full
+        type: switch

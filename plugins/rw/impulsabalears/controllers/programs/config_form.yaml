@@ -1,0 +1,10 @@
+name: Programs
+form: $/rw/impulsabalears/models/program/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Program
+defaultRedirect: rw/impulsabalears/programs
+create:
+    redirect: 'rw/impulsabalears/programs/update/:id'
+    redirectClose: rw/impulsabalears/programs
+update:
+    redirect: rw/impulsabalears/programs
+    redirectClose: rw/impulsabalears/programs

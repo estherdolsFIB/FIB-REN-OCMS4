@@ -1,0 +1,10 @@
+name: StaticTexts
+form: $/rw/impulsabalears/models/statictext/fields.yaml
+modelClass: Rw\Impulsabalears\Models\StaticText
+defaultRedirect: rw/impulsabalears/statictexts
+create:
+    redirect: 'rw/impulsabalears/statictexts/update/:id'
+    redirectClose: rw/impulsabalears/statictexts
+update:
+    redirect: rw/impulsabalears/statictexts
+    redirectClose: rw/impulsabalears/statictexts

@@ -1,0 +1,71 @@
+<div class="o-wrapper o-wrapper--l u-pdv-l c-contact-form" id="formContacto">
+    <div class="c-contact-form__title u-mrb-l" data-aos="fade-up" data-aos-duration="1000"> {{ 'Información general'|_ }} </div>
+    <form id="contacto"
+    method="POST"
+    data-request="MailContact::onSend"
+    data-request-success="this.reset()"
+    data-request-files data-request-flash
+    class="o-layout o-layout--gutter-m">
+        <div class="o-layout__item u-align-right c-contact-form__advise" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100"> * {{'Campos requeridos'|_}} </div>
+        <input type="hidden" name="type" value="contacto">
+        <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+            <input type="text" name="name" placeholder="{{ 'Nombre'|_ }} *">
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+            <input type="text" name="surname" placeholder="{{ 'Apellidos'|_ }} *">
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+            <input type="text" name="company" placeholder="{{ 'Empresa'|_ }} *">
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
+            <input type="text" name="position" placeholder="{{ 'Cargo'|_ }} *">
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+            <input type="text" name="email" placeholder="{{ 'Correo electrónico'|_ }} *">
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="700">
+            <input type="text" name="phone" placeholder="{{ 'Teléfono'|_ }}">
+        </div>
+        <div class="o-layout__item c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="800">
+            <i class="fal fa-chevron-down"></i>
+            <select name="subject" onchange="$(this).css('color', '#383A39');">
+                <option value="" hidden disabled selected>{{ 'Asunto'|_ }} *</option>
+                {% for subject in subjects %}
+                    <option value="{{ subject.name }}">{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="o-layout__item c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="900">
+            <textarea name="message" cols="30" rows="10" placeholder="{{ 'Mensaje'|_ }} *"></textarea>
+        </div>
+        <div class="o-layout__item c-contact-form__field u-pdl-l" data-aos="fade-up" data-aos-duration="1000">
+            <label class="c-contact-form__field--fl" id="file-upload-label" for="file-upload"> {{ 'Adjuntar archivo'|_ }}  </label>
+            <input type="file" name="file" id="file-upload">
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field u-flex-self-end@m u-mrb-s@m" data-aos="fade-up" data-aos-duration="1000">
+            <label class="c-contact-form__field--checkbox" for="legal">
+                <input type="checkbox" name="legal" id="legal">
+                <i class="fas fa-check"></i> {{ 'He leído y acepto la'|_ }}
+                <a class="u-color-secondary c-line-animation c-line-animation--secondary" href="{{ this.layout.id is same as('area-privada') ? 'ap-politica-privacidad'|page : 'politica-privacidad'|page }}" target="_blank"> {{ 'Política de Privacidad'|_ }}</a>
+                 {{'y el'|_}}
+                <a class="u-color-secondary c-line-animation c-line-animation--secondary" href="{{ this.layout.id is same as('area-privada') ? 'ap-aviso-legal'|page : 'aviso-legal'|page }}" target="_blank">{{ 'Aviso Legal'|_ }}</a>
+            </label>
+        </div>
+        <div class="o-layout__item u-1/2@m c-contact-form__field u-align-right" data-aos="fade-up" data-aos-duration="1000">
+            <button class="c-btn c-btn--text c-btn--mid" style="width: 270px;" type="submit">{{ 'Enviar'|_ }}</button>
+        </div>
+    </form>
+</div>
+
+{% put scripts %}
+    <script>
+        $('#file-upload-label').on('mouseleave', () => {
+            if ($('#file-upload-label').html() == '') {
+                $('#file-upload-label').html("Adjuntar archivo")
+            }
+        })
+        $('#legal').on('click', () => {
+            $('#legal').val('1');
+        }) 
+    </script>
+{% endput %}

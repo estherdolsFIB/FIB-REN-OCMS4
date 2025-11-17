@@ -1,0 +1,66 @@
+
+<div  id="radarRegion" style="display: none;">{{ ICGSpiderRegion|json_encode() }}</div>
+<div  id="radarRegion2" style="display: none;">{{ ICGSpiderRegion2|json_encode() }}</div>
+
+<div id="InfoICGSpider" class="c-carousel o-layout o-layout--gutter-l">
+    <div class="u-pdh-xs o-layout__item u-2/2@l u-2/2@m u-flex" style="padding-bottom: var(--space-s);margin-top: 20px;">
+        <div class="c-carousel__item" style="background-color: var(--color-primary)">
+            <div class="c-carousel__title"> {{'Índice de competitividad global'|_}}</div>
+            <div class="c-carousel__description u-mrt-xs">
+                {{'Determina y vigila la posición competitiva de Balears en el entramado regional europeo.' |_}}
+            </div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-2/2@l u-2/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <table style="padding: 20px; line-height: var(--line-height-m);">
+                <tr>
+                    <td style="width: 40%;"></td>
+                    <td style="width: 20%;"><b>{{'Puntuación' |_}}</b><br><span style="font-size:var(--font-size-s)">[0-100 {{'puntos'|_}}]</span></td>
+                    <td style="width: 20%;"><b>{{'Posición'|_}}</b><br><span style="font-size:var(--font-size-s)">[234 {{'regiones'|_}}]</span></td>
+                    <td style="width: 20%;"><b>Performance</b><br><span style="font-size:var(--font-size-s)">[UE-27=100%]</span></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-2/2@l u-2/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <table style="padding: 20px; line-height: var(--line-height-m); font-weight: 700;">
+                <tr>
+                    <td style="width: 40%; text-align: left;">{{ICGspiderBalearsDetail[0].icgregion.region }}</td>
+                    <td style="width: 20%;">{{ ICGspiderBalearsDetail[0]["current_score"] | number_format(1,',','.') }}</td>
+                    <td style="width: 20%;">{{ ICGspiderBalearsDetail[0]["current_position"] | raw }}</td>
+                    <td style="width: 20%;">{{ ICGspiderBalearsDetail[0]["current_performance"] |number_format(1,',','.') }}%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    {% if (ICGspiderRegionDetail!=null) %}
+    <div class="u-pdh-xs o-layout__item u-2/2@l u-2/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <table style="padding: 20px; line-height: var(--line-height-m);">
+                <tr>
+                    <td style="width: 40%; text-align: left;"><span id="ICGspiderRegionDetail">{{ (ICGspiderRegionDetail[0].icgregion.region=="" ? ICGspiderRegionDetail[0].icgset.set_name : ICGspiderRegionDetail[0].icgregion.region) }}</span></td>
+                    <td style="width: 20%;">{{ ICGspiderRegionDetail[0]["current_score"] | number_format(1,',','.') }}</td>
+                    <td style="width: 20%;">{{ (ICGspiderRegionDetail[0]["current_position"]=="" ? '–' : ICGspiderRegionDetail[0]["current_position"]) | raw }}</td>
+                    <td style="width: 20%;">{{ ICGspiderRegionDetail[0]["current_performance"] |number_format(1,',','.') }}%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+    {% if (ICGspiderRegionDetail2!=null) %}
+    <div class="u-pdh-xs o-layout__item u-2/2@l u-2/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <table style="padding: 20px; line-height: var(--line-height-m);">
+                <tr>
+                    <td style="width: 40%; text-align: left;"><span id="ICGspiderRegionDetail2">{{ (ICGspiderRegionDetail2[0].icgregion.region=="" ? ICGspiderRegionDetail2[0].icgset.set_name : ICGspiderRegionDetail2[0].icgregion.region) }}</span></td>
+                    <td style="width: 20%;">{{ ICGspiderRegionDetail2[0]["current_score"] | number_format(1,',','.') }}</td>
+                    <td style="width: 20%;">{{ (ICGspiderRegionDetail2[0]["current_position"]=="" ? '–' : ICGspiderRegionDetail2[0]["current_position"]) | raw }}</td>
+                    <td style="width: 20%;">{{ ICGspiderRegionDetail2[0]["current_performance"] |number_format(1,',','.') }}%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>

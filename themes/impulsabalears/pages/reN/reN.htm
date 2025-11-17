@@ -1,0 +1,275 @@
+url = "/reN"
+layout = "default"
+title = "reN"
+
+[viewBag]
+localeUrl[ca] = "/reN"
+
+
+[EscaparateHomeList]
+[NoticiasRenList]
+[CIHHackathonInfo]
+[VoicesHomeList]
+==
+<div class="u-position-relative c-banner-heading u-flex u-flex-middle">
+    {% component 'pageHeaderDetails' %}
+    <div class="o-wrapper o-wrapper--l u-pdv-xxh">
+        <div class="u-color-shade-0 c-banner-heading__title u-mrb-l" style="font-size:45px;">
+            <br /><br /><br /><br /><br /><br /><!--{{ 'Movimiento regenerativo para el futuro de Balears'|_ }}--></div>
+        <div class="u-flex u-flex-column u-flex-row@m c-banner-heading__subitems"
+            style="justify-content: flex-start !important; align-items: flex-start !important;">
+            <a href="#{{ 'voces'|_ }}" class="c-banner-heading__subitems--border u-pdh-m" style="text-transform: uppercase;">
+                {% for text in texts %}
+                    {% if text.key == 'reN-voces-title' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </a>
+            <a href="#{{ 'escaparate'|_ }}" class="c-banner-heading__subitems--border u-pdh-m">
+                {% for text in texts %}
+                {% if text.key == 'reN-escaparate-title' %}
+                {{ text.content|raw }}
+                {% endif %}
+                {% endfor %}
+            </a>
+            <a href="#{{ 'soluciones'|_ }}" class="c-banner-heading__subitems--border u-pdh-m">
+                {% for text in texts %}
+                {% if text.key == 'reN-soluciones-title' %}
+                {{ text.content|raw }}
+                {% endif %}
+                {% endfor %}
+            </a>
+            <a href="#{{ 'hackathons'|_ }}" class="c-banner-heading__subitems--border u-pdh-m">
+                HACKATHONS
+            </a>
+            <a href="#{{ 'noticias'|_ }}" class="c-banner-heading__subitems--border u-pdh-m">
+                {% for text in texts %}
+                {% if text.key == 'reN-noticias-title' %}
+                {{ text.content|raw }}
+                {% endif %}
+                {% endfor %}
+            </a>
+        </div>
+    </div>
+    <div
+        style="position: absolute; top: 0; right:0; z-index: -1; max-width: 40%;  margin-bottom: 0px;  width: 100%; margin-top: 280px; margin-right: -320px; opacity: 0.5;">
+        {% partial 'componentsREN/headerSvgREN' %}
+    </div>
+</div>
+<div class="o-wrapper o-wrapper--l u-pdv-l" id="{{ 'sobre-nosotros'|_ }}" style="z-index:5">
+    <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+        <li><a href="{{ 'index'|page }}">{{ 'Home'|_ }}</a></li>
+        <li class="active" style="text-transform: none;">{{ 're<sup>N</sup>'|_ }}</li>
+    </ul>
+</div>
+
+<!-- Introducció reN -->
+<div class="o-wrapper o-wrapper--l u-pdt-xxh u-pdb-l" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-title--v1 u-mrb-m">
+        {% for text in texts %}
+        {% if text.key == 'reN-intro-title' %}
+        {{ text.content|raw }}
+        {% endif %}
+        {% endfor %}
+    </div>
+    <div class="u-mrb-m aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000">
+        <!--<div class="c-description--v1 o-layout__item  u-7/7@m" style="padding-right: 30px;">
+            {% for text in texts %}
+            {% if text.key == 'reN-intro-content1' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+        </div>-->
+        <div class="c-description--v1" style="padding-right: 30px;">
+            {% for text in texts %}
+            {% if text.key == 'reN-intro-content1' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+            {% for text in texts %}
+            {% if text.key == 'reN-intro-content2' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        <div class="o-layout u-mrv-l aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000">
+        <div class="o-layout__item u-3/4@m u-align-center">
+            <iframe style="height:100%; width:99%; min-height: 450px; " allowfullscreen src="https://www.youtube.com/embed/8JahRlJ7h78?si=jPeEaEkZ12huaqy9" frameBorder="0" autoplay=0>
+            </iframe>
+        </div>
+        <div class="u-pdl-s o-layout__item u-1/4@m u-align-center">
+            <a class="c-grid-blocks__item" href="{{ 'reN/sobre-reN'|page }}"  style="display: flex; justify-content: center; align-items: center  ;">
+                <div class="c-grid-blocks__item-title hyphenated" style="text-align: center; line-height: var(--line-height-m);">
+                    {%if this.site.code == "es" %}¡{%endif%}{{ 'Súmate'|_ }}!
+                </div>
+            </a><br/>
+            <div class="c-grid-blocks__item" style="background: var(--color-text); display: block; align-content: center;">
+            <a href="{{ 'reN/sobre-reN'|page }}">
+                <img type="svg" style="max-height: 100px;" src="{{ 'assets/images/reN_logo.svg'|theme }}">
+                </a>
+            </div><br/>
+            <a class="c-grid-blocks__item" href="{{ 'reN/sobre-reN'|page }}" style="display: flex; justify-content: center; align-items: center  ;">
+                <div class="c-grid-blocks__item-title hyphenated u-align-center" style="text-align: center; line-height: var(--line-height-m);">
+                    [{{ 'Conoce más'|_ }}]
+                </div>
+            </a>
+        </div>
+    </div>
+    </div>
+
+</div>
+
+<!-- Voces circulares -->
+<div class="u-bg-color-background u-pdb-xxh">
+    <div id="{{ 'voces'|_ }}"></div>
+    <!-- reN introducció -->
+    <div class="o-wrapper o-wrapper--l u-pdb-l u-pdt-xxh" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m" style ="text-transform:uppercase">
+            {% for text in texts %}
+            {% if text.key == 'reN-voces-title' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-description--v1" data-aos-delay="300">
+            {% for text in texts %}
+            {% if text.key == 'reN-voces-home' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% component 'VoicesHomeList' %}
+    </div>
+</div>
+
+<div class="c-contact-banner--no-margin">
+    {% partial 'componentsREN/accessRoadmap' %}
+</div>
+
+<!-- Escaparate reN -->
+<div class="u-bg-color-background u-pdb-xxh">
+    <div id="{{ 'escaparate'|_ }}"></div>
+    <!-- reN introducció -->
+    <div class="o-wrapper o-wrapper--l u-pdb-l u-pdt-xxh" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m">
+            {% for text in texts %}
+            {% if text.key == 'reN-escaparate-title' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-description--v1" data-aos-delay="300">
+            {% for text in texts %}
+            {% if text.key == 'reN-escaparate-home' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% component 'EscaparateHomeList' %}
+    </div>
+</div>
+
+<div class="c-contact-banner--no-margin">
+    {% partial 'componentsREN/contactBannerRENEscaparate' %}
+</div>
+
+
+<!-- Soluciones reN -->
+<div class="u-pdb-xxh">
+    <div id="{{ 'soluciones'|_ }}"></div>
+    <!-- reN introducció -->
+    <div class="o-wrapper o-wrapper--l u-pdb-l u-pdt-xxh" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m">
+            {% for text in texts %}
+            {% if text.key == 'reN-soluciones-title' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-description--v4" data-aos-delay="300">
+            {% for text in texts %}
+            {% if text.key == 'reN-soluciones-content' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div><br />
+        {% partial 'componentsREN/solucionesREN' %}
+    </div>
+</div>
+<!--{% partial 'componentsREN/CIHInscriptions' %}-->
+
+<!-- HACKATHONS -->
+
+<div class="u-bg-color-background u-pdb-xxh">
+    <div id="{{ 'hackathons'|_ }}"></div>
+    <div class="o-wrapper o-wrapper--l u-pdb-l u-pdt-xxh" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m">
+            HACKATHONS
+        </div>
+        <div class="c-description--v1" data-aos-delay="300">
+            {% for text in texts %}
+            {% if text.key == 'reN-CIH-Intro' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% component 'CIHHackathonInfo' %}
+    </div>
+
+</div>
+
+<div class="c-contact-banner--no-margin">
+    {% partial 'componentsREN/contactAddREN' %}
+</div>
+
+
+<!-- Noticias reN -->
+<div class="u-bg-color-background u-pdb-xxh">
+    <div id="{{ 'noticias'|_ }}"></div>
+    <!-- reN introducció -->
+    <div class="o-wrapper o-wrapper--l u-pdb-l u-pdt-xxh" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m">
+            {% for text in texts %}
+            {% if text.key == 'reN-noticias-title' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        <div class="c-description--v1" data-aos-delay="300">
+            {% for text in texts %}
+            {% if text.key == 'reN-noticias-content' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        <br /><br /><br />
+        <div class="{% if loop.index == 1 %}is-active{% endif %}" id="js-content">
+            {% partial 'componentsREN/noticiasRenList' %}
+        </div>
+    </div>
+</div>
+
+
+
+<div class="c-contact-banner--no-margin">
+    {% partial 'componentsREN/contactBannerREN' %}
+</div>
+
+
+{% put scripts %}
+<script>
+    $('body').on('click', '.c-accordion__pagination a', function (event) {
+        var page = $(this).text();
+        event.preventDefault();
+
+        if ($(this).attr('href') != '#') {
+            $.request('onPartialPagination', {
+                data: {
+                    page: page
+                },
+                update: { 'componentsREN/noticiasRenList': '#js-content' },
+            });
+        }
+    });
+</script>
+{% endput %}

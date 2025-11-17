@@ -1,0 +1,59 @@
+<div class="c-header header-dark">
+<div class="o-wrapper o-wrapper--l">
+        <div class="o-layout o-layout--gutter-left-s u-flex-middle">
+            <div class="o-layout__item u-2/5 u-1/5@m">
+                <a href="{{ 'index'|page }}">
+                    <picture class="c-header__logo">
+                        <img class="svg" src="{{ 'assets/images/logo_svg_blanc.svg'|theme }}" alt="Impulsa Balears" />
+                        <!--{% if this.site.code == 'es' %}
+                        <img class="svg" src="{{ 'assets/images/FIB_10ANYS_blanc.svg'|theme }}" alt="Impulsa Balears" />
+                        {% else %}
+                        <img class="svg" src="{{ 'assets/images/FIB_10ANYS_CA_blanc.svg'|theme }}" alt="Impulsa Balears" />
+                        {% endif %}-->
+                    </picture>
+                </a>
+            </div>
+            <div class="o-layout__item u-3/5 u-4/5@m u-flex u-flex-middle u-flex-right u-relative u-pdr-xl u-pdr-none@m">
+                <div class="c-header__menu js-toggle-nav">
+                    <ul class="c-header__menu-items">
+                        <li class="{% if this.page.id =='index' %}is-active{% endif %}">
+                            <a href="{{ 'index'|page }}">{{ 'Inicio'|_ }}</a>
+                        </li>
+                        <li class="{% if this.page.id =='nosotros' %}is-active{% endif %}">
+                            <a href="{{ 'nosotros'|page }}">{{ 'Nosotros'|_ }}</a>
+                        </li>
+                        <li class="{% if this.page.id =='ser-impulso' %}is-active{% endif %}">
+                            <a href="{{ 'ser-impulso'|page }}">{{ 'Ser impulso'|_ }}</a>
+                        </li>
+                        <li class="{% if this.page.id =='soluciones' %}is-active{% endif %}">
+                            <a href="{{ 'soluciones'|page }}">{{ 'Soluciones'|_ }}</a>
+                        </li>
+                        <li class="{% if this.page.id =='actividades' %}is-active{% endif %}">
+                            <a href="{{ 'actividades'|page }}">{{ 'Actividades'|_ }}</a>
+                        </li>
+                        <li class="{% if this.page.id =='sala-prensa' %}is-active{% endif %}">
+                            <a href="{{ 'prensa'|page }}">{{ 'Sala de prensa'|_ }}</a>
+                        </li>
+                    </ul>
+                </div>
+                {% component 'sitePicker' %}
+                {% if not user %}
+                    <a data-toggle-class="is-active" data-toggle-class-item="login" class="c-header__candado u-mrl-s u-mrl-l@xxl" href="#">
+                        <img class="svg" src="{{ 'assets/images/candado.svg'|theme }}">
+                    </a>
+                {% else %}
+                    <a class="c-header__account u-mrl-s u-mrl-l@xxl {{ this.page.id == 'cuenta' ? 'is-active' : '' }}" href="{{ 'cuenta'|page }}"><img class="svg" width="20" src="{{ 'assets/images/usuario.svg'|theme }}"></a>
+                {% endif %}
+                <a class="u-mrl-s u-mrl-l@xxl c-header__search" data-toggle-class="is-active" data-toggle-class-item="searcher"><img class="svg" src="{{ 'assets/images/search.svg'|theme }}"></a>
+                {% component 'account' %}
+                <a href="{{ 'reN/reN'|page }}" class="c-header__ren c-btn--white">re<sup>N</sup></a>
+            </div>
+        </div>
+        <div class="c-header__menu-mb js-toggle-button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
+

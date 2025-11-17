@@ -1,0 +1,6 @@
+title: Ponentes (Persona - Empresa)
+modelClass: Rw\Impulsabalears\Models\MeetingxMember
+nameFrom: reorder
+toolbar:
+    buttons: reorder_toolbar
+

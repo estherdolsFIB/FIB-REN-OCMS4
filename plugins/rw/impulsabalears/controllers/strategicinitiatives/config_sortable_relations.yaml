@@ -1,0 +1,4 @@
+parentClass: Rw\Impulsabalears\Models\StrategicInitiative
+questions:
+    modelClass: Rw\Impulsabalears\Models\Question
+    pivot: true

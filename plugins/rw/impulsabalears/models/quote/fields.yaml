@@ -1,0 +1,7 @@
+fields:
+    quote:
+        label: 'rw.impulsabalears::lang.fields.quote'
+        size: small
+        span: full
+        required: 1
+        type: textarea

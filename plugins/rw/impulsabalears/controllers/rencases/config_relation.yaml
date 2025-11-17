@@ -1,0 +1,17 @@
+apas:
+    label: 'APA'
+    view:
+        list: $/rw/impulsabalears/models/apa/columns.yaml
+        toolbarButtons: create|add|remove
+    manage:
+        list: $/rw/impulsabalears/models/apa/columns.yaml
+        form: $/rw/impulsabalears/models/apa/fields.yaml
+
+axes:
+    label: 'eje'
+    view:
+        list: $/rw/impulsabalears/models/axis/columns.yaml
+        toolbarButtons: create|add|remove
+    manage:
+        list: $/rw/impulsabalears/models/axis/columns.yaml
+        form: $/rw/impulsabalears/models/axis/fields.yaml

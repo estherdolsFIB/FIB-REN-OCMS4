@@ -1,0 +1,25 @@
+columns:
+    id:
+        label: id
+        type: number
+        sortable: true
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        type: text
+        sortable: true
+    surname:
+        label: 'rw.impulsabalears::lang.impulsabalears.surname'
+        type: text
+        sortable: true
+    position:
+        label: 'rw.impulsabalears::lang.impulsabalears.position'
+        type: text
+        sortable: true
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        type: text
+        sortable: true
+    meeting:
+        label: 'rw.impulsabalears::lang.fields.meeting'
+        type: text
+        select: 'CASE     WHEN meeting = 1 THEN ''X Aniversari''     WHEN meeting = 2 THEN ''Sabadell · Innovación turística''     WHEN meeting = 3 THEN ''ICM 2025''     ELSE ''Sabadell · Industrias creativas'' END'

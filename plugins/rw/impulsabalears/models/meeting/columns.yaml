@@ -1,0 +1,34 @@
+columns:
+    name:
+        label: 'rw.impulsabalears::lang.fields.name'
+        type: text
+        searchable: true
+        sortable: true
+    date:
+        label: 'rw.impulsabalears::lang.fields.date'
+        type: text
+        searchable: false
+        sortable: true
+    location:
+        label: 'rw.impulsabalears::lang.fields.location'
+        type: text
+        searchable: true
+        sortable: true
+    initiative_id:
+        label: 'rw.impulsabalears::lang.fields.strategic_initiative'
+        type: number
+        searchable: true
+        sortable: true
+    intervention_id:
+        label: 'rw.impulsabalears::lang.fields.intervention'
+        type: number
+        searchable: true
+        sortable: true
+    organizers:
+        label: 'rw.impulsabalears::lang.fields.organizers'
+        type: text
+        sortable: true
+    is_list:
+        label: is_list
+        type: switch
+        sortable: true

@@ -1,0 +1,624 @@
+<!--ICG-->
+<div class="divrankingICG DTrankingICG">
+    <table id="DTrankingICG" class="order-column rankingICG">
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-primary); color:#fff">{{desc_icg[this.site.code][0]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingICG %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<!-- SUBINDEXS -->
+
+<div class="divrankingICG DTrankingSI" style="display: none;">
+    <table id="DTrankingSI" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-text); color:#fff">{{desc_s[this.site.code][0]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingS1 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<div class="divrankingICG DTrankingSII" style="display: none;">
+    <table id="DTrankingSII" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-text); color:#fff">{{desc_s[this.site.code][1]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingS2 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<div class="divrankingICG DTrankingSIII" style="display: none;">
+    <table id="DTrankingSIII" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-text); color:#fff">{{desc_s[this.site.code][2]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingS3 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<!-- PILARS -->
+
+<div class="divrankingICG DTrankingP1" style="display: none;">
+    <table id="DTrankingP1" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-secondary); color:#fff">{{desc_p[this.site.code][0]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingP1 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<div class="divrankingICG DTrankingP2" style="display: none;">
+    <table id="DTrankingP2" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-secondary); color:#fff">{{desc_p[this.site.code][1]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingP2 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<div class="divrankingICG DTrankingP3" style="display: none;">
+    <table id="DTrankingP3" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-secondary); color:#fff">{{desc_p[this.site.code][2]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingP3 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<div class="divrankingICG DTrankingP4" style="display: none;">
+    <table id="DTrankingP4" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-secondary); color:#fff">{{desc_p[this.site.code][3]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingP4 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<div class="divrankingICG DTrankingP5" style="display: none;">
+    <table id="DTrankingP5" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-secondary); color:#fff">{{desc_p[this.site.code][4]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingP5 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<div class="divrankingICG DTrankingP6" style="display: none;">
+    <table id="DTrankingP6" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-secondary); color:#fff">{{desc_p[this.site.code][5]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingP6 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<div class="divrankingICG DTrankingP7" style="display: none;">
+    <table id="DTrankingP7" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-secondary); color:#fff">{{desc_p[this.site.code][6]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingP7 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<div class="divrankingICG DTrankingP8" style="display: none;">
+    <table id="DTrankingP8" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-secondary); color:#fff">{{desc_p[this.site.code][7]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingP8 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<div class="divrankingICG DTrankingP9" style="display: none;">
+    <table id="DTrankingP9" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-secondary); color:#fff">{{desc_p[this.site.code][8]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingP9 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<div class="divrankingICG DTrankingP10" style="display: none;">
+    <table id="DTrankingP10" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-secondary); color:#fff">{{desc_p[this.site.code][9]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingP10 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<div class="divrankingICG DTrankingP11" style="display: none;">
+    <table id="DTrankingP11" class="order-column rankingICG" >
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-secondary); color:#fff">{{desc_p[this.site.code][10]}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+                <th colspan="2" style="text-align: center;border-bottom: none;">{{'Puntuación'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingP11 %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#FFE5D4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ data.current_score|number_format(1,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.score_tendencia > 0.05 ? '+' : '') }}{{ data.score_tendencia|number_format(1,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+
+<!--ICGS-->
+<div class="divrankingICG DTrankingICGS" style="display: none;">
+    <table id="DTrankingICGS" class="order-column rankingICG">
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-primary); color:#fff">{{desc_icgs[this.site.code][0]}}</th>
+                <th colspan="3" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'+/- ICG'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingICGS %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0.05 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.ICG_dif > 0 ? '+' : '') }}{{ data.ICG_dif|number_format(0,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+<div class="divrankingICG DTrankingSA" style="display: none;">
+    <table id="DTrankingSA" class="order-column rankingICG">
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-text); color:#fff">{{desc_ss[this.site.code][0]}}</th>
+                <th colspan="3" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'+/- ICG'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingSA %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0.05 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.ICG_dif > 0 ? '+' : '') }}{{ data.ICG_dif|number_format(0,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>
+<div class="divrankingICG DTrankingSS" style="display: none;">
+    <table id="DTrankingSS" class="order-column rankingICG">
+        <thead>
+            <tr>
+                <th colspan="7" style="border-bottom: none;"></th>
+            </tr>
+            <tr>
+                <th colspan="3" style="border-bottom: none; text-align: center; background-color: var(--color-text); color:#fff">{{desc_ss[this.site.code][1]}}</th>
+                <th colspan="3" style="text-align: center;border-bottom: none;">{{'Posición'|_}}</th>
+            </tr>
+            <tr>
+                <th style="text-align: center;" class="no-sort">{{'Orden'|_}}</th>
+                <th>{{'País'|_}}</th>
+                <th>{{'Región'|_}}</th>
+                <th style="text-align: center;">{{'2024'|_}}</th>
+                <th style="text-align: center;">{{'Tendencia'|_}}</th>
+                <th style="text-align: center;">{{'+/- ICG'|_}}</th>
+            </tr>
+        </thead>
+        {% for data in rankingSS %}
+            <tr {% if data.nuts=="ES53" %} style="font-weight: 500; background-color:#ffe5d4;" {% endif %}>
+                <td style="text-align: center;"></td>
+                <td>{{ data.icgcountry.country_desc|raw }}</td>
+                <td>{{ data.icgregion.region|raw }}</td>
+                <td style="text-align: center;">{{ data.current_position|raw }}</td>
+                <td style="text-align: center;">{{ ( data.position_tendencia > 0.05 ? '+' : '') }}{{ data.position_tendencia|number_format(0,',','.') }}</td>
+                <td style="text-align: center;">{{ ( data.ICG_dif > 0 ? '+' : '') }}{{ data.ICG_dif|number_format(0,',','.') }}</td>
+            </tr>
+        {% endfor%}
+    </table>
+</div>

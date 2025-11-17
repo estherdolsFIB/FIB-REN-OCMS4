@@ -1,0 +1,10 @@
+name: Curriculum
+form: $/rw/impulsabalears/models/curriculum/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Curriculum
+defaultRedirect: rw/impulsabalears/curriculum
+create:
+    redirect: 'rw/impulsabalears/curriculum/update/:id'
+    redirectClose: rw/impulsabalears/curriculum
+update:
+    redirect: rw/impulsabalears/curriculum
+    redirectClose: rw/impulsabalears/curriculum

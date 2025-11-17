@@ -1,0 +1,14 @@
+<div class="c-header__language" data-toggle-class="is-active" data-toggle-class-item="language-selector">
+    <p class="u-uppercase">{{ this.site.code }}</p>
+    <ul>
+        {% for site in sitePicker.sites %}
+            {% if this.site.code != site.code %}
+                <li class="u-uppercase">
+                    <a onclick="window.location.assign('{{ site.url }}')">
+                        {{ site.code }}
+                    </a>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</div>

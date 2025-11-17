@@ -1,0 +1,5 @@
+title: AplicationResources
+modelClass: Rw\Impulsabalears\Models\AplicationResource
+nameFrom: title
+toolbar:
+    buttons: reorder_toolbar

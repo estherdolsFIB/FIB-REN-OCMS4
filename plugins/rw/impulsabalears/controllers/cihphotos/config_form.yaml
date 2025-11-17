@@ -1,0 +1,10 @@
+name: CIHPhotos
+form: $/rw/impulsabalears/models/cihphoto/fields.yaml
+modelClass: Rw\Impulsabalears\Models\CIHPhoto
+defaultRedirect: rw/impulsabalears/cihphotos
+create:
+    redirect: 'rw/impulsabalears/cihphotos/update/:id'
+    redirectClose: rw/impulsabalears/cihphotos
+update:
+    redirect: rw/impulsabalears/cihphotos
+    redirectClose: rw/impulsabalears/cihphotos

@@ -1,0 +1,19 @@
+<center><div style="width: 50% !important;">
+    <div class="c-slide js-slider">
+        <div class="c-slide__item">
+            <picture class="u-images u-images--45">
+                <source srcset="{{ case.fileupload1.thumb(auto,auto) }}"
+                        media="(min-width: 478px)">
+                <img src="{{ case.fileupload1.getPath() ?? case.fileupload1.thumb(auto,auto) }}" class="c-slide__image" alt="">
+            </picture>
+        </div>
+        <div class="c-slide__item">
+            <picture class="u-images u-images--45">
+                <source srcset="{{ case.fileupload2.thumb(auto,auto) }}"
+                        media="(min-width: 478px)">
+                <img src="{{ case.fileupload1.getPath() ?? case.fileupload2.thumb(auto,auto) }}" class="c-slide__image" alt="">
+            </picture>
+        </div>
+    </div>
+</div>
+</center>

@@ -1,0 +1,4 @@
+title: Dynamics
+modelClass: Rw\Impulsabalears\Models\Dynamic
+toolbar:
+    buttons: reorder_toolbar

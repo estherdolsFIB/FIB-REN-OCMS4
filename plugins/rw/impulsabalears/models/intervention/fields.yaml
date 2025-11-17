@@ -1,0 +1,22 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.fields.name'
+        span: auto
+        type: text
+    description:
+        label: 'rw.impulsabalears::lang.fields.description'
+        size: large
+        span: full
+        type: richeditor
+        toolbarButtons: fullscreen|bold|italic|underline|undo|redo|clearFormatting|selectAll|html
+    questions:
+        span: auto
+        path: field_questions
+        type: partial
+        context:
+            - update
+            - preview
+    link:
+        label: 'rw.impulsabalears::lang.fields.link'
+        span: auto
+        type: text

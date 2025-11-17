@@ -1,0 +1,24 @@
+url = "/"
+layout = "default"
+title = "Index"
+
+[SliderHome]
+
+[BannerHome]
+
+[CategoriesHome]
+
+[CardsHome]
+
+[NoticiasHomeList]
+
+[InterestsHome]
+==
+{% component 'SliderHome' %}
+{% component 'CategoriesHome' %}
+{% component 'CardsHome' %}
+{% component 'NoticiasHomeList' %}
+{% partial 'components/registerBannerHome' %}
+{% component 'InterestsHome' %}
+{% component 'BannerHome' %}
+{% partial 'components/contactBanner' %}

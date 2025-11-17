@@ -1,0 +1,18 @@
+title = "PDF-cv"
+url = "/download-pdf-cv/:member"
+==
+<?php
+use Rw\Impulsabalears\Models\Member;
+use Renatio\DynamicPDF\Classes\PDF;
+
+function onStart() {
+    $id = $this->param('member');
+    $member = Member::where('id', $id)->whereHas('curriculum')->first();
+
+    $logo = base64_encode(file_get_contents(themes_path('impulsabalears/assets/images/logo.svg')));
+
+    return PDF::loadTemplate('cv', ['logo' => $logo, 'member' => $member])
+        ->stream($member->id);
+}
+?>
+==

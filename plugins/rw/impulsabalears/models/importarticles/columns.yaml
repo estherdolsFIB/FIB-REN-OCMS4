@@ -1,0 +1,30 @@
+# ===================================
+#  Column Definitions
+# ===================================
+
+columns:
+    title:
+        label: title
+        searchable: true
+    slug:
+        label: alias
+        searchable: true
+#    subtitle:
+#        label: 'rw.impulsabalears::lang.fields.subtitle'
+#        searchable: true
+    content:
+        label: introtext
+        searchable: true
+    published_at:
+        label: created
+        searchable: true
+    state:
+        label: state
+        searchable: true
+    catid:
+        label: catid
+        searchable: true
+    lang_id:
+        label: lang
+        searchable: true
+

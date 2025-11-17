@@ -1,0 +1,19 @@
+columns:
+    id:
+        label: id
+        type: number
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        type: text
+    edition:
+        label: Edición
+        type: text
+    date:
+        label: 'rw.impulsabalears::lang.impulsabalears.date'
+        type: text
+    location:
+        label: 'rw.impulsabalears::lang.fields.location'
+        type: text
+    active:
+        label: 'rw.impulsabalears::lang.impulsabalears.active'
+        type: text

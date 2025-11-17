@@ -1,0 +1,27 @@
+
+<div class="c-contact-banner">
+    <div class="u-relative c-contact-banner__container">
+       <div style="z-index: -1 !important; position: absolute; width:45%; right:-350px; top:50px;">
+            
+                {% partial 'componentsREN/headerSvgREN' %}
+
+        </div>
+        <div class="o-wrapper o-wrapper--l u-pdv-l u-pdv-xxxh@m">
+            <div class="o-layout o-layout--gutter-m u-flex-middle">
+                <div class="o-layout__item u-1/2@m u-2/3@l u-3/4@xxl u-flex@m u-flex-right@m">
+                    <div class="c-contact-banner__title footer">
+                        {% for text in texts %}
+                            {% if text.key == 'reN-voices-banner' %}
+                                {{ text.content|raw }}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="o-layout__item u-1/2@m u-1/3@l u-1/4@xxl u-mrt-l u-mrt-none@m">
+                    <a href="{{ 'reN/contact'|page }}" class="c-btn--white c-btn--big u-uppercase">{{ 'Envíanos tu mensaje'|_ }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,47 @@
+﻿debtor,creditor,amount,risk
+Illes balears,Alemanya,28.3,1
+Illes balears,Dinamarca,1199,2
+Illes balears,Noruega,39.67952,3
+Illes balears,Suïssa,472.0137,3
+Illes balears,Turquia,4.99875,3
+Illes balears,Maurici,1.94256,9
+Illes balears,Sud-àfrica,29.76708,9
+Illes balears,Estats Units,325.24518,10
+Illes balears,Canadà,0.1,10
+Illes balears,Mèxic,8.6,11
+Illes balears,República Dominicana,0.15,11
+Illes balears,Sant Bartomeu,7.55,11
+Illes balears,Perú,1.57305,11
+Illes balears,Uruguai,0.72,11
+Illes balears,Argentina,95,11
+Illes balears,Kuwait,0.7,4
+Illes balears,Emirats Àrabs Units,5,4
+Illes balears,Xina,0.1,6
+Illes balears,Corea del Sud,64,6
+Illes balears,Japó,55.84799,6
+Illes balears,Taiwan,7.0176,6
+Illes balears,Hong Kong,8.14049,6
+Illes balears,Austràlia,3.4307,12
+Alemanya,No,0,0
+Dinamarca,No,0,0
+Noruega,No,0,0
+Suïssa,No,0,0
+Turquia,No,0,0
+Maurici,No,0,0
+Sud-àfrica,No,0,0
+Estats Units,No,0,0
+Canadà,No,0,0
+Mèxic,No,0,0
+República Dominicana,No,0,0
+Sant Bartomeu,No,0,0
+Perú,No,0,0
+Uruguai,No,0,0
+Argentina,No,0,0
+Kuwait,No,0,0
+Emirats Àrabs Units,No,0,0
+Xina,No,0,0
+Corea del Sud,No,0,0
+Japó,No,0,0
+Taiwan,No,0,0
+Hong Kong,No,0,0
+Austràlia,No,0,0

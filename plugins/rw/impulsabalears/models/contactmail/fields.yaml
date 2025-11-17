@@ -1,0 +1,68 @@
+fields:
+    type:
+        label: 'rw.impulsabalears::lang.fields.mail_type'
+        span: full
+        readOnly: 1
+        type: text
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        span: auto
+        readOnly: 1
+        required: 1
+        type: text
+    surnames:
+        label: 'rw.impulsabalears::lang.fields.surnames'
+        span: auto
+        readOnly: 1
+        required: 1
+        type: text
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        span: auto
+        readOnly: 1
+        required: 1
+        type: text
+    position:
+        label: 'rw.impulsabalears::lang.fields.position'
+        span: auto
+        readOnly: 1
+        required: 1
+        type: text
+    email:
+        label: 'rw.impulsabalears::lang.fields.email'
+        span: auto
+        readOnly: 1
+        required: 1
+        type: text
+    phone:
+        label: 'rw.impulsabalears::lang.fields.phone'
+        span: auto
+        readOnly: 1
+        type: text
+    subject:
+        label: 'rw.impulsabalears::lang.fields.subject'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        readOnly: 1
+        required: 1
+        type: relation
+    file:
+        label: 'rw.impulsabalears::lang.fields.file'
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        readOnly: 1
+        type: fileupload
+    message:
+        label: 'rw.impulsabalears::lang.fields.message'
+        size: large
+        span: full
+        readOnly: 1
+        required: 1
+        type: richeditor
+        toolbarButtons: fullscreen|bold|italic|underline|color|align|formatOL|formatUL|quote|insertHR-insertLink|insertTable|undo|redo|clearFormatting|selectAll|html
+        comment: 'rw.impulsabalears::lang.comment.color_primary'

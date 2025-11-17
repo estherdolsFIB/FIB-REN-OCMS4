@@ -1,0 +1,33 @@
+<div class="o-wrapper o-wrapper--l u-bg-color-shade-0 u-pdh-none u-pdb-s">
+    {% if article.photo or article.photo_ca %}
+    <img class="u-images" src="{{ this.site.code == 'ca' and article.photo_ca ? article.photo_ca.thumb(auto,auto) : article.photo.thumb(auto,auto) }}" alt="{{ article.title|striptags|raw }}">
+    {% endif %}
+    <div class="u-pd-m u-pd-xxl@m">
+        <h1 class="c-title--v3 u-color-text u-mrb-m">
+            {{ article.title|striptags('<strong><em><u>')|raw }}
+        </h1>
+        {% if article.subtitle %}
+        <h2 class="c-title--v4 u-color-secondary" style="font-weight: 400 !important;">
+            {{ article.subtitle|striptags('<strong><em><u>')|raw }}
+        </h2>
+        {% endif %}
+        <div class="c-description--v1 u-mrb-m">
+            <!-- <p> {{ article.published_at|date('d/m/y') }} </p> -->
+        </div>
+        <div class="c-description--v4 u-mrb-xxl">
+            {{ article.content|raw }}
+        </div>
+
+        <div class="c-description--v4 u-mrb-xxl">
+            {% if article.pdf_es or article.pdf_ca %}
+                <p>
+                    <a href="{{ this.site.code == 'ca' and article.pdf_ca ? article.pdf_ca.path : article.pdf_es.path }}" rel="noopener noreferrer" target="_blank">
+                        {{ 'Accede a la noticia completa'|_ }}
+                    </a>
+                </p>
+            {% endif %}
+            <p class="mix-date" style="text-align: right">{{ weekDays[this.site.code][(article.published_at|date('w'))] }}, {{ article.published_at|date('j') }} {{ months[this.site.code][(article.published_at|date('m'))-1] }} {{ article.published_at|date(' Y') }}</p>
+        </div>
+
+    </div>
+</div>

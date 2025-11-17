@@ -1,0 +1,17 @@
+url = "/area-privada/documentacion-institucional"
+layout = "area-privada"
+title = "Documentación institucional"
+
+[InstitutionalDocList]
+
+[session]
+security = "user"
+allowedUserGroups[] = "patronos"
+redirect = "home"
+
+[viewBag]
+localeUrl[ca] = "/area-privada/documentacio-institucional"
+localeTitle[ca] = "Documentació institucional"
+==
+{% component 'InstitutionalDocList' %}
+{% partial 'components/contactBannerAp' %}

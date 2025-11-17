@@ -1,0 +1,10 @@
+name: Questions
+form: $/rw/impulsabalears/models/question/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Question
+defaultRedirect: rw/impulsabalears/questions
+create:
+    redirect: 'rw/impulsabalears/questions/update/:id'
+    redirectClose: rw/impulsabalears/questions
+update:
+    redirect: rw/impulsabalears/questions
+    redirectClose: rw/impulsabalears/questions

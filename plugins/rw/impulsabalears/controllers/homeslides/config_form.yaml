@@ -1,0 +1,10 @@
+name: HomeSlides
+form: $/rw/impulsabalears/models/homeslide/fields.yaml
+modelClass: Rw\Impulsabalears\Models\HomeSlide
+defaultRedirect: rw/impulsabalears/homeslides
+create:
+    redirect: 'rw/impulsabalears/homeslides/update/:id'
+    redirectClose: rw/impulsabalears/homeslides
+update:
+    redirect: rw/impulsabalears/homeslides
+    redirectClose: rw/impulsabalears/homeslides

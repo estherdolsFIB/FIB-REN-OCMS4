@@ -1,0 +1,10 @@
+columns:
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        type: text
+        searchable: true
+        sortable: true
+    is_active:
+        label: 'rw.impulsabalears::lang.impulsabalears.active'
+        type: switch
+        sortable: true

@@ -1,0 +1,42 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.fields.name'
+        span: auto
+        type: text
+    number:
+        label: 'rw.impulsabalears::lang.fields.serie_number'
+        span: auto
+        type: text
+    dynamic:
+        label: 'rw.impulsabalears::lang.fields.dynamic_id'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    year:
+        label: 'rw.impulsabalears::lang.fields.year'
+        span: auto
+        type: datepicker
+        comment: 'rw.impulsabalears::lang.comment.serie_year'
+    initiative:
+        label: 'rw.impulsabalears::lang.fields.strategic_initiative'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: dropdown
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    intervention:
+        label: 'rw.impulsabalears::lang.fields.intervention'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: dropdown
+        dependsOn:
+            - initiative
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    organizers:
+        label: 'rw.impulsabalears::lang.fields.organizers'
+        size: ''
+        span: full
+        type: textarea

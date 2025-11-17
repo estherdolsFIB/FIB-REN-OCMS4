@@ -1,0 +1,4 @@
+title: CorporativeLogos
+modelClass: Rw\Impulsabalears\Models\CorporativeLogo
+toolbar:
+    buttons: reorder_toolbar

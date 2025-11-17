@@ -1,0 +1,254 @@
+<div class="o-layout o-layout--gutter-l">
+
+    <!-- gràfic -->
+    <div class="o-layout__item u-1/2@s" style="min-height: 650px; vertical-align: middle;">
+        <div  id="chartOferta" style="display: none;">{{ talentGOferta|json_encode() }}</div>
+        <div  id="chartDemanda" style="display: none;">{{ talentGDemanda|json_encode() }}</div>
+        <div id="escassetatChart"></div>
+        <!--selectors-->
+        <div id="filtresEscassedat" class="u-pdv-m" style="text-align: center;">    
+            <div class="c-icg-filters c-icg-filters__orange" style="width: 7em;">
+                <label id="2020" style="width: 7em;"><!--data-request-success="addDataset()"-->
+                <input type="checkbox" name="talent_years" onclick="canviaTaula(this.value);"
+                    data-request="TalentDetails::onFilter"
+                    data-trigger=".c-icg-filters"
+                    data-trigger-condition="selected"
+                    data-request-update="Aplicacions/talent/escassetatDetail: '#detailEscassetat'"
+                    data-request-success="updateChart()"
+                    value="5"
+                        ><span style=" cursor: pointer;">2020</span>
+                </label>
+            </div>    
+            <div class="c-icg-filters c-icg-filters__orange" style="width: 7em;">
+                <label id="2021" style="width: 7em;">
+                <input type="checkbox" name="talent_years" onclick="canviaTaula(this.value);"
+                    data-request="TalentDetails::onFilter"
+                    data-trigger=".c-icg-filters"
+                    data-trigger-condition="selected"
+                    data-request-update="Aplicacions/talent/escassetatDetail: '#detailEscassetat'"
+                    data-request-success="updateChart()"
+                    value="4"
+                        ><span style=" cursor: pointer;">2021</span>
+                </label>
+            </div>  
+            <div class="c-icg-filters c-icg-filters__orange" style="width: 7em;">
+                <label id="2022" style="width: 7em;">
+                <input type="checkbox" name="talent_years" onclick="canviaTaula(this.value);"
+                    data-request="TalentDetails::onFilter"
+                    data-trigger=".c-icg-filters"
+                    data-trigger-condition="selected"
+                    data-request-update="Aplicacions/talent/escassetatDetail: '#detailEscassetat'"
+                    data-request-success="updateChart()"
+                        value="3"
+                        ><span style=" cursor: pointer;">2022</span>
+                </label>
+            </div>  
+            <div class="c-icg-filters c-icg-filters__orange" style="width: 7em;">
+                <label id="2023" style="width: 7em;">
+                <input type="checkbox" name="talent_years" onclick="canviaTaula(this.value);"
+                    data-request="TalentDetails::onFilter"
+                    data-trigger=".c-icg-filters"
+                    data-trigger-condition="selected"
+                    data-request-update="Aplicacions/talent/escassetatDetail: '#detailEscassetat'"
+                    data-request-success="updateChart()"
+                    value="2"
+                        ><span style=" cursor: pointer;">2023</span>
+                </label>
+            </div>  
+            <div class="c-icg-filters c-icg-filters__orange" style="width: 7em;">
+                <label id="2024" style="width: 7em;">
+                <input type="checkbox" checked name="talent_years" onclick="canviaTaula(this.value);"
+                    data-request="TalentDetails::onFilter"
+                    data-trigger=".c-icg-filters"
+                    data-trigger-condition="selected"
+                    data-request-update="Aplicacions/talent/escassetatDetail: '#detailEscassetat'"
+                    data-request-success="updateChart()"
+                    value="1"
+                        ><span style=" cursor: pointer;">2024</span>
+                </label>
+            </div>
+        </div>
+    </div>
+    
+    <!-- dades -->
+     
+    <div class="o-layout__item u-1/2@s" id="detailEscassetat">
+        {% partial 'Aplicacions/talent/escassetatDetail'  %}
+        
+    </div>
+</div>
+{% put scripts %}
+<script type="text/javascript">
+    const chart = Highcharts.chart('escassetatChart', {
+                chart: {
+                    type: 'column'
+                },
+                title: {
+                    text: ''
+                },
+                credits: {
+                    enabled: false
+                },
+                xAxis: {
+                    categories: [
+                        "{{'Total segmentos' |_}}",
+                        "{{'Segmento bajo' |_}}",
+                        "{{'Segmento medio' |_}}",
+                        "{{'Segmento alto' |_}}"
+                    ]
+                },
+                yAxis: [{
+                    visible: false,
+                    min: 0,
+                    title: {
+                        text: ''
+                    }
+                }, {
+                    title: {
+                        text: ''
+                    },
+                    opposite: true
+                }],
+                legend: {
+                    shadow: false
+                },
+                tooltip: {
+                    shared: true,
+                    useHTML: true,
+                    formatter: function(){
+                        var valor = parseFloat((this.points[0].y/this.points[1].y)*100).toFixed(1);
+                        var missatge = "{{'No existe escasez de competencias'|_}}";
+                        if (valor<100) missatge = "{{'Existe escasez de competencias'|_}}";
+                        var etiqueta = '<table><tr><th colspan="2" style="color:var(--color-primary); text-transform:uppercase; font-weight:700;">'+this.category+'</th></tr>'+
+                                        '<tr><td  colspan="2" style="padding:5px;"></td></tr>'+
+                                        '<tr style="margin-top:10px;padding-bottom:15px; padding-right:15px;"><td><b>{{"Indicador de desajuste laboral" |_}}:</b> </td>'+
+                                        '<td style="text-align: right;"><b>'+valor.replace('.',',') +'%</b></td></tr>'+
+                                        '<tr><td  colspan="2" style="padding:1px;"></td></tr>'+
+                                        '<tr><td colspan="2" style="text-align:left;">'+missatge+'</td></tr>'+
+                                        '</table>';
+                        return etiqueta;
+                    }
+                },
+                plotOptions: {
+                    column: {
+                        grouping: false,
+                        shadow: false,
+                        borderWidth: 0
+                    }
+                },
+                series: [{
+                    name: 'Oferta laboral',
+                    color: 'rgba(220,145,27,1)',
+                    data: JSON.parse($("#chartOferta").text().replace("'",'')),//[664818, 237332, 194681, 232804],
+                    pointPadding: 0.3,
+                    /*pointPlacement: -0.2*/
+                }, {
+                    name: 'Demanda laboral',
+                    color: 'rgba(60,60,60,.9)',
+                    data: JSON.parse($("#chartDemanda").text().replace("'",'')),//[593862, 71303, 333703, 188856],
+                    pointPadding: 0.4,
+                /* pointPlacement: -0.2*/
+                }, /*{
+                    name: 'Profit',
+                    color: 'rgba(248,161,63,1)',
+                    data: [183.6, 178.8, 198.5],
+                    tooltip: {
+                        valuePrefix: '$',
+                        valueSuffix: ' M'
+                    },
+                    pointPadding: 0.3,
+                    pointPlacement: 0.2,
+                    yAxis: 1
+                }, {
+                    name: 'Profit Optimized',
+                    color: 'rgba(186,60,61,.9)',
+                    data: [203.6, 198.8, 208.5],
+                    tooltip: {
+                        valuePrefix: '$',
+                        valueSuffix: ' M'
+                    },
+                    pointPadding: 0.4,
+                    pointPlacement: 0.2,
+                    yAxis: 1
+                }*/]
+            });
+
+$("input[name='talent_years']").on('change', function() {
+        $("input[name='talent_years']").not(this).prop('checked', false);
+    });
+
+
+$(document).ready(function(){
+    $(".segmentBaix").attr("style", "display: none !important");
+    $(".segmentMitja").attr("style", "display: none !important");
+    $(".segmentAlt").attr("style", "display: none !important");
+});
+
+function canviaTaula (nivell){
+    /*$(".segmentTotal").css("display","");
+    $(".segmentBaix").css("display","");
+    $(".segmentMitja").css("display","");
+    $(".segmentAlt").css("display","");*/
+    if (nivell=="Total"){
+        $(".segmentTotal").attr("style", "display: block !important; padding-bottom: var(--space-s);");
+        $(".segmentBaix").attr("style", "display: none !important; padding-bottom: var(--space-s);");
+        $(".segmentMitja").attr("style", "display: none !important; padding-bottom: var(--space-s);");
+        $(".segmentAlt").attr("style", "display: none !important; padding-bottom: var(--space-s);");
+        $(".btnTotal").css("opacity","1");
+        $(".btnBaix").css("opacity","0.6");
+        $(".btnMitja").css("opacity","0.6");
+        $(".btnAlt").css("opacity","0.6");
+
+        $(".margesTLeft").attr("style", "padding-bottom: var(--space-s);padding-left: 0px !important;");
+        $(".margesTRight").attr("style", "padding-bottom: var(--space-s);padding-right: 0px !important;");
+
+    }else if(nivell=="Baix"){
+        $(".segmentTotal").attr("style", "display: none !important; padding-bottom: var(--space-s);");
+        $(".segmentBaix").attr("style", "display: block !important; padding-bottom: var(--space-s);");
+        $(".segmentMitja").attr("style", "display: none !important; padding-bottom: var(--space-s);");
+        $(".segmentAlt").attr("style", "display: none !important; padding-bottom: var(--space-s);");
+        $(".btnTotal").css("opacity","0.6");
+        $(".btnBaix").css("opacity","1");
+        $(".btnMitja").css("opacity","0.6");
+        $(".btnAlt").css("opacity","0.6");
+
+        $(".margesBLeft").attr("style", "padding-bottom: var(--space-s);padding-left: 0px !important;");
+        $(".margesBRight").attr("style", "padding-bottom: var(--space-s);padding-right: 0px !important;");
+
+    }else if(nivell=="Mitja"){
+        $(".segmentTotal").attr("style", "display: none !important; padding-bottom: var(--space-s);");
+        $(".segmentBaix").attr("style", "display: none !important; padding-bottom: var(--space-s);");
+        $(".segmentMitja").attr("style", "display: block !important; padding-bottom: var(--space-s);");
+        $(".segmentAlt").attr("style", "display: none !important; padding-bottom: var(--space-s);");
+        $(".btnTotal").css("opacity","0.6");
+        $(".btnBaix").css("opacity","0.6");
+        $(".btnMitja").css("opacity","1");
+        $(".btnAlt").css("opacity","0.6");
+
+        $(".margesMiLeft").attr("style", "padding-bottom: var(--space-s);padding-left: 0px !important;");
+        $(".margesMiRight").attr("style", "padding-bottom: var(--space-s);padding-right: 0px !important;");
+
+    }else if(nivell=="Alt"){
+        $(".segmentTotal").attr("style", "display: none !important; padding-bottom: var(--space-s);");
+        $(".segmentBaix").attr("style", "display: none !important; padding-bottom: var(--space-s);");
+        $(".segmentMitja").attr("style", "display: none !important; padding-bottom: var(--space-s);");
+        $(".segmentAlt").attr("style", "display: block !important; padding-bottom: var(--space-s);");
+        $(".btnTotal").css("opacity","0.6");
+        $(".btnBaix").css("opacity","0.6");
+        $(".btnMitja").css("opacity","0.6");
+        $(".btnAlt").css("opacity","1");
+
+        $(".margesALeft").attr("style", "padding-bottom: var(--space-s);padding-left: 0px !important;");
+        $(".margesARight").attr("style", "padding-bottom: var(--space-s);padding-right: 0px !important;");
+    }
+}
+
+function updateChart() {
+    chart.series[0].setData(JSON.parse($("#chartOfertaUpdate").text().replace("'",'')));
+    chart.series[1].setData(JSON.parse($("#chartDemandaUpdate").text().replace("'",'')));
+    canviaTaula('Total');
+
+}
+
+</script>
+{% endput %}

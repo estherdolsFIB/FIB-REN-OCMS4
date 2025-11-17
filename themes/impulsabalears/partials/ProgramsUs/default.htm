@@ -1,0 +1,40 @@
+<div class="o-wrapper o-wrapper--l u-pdv-xxh" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-title--small-v2 c-title__h2 u-mrb-m">
+        {% for text in texts %}
+            {% if text.key == 'about-programas-title' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="c-description--v1" data-aos-delay="300">
+        {% for text in texts %}
+            {% if text.key == 'about-programas-content' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+        </div>
+    <div class="u-mrt-h" data-aos-delay="400">
+        <div class="js-tab-container u-font-size-m">
+            <ul class="c-tabs__list u-align-center js-tab-selector u-flex u-flex-wrap">
+                {% for program in programs %}
+                <li class="u-mrr-s"><a class="{% if loop.index == 1 %}is-active{% endif %}" href="" data-target="tab{{loop.index}}">{{ program.name }}</a></li>
+                {% endfor %}
+            </ul>
+            <div class="c-tabs__container u-pdv-xl">
+                {% for program in programs %}
+                <div class="c-tabs__item {% if loop.index == 1 %}is-active{% endif %}" data-tab="tab{{ loop.index }}">
+                    <div class="c-description--v1" data-aos-delay="300">
+                        {{ program.description|raw }}
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+            <picture class="u-pdv-l u-1/2@m" style="margin: auto;">
+                <img class="svg svg-text" src="{% if this.site.code == 'es' %}{{'assets/images/graficos/Grafica-01-ESP.svg'|theme}}{% elseif this.site.code == 'ca' %}{{'assets/images/graficos/Grafica-01-CAT.svg'|theme}}{% endif %}" alt="">
+            </picture>
+        </div>
+    </div>
+    {% component 'MemoriesList' %}
+</div>
+

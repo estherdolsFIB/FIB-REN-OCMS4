@@ -1,0 +1,35 @@
+<?php namespace Rw\Impulsabalears\Models;
+
+use Model;
+
+/**
+ * Model
+ */
+class EspecializacionDetailUE extends Model
+{
+    use \October\Rain\Database\Traits\Validation;
+    
+    /*
+     * Disable timestamps by default.
+     * Remove this line if timestamps are defined in the database table.
+     */
+    public $timestamps = false;
+
+
+    /**
+     * @var string The database table used by the model.
+     */
+    public $table = 'rw_impulsabalears_especializacion_esp_details_ue';
+
+    /**
+     * @var array Validation rules
+     */
+    public $rules = [
+    ];
+    public $belongsTo = [
+        // details.nuts -> regions.nuts
+        'region' => [IcgRegion::class, 'key' => 'nuts', 'otherKey' => 'nuts'],
+        // FK real según captura: id_sector_ue
+        'sectorue' => [EspecializacionSectorUE::class, 'key' => 'id_sector_ue'],
+    ];
+}

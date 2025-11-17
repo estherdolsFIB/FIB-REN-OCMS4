@@ -1,0 +1,4 @@
+title: HomeInterests
+modelClass: Rw\Impulsabalears\Models\HomeInterest
+toolbar:
+    buttons: reorder_toolbar

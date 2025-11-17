@@ -1,0 +1,10 @@
+name: DocCategories
+form: $/rw/impulsabalears/models/doccategory/fields.yaml
+modelClass: Rw\Impulsabalears\Models\DocCategory
+defaultRedirect: rw/impulsabalears/doccategories
+create:
+    redirect: 'rw/impulsabalears/doccategories/update/:id'
+    redirectClose: rw/impulsabalears/doccategories
+update:
+    redirect: rw/impulsabalears/doccategories
+    redirectClose: rw/impulsabalears/doccategories

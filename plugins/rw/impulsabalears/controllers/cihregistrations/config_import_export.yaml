@@ -1,0 +1,9 @@
+# ===================================
+#  Import/Export Behavior Config
+# ===================================
+
+export:
+    title: 'Exportar subscriptores'
+    modelClass: rw\impulsabalears\Models\CIHRegistration
+    list: $/rw/impulsabalears/models/CIHRegistration/columns.yaml
+    # redirect: rw/kalcudoku/materials

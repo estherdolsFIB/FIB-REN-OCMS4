@@ -1,0 +1,10 @@
+name: MeetingxEventPhotos
+form: $/rw/impulsabalears/models/meetingxeventphoto/fields.yaml
+modelClass: Rw\Impulsabalears\Models\MeetingxEventPhoto
+defaultRedirect: rw/impulsabalears/meetingxeventphotos
+create:
+    redirect: 'rw/impulsabalears/meetingxeventphotos/update/:id'
+    redirectClose: rw/impulsabalears/meetingxeventphotos
+update:
+    redirect: rw/impulsabalears/meetingxeventphotos
+    redirectClose: rw/impulsabalears/meetingxeventphotos

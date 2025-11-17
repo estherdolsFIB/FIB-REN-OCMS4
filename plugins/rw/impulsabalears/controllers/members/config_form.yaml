@@ -1,0 +1,10 @@
+name: Members
+form: $/rw/impulsabalears/models/member/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Member
+defaultRedirect: rw/impulsabalears/members
+create:
+    redirect: 'rw/impulsabalears/members/update/:id'
+    redirectClose: rw/impulsabalears/members
+update:
+    redirect: rw/impulsabalears/members
+    redirectClose: rw/impulsabalears/members

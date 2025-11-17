@@ -1,0 +1,5 @@
+title: HomeCards
+modelClass: Rw\Impulsabalears\Models\HomeCard
+nameFrom: title
+toolbar:
+    buttons: reorder_toolbar

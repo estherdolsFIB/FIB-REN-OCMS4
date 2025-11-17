@@ -1,0 +1,104 @@
+<div class="u-pdt-xxxl u-pdb-xl u-pdv-xxxl@m u-pdv-xxxh@l u-color-text">
+    <div class="o-wrapper o-wrapper--l u-pdt-xl u-pdt-xxxh@xl">
+        <h1 class="c-title--v6">{{ 'Documentación <br> institucional'|_ }}</h1>
+        <div class="u-mrt-xl u-mrt-xxxl@m u-mrt-xxxh@xl">
+            <div class="c-tabs-docs js-accordion-ap">
+                {% for category in categories %}
+                    <h3 class="c-tabs-docs__head">{{ category.title }}</h3>
+                    <div class="c-tabs-docs__body">
+                    {% if category.tabs|length > 0 %}
+                        <div class="c-tabs-docs__body-content js-tab-container">
+                            <ul class="c-tabs-docs__body-tabs js-tab-selector">
+                                {% for tab in category.tabs %}
+                                    <li><a {% if loop.first %}class="is-active"{% endif%} data-target="{{ loop.index }}-{{ tab.title }}" href="#">{{ tab.title }}</a></li>
+                                {% endfor %}
+                            </ul>
+                            {% for tab in category.tabs %}
+                                <div class="c-tabs__item {% if loop.first %}is-active{% endif%} u-mrt-s u-mrt-l@m u-mrt-xxl@xl" data-tab="{{ loop.index }}-{{ tab.title }}">
+                                    {% if tab.sessions|length > 0 %}
+                                        {% for session in tab.sessions %}
+                                            <div class="{% if not loop.last %}u-mrb-m u-mrb-xl@m u-mrb-h@xl{% endif %}">
+                                                <div class="c-tabs-docs__body-title {% if not session.date %}u-mrb-m{% endif %}">{{ session.title }}</div>
+                                                {% if session.date %}
+                                                <div class="c-tabs-docs__body-subtitle u-mrb-m">{{ session.date }}</div>
+                                                {% endif %}
+                                                {% for doc in session.docs %}
+                                                    <div class="c-tabs-docs__body-item">
+                                                        {{ doc.title }}
+                                                        <a class="c-tabs-docs__body-item-link" target="_blank" href="{{ this.site.code == 'es' ? doc.pdf_es.getPath() : doc.pdf_ca.getPath() }}">
+                                                            <img class="svg" src="{{ 'assets/images/cloud.svg'|theme }}" alt="" />
+                                                        </a>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                        {% endfor %}
+                                    {% else %}
+                                        {% for doc in tab.docs %}
+                                            <div class="c-tabs-docs__body-item">
+                                                {{ doc.title }}
+                                                <a class="c-tabs-docs__body-item-link" target="_blank" href="{{ this.site.code == 'es' ? doc.pdf_es.getPath() : doc.pdf_ca.getPath() }}">
+                                                    <img class="svg" src="{{ 'assets/images/cloud.svg'|theme }}" alt="" />
+                                                </a>
+                                            </div>
+                                        {% endfor %}
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                        {% elseif category.sessions|length <= 0 %}
+                            <div class="c-tabs-docs__body-content">
+                                {% for doc in category.docs %}
+                                    <div class="c-tabs-docs__body-item">
+                                        {{ doc.title }}
+                                        <a class="c-tabs-docs__body-item-link" target="_blank" href="{{ this.site.code == 'es' ? doc.pdf_es.getPath() : doc.pdf_ca.getPath() }}">
+                                            <img class="svg" src="{{ 'assets/images/cloud.svg'|theme }}" alt="" />
+                                        </a>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="c-tabs-docs__body-content js-tab-container">
+                                <ul class="c-tabs-docs__body-tabs js-tab-selector">
+                                    {% set years = [] %}
+                                    {% for year in category.sessions|sort((a, b) => a.year <=> b.year)|reverse|column('year') %}
+                                        {% if year not in years %}
+                                            <li><a {% if loop.first %}class="is-active"{% endif%} data-target="{{ year }}" href="#">{{ year }}</a></li>
+                                            {% set years = years|merge([year]) %}
+                                        {% endif %}
+                                    {% endfor %}
+                                </ul>
+                                {% set years = [] %}
+                                {% for year in category.sessions|sort((a, b) => a.year <=> b.year)|reverse|column('year') %}
+                                    {% if year not in years %}
+                                        <div class="c-tabs__item {% if loop.first %}is-active{% endif%} u-mrt-s u-mrt-l@m u-mrt-xxl@xl" data-tab="{{ year }}">
+                                            {% for session in category.sessions %}
+                                                {% if session.year == year %}
+                                                    <div class="{% if not loop.last %}u-mrb-m u-mrb-xl@m u-mrb-h@xl{% endif %}">
+                                                        <div class="c-tabs-docs__body-title">{{ session.title }}</div>
+                                                        <div class="c-tabs-docs__body-subtitle u-mrb-m">{{ session.date }}</div>
+                                                        {% for doc in session.docs %}
+                                                            <div class="c-tabs-docs__body-item">
+                                                                {{ doc.title }}
+                                                                <a class="c-tabs-docs__body-item-link" target="_blank" href="{{ this.site.code == 'es' ? doc.pdf_es.getPath() : doc.pdf_ca.getPath() }}">
+                                                                    <img class="svg" src="{{ 'assets/images/cloud.svg'|theme }}" alt="" />
+                                                                </a>
+                                                            </div>
+                                                        {% endfor %}
+                                                    </div>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                        {% set years = years|merge([year]) %}
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="u-align-right u-mrt-m u-mrt-xxl@m u-mrt-xh@xl">
+            <a class="c-btn c-btn--primary" href="{{ 'index'|page }}">{{ 'Volver a web impulsa'|_ }}</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,63 @@
+fields:
+    hackathon:
+        label: Hackathon
+        nameFrom: id
+        descriptionFrom: title
+        span: auto
+        type: relation
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        nameFrom: name
+        descriptionFrom: description
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+        span: auto
+        type: relation
+    num:
+        label: 'Número de reto'
+        span: auto
+        type: number
+    universities:
+        label: Universidades
+        span: auto
+        type: text
+    color:
+        label: Color
+        options:
+            '--color-tertiary': 'Naranja oscuro'
+            '--color-primary-light': 'Naranja claro'
+            '--color-light-grey': Gris
+        showSearch: true
+        span: auto
+        type: dropdown
+    description:
+        label: 'rw.impulsabalears::lang.impulsabalears.description'
+        size: ''
+        span: auto
+        type: richeditor
+    solution:
+        label: Solución
+        size: ''
+        span: auto
+        type: richeditor
+    apa_id:
+        label: APA
+        options:
+            - '-'
+            - Agua
+            - Energía
+            - Alimentos
+            - Materiales
+            - Movilidad
+            - Territorio-mar
+        showSearch: true
+        span: auto
+        type: dropdown
+    photo:
+        label: Foto
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload

@@ -1,0 +1,23 @@
+subject = "{{'Nueva solicitud en el Formulario de Contacto'|_}}"
+==
+{{'Hay una nueva solicitud de contacto de'|_}} {{ name }} {{ surname }}, {{'con correo electrónico'|_}} {{ email }} {{'y teléfono'|_}} {{ phone }}.
+
+{{'De la empresa'|_}} {{ company }}, {{'con el puesto'|_}} {{ position }}.
+
+{{'Se pone en contacto para'|_}}: {{ subject}}
+
+{{'Y tiene la siguiente consulta'|_}}: {{ content }}
+
+({{'Si hay archivo, se encuentra adjunto'|_}})
+==
+<p><strong>{{'Hay una nueva solicitud de contacto!'|_}}</strong></p>
+<br/>
+<p>{{'De'|_}}: {{ name }} {{ surname }}</p>
+<p>{{'Con email'|_}}: {{ email }}</p>
+<p>{{'De la empresa'|_}}: {{ company }}</p>
+<p>{{'Con el puesto'|_}}: {{ position }}</p>
+<p>{{'Telefono'|_}}: {{ phone }}</p>
+<br/>
+<p>{{'Asunto'|_}}: {{ subject }}</p>
+<p>{{'Mensaje'|_}}: {{ content }}</p>
+<p><small>({{'Si hay archivo, se encuentra adjunto'|_}})</small></p>

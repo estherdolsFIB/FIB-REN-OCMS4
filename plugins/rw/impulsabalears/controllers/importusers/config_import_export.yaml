@@ -1,0 +1,9 @@
+# ===================================
+#  Import/Export Behavior Config
+# ===================================
+
+import:
+    title: 'rw.impulsabalears::lang.fields.import_users'
+    modelClass: rw\impulsabalears\Models\ImportUsers
+    list: $/rw/impulsabalears/models/importusers/columns.yaml
+    redirect: rainlab/user/users

@@ -1,0 +1,12 @@
+list: $/rw/headers/models/breadcrumb/columns.yaml
+modelClass: RW\Headers\Models\Breadcrumb
+title: Breadcrumbs
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'rw/headers/breadcrumbs/update/:id'

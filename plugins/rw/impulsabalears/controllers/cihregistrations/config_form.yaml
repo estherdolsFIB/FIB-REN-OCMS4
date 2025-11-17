@@ -1,0 +1,10 @@
+name: CIHRegistrations
+form: $/rw/impulsabalears/models/cihregistration/fields.yaml
+modelClass: Rw\Impulsabalears\Models\CIHRegistration
+defaultRedirect: rw/impulsabalears/cihregistrations
+create:
+    redirect: 'rw/impulsabalears/cihregistrations/update/:id'
+    redirectClose: rw/impulsabalears/cihregistrations
+update:
+    redirect: rw/impulsabalears/cihregistrations
+    redirectClose: rw/impulsabalears/cihregistrations

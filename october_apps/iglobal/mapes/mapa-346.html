@@ -1,0 +1,245 @@
+<!doctype html>
+<html style="height: 100%;">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="//code.jquery.com/ui/1.11.0/jquery-ui.js"></script>
+<title>Demografia empresarial</title>
+
+<style type="text/css">
+	body{
+		font-family: Inter,Arial,sans-serif;
+		color:#eee;
+        height: 98% !important;
+        margin: 0px !important;
+	}
+
+ .indicador {
+    position: absolute;
+    bottom: 80px;
+    right: 5px;
+    width: 50%;
+    max-width: 280px;
+    background: white;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    padding: 10px;
+    font-family: sans-serif;
+    font-size: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 1000;
+    }
+
+    .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    }
+
+    .simbol {
+    font-size: 15px;
+    font-weight: bold;
+    color: #666;
+    }
+
+    .barra {
+    display: flex;
+    flex: 1;
+    margin: 0 10px;
+    height: 20px;
+    border-radius: 3px;
+    overflow: hidden;
+    }
+
+    .tram { flex: 1; }
+    .tram1 { background-color: #3e3e3e; }
+    .tram2 { background-color: #777; }
+    .tram3 { background-color: #e8c14a; }
+    .tram4 { background-color: #e0961c; }
+    .tram5 { background-color: #cb4f2b; }
+
+.selector-doble {
+  position: absolute;
+  bottom: 0;
+  left: 0px;
+  right: 0px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 1000;
+  flex-wrap: nowrap;
+}
+
+.select-container {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+}
+
+select {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background-color: rgb(245, 245, 245);
+  color: #444;
+  font-family: sans-serif;
+  font-size: 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+select.active {
+  background-color: #ffa101 !important;
+  color: #fff;
+}
+
+label {
+  font-family: sans-serif;
+  font-size: 12px;
+  color: #444;
+  margin-bottom: 2px;
+}
+</style>
+<script type="text/javascript">
+// --- Estructura de mapes ---
+const mapes = {
+  rotacio: {
+    base: "mapes_r/demografia_empresarial/1_mapa_base_taxa_rotacio_ca.html",
+    a: "mapes_r/demografia_empresarial/2_taxa_rotacio_a_ca.html",
+    b: "mapes_r/demografia_empresarial/3_taxa_rotacio_b_ca.html",
+    c: "mapes_r/demografia_empresarial/4_taxa_rotacio_c_ca.html",
+    d: "mapes_r/demografia_empresarial/5_taxa_rotacio_d_ca.html",
+    e: "mapes_r/demografia_empresarial/6_taxa_rotacio_e_ca.html"
+  },
+  natalitat: {
+    base: "mapes_r/demografia_empresarial/7_mapa_base_taxa_natalitat_ca.html",
+    a: "mapes_r/demografia_empresarial/8_taxa_natalitat_a_ca.html",
+    b: "mapes_r/demografia_empresarial/9_taxa_natalitat_b_ca.html",
+    c: "mapes_r/demografia_empresarial/10_taxa_natalitat_c_ca.html",
+    d: "mapes_r/demografia_empresarial/11_taxa_natalitat_d_ca.html",
+    e: "mapes_r/demografia_empresarial/12_taxa_natalitat_e_ca.html"
+  },
+  mortalitat: {
+    base: "mapes_r/demografia_empresarial/13_mapa_base_taxa_mortalitat_ca.html",
+    a: "mapes_r/demografia_empresarial/14_taxa_mortalitat_a_ca.html",
+    b: "mapes_r/demografia_empresarial/15_taxa_mortalitat_b_ca.html",
+    c: "mapes_r/demografia_empresarial/16_taxa_mortalitat_c_ca.html",
+    d: "mapes_r/demografia_empresarial/17_taxa_mortalitat_d_ca.html",
+    e: "mapes_r/demografia_empresarial/18_taxa_mortalitat_e_ca.html"
+  }
+};
+
+// --- Etiquetes en català per als nivells ---
+const etiquetesNivellCA = [
+  "Molt alt (>110%)",
+  "Alt (90%-110%) - BALEARS",
+  "Mitjà (75%-90%)",
+  "Baix (50%-75%)",
+  "Molt baix (<50%)"
+];
+
+// --- Control visual dels selectors actius (taronja) ---
+function actualitzaActius() {
+  const tipus  = document.getElementById("tipus");
+  const nivell = document.getElementById("nivell");
+
+  if (nivell.value) {
+    nivell.classList.add("active");
+    tipus.classList.remove("active");
+  } else {
+    tipus.classList.add("active");
+    nivell.classList.remove("active");
+  }
+}
+
+// --- Actualitza les opcions del segon selector ---
+function actualitzarOpcions() {
+  const tipus = document.getElementById("tipus").value;
+  const nivell = document.getElementById("nivell");
+  nivell.innerHTML = "<option value=''></option>";
+
+  if (!tipus) {
+    actualitzaActius();
+    return;
+  }
+
+  ["a","b","c","d","e"].forEach((op, i) => {
+    const opt = document.createElement("option");
+    opt.value = mapes[tipus][op];
+    opt.text  = etiquetesNivellCA[i];
+    nivell.appendChild(opt);
+  });
+
+  // Carrega el mapa base de l'indicador seleccionat
+  document.getElementById("mapa").src = mapes[tipus].base;
+  nivell.selectedIndex = 0;
+  actualitzaActius();
+}
+
+// --- Carrega el mapa segons el nivell triat ---
+function carregarMapa() {
+  const tipus  = document.getElementById("tipus").value;
+  const nivell = document.getElementById("nivell").value;
+
+  if (!nivell) {
+    document.getElementById("mapa").src = mapes[tipus].base;
+    actualitzaActius();
+    return;
+  }
+
+  document.getElementById("mapa").src = nivell;
+  actualitzaActius();
+}
+
+// --- Configuració inicial ---
+document.addEventListener("DOMContentLoaded", function () {
+  document.getElementById("tipus").value = "rotacio";
+  actualitzarOpcions();
+  document.getElementById("nivell").selectedIndex = 0;
+  actualitzaActius();
+});
+</script>
+</head>
+
+<body style="width: 100%; height: 100%;">
+    <iframe id="mapa" width="100%" height="90%" src="mapes_r/demografia_empresarial/1_mapa_base_taxa_rotacio_ca.html" frameborder="0" scrolling="no" allowfullscreen="allowfullscreen"></iframe>
+
+    <div class="indicador">
+        <div class="controls">
+            <span class="simbol">-</span>
+            <div class="barra">
+              <div class="tram tram1"></div>
+              <div class="tram tram2"></div>
+              <div class="tram tram3"></div>
+              <div class="tram tram4"></div>
+              <div class="tram tram5"></div>
+            </div>
+            <span class="simbol">+</span>
+        </div>
+    </div>
+
+    <div class="selector-doble">
+      <div class="select-container">
+        <label for="tipus">Indicador demogràfic<br><br></label>
+        <select id="tipus" onchange="actualitzarOpcions()">
+          <option value="rotacio" selected>Taxa de rotació empresarial</option>
+          <option value="natalitat">Taxa de natalitat empresarial</option>
+          <option value="mortalitat">Taxa de mortalitat empresarial</option>
+        </select>
+      </div>
+
+      <div class="select-container">
+        <label for="nivell">PIB per càpita<br>(UE-27=100%)</label>
+        <select id="nivell" onchange="carregarMapa()">
+          <option value=""></option>
+        </select>
+      </div>
+    </div>
+</body>
+</html>

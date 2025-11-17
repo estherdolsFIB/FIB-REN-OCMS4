@@ -1,0 +1,34 @@
+<div class="u-bg-color-shade-200">
+    <div class="o-wrapper o-wrapper--l u-pdv-l" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-l">
+            {% for text in texts %}
+            {% if text.key == 'recursos-prensa-imagenes-title' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        <div id="js-images__corporative">
+            {% partial '@images' %}
+        </div>
+    </div>
+</div>
+{% put scripts %}
+<script>
+    $('body').on('click', '.c-images__pagination a', function (event) {
+        var page = $(this).text();
+        event.preventDefault();
+
+        if ($(this).attr('href') != '#') {
+            $.request('onPartialPagination', {
+                data: {
+                    page: page
+                },
+                update: { 'ImagenesCorporativasList/images': '#js-images__corporative'},
+                complete: function() {
+                    window.scrollTo(0, 2700);
+                }
+            });
+        }
+    });
+</script>
+{% endput %}

@@ -1,0 +1,4 @@
+title: MailSubjects
+modelClass: Rw\Impulsabalears\Models\MailSubject
+toolbar:
+    buttons: reorder_toolbar

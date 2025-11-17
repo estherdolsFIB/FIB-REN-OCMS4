@@ -1,0 +1,72 @@
+<div class="c-header header-dark">
+<div class="o-wrapper o-wrapper--l">
+        <div class="o-layout o-layout--gutter-left-s u-flex-middle">
+            <div class="o-layout__item u-2/5 u-1/5@m">
+                <a href="{{ 'area-privada'|page }}">
+                    <picture class="c-header__logo">
+                        <img class="svg" src="{{ 'assets/images/logo_svg_blanc.svg'|theme }}" alt="Impulsa Balears" />
+                        <!--{% if this.site.code == 'es' %}
+                        <img class="svg" src="{{ 'assets/images/FIB_10ANYS_blanc.svg'|theme }}" alt="Impulsa Balears" />
+                        {% else %}
+                        <img class="svg" src="{{ 'assets/images/FIB_10ANYS_CA_blanc.svg'|theme }}" alt="Impulsa Balears" />
+                        {% endif %}-->
+                    </picture>
+                </a>
+            </div>
+            <div class="o-layout__item u-3/5 u-4/5@m u-flex u-flex-middle u-relative u-pdr-xl u-pdr-none@m">
+                <div class="c-header__menu js-toggle-nav u-flex-grow-1">
+                    <ul class="c-header__menu-items c-header__menu-items--border-bottom u-flex-center">
+                        <li class="has-submenu">
+                            <a href="{{ 'area-privada'|page }}#applications">{{ 'Aplicaciones'|_ }}</a>
+                            <div class="c-header__submenu">
+                                <ul class="c-header__submenu-list">
+                                    <!--<li><a href="{{ 'aplicacion'|page({slug: 'icg'}) }}">i|ICG</a></li>-->
+                                    {% for solution in solutions %}
+                                        <li><a href="{{ 'aplicacion'|page({slug: solution.slug}) }}">i|{{ solution.title }}</a></li>
+                                    {% endfor %}
+                                    <li><a class="white" href="{{ 'area-privada'|page }}#focus">{{ 'Aplicaciones
+                                    focus'|_ }}</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="{{ 'area-privada'|page }}#publications">{{ 'Publicaciones'|_ }}</a>
+                            <div class="c-header__submenu">
+                                <ul class="c-header__submenu-list">
+                                    {% for publication in publications %}
+                                        <li><a href="{{ 'publicacion'|page({slug: publication.slug}) }}">i|{{ publication.name }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </li>
+                        {% if user and 'patronos' in user.groups|column('code') %}
+                            <li class="{% if this.page.id =='documentacion' %}is-active{% endif %}">
+                                <a href="{{ 'documentacion'|page }}">{{ 'Documentación institucional'|_ }}</a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+                {% component 'sitePicker' %}
+                {% if not user %}
+                    <a data-toggle-class="is-active" data-toggle-class-item="login" class="c-header__candado u-mrl-s u-mrl-l@xxl" href="#">
+                        <img class="svg" src="{{ 'assets/images/candado.svg'|theme }}">
+                    </a>
+                {% else %}
+                    <a class="c-header__account u-mrl-s u-mrl-l@xxl {{ this.page.id == 'ap-cuenta' ? 'is-active' : '' }}" href="{{ 'ap-cuenta'|page }}"><img class="svg" width="20" src="{{ 'assets/images/usuario.svg'|theme }}" alt=""></a>
+                {% endif %}
+                {% component 'account' %}
+                {% if user and this.layout.id == 'area-privada' %}
+                <a href="{{ 'reN/reN'|page }}" class="c-header__ren c-header__ren__private c-btn--white">re<sup>N</sup></a>
+                {% else %}
+                <a href="{{ 'reN/reN'|page }}" class="c-header__ren c-btn--white">re<sup>N</sup></a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="c-header__menu-mb js-toggle-button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
+

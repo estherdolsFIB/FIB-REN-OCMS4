@@ -1,0 +1,14 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.fields.image_name'
+        span: auto
+        type: text
+    photo:
+        label: 'rw.impulsabalears::lang.fields.photo'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload

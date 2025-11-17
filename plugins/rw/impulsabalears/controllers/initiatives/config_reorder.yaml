@@ -1,0 +1,4 @@
+title: Initiatives
+modelClass: Rw\Impulsabalears\Models\Initiative
+toolbar:
+    buttons: reorder_toolbar

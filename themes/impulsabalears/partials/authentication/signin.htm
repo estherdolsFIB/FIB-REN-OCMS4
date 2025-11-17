@@ -1,0 +1,32 @@
+<div class="c-modal " data-toggle-class-item="login" data-clickoutside-target>
+    <div class="c-modal__container c-modal__container--s c-modal__thin" data-clickoutside>
+        <a class="c-modal__close" data-toggle-class="is-active" data-toggle-class-item="login"
+            data-toggle-class-not-this href="#">
+            <i class="fal fa-times"></i>
+        </a>
+        <div class="c-login__title u-align-center">{{'Login de usuario'|_}}</div>
+        <form class="u-mrt-xl" data-request="onLogin" data-request-flash data-request-redirect="{{ 'area-privada'|page(false) }}">
+            <input id="urlHash" type="hidden" name="urlHash" value="" />
+            <input class="c-login__input u-mrb-m" type="text" name="email" placeholder="{{'Correo electrónico'|_}}" />
+            <input class="c-login__input u-mrb-m" type="password" name="password" placeholder="{{'Contraseña'|_}}" />
+            <div class="u-align-center u-mrt-s">
+                <input class="c-btn--text c-btn--big" type="submit" value="{{'Acceder'|_}}" />
+                <div class="c-login__links u-mrt-l">
+                    <a class="c-line-animation c-line-animation--primary" data-toggle-class-item="password" data-toggle-class="is-active" data-toggle-close-all="true"
+                        href="#">{{'No recuerdo mi contraseña'|_}}</a><br>
+                    <a class="c-line-animation c-line-animation--primary" data-toggle-class-item="register" data-toggle-class="is-active" data-toggle-close-all="true"
+                        href="#">{{'No tengo cuenta, Regístrame'|_}}</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% put scripts %}
+    <script>
+        $(document).ready(function() {
+            if (document.location.hash) {
+                $('#urlHash').val(document.location.hash);
+            }
+        });
+    </script>
+{% endput %}

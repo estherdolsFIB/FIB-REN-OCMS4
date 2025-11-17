@@ -1,0 +1,33 @@
+columns:
+    company_id:
+        label: 'rw.impulsabalears::lang.fields.company'
+        type: text
+        select: name
+        relation: company
+        searchable: true
+        sortable: true
+    type_id:
+        label: 'rw.impulsabalears::lang.fields.type'
+        type: text
+        select: name
+        relation: type
+        searchable: true
+        sortable: true
+    initiative_id:
+        label: 'rw.impulsabalears::lang.fields.strategic_initiative'
+        type: text
+        select: name
+        relation: initiative
+        sortable: true
+    intervention_id:
+        label: 'rw.impulsabalears::lang.fields.intervention'
+        type: text
+        select: name
+        relation: intervention
+        sortable: true
+    meeting_id:
+        label: 'rw.impulsabalears::lang.fields.meeting'
+        type: text
+        select: name
+        relation: meeting
+        sortable: true

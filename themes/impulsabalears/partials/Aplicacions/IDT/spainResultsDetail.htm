@@ -1,0 +1,328 @@
+<div id="InfoIDT" style="display:none" class="infoTable c-carousel o-layout o-layout--gutter-l">
+    <div class="u-pdh-xs o-layout__item u-2/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color: var(--color-primary)">
+            <div class="c-carousel__title"> {{ idt[0].idtdefinition.desc|raw }}</div>
+            <div class="c-carousel__description u-mrt-xs">
+                {{ idt[0].idtdefinition.definition|raw }}
+            </div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+            <div class="c-carousel__title" style=" font-size: 20px;"> {{'Posición'|_}}<br>
+            <span style="font-size: var(--font-size-xs); font-weight: 400;">[325 {{'regiones'|_}}]</span></div>
+            <div class="u-align-center" style="width: 90%;">
+            <table style="padding: 20px;">
+                <tr>
+                    <td style="padding: 20px 0 10px 0; font-weight: 700;">2025</td>
+                    <td style="padding: 20px 0 10px 0; font-weight: 700;">2022</td>
+                    <td style="padding: 20px 0 10px 0; font-weight: 700;"></td>
+                </tr>
+                <tr>
+                    <td>{{ idt[0].current_position|raw }}</td>
+                    <td>
+                        <div style="display: inline-flex;">
+                            {{ idt[0].previous_position|raw }}&nbsp;
+                        </div>
+                    </td>
+                    <td style="text-align: center;">
+                        <div class="c-icg-legend {{ idt[0].position_semafor|raw }}">&nbsp;</div>
+                    </td>
+                </tr>
+            </table></div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text);">
+            <div class="c-carousel__title" style="font-size: 20px;"> {{'Puntuación'|_}}<br>
+                <span style="font-size: var(--font-size-xs); font-weight: 400;">[0-100 {{'puntos'|_}}]</span></div>
+            <div class="u-align-center" style="width: 90%;">
+            <table style="padding: 20px;">
+                <tr>
+                    <td style="padding: 20px 0 10px 0; font-weight: 700;">2025</td>
+                    <td style="padding: 20px 0 10px 0; font-weight: 700;">2022</td>
+                    <td style="padding: 20px 0 10px 0; font-weight: 700;"></td>
+                </tr>
+                <tr>
+                    <td>{{ idt[0].current_score|number_format(1,',','.') }}</td>
+                    <td>
+                        <div style="display: inline-flex;">
+                            {{ idt[0].previous_score|number_format(1,',','.') }}&nbsp;
+                        </div>
+                    </td>
+                    <td style="text-align: center;">
+                        <div class="c-icg-legend {{ idt[0].score_semafor|raw }}">&nbsp;</div>
+                    </td>
+                </tr>
+            </table></div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text);">
+            <div class="c-carousel__title" style="font-size: 20px;">Performance<br>
+                <span style="font-size: var(--font-size-xs); font-weight: 400;">[{{'Media regiones'|_}}=100%]</span></div>
+            <div class="u-align-center" style="width: 90%;">
+            <table style="padding: 20px;">
+                <tr>
+                    <td style="padding: 20px 0 10px 0; font-weight: 700;">2025</td>
+                    <td style="padding: 20px 0 10px 0; font-weight: 700;">2022</td>
+                    <td style="padding: 20px 0 10px 0; font-weight: 700;"></td>
+                </tr>
+                <tr>
+                    <td>{{ idt[0].current_performance|number_format(1,',','.') }}%</td>
+                    <td>
+                        <div style="display: inline-flex;">
+                            {{ idt[0].previous_performance|number_format(1,',','.') }}%&nbsp;
+                        </div>
+                    </td>
+                    <td style="text-align: center;">
+                        <div class="c-icg-legend {{ idt[0].performance_semafor|raw }}">&nbsp;</div>
+                    </td>
+                </tr>
+            </table></div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s);">
+        <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text);">
+            <div class="c-carousel__title" style="font-size: 20px; display: inline-flex;">
+                <span data-tooltip="distancia_frontera-idt" class="js-tooltip">{{'Distancia de la frontera' |_}}
+                    <img data-tooltip="distancia_frontera-idt" class="js-tooltip hover_distance" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" style="width:6%; cursor:pointer;" />
+                </span>
+            </div>
+            <span style="font-size: var(--font-size-xs); font-weight: 400; line-height: var(--line-height-xs);">[{{'Región líder'|_}}: {{ idt[0].idtregion.region|raw }}]</span>
+            <div class="u-align-center" style="width: 90%;">
+            <table style="padding: 20px;">
+                <tr>
+                    <td style="padding: 20px 0 10px 0; font-weight: 700;">2025</td>
+                    <td style="padding: 20px 0 10px 0; font-weight: 700;">2022</td>
+                    <td style="padding: 20px 0 10px 0; font-weight: 700;"></td>
+                </tr>
+                <tr>
+                    <td>{{ idt[0].current_distance|number_format(1,',','.') }}%</td>
+                    <td>
+                        <div style="display: inline-flex;">
+                            {{ idt[0].previous_distance|number_format(1,',','.') }}%&nbsp;
+                        </div>
+                    </td>
+                    <td style="text-align: center;">
+                        <div class="c-icg-legend {{ idt[0].distance_semafor|raw }}">&nbsp;</div>
+                    </td>
+                </tr>
+            </table></div>
+        </div>
+    </div>
+    <div class="u-pdh-xs o-layout__item u-2/2@l u-1/2@m u-flex">
+        
+        <div class="o-layout o-layout--gutter-xs u-align-center" style="width: 100%;">
+            <div class="o-layout__item u-1/12@s u-align-left"></div>
+            <div class="o-layout__item u-4/12@s u-align-left" style="display: flex;align-items: center; font-size: var(--font-size-s);">
+                <div style="background-color: var(--color-primary); border-radius: 50px; width: 15px; height: 15px; float: right;">&nbsp;</div>&nbsp;&nbsp;
+                {{'Evolución favorable' |_}}
+            </div>
+            <div class="o-layout__item u-4/12@s u-align-left" style="display: flex;align-items: center; font-size: var(--font-size-s);">
+                <div style="background-color: var(--color-text); border-radius: 50px; width: 15px; height: 15px; float: right;">&nbsp;</div>&nbsp;&nbsp;
+                {{'Evolución desfavorable'|_}}
+            </div>
+            <div class="o-layout__item u-3/12@s u-align-left" style="display: flex;align-items: center; font-size: var(--font-size-s);">
+                <div style="background-color: var(--color-shade-400); border-radius: 50px; width: 15px; height: 15px; float: right;">&nbsp;</div>&nbsp;&nbsp;
+               {{'Sin variación' |_}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PILARS / INDICADORS -->
+{% for pilar in pilars %}
+    <div id="Info{{ pilar.code|raw }}" style="display: none;" class="infoTable c-carousel o-layout o-layout--gutter-l">
+        <div class="u-pdh-xs o-layout__item u-2/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s);">
+            <div class="c-carousel__item" style="background-color: var(--color-secondary)">
+                <div class="c-carousel__title"> {{pilar.idtdefinition.desc|raw}}</div>
+                <div class="c-carousel__description u-mrt-xs">
+                    {{pilar.idtdefinition.definition|raw}}
+                </div>
+            </div>
+        </div>
+        <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s);">
+            <div class="c-carousel__item btnPilar{{ pilar.code|raw }}" onclick="canviaTaula('p','{{ pilar.code|raw }}')" style="cursor:pointer; background-color: var(--color-text)">Pilar</div>
+        </div>
+        <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s);">
+            <div class="c-carousel__item btnInd{{ pilar.code|raw }}" onclick="canviaTaula('i','{{ pilar.code|raw }}')" style="cursor:pointer; background-color: var(--color-text); opacity: 0.6;">{{'Indicadores'|_}}</div>
+        </div>
+        <div  class="u-pdh-xs o-layout__item u-2/2@l u-2/2@m u-flex detall_pilar{{ pilar.code|raw }}" style="padding-bottom:0px;">
+            <div class="o-layout">
+                <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s); padding-left: 0px !important;">
+                    <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+                        <div class="c-carousel__title" style=" font-size: 20px;"> {{'Posición'|_}}<br>
+                        <span style="font-size: var(--font-size-xs); font-weight: 400;">[325 {{'regiones'|_}}]</span></div>
+                        <div class="u-align-center" style="width: 90%;">
+                        <table style="padding: 20px;">
+                            <tr>
+                                <td style="padding: 20px 0 10px 0; font-weight: 700;">2025</td>
+                                <td style="padding: 20px 0 10px 0; font-weight: 700;">2022</td>
+                                <td style="padding: 20px 0 10px 0; font-weight: 700;"></td>
+                            </tr>
+                            <tr>
+                                <td>{{ pilar.current_position|raw }}</td>
+                                <td>
+                                    <div style="display: inline-flex;">
+                                        {{ pilar.previous_position|raw }}&nbsp;
+                                    </div>
+                                </td>
+                                <td style="text-align: center;">
+                                <div class="c-icg-legend {{ pilar.position_semafor|raw }}">&nbsp;</div>
+                                </td>
+                            </tr>
+                        </table></div>
+                    </div>
+                </div>
+                <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s); padding-right: 0px !important;">
+                    <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text);">
+                        <div class="c-carousel__title" style="font-size: 20px;"> {{'Puntuación'|_}}<br>
+                            <span style="font-size: var(--font-size-xs); font-weight: 400;">[0-100 {{'puntos'|_}}]</span></div>
+                        <div class="u-align-center" style="width: 90%;">
+                        <table style="padding: 20px;">
+                            <tr>
+                                <td style="padding: 20px 0 10px 0; font-weight: 700;">2025</td>
+                                <td style="padding: 20px 0 10px 0; font-weight: 700;">2022</td>
+                                <td style="padding: 20px 0 10px 0; font-weight: 700;"></td>
+                            </tr>
+                            <tr>
+                                <td>{{ pilar.current_score|number_format(1,',','.') }}</td>
+                                <td>
+                                    <div style="display: inline-flex;">
+                                        {{ pilar.previous_score|number_format(1,',','.') }}&nbsp;
+                                    </div>
+                                </td>
+                                <td style="text-align: center;">
+                                    <div class="c-icg-legend {{ pilar.score_semafor|raw }}">&nbsp;</div>
+                                </td>
+                            </tr>
+                        </table></div>
+                    </div>
+                </div>
+                <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s); padding-left: 0px !important;">
+                    <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text);">
+                        <div class="c-carousel__title" style="font-size: 20px;">Performance<br>
+                            <span style="font-size: var(--font-size-xs); font-weight: 400;">[{{'Media regiones'|_}}=100%]</span></div>
+                        <div class="u-align-center" style="width: 90%;">
+                        <table style="padding: 20px;">
+                            <tr>
+                                <td style="padding: 20px 0 10px 0; font-weight: 700;">2025</td>
+                                <td style="padding: 20px 0 10px 0; font-weight: 700;">2022</td>
+                                <td style="padding: 20px 0 10px 0; font-weight: 700;"></td>
+                            </tr>
+                            <tr>
+                                <td>{{ pilar.current_performance|number_format(1,',','.') }}%</td>
+                                <td>
+                                    <div style="display: inline-flex;">
+                                        {{ pilar.previous_performance|number_format(1,',','.') }}%&nbsp;
+                                    </div>
+                                </td>
+                                <td style="text-align: center;">
+                                    <div class="c-icg-legend {{ pilar.performance_semafor|raw }}">&nbsp;</div>
+                                </td>
+                            </tr>
+                        </table></div>
+                    </div>
+                </div>
+                <div class="u-pdh-xs o-layout__item u-1/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s); padding-right: 0px !important;">
+                    <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text);">
+                        <div class="c-carousel__title" style="font-size: 20px; display: inline-flex;">
+                            <span data-tooltip="distancia_frontera-idt" class="js-tooltip">{{'Distancia de la frontera' |_}}
+                                <img data-tooltip="distancia_frontera-idt" class="js-tooltip hover_distance" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" style="width:6%; cursor:pointer;" />
+                            </span>
+                        </div>                               
+                        <span style="font-size: var(--font-size-xs); font-weight: 400; line-height: var(--line-height-m);">[{{'Región líder'|_}}: {% if pilar.leading_code is null %} {{ pilar.idtcountry.country_desc|raw }}{%else%} {{ pilar.idtregion.region|raw }}{% endif %}]</span>
+                        <div class="u-align-center" style="width: 90%;">
+                        <table style="padding: 20px;">
+                            <tr>
+                                <td style="padding: 20px 0 10px 0; font-weight: 700;">2025</td>
+                                <td style="padding: 20px 0 10px 0; font-weight: 700;">2022</td>
+                                <td style="padding: 20px 0 10px 0; font-weight: 700;"></td>
+                            </tr>
+                            <tr>
+                                <td>{{ pilar.current_distance|number_format(1,',','.') }}%</td>
+                                <td>
+                                    <div style="display: inline-flex;">
+                                        {{ pilar.previous_distance|number_format(1,',','.') }}%&nbsp;
+                                    </div>
+                                </td>
+                                <td style="text-align: center;">
+                                    <div class="c-icg-legend {{ pilar.distance_semafor|raw }}">&nbsp;</div>
+                                </td>
+                            </tr>
+                        </table></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div  id="detall_indicadors{{ pilar.code|raw }}" class="u-pdh-xs o-layout__item u-2/2@l u-1/2@m u-flex" style="padding-bottom: var(--space-s); display: none !important;">
+            
+            <div class="c-carousel__item" style="background-color:var(--color-shade-300); color:var(--color-text)">
+                <div class="u-align-center" style="width: 100%;">
+                <table style="padding: 20px; line-height: var(--line-height-m);">
+                    <tr>
+                        <td colspan="2"></td>
+                        <!--<td colspan="1" style="padding: 0px; font-weight: 700;">Valor</td>-->
+                        <td colspan="10" style="padding: 0px; font-weight: 700;">{{'Posición'|_}}</td>
+                        <td colspan="1" style="padding: 0px; font-weight: 700;"></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" style="padding: 10px 0 10px 0; font-weight: 700; min-width: 70px;">2025</td>
+                        <td style="padding: 10px 0 10px 0; font-weight: 700; min-width: 70px;">2022</td>
+                        <td></td>
+                        <td colspan="1" style="padding: 10px 0 10px 0; font-weight: 700;"></td>
+                    <!-- <td style="padding: 20px 0 10px 0; font-weight: 700; min-width: 80px;">Valor</td>-->
+                    </tr>
+                    {%for ind in indicadors %}
+                    {% if ind.pillar_code==pilar.code %}
+                    <tr>
+                        <td style="vertical-align: top; text-align: right; font-weight: 700;">{{ind.code|raw}}&nbsp;&nbsp;</td>
+                        <td style="padding: 0 15px 15px 0;text-align: left; vertical-align: top; "> {{ind.idtdefinition.desc|raw}}</td>
+                        <!--<td style="padding: 0 3px 15px 0; text-align: center; vertical-align: top; "> {{ind.valor_ind|raw}} {{ind.unit_ind|raw}}</td> -->
+                       <!-- <td style="padding: 0 0 15px 0;text-align: left; "> {{ind.unit_ind|raw}}</td> -->
+                        <td style="vertical-align: top;">{{ ind.current_position|raw }}</td>
+                        <td style="vertical-align: top; color:var(--color-secondary); cursor:pointer" onmouseover="mostra_tooltip('ind{{ind.id}}');" onmouseout="amaga_tooltip('ind{{ind.id}}');">[+]</td>
+                        <td style="vertical-align: top;">
+                            <div style="min-width: 30px;">
+                                {{ ind.previous_position|raw }}&nbsp;
+                            </div>
+                        </td>
+                        <td style="vertical-align: top;padding-top:4px; min-width: 30px;">
+                            <div class="c-icg-legend {{ ind.position_semafor|raw }}">&nbsp;</div>
+                        </td>
+                    </tr>
+                    {% endif %}
+                    {% endfor %}
+                </table></div>
+            </div>
+        </div>
+
+        <div class="u-pdh-xs o-layout__item u-2/2@l u-1/2@m u-flex"> 
+            <div class="o-layout o-layout--gutter-xs u-align-center" style="width: 100%;">
+                <div class="o-layout__item u-1/12@s u-align-left"></div>
+                <div class="o-layout__item u-4/12@s u-align-left" style="display: flex;align-items: center; font-size: var(--font-size-s);">
+                    <div style="background-color: var(--color-primary); border-radius: 50px; width: 15px; height: 15px; float: right;">&nbsp;</div>&nbsp;&nbsp;
+                    {{'Evolución favorable'|_}}
+                </div>
+                <div class="o-layout__item u-4/12@s u-align-left" style="display: flex;align-items: center; font-size: var(--font-size-s);">
+                    <div style="background-color: var(--color-text); border-radius: 50px; width: 15px; height: 15px; float: right;">&nbsp;</div>&nbsp;&nbsp;
+                    {{'Evolución desfavorable'|_}}
+                </div>
+                <div class="o-layout__item u-3/12@s u-align-left" style="display: flex;align-items: center; font-size: var(--font-size-s);">
+                    <div style="background-color: var(--color-shade-400); border-radius: 50px; width: 15px; height: 15px; float: right;">&nbsp;</div>&nbsp;&nbsp;
+                    {{'Sin variación'|_}}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+
+{%for ind in indicadors %}
+<!-- tooltips valor indicador-->   
+<div class="hover2 c-tooltip-icg c-tooltip-icg__secondary" id="ind{{ind.id}}" style="z-index:10; max-width: 210px; padding:10px; opacity: 0.8;">
+    <p class="c-tooltip-icg__description u-align-center" style="font-size:var(--font-size-s);">{{ind.valor_ind|raw}}{{ind.idtunit.desc|raw}}</p>
+</div>
+{% endfor %}

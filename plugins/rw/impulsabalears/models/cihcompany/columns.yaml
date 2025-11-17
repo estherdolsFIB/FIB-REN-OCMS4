@@ -1,0 +1,21 @@
+columns:
+    id:
+        label: id
+        type: number
+    hackathon_id:
+        label: Hackathon
+        type: number
+        select: title
+        relation: hackathon
+    company_id:
+        label: Empresa
+        type: number
+        select: name
+        relation: company
+    type:
+        label: Tipo
+        type: number
+        select: 'case when (type = ''1'') then ''Innovation partner'' else ''Sponsor'' END'
+    sponsor_type:
+        label: 'Tipo sponsor'
+        type: text

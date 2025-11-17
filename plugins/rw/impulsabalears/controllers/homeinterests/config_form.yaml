@@ -1,0 +1,10 @@
+name: HomeInterests
+form: $/rw/impulsabalears/models/homeinterest/fields.yaml
+modelClass: Rw\Impulsabalears\Models\HomeInterest
+defaultRedirect: rw/impulsabalears/homeinterests
+create:
+    redirect: 'rw/impulsabalears/homeinterests/update/:id'
+    redirectClose: rw/impulsabalears/homeinterests
+update:
+    redirect: rw/impulsabalears/homeinterests
+    redirectClose: rw/impulsabalears/homeinterests

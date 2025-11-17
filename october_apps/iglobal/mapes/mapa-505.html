@@ -1,0 +1,230 @@
+<!doctype html>
+<html style="height: 100%;">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="//code.jquery.com/ui/1.11.0/jquery-ui.js"></script>
+<title>Documento sin título</title>
+<style type="text/css">
+	body{
+		font-family: Inter,Arial,sans-serif;
+		color:#eee;
+        height: 98% !important;
+        margin: 0px !important;
+	}
+
+ .indicador {
+    position: absolute;
+    bottom: 80px;
+    right: 5px;
+    width: 50%;
+    max-width: 280px;
+    background: white;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    padding: 10px;
+    font-family: sans-serif;
+    font-size: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 1000;
+    }
+
+    .titol {
+    color: #888;
+    margin: 0 0 8px;
+    }
+
+    .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    }
+
+    .simbol {
+    font-size: 15px;
+    font-weight: bold;
+    color: #666;
+    }
+
+    .barra {
+    display: flex;
+    flex: 1;
+    margin: 0 10px;
+    height: 20px;
+    border-radius: 3px;
+    overflow: hidden;
+    }
+
+    .tram {
+    flex: 1;
+    }
+
+    .tram1 { background-color: #3e3e3e; }
+    .tram2 { background-color: #777; }
+    .tram3 { background-color: #e8c14a; }
+    .tram4 { background-color: #e0961c; }
+    .tram5 { background-color: #cb4f2b; }
+
+    .percentatge {
+    margin-top: 8px;
+    color: #555;
+    }
+
+
+.selector-doble {
+  position: absolute;
+  bottom: 0;
+  left: 0px;
+  right: 0px;
+  display: flex;
+  flex-direction: row; /* FORÇA disposició en fila */
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 1000;
+  flex-wrap: nowrap; /* impedeix que baixin */
+}
+
+.select-container {
+  display: flex;
+  flex-direction: column;
+  width: 50%; /* cada selector ocupa meitat de l'espai */
+}
+
+select {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background-color: rgb(245, 245, 245);
+  color: #444;
+  font-family: sans-serif;
+  font-size: 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+
+select.active{
+  background-color: #ffa101 !important;
+  color: #fff;
+
+}
+
+label {
+  font-family: sans-serif;
+  font-size: 12px;
+  color: #444;
+  margin-bottom: 2px;
+}
+
+
+/* Fletxa del desplegable */
+.select-wrapper::after {
+  content: '▼';
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #fff;
+  font-size: 10px;
+}
+</style>
+<script type="text/javascript">
+	/*per col·locar el popup devora el ratolí*/
+	$(document).ready(function(){
+	  /*$(document).mousemove(function(e){
+			var y = e.pageY-30;
+			var x = e.pageX+50;
+			if (x>800){
+				x=e.pageX-300;
+			}
+			if (y>500){
+				y = e.pagey-300;
+			}
+			$('.info').css('top', y).css('left', x);
+
+	  });*/
+	
+		$( ".central" ).mouseover(function() {
+			 $( "#hover_central" ).show();
+		}).mouseout(function() {
+			 $( "#hover_central" ).hide();
+		});
+	});
+
+function desactivaLAltre(idSeleccionat) {
+  const select1 = document.getElementById("indicador1");
+  const select2 = document.getElementById("indicador2");
+
+  if (idSeleccionat === "indicador1" && select1.value !== "") {
+    select2.selectedIndex = 0; // reinicia l’altre
+    document.getElementById("mapa").src = select1.value;
+    select1.classList.add('active');
+    select2.classList.remove('active');
+  }
+
+  if (idSeleccionat === "indicador2" && select2.value !== "") {
+    select1.selectedIndex = 0;
+    document.getElementById("mapa").src = select2.value;
+    select2.classList.add('active');
+    select1.classList.remove('active');
+  }
+  
+
+  // Aquí pots afegir accions segons la selecció
+}
+
+</script>
+</head>
+
+<body style="width: 100%; height: 100%;">   
+    <!--Content-->
+    <iframe id="mapa" width="100%" height="90%" src="mapes_r/dotacio_capital_huma/mapa_dot_capital_huma_base_ca.html" frameborder="0" scrolling="no" allowfullscreen="allowfullscreen"></iframe>
+    <div class="indicador">
+        <div class="controls">
+            <span class="simbol">-</span>
+            <div class="barra">
+            <div class="tram tram1"></div>
+            <div class="tram tram2"></div>
+            <div class="tram tram3"></div>
+            <div class="tram tram4"></div>
+            <div class="tram tram5"></div>
+            </div>
+            <span class="simbol">+</span>
+        </div>
+    </div>
+
+<div class="selector-doble">
+  <div class="select-container">
+    <label for="indicador1">Productivitat<br>(UE-27=100%)</label>
+    <select id="indicador1" class="select-wrapper" onchange="desactivaLAltre('indicador1')" class="select-wrapper">
+      <option value="mapes_r/dotacio_capital_huma/mapa_dot_capital_huma_base_ca.html"></option>
+      <option value="mapes_r/dotacio_capital_huma/mapa_dot_capital_huma_prod_a_ca.html">Molt alta (>110%)</option>
+      <option value="mapes_r/dotacio_capital_huma/mapa_dot_capital_huma_prod_b_ca.html">Alta (90%-110%) - BALEARS</option>
+      <option value="mapes_r/dotacio_capital_huma/mapa_dot_capital_huma_prod_c_ca.html">Mitjana (75%-90%)</option>
+      <option value="mapes_r/dotacio_capital_huma/mapa_dot_capital_huma_prod_d_ca.html">Baixa (50%-75%)</option>
+      <option value="mapes_r/dotacio_capital_huma/mapa_dot_capital_huma_prod_e_ca.html">Molt baixa (<50%)</option>
+    </select>
+  </div>
+
+  <div class="select-container">
+    <label for="indicador2">PIB per càpita<br>(UE-27=100%)</label>
+    <select id="indicador2" class="select-wrapper" onchange="desactivaLAltre('indicador2')" class="select-wrapper">
+      <option value="mapes_r/dotacio_capital_huma/mapa_dot_capital_huma_base_ca.html"></option>
+      <option value="mapes_r/dotacio_capital_huma/mapa_dot_capital_huma_pib_pc_a_ca.html">Molt alt (>110%)</option>
+      <option value="mapes_r/dotacio_capital_huma/mapa_dot_capital_huma_pib_pc_b_ca.html">Alt (90%-110%) - BALEARS</option>
+      <option value="mapes_r/dotacio_capital_huma/mapa_dot_capital_huma_pib_pc_c_ca.html">Mitjà (75%-90%)</option>
+      <option value="mapes_r/dotacio_capital_huma/mapa_dot_capital_huma_pib_pc_d_ca.html">Baix (50%-75%)</option>
+      <option value="mapes_r/dotacio_capital_huma/mapa_dot_capital_huma_pib_pc_e_ca.html">Molt baix (<50%)</option>
+    </select>
+  </div>
+</div>
+
+</body>
+</html>

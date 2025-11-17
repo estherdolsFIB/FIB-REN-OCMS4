@@ -1,0 +1,68 @@
+<div class="js-tab-container u-font-size-m">
+    <ul class="c-tabs__list u-align-center js-tab-selector u-flex">
+        {% for year in years %}
+        <li class="{% if loop.index == 1 %}u-pdr-s{% else %}u-pdh-s{% endif %}"><a class="{% if loop.index == 1 %}is-active{% endif %}" href="#" data-target="tab{{ year }}" id="tab{{ year }}">{{ year }}</a></li>
+        {% endfor %}
+    </ul>
+    <div class="c-tabs__container u-pdv-xl">
+        {% for year in years %}
+        <div class="c-tabs__item {% if loop.index == 1 %}is-active{% endif %}" data-tab="tab{{ year }}">
+            {% for intervention in interventions %}
+            {% if intervention.date|date('Y') == year %}
+            <div class="o-layout o-layout--gutter-l u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+                {% if intervention.images_past is not empty %}
+                <img class="o-layout__item u-1/3@s u-images--fixed-height" src="{{ intervention.images_past.first.thumb(auto,auto) }}" alt="{{ intervention.name }}" />
+                {% elseif intervention.image %}
+                <img class="o-layout__item u-1/3@s u-images--fixed-height" src="{{ intervention.image.thumb(auto,auto) }}" alt="{{ intervention.name }}" />
+                {% endif %}
+                <div class="o-layout__item u-2/3@m">
+                    <div class="c-title--mid u-mrb-s">
+                        {{ intervention.name|raw }}
+                    </div>
+                    <div class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary">
+                        {% if intervention.organizers %}
+                        <p class="c-events-info"><b>{{ 'Organiza'|_ }}:</b> {{ intervention.organizers }}</p>
+                        {% endif %}
+                        {% if intervention.context_of %}
+                        <div class="c-events-info"><p><b>{{ 'En el marco de'|_ }}:</b>  {{ intervention.context_of|striptags('<em><b><strong><u>')|raw }}</p> </div>
+                        {% endif %}
+                        {% if intervention.date_end %}
+                            {% if intervention.date_end|date('Y-m-d') == intervention.date|date_modify("+1 day")|date('Y-m-d') %}
+                            <p class="c-events-info"><b>{{ 'Fecha'|_ }}:</b> {{ intervention.date|date('j') }} {{ 'y'|_ }} {{ intervention.date_end|date('j') }} {{ months[this.site.code][(intervention.date_end|date('m'))-1] }} </p>
+                            {% else %}
+                            <p class="c-events-info"><b>{{ 'Fecha'|_ }}:</b> {{ intervention.date|date('j') }} {{ months[this.site.code][(intervention.date|date('m'))-1] }} {{ 'al'|_ }} {{ intervention.date_end|date('j') }} {{ months[this.site.code][(intervention.date_end|date('m'))-1] }} </p>
+                            {% endif %}
+                        {% else %}
+                            <p class="c-events-info"><b>{{ 'Fecha'|_ }}:</b> {{ intervention.date|date('j') }} {{ months[this.site.code][(intervention.date|date('m'))-1] }}{% if intervention.date|date('G') != '00' and intervention.date >= 'now'|date %}, {{ intervention.date|date('G:i') }}h {% endif %}  </p>
+                        {% endif %}
+                        {% if intervention.location %}
+                        <p class="c-events-info"><b>{{ 'Lugar'|_ }}:</b> {{ intervention.location }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% put scripts %}
+    <script>
+        $('document').ready( function () {
+            if ($(document.location.hash).length) {
+                let anchor = document.location.hash;
+                $(anchor).addClass('is-active');
+                let tab = $(anchor).attr('data-target');
+                $('a[data-target!=' + tab + ']').each(function () {
+                    let element = $(this)
+                    if (element.hasClass('is-active')) {
+                        element.removeClass('is-active');
+                        $('.js-tab-container').find("div[data-tab='" + element.attr('data-target') + "']").hide().removeClass('is-active');
+                    }
+                })
+                $('.js-tab-container').find("div[data-tab='" + tab + "']").show().addClass('is-active');
+            }
+        });
+    </script>
+{% endput %}

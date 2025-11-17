@@ -1,0 +1,104 @@
+<div class="o-wrapper o-wrapper--l u-pdv-l" id="gobernanza" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-title--small-v2 c-title__h2 u-mrb-m">
+        {% for text in texts %}
+            {% if text.key == 'about-gobernanza-title' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="c-description--v1" data-aos-delay="300">
+        {% for text in texts %}
+            {% if text.key == 'about-gobernanza-content' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    {# <div class="o-wrapper u-mrb-m u-align-right c-accordion__controls" data-aos-delay="400">
+        <a class="js-expand" href="#">{{ 'EXPANDIR'|_ }}</a> | <a class="js-contract" href="#">{{ 'CONTRAER'|_ }}</a>
+    </div> #}
+    <div class="js-accordion-selector" data-aos-delay="400" >
+        <div id="js-accordion-selector-gobernanza">
+            {% partial 'AccordionGobernanza/accordion' %}
+        </div>
+    </div>
+</div>
+{% put scripts %}
+<script>
+
+function accordion () {
+    $('.js-accordion-gobernanza').click(function(e) {
+        var isFirefox = navigator.userAgent.toLowerCase().indexOf('firefox') > -1;
+        e.preventDefault();
+        var $this = $(this);
+        let itemActiveHeight = 0;
+        let itemsAccordion = $('.js-accordion');
+        let itemClicked = 0;
+        let currentTop = document.documentElement.scrollTop;
+        for (let i = 0; i < itemsAccordion.length; i++) {
+            if(this === itemsAccordion[i]) {
+                itemClicked = i;
+            }
+        }
+        if (!$this.hasClass('active')) {
+            let items = $('.js-accordion').parent().parent().find('.active');
+            let itemActived = 0;
+            for (let i = 0; i < items.length; i++) {
+                if (!items[i].parentElement.classList.contains('c-accordion__pagination')) {
+                    $('.js-accordion').parent().parent().find('.c-accordion__content.active').slideUp(350);
+                    let itemsAccordion = $('.js-accordion');
+                    for (let j = 0; j < itemsAccordion.length; j++) {
+                        if(items[i] === itemsAccordion[j]) {
+                            itemActived = j;
+                        }
+                    }
+                    if(items[i].classList.contains('active') && itemClicked > itemActived) {
+                        itemActiveHeight = $('.js-accordion').parent().parent().find('.c-accordion__content.active').height();
+                        //$("html, body").animate({ scrollTop: $('.js-accordion').parent().parent().find('.c-accordion__content.active').offset().top - 70 }, 350);
+                        if(isFirefox) {
+                            window.scroll({ top: document.documentElement.scrollTop - itemActiveHeight - 24, behavior: 'smooth' });
+                        } else {
+                            $("body, html").animate({scrollTop: currentTop - itemActiveHeight - 24}, 350);
+                        }
+                        // $("body, html").animate({ scrollTop: document.documentElement.scrollTop - itemActiveHeight - 24 }, 350);
+                        //window.scroll({ top: document.documentElement.scrollTop - itemActiveHeight - 24, behavior: 'smooth' });
+
+                    }
+                    items[i].classList.remove('active');
+                }
+            }
+            $('.js-accordion').find('span').html('+');
+            $this.toggleClass('active');
+            $this.find('span').html('-');
+            $this.next().toggleClass('active');
+            $this.next().slideToggle(350);
+        } else {
+            $this.removeClass('active');
+            $this.find('span').html('+');
+            $this.next().removeClass('active');
+            $this.next().slideToggle(350);
+        }
+    });
+}
+
+    $('body').on('click', '.c-accordion__pagination a', function (event) {
+        var page = $(this).text();
+        event.preventDefault();
+
+        if ($(this).attr('href') != '#') {
+            $.request('onPartialPagination', {
+                data: {
+                    page: page
+                },
+                update: { 'AccordionGobernanza/accordion': '#js-accordion-selector-gobernanza'},
+                complete: function() {
+                    accordion();
+                    $('.c-accordion__content-gobernanza').addClass('active')
+                    $('.c-accordion__content-gobernanza').prev().addClass('active')
+                    $('.c-accordion__content-gobernanza').css('display', 'block')
+                    $('.c-accordion__content-gobernanza').parent().find('span').html('-');
+                }
+            });
+        }
+    });
+</script>
+{% endput %}

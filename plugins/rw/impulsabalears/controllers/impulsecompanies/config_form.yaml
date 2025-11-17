@@ -1,0 +1,10 @@
+name: ImpulseCompanies
+form: $/rw/impulsabalears/models/impulsecompany/fields.yaml
+modelClass: Rw\Impulsabalears\Models\ImpulseCompany
+defaultRedirect: rw/impulsabalears/impulsecompanies
+create:
+    redirect: 'rw/impulsabalears/impulsecompanies/update/:id'
+    redirectClose: rw/impulsabalears/impulsecompanies
+update:
+    redirect: rw/impulsabalears/impulsecompanies
+    redirectClose: rw/impulsabalears/impulsecompanies

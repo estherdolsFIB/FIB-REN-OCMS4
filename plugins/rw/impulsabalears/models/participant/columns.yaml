@@ -1,0 +1,34 @@
+columns:
+    serie_id:
+        label: 'rw.impulsabalears::lang.fields.serie'
+        relation: serie
+        select: name
+        searchable: true
+        sortable: true
+    type_id:
+        label: 'rw.impulsabalears::lang.fields.participant_type'
+        relation: type
+        select: name
+        searchable: true
+        sortable: true
+    treatment_id:
+        label: 'rw.impulsabalears::lang.impulsabalears.treatment'
+        relation: treatment
+        select: name
+        searchable: true
+        sortable: true
+    name:
+        label: 'rw.impulsabalears::lang.fields.name'
+        type: text
+        searchable: true
+        sortable: true
+    surname:
+        label: 'rw.impulsabalears::lang.fields.surnames'
+        type: text
+        searchable: true
+        sortable: true
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        type: text
+        searchable: true
+        sortable: true

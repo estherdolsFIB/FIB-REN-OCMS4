@@ -1,0 +1,31 @@
+<div class="u-relative u-pdt-h u-pdb-xxh">
+    <picture class="u-images u-images--background">
+        <img src="{{ 'assets/images/FAC322BE.png'|theme }}" />
+    </picture>
+    <div class="o-wrapper o-wrapper--l">
+        <div class="c-title--v1 u-align-center" data-aos="fade-up" data-aos-duration="1000">
+            {{ 'También te puede interesar'|_ }}
+        </div>
+        <div class="c-card__container js-cards-carousel u-mrt-h">
+            {% for interest in interests %}
+            <div class="u-pdh-s" data-aos="fade-up" data-aos-duration="1000">
+                {% if interest.page %}
+                <a class="c-card" href="{{ interest.page|page }}">
+                {% elseif interest.pdf %}
+                <a class="c-card" href="{{ interest.pdf.pdf.path }}" target="_blank">
+                {% elseif interest.link %}
+                <a class="c-card" href="{{ interest.link }}">
+                {% endif %}
+                    <div class="c-card__title">
+                        {{ interest.title }}
+                    </div>
+                    <div class="u-1/1">
+                        <span class="c-card__link u-mrt-m c-line-animation">{{ interest.link_name.name }}</span>
+                    </div>
+
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.fields.logo_id'
+        span: auto
+        type: text
+    c_logo_png:
+        label: 'rw.impulsabalears::lang.fields.c_logo_png'
+        mode: image
+        fileTypes: png
+        mimeTypes: png
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+    c_logo_ai:
+        label: 'rw.impulsabalears::lang.fields.c_logo_ai'
+        mode: image
+        fileTypes: ai,svg
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+        comment: 'rw.impulsabalears::lang.comment.c_logo_ai'
+    c_logo_pdf:
+        label: 'rw.impulsabalears::lang.fields.c_logo_pdf'
+        mode: file
+        fileTypes: pdf
+        mimeTypes: pdf
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload

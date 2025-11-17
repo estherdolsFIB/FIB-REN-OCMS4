@@ -1,0 +1,189 @@
+﻿debtor,creditor,amount,risk
+Illes Balears,Alemanya,133927.53,1
+Illes Balears,Itàlia,102464.13,1
+Illes Balears,França,69397.23,1
+Illes Balears,Portugal,61594.34,1
+Illes Balears,Bèlgica,46542.62,1
+Illes Balears,Països Baixos,20949.80,1
+Illes Balears,Grècia ,16434.34,1
+Illes Balears,Croàcia,8633.24,1
+Illes Balears,Àustria,4902.68,1
+Illes Balears,Finlàndia,4175.62,1
+Illes Balears,Irlanda,3188.80,1
+Illes Balears,Eslovàquia,1088.77,1
+Illes Balears,Estònia,802.89,1
+Illes Balears,Lituània,687.56,1
+Illes Balears,Luxemburg,360.42,1
+Illes Balears,Eslovènia,330.26,1
+Illes Balears,Malta,2.02,1
+Illes Balears,Xipre,0.83,1
+Illes Balears,Polònia,22506.68,2
+Illes Balears,Hongria,13521.67,2
+Illes Balears,República Txeca,9589.54,2
+Illes Balears,Dinamarca,8371.75,2
+Illes Balears,Suècia,5067.63,2
+Illes Balears,Romania,1640.33,2
+Illes Balears,Bulgària,179.88,2
+Illes Balears,Regne Unit,3615.29,3
+Illes Balears,Montenegro,71.84,3
+Illes Balears,Suïssa,59.69,3
+Illes Balears,Rússia,31.67,3
+Illes Balears,Andorra,20.91,3
+Illes Balears,Sèrbia,10.55,3
+Illes Balears,Geòrgia,2.93,3
+Illes Balears,Gibraltar,2.38,3
+Illes Balears,Noruega,1.29,3
+Illes Balears,Turquia,1.12,3
+Illes Balears,Bòsnia i Hercegovina,0.14,3
+Illes Balears,Azerbaidjan,0.14,3
+Illes Balears,Aràbia Saudita,319.31,4
+Illes Balears,Emirats Àrabs Units,45.73,4
+Illes Balears,Oman,8.08,4
+Illes Balears,Kuwait,1.82,4
+Illes Balears,Israel,0.75,4
+Illes Balears,Bahrain,0.16,4
+Illes Balears,Bangladesh,5.61,5
+Illes Balears,Kazakhstan,1.49,5
+Illes Balears,Kirguizstan,0.37,5
+Illes Balears,Sri Lanka,0.27,5
+Illes Balears,Xina,63.69,6
+Illes Balears,Corea del Sud,13.34,6
+Illes Balears,Hong Kong,9.44,6
+Illes Balears,Japó,1.59,6
+Illes Balears,Illes Maldives,57.45,7
+Illes Balears,Singapur,1.47,7
+Illes Balears,Tailàndia,0.06,7
+Illes Balears,Egipte,59.53,8
+Illes Balears,Marroc,47.59,8
+Illes Balears,Tunísia,30.09,8
+Illes Balears,Maurici,2198.27,9
+Illes Balears,Cap Verd,220.75,9
+Illes Balears,Tanzània,119.06,9
+Illes Balears,Senegal,37.78,9
+Illes Balears,Sud-àfrica,19.90,9
+Illes Balears,Nigèria,8.17,9
+Illes Balears,Guinea Equatorial,0.70,9
+Illes Balears,Mali,0.14,9
+Illes Balears,Estats Units,147.10,10
+Illes Balears,Canadà,16.50,10
+Illes Balears,Jamaica,2739.49,11
+Illes Balears,República Dominicana,2196.82,11
+Illes Balears,Mèxic,1069.91,11
+Illes Balears,Cuba,189.62,11
+Illes Balears,Panamà,112.09,11
+Illes Balears,Colòmbia,34.11,11
+Illes Balears,Argentina,26.32,11
+Illes Balears,Brasil,25.81,11
+Illes Balears,Costa Rica,22.49,11
+Illes Balears,Perú,21.50,11
+Illes Balears,Paraguai,19.28,11
+Illes Balears,Uruguai,15.10,11
+Illes Balears,Bolívia,13.06,11
+Illes Balears,Antigua i Barbuda,10.49,11
+Illes Balears,Equador,10.39,11
+Illes Balears,Veneçuela,8.26,11
+Illes Balears,Hondures,7.90,11
+Illes Balears,Aruba,6.74,11
+Illes Balears,Saint Vincent i les Grenadines,6.40,11
+Illes Balears,Guatemala,1.27,11
+Illes Balears,Granada,1.18,11
+Illes Balears,El Salvador,1.13,11
+Illes Balears,Bahames,1.07,11
+Illes Balears,Xile,0.48,11
+Illes Balears,Austràlia,13.44,12
+Illes Balears,Nova Zelanda,7.18,12
+Illes Balears,Sense classificar,0.24,14
+Alemanya,No,0,0
+Itàlia,No,0,0
+França,No,0,0
+Portugal,No,0,0
+Bèlgica,No,0,0
+Països Baixos,No,0,0
+Grècia ,No,0,0
+Croàcia,No,0,0
+Àustria,No,0,0
+Finlàndia,No,0,0
+Irlanda,No,0,0
+Eslovàquia,No,0,0
+Estònia,No,0,0
+Lituània,No,0,0
+Luxemburg,No,0,0
+Eslovènia,No,0,0
+Malta,No,0,0
+Xipre,No,0,0
+Polònia,No,0,0
+Hongria,No,0,0
+República Txeca,No,0,0
+Dinamarca,No,0,0
+Suècia,No,0,0
+Romania,No,0,0
+Bulgària,No,0,0
+Regne Unit,No,0,0
+Montenegro,No,0,0
+Suïssa,No,0,0
+Rússia,No,0,0
+Andorra,No,0,0
+Sèrbia,No,0,0
+Geòrgia,No,0,0
+Gibraltar,No,0,0
+Noruega,No,0,0
+Turquia,No,0,0
+Bòsnia i Hercegovina,No,0,0
+Azerbaidjan,No,0,0
+Aràbia Saudita,No,0,0
+Emirats Àrabs Units,No,0,0
+Oman,No,0,0
+Kuwait,No,0,0
+Israel,No,0,0
+Bahrain,No,0,0
+Bangladesh,No,0,0
+Kazakhstan,No,0,0
+Kirguizstan,No,0,0
+Sri Lanka,No,0,0
+Xina,No,0,0
+Corea del Sud,No,0,0
+Hong Kong,No,0,0
+Japó,No,0,0
+Illes Maldives,No,0,0
+Singapur,No,0,0
+Tailàndia,No,0,0
+Egipte,No,0,0
+Marroc,No,0,0
+Tunísia,No,0,0
+Maurici,No,0,0
+Cap Verd,No,0,0
+Tanzània,No,0,0
+Senegal,No,0,0
+Sud-àfrica,No,0,0
+Nigèria,No,0,0
+Guinea Equatorial,No,0,0
+Mali,No,0,0
+Estats Units,No,0,0
+Canadà,No,0,0
+Jamaica,No,0,0
+República Dominicana,No,0,0
+Mèxic,No,0,0
+Cuba,No,0,0
+Panamà,No,0,0
+Colòmbia,No,0,0
+Argentina,No,0,0
+Brasil,No,0,0
+Costa Rica,No,0,0
+Perú,No,0,0
+Paraguai,No,0,0
+Uruguai,No,0,0
+Bolívia,No,0,0
+Antigua i Barbuda,No,0,0
+Equador,No,0,0
+Veneçuela,No,0,0
+Hondures,No,0,0
+Aruba,No,0,0
+Saint Vincent i les Grenadines,No,0,0
+Guatemala,No,0,0
+Granada,No,0,0
+El Salvador,No,0,0
+Bahames,No,0,0
+Xile,No,0,0
+Austràlia,No,0,0
+Nova Zelanda,No,0,0
+Sense classificar,No,0,0

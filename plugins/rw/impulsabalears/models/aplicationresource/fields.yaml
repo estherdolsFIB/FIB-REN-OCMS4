@@ -1,0 +1,41 @@
+fields:
+    title:
+        label: 'rw.impulsabalears::lang.impulsabalears.title'
+        span: full
+        type: text
+    aplication_id:
+        label: 'rw.impulsabalears::lang.fields.aplication'
+        emptyOption: 'Ninguna'
+        default: 0
+        nameFrom: title
+        span: auto
+        type: dropdown
+    focus_id:
+        label: 'rw.impulsabalears::lang.fields.focus_app'
+        emptyOption: 'Ninguna'
+        default: 0
+        nameFrom: title
+        span: auto
+        type: dropdown
+    pdf_es:
+        label: 'PDF ES'
+        span: auto
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        fileTypes: pdf
+        mimeTypes: pdf
+        type: fileupload
+    pdf_ca:
+        label: 'PDF CA'
+        span: auto
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        fileTypes: pdf
+        mimeTypes: pdf
+        type: fileupload

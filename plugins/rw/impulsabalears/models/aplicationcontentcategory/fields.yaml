@@ -1,0 +1,10 @@
+fields:
+    title:
+        label: Title
+        span: auto
+        type: text
+    aplication:
+        label: 'rw.impulsabalears::lang.fields.aplication'
+        span: auto
+        nameFrom: title
+        type: relation

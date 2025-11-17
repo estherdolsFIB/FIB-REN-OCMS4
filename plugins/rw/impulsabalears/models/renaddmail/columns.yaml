@@ -1,0 +1,38 @@
+columns:
+    id:
+        label: id
+        type: number
+        invisible: false
+        sortable: true
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        type: text
+        searchable: true
+        sortable: true
+    surnames:
+        label: 'rw.impulsabalears::lang.impulsabalears.surname'
+        type: text
+        searchable: true
+        sortable: true
+    company:
+        label: 'rw.impulsabalears::lang.fields.company'
+        type: text
+        searchable: true
+        sortable: true
+    position:
+        label: 'rw.impulsabalears::lang.impulsabalears.position'
+        type: text
+        sortable: true
+    email:
+        label: 'rw.impulsabalears::lang.fields.email'
+        type: text
+        searchable: true
+        sortable: true
+    phone:
+        label: 'rw.impulsabalears::lang.impulsabalears.phone'
+        type: text
+        sortable: true
+    created_at:
+        label: 'Fecha formulario'
+        type: datetime
+        sortable: true

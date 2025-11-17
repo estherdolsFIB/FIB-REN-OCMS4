@@ -1,0 +1,6 @@
+fields:
+    description:
+        label: 'rw.impulsabalears::lang.fields.aplication_comment'
+        span: auto
+        size: ''
+        type: textarea

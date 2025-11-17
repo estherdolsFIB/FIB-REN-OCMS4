@@ -1,0 +1,10 @@
+name: CIHCompanies
+form: $/rw/impulsabalears/models/cihcompany/fields.yaml
+modelClass: Rw\Impulsabalears\Models\CIHCompany
+defaultRedirect: rw/impulsabalears/cihcompanies
+create:
+    redirect: 'rw/impulsabalears/cihcompanies/update/:id'
+    redirectClose: rw/impulsabalears/cihcompanies
+update:
+    redirect: rw/impulsabalears/cihcompanies
+    redirectClose: rw/impulsabalears/cihcompanies

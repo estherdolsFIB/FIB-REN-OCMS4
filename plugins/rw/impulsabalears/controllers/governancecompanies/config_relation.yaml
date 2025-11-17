@@ -1,0 +1,8 @@
+members:
+    label: 'rw.impulsabalears::lang.impulsabalears.governance_member'
+    view:
+        list: $/rw/impulsabalears/models/member/columns.yaml
+        toolbarButtons: add|remove
+    manage:
+        list: $/rw/impulsabalears/models/member/columns.yaml
+        form: $/rw/impulsabalears/models/member/fields.yaml

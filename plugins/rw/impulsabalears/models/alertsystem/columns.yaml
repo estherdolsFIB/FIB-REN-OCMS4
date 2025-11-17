@@ -1,0 +1,27 @@
+columns:
+    id:
+        label: id
+        type: number
+        searchable: true
+        invisible: false
+        sortable: true
+    aplication_id:
+        label: aplication_id
+        type: number
+        searchable: true
+        invisible: false
+        sortable: true
+        select: title
+        relation: aplication
+    text:
+        label: text
+        type: text
+        searchable: true
+        invisible: true
+        sortable: true
+    alert_iframe:
+        label: alert_iframe
+        type: text
+        searchable: true
+        invisible: true
+        sortable: true

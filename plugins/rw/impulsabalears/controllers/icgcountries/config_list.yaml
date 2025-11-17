@@ -1,0 +1,12 @@
+list: $/rw/impulsabalears/models/icgcountry/columns.yaml
+modelClass: Rw\Impulsabalears\Models\IcgCountry
+title: IcgCountries
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'rw/impulsabalears/icgcountries/update/:country_code'

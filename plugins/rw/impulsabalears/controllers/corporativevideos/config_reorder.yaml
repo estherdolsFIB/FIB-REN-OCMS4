@@ -1,0 +1,4 @@
+title: CorporativeVideos
+modelClass: Rw\Impulsabalears\Models\CorporativeVideo
+toolbar:
+    buttons: reorder_toolbar

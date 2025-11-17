@@ -1,0 +1,10 @@
+name: Sessions
+form: $/rw/impulsabalears/models/session/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Session
+defaultRedirect: rw/impulsabalears/sessions
+create:
+    redirect: 'rw/impulsabalears/sessions/update/:id'
+    redirectClose: rw/impulsabalears/sessions
+update:
+    redirect: rw/impulsabalears/sessions
+    redirectClose: rw/impulsabalears/sessions

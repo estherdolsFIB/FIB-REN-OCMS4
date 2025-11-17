@@ -1,0 +1,42 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.fields.name'
+        span: auto
+        type: text
+    slug:
+        label: 'rw.impulsabalears::lang.fields.slug'
+        span: auto
+        preset:
+            field: name
+            type: slug
+        type: text
+    short_description:
+        label: 'rw.impulsabalears::lang.fields.short_description'
+        size: tiny
+        span: full
+        type: textarea
+    description:
+        label: 'rw.impulsabalears::lang.fields.description'
+        size: large
+        span: full
+        type: textarea
+    is_orange:
+        label: 'rw.impulsabalears::lang.fields.is_orange'
+        span: auto
+        type: switch
+    interventions:
+        span: auto
+        path: field_interventions
+        type: partial
+    featured_interventions:
+        span: auto
+        path: field_featured_interventions
+        type: partial
+        commentAbove: 'rw.impulsabalears::lang.comment.featured_interventions'
+    questions:
+        span: auto
+        path: field_questions
+        type: partial
+        context:
+            - update
+            - preview

@@ -1,0 +1,211 @@
+<div class="u-mrt-s u-mrt-xxxh@m u-display-none#l">
+    <div class="o-layout o-layout--gutter-l js-tab-container c-box-icg__tabs">
+        <div class="o-layout__item u-1/3@s u-flex js-tab-selector">
+            <a id="E" href="#" class="c-box-icg c-box-icg--primary c-box-icg--containers" data-tab-toggle="true" data-target="content-1">
+                <div class="c-box-icg__title u-mrb-xl u-align-center" style="font-size: 60px;">E</div>
+                <div class="c-box-icg__subtitle u-mrb-s u-align-center">{{'Dimensión ambiental' |_}}</div>
+            </a>
+        </div>
+
+        <div class="o-layout__item u-1/3@s u-flex js-tab-selector">
+            <a id="S" href="#" class="c-box-icg  c-box-icg--grey c-box-icg--containers" data-tab-toggle="true" data-target="content-2">
+                <div class="c-box-icg__title u-mrb-xl u-align-center" style="font-size: 60px;">S</div>
+                <div class="c-box-icg__subtitle u-mrb-s u-align-center">{{'Dimensión social'|_ }}</div>
+            </a>
+        </div>
+
+        <div class="o-layout__item u-1/3@s u-flex js-tab-selector">
+            <a id="G" href="#" class="c-box-icg  c-box-icg--primary-primary c-box-icg--containers" data-tab-toggle="true" data-target="content-3">
+                <div class="c-box-icg__title u-mrb-xl u-align-center" style="font-size: 60px;">G</div>
+                <div class="c-box-icg__subtitle u-mrb-s u-align-center">{{'Dimensión gobernanza'|_ }}</div>
+            </a>
+        </div>
+
+        <span class="c-box-icg__container c-box-icg--primary c-tabs__item u-col" data-tab="content-1" id="content-E" style="padding: 20px;">
+            <div class="c-box-icg__container-inside">
+                <div class="u-bg-color-shade-0 u-pd-xs" style="min-height: 500px;">
+                    <br/><br/>
+                    <div class="u-pd-m c-description--v1">
+                        {% for text in texts %}
+                            {% if text.key == 'ESG-E-intro' %}
+                                {{ text.content|raw }}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    {% partial 'Aplicacions/ESG/E_content' %}
+                    <div class="u-flex@s" style="padding-left: 20px;  padding-bottom: 20px;">
+                        <div class="u-flex-shrink-0"><img style="width:24px;" src="/themes/impulsabalears/assets/images/chat-bot.svg" alt="" class="fr-fic fr-dii"></div>
+                        <div class="u-pdh-xs@s u-line-height-s">
+                            <div class="u-font-size-xs u-font-weight-500">{{'¿Quieres citar este contenido?'|_}}</div>
+                            <div class="u-font-size-xxs u-overflow-wrap-break">Fundació IMPULSA BALEARS. i|esg. {{'July'|_}} 2024
+                                <br>{{'Disponible en'|_}}: {% if this.site.code == 'es' %}impulsabalears.org/es/area-privada/aplicaciones/esg{%else%}impulsabalears.org/ca/area-privada/aplicacions/esg {%endif%}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </span>
+        <span class="c-box-icg__container c-box-icg--grey c-tabs__item" data-tab="content-2" id="content-S" style="padding: 20px;">
+            <div class="c-box-icg__container-inside">
+                <div class="u-bg-color-shade-0 u-pd-xs" style="min-height: 500px;">
+                    <br/><br/>
+                    <div class="u-pd-m c-description--v1">
+                        {% for text in texts %}
+                            {% if text.key == 'ESG-S-intro' %}
+                                {{ text.content|raw }}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    {% partial 'Aplicacions/ESG/S_content' %}
+                    <div class="u-flex@s" style="padding-left: 20px;  padding-bottom: 20px;">
+                        <div class="u-flex-shrink-0"><img style="width:24px;" src="/themes/impulsabalears/assets/images/chat-bot.svg" alt="" class="fr-fic fr-dii"></div>
+                        <div class="u-pdh-xs@s u-line-height-s">
+                            <div class="u-font-size-xs u-font-weight-500">{{'¿Quieres citar este contenido?'|_}}</div>
+                            <div class="u-font-size-xxs u-overflow-wrap-break">Fundació IMPULSA BALEARS. i|esg. {{'July'|_}} 2024
+                                <br>{{'Disponible en'|_}}: {% if this.site.code == 'es' %}impulsabalears.org/es/area-privada/aplicaciones/esg{%else%}impulsabalears.org/ca/area-privada/aplicacions/esg {%endif%}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </span>
+        <span class="c-box-icg__container c-box-icg--primary-primary c-tabs__item" data-tab="content-3" id="content-G" style="padding: 20px;">
+            <div class="c-box-icg__container-inside">
+                <div class="u-bg-color-shade-0 u-pd-xs" style="min-height: 500px;">
+                    <br/><br/>
+                    <div class="u-pd-m c-description--v1">
+                        {% for text in texts %}
+                            {% if text.key == 'ESG-G-intro' %}
+                                {{ text.content|raw }}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    {% partial 'Aplicacions/ESG/G_content' %}
+                    <div class="u-flex@s" style="padding-left: 20px;  padding-bottom: 20px;">
+                        <div class="u-flex-shrink-0"><img style="width:24px;" src="/themes/impulsabalears/assets/images/chat-bot.svg" alt="" class="fr-fic fr-dii"></div>
+                        <div class="u-pdh-xs@s u-line-height-s">
+                            <div class="u-font-size-xs u-font-weight-500">{{'¿Quieres citar este contenido?'|_}}</div>
+                            <div class="u-font-size-xxs u-overflow-wrap-break">Fundació IMPULSA BALEARS. i|esg. {{'July'|_}} 2024
+                                <br>{{'Disponible en'|_}}: {% if this.site.code == 'es' %}impulsabalears.org/es/area-privada/aplicaciones/esg{%else%}impulsabalears.org/ca/area-privada/aplicacions/esg {%endif%}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </span>
+    </div>
+
+    <div class="o-layout o-layout--gutter-l js-tab-container c-box-icg__tabs">
+        <div class="c-box-icg__container c-box-icg--grey c-tabs__item " id="btnDescarregar" style="margin-top: 20px !important;">
+            <form method="POST" class="o-layout o-layout--gutter-m " data-request="EsgInfo::onSaveInfo" data-request-complete="generarPDF()">
+                <div class="o-layout__item u-3/4@l u-2/2@m c-description--v1" style="display: block; align-content: center;">
+                    <p class="u-color-shade-0 u-font-size-m" style="margin-bottom: 0px;">
+                        {{'Has sumado'|_}}&nbsp;<span id="msgSubtopics" class="u-color-shade-0"></span><span id="msgIndicadors" class="u-color-shade-0"></span>&nbsp;{{'de sostenibilidad'|_}}
+                    </p>
+                </div>
+                <div class="o-layout__item u-1/4@l u-2/2@m u-align-right " style="display: block; align-content: center;">
+                    <div id="generatedID" name="generatedID" style="display: none;"></div>
+                    <input type="hidden" id="arraySelected" name="arraySelected"/>
+                    <button type="submit" class="c-btn c-btn--white c-btn--fw-mb u-mrb-xs u-mrb-none@s">
+                        {{'Descargar mi selección'|_}}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% put scripts %}
+<script type="text/javascript">
+    $(document).ready(function(){
+        $(".esgbotons").css('opacity','0.6');
+        $(".subtemes").hide();
+        $(".subtemesContent").hide();
+        $(".indicadorsContent").hide();
+
+        $('[name="esg_pdf[]"]').click(function() {
+            var arr = $('[name="esg_pdf[]"]:checked').map(function(){
+            return this.value;
+            }).get();
+
+            if (arr.length>0){
+                $("#btnDescarregar").addClass('is-active');
+            }else{
+                $("#btnDescarregar").removeClass('is-active');
+            }
+            let subtopics = arr.filter(e => e[0] === "S").length;
+            let indicadors = arr.filter(e => e[0] === "I").length;
+            var variable  = JSON.stringify(arr);
+            var str = arr.join(',');
+            if (subtopics > 0) {
+                $("#msgSubtopics").html(subtopics + " {{'subtema/s a tu estrategia'|_}}")
+            }else{
+                $("#msgSubtopics").html("");
+            }
+            if (indicadors>0) {
+                $("#msgIndicadors").html((subtopics > 0 ? " {{' y'|_}} " : "") + indicadors + " {{'indicador/es a tu <em>reporting</em>'|_}}")
+            }else{
+                $("#msgIndicadors").html("");
+            }
+            //console.log(str + " /// S=" + subtopics + " /// I=" + indicadors);
+            $("#arraySelected").val(str);
+
+        });
+    });
+
+    function mostra_subtemes(topic_id){
+        $(".subtemes").hide();
+        $(".subtemesContent").hide();
+        $(".indicadorsContent").hide();
+        $("#subtopics"+topic_id).show();
+        $(".esgbotons").css('opacity','0.6');
+        $("#topic"+topic_id).css('opacity','1');
+    }
+
+    function mostra_detallSubtema(subtopic_id){
+        $(".subtemesContent").hide();
+        $(".indicadorsContent").hide();
+        $("#subcontent"+subtopic_id).show();
+        $(".subtopicContent"+subtopic_id).show();
+        $(".esgbotons2").css('opacity','0.6');
+        $("#subtopic"+subtopic_id).css('opacity','1');
+        $("#btnInd"+subtopic_id).text("+ {{ 'Monitorización'|_ }}");
+    }
+
+    function mostra_indicadors(subtopic_id){
+        //$(".subtemesContent").hide();
+        if ($("#ind"+subtopic_id).is(":hidden")){
+            $("#ind"+subtopic_id).show();
+            $(".subtopicContent"+subtopic_id).hide();
+            $("#btnInd"+subtopic_id).text("- {{ 'Monitorización'|_ }}");
+        }else{
+            $("#ind"+subtopic_id).hide();
+            $(".subtopicContent"+subtopic_id).show();
+            $("#btnInd"+subtopic_id).text("+ {{ 'Monitorización'|_ }}");
+
+        }
+    }
+
+    function generarPDF(){
+        const pdfId = $("#generatedID").text(); // Reemplaza con el valor real o hazlo dinámico
+        const locale = '{{ this.site.code }}';
+        const url = `/${locale}/download-pdf-esg/${pdfId}`;
+        //window.open(url, '_blank');
+        fetch(url, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.blob())
+        .then(blob => {
+            const link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.download = 'iesg_resultados.pdf';
+            link.click();
+        })
+        .catch(error => console.error('Error:', error));
+    }
+</script>
+{% endput %}

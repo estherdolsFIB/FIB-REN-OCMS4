@@ -1,0 +1,4 @@
+title: Participants
+modelClass: Rw\Impulsabalears\Models\Participant
+toolbar:
+    buttons: reorder_toolbar

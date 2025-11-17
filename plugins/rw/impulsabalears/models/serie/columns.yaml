@@ -1,0 +1,11 @@
+columns:
+    name:
+        label: 'rw.impulsabalears::lang.fields.name'
+        type: text
+        searchable: true
+        sortable: true
+    number:
+        label: 'rw.impulsabalears::lang.fields.serie_number'
+        type: text
+        searchable: true
+        sortable: true

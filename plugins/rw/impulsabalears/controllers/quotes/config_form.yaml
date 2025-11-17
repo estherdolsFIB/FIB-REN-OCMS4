@@ -1,0 +1,10 @@
+name: Quotes
+form: $/rw/impulsabalears/models/quote/fields.yaml
+modelClass: Rw\Impulsabalears\Models\Quote
+defaultRedirect: rw/impulsabalears/quotes
+create:
+    redirect: 'rw/impulsabalears/quotes/update/:id'
+    redirectClose: rw/impulsabalears/quotes
+update:
+    redirect: rw/impulsabalears/quotes
+    redirectClose: rw/impulsabalears/quotes

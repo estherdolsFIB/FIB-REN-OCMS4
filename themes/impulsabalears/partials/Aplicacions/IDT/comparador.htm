@@ -1,0 +1,350 @@
+<div class="o-layout o-layout--gutter-l">
+    <div class="o-layout__item u-3/7@s">
+        <select class="select2" id="selBase" name="selBase" style="margin-left:0px !important;">
+            <!-- <optgroup label="{{'Sets competitivos'|_}}">
+            {% for set in ICGSetSelector %}
+                    <option value="{{ set.set_code }}">{{ set.set_name }}</option>
+                {% endfor %}
+            </optgroup>-->
+            <option value="" selected>{{'Selecciona la región de tu interés'|_}}</option>
+            {% set country= regions[0].idtcountry.country_code %}
+            {% set i = 0 %}
+            {% for regio in regions %}
+                {% if (regio.idtcountry.country_code !=country) %}
+                    </optgroup>
+                {% endif %}
+                {% if (regio.idtcountry.country_code !=country or i==0) %}
+                <optgroup label="{{ regio.idtcountry.country_desc }}">
+                {% endif %}
+                <option value="{{ regio.nuts }}">{{ regio.region }}</option>
+                {% set country = regio.idtcountry.country_code %}
+                    {% set  i = i + 1 %}
+            {% endfor %}
+            </optgroup>
+        </select>
+        <p class="u-font-size-xs u-color-shade-600 u-pdt-xs"> <span class="u-color-primary">*</span> {{'Por defecto se visualizan los resultados de Balears'|_}}</p>
+    </div>
+    <div class="o-layout__item u-3/7@s">
+        
+        <select class="selector-rama" id="selCom" name="selCom" multiple>
+            {% set set_group = sets[0].set_group %}
+            {% for set in sets %}
+                {% if (set.set_group != set_group) %}
+                    </optgroup>
+                {% endif %}
+                {% if (set.set_group !=set_group or loop.index==1) %}
+                <optgroup label="{{ set.set_group }}">
+                {% endif %}
+                <option value="{{ set.set_code_sel }}">{{ set.set_desc }}</option>
+                {% set set_group = set.set_group %}
+            {% endfor %}
+
+            {% set country= regions[0].idtcountry.country_code %}
+            {% set i = 0 %}
+            {% for regio in regions %}
+                {% if (regio.idtcountry.country_code !=country) %}
+                    </optgroup>
+                {% endif %}
+                {% if (regio.idtcountry.country_code !=country or i==0) %}
+                <optgroup label="{{ regio.idtcountry.country_desc }}">
+                {% endif %}
+                <option value="{{ regio.nuts }}">{{ regio.region }}</option>
+                {% set country = regio.idtcountry.country_code %}
+                    {% set  i = i + 1 %}
+            {% endfor %}
+            </optgroup>
+        </select>
+    </div>
+    <div class="o-layout__item u-1/7@s u-align-right">
+        <button class="c-btn c-btn--primary" id="updateButton"
+                style="margin-right: 10px;">{{ 'Actualizar'|_ }}</button>
+    </div>
+    <div class="o-layout__item u-1/2@s" style="min-height: 650px;">
+        <canvas id="radarChart"></canvas>
+    </div>
+    <div class="o-layout__item u-1/2@s" id="radarChartIDT">
+        {% partial 'Aplicacions/IDT/comparadorDetail' %}
+    </div>
+</div>
+{% put scripts %}
+
+<script>
+    $(document).ready(function(){
+        
+        /*$("#selCom").select2({
+            placeholder: "Elige tus benchmarks (máximo 2)",
+            allowClear: true,          // Permite limpiar la selección
+            closeOnSelect: true,      // Mantiene el menú abierto al seleccionar
+            maximumSelectionLength: 2,  // Límite de selección (opcional)
+        });*/
+        $("#selCom").multiselect({
+            columns:1,
+            search:true,
+            texts:{
+                placeholder : "{{'Elige tus benchmarks (máximo 2)'|_}}",
+                search: "{{'Buscar'|_}}",
+                selectedOptions: " {{'seleccionados'|_}}"
+            },
+            selectAll: false,
+            maxItems:true,
+            maxItemCount:2,
+            onOptionClick: function( element, option ) {
+                var maxSelect = 2;
+
+                // too many selected, deselect this option
+                if( $(element).val().length > maxSelect ) {
+                    if( $(option).is(':checked') ) {
+                        var thisVals = $(element).val();
+
+                        thisVals.splice(
+                            thisVals.indexOf( $(option).val() ), 1
+                        );
+
+                        $(element).val( thisVals );
+
+                        $(option).prop( 'checked', false ).closest('li')
+                            .toggleClass('selected');
+                    }
+                }
+                // max select reached, disable non-checked checkboxes
+                else if( $(element).val().length == maxSelect ) {
+                    $(element).next('.ms-options')
+                        .find('li:not(.selected)').addClass('disabled')
+                        .find('input[type="checkbox"]')
+                            .attr( 'disabled', 'disabled' );
+                }
+                // max select not reached, make sure any disabled
+                // checkboxes are available
+                else {
+                    $(element).next('.ms-options')
+                        .find('li.disabled').removeClass('disabled')
+                        .find('input[type="checkbox"]')
+                            .removeAttr( 'disabled' );
+                }
+            },
+            onChange: function (element) {
+                // Actualizar texto mostrado
+                let selectedOptions = $(element).val() || [];
+                let displayText = "";
+
+                if (selectedOptions.length === 0) {
+                    displayText = "{{'Elige tus benchmarks (máximo 2)'|_}}";
+                } else if (selectedOptions.length > 2) {
+                    displayText = selectedOptions.length + " {{'seleccionados'|_}}";
+                } else {
+                    displayText = selectedOptions
+                        .map(function (value) {
+                            let text = $(`option[value="${value}"]`).text();
+                            return text.length > 15 ? text.substring(0, 15) + "..." : text;
+                        })
+                        .join(", ");
+                }
+
+                // Actualizar el placeholder dinámicamente
+                $(".ms-options-wrap > button").text(displayText);
+            },
+        });
+   
+        /*RADAR CHART */
+        var labels = JSON.parse($("#radarLabels").text());
+
+        const dades = {
+                labels:labels,
+                datasets: [{
+                    label: 'Balears',
+                    data: JSON.parse($("#radarBase").text()),//[42.3, 41.6, 67.8, 67.6, 56.5, 40, 49.5, 25.2, 62.6, 43.1, 37.1],//@json($data['data']),
+                    borderColor: '#ffa101',
+                    backgroundColor: 'transparent',
+                    pointBackgroundColor: '#FFA101',
+                    borderWidth: 1
+                }]
+            };
+        var ctx = document.getElementById('radarChart').getContext('2d');
+        var myChart = new Chart(ctx, {
+            type: 'radar',
+            data: dades,
+            options: {
+                scales: {
+                    r: {
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        angleLines:{
+                            color:['black','#dedede','#dedede','#dedede',
+                                    'black','#dedede',
+                                    'black','#dedede','#dedede',
+                                    'black','#dedede','#dedede',
+                                    'black','#dedede','#dedede'
+                                ],
+                        },
+                        pointLabels:{
+                        font: labels.map(l => ({       
+                            weight: l == 'Subíndice I' || l == 'Subíndice II' || l == 'Subíndice III' || l == 'Subíndice IV' || l == 'Subíndice V' ? 'bold' : 'normal'          
+                        })),
+                        //centerPointLabels: true,
+                        },
+                        ticks: {
+                            font:{
+                                size:10
+                            },
+                            //stepSize: 20,
+                            display:false
+                        },
+                        alignToPixels:true
+                    }
+                },
+
+                interaction: {
+                    mode:'index'
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            // This more specific font property overrides the global property
+                            font: {
+                                size: 12,
+                                family:'Inter,Arial,sans-serif'
+                            },
+                            boxWidth: 10,
+                            boxHeight: 10,
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            padding: 15,
+                        },
+                        position:'bottom',
+                    },
+                    tooltip: {
+                        backgroundColor:'#fff',
+                        bodyColor: '#444',
+                        titleColor: '#444',
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        borderWidth: 1,
+                        borderColor: '#444',
+                        yAlign: 'center',
+                        xAlign: 'center',
+                        callbacks:{
+                            label:function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label = context.dataset.label + ": " + context.raw.toFixed(1).replace('.',',');
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+
+            /*** selector múltiple ***/
+        });
+
+    $('#updateButton').on('click', function () {
+            const region = $('#selBase').val();
+            const benchmarks = $('#selCom').val() || [];
+
+            // Realizar la solicitud al controlador
+            $.request('IdtRadarInfo::onUpdateChart', {
+                data: { region: region, benchmarks: benchmarks },
+                success: function (data) {
+                    // Actualizar los datos del radar chart
+                    myChart.data.datasets = [
+                        {
+                            label: data.baseName,
+                            data: data.spiderBase,
+                            borderColor: '#ffa101',
+                            backgroundColor: 'transparent',
+                            pointBackgroundColor: '#FFA101',
+                            borderWidth: 1
+                        }
+                    ];
+
+                    if (data.spiderSerie1.length > 0) {
+                        myChart.data.datasets.push({
+                            label: data.serieName1,
+                            data: data.spiderSerie1,
+                            borderColor: '#666',
+                            backgroundColor: 'transparent',
+                            pointBackgroundColor: '#666',
+                            borderDash: [4],
+                            borderWidth: 1
+                        });
+                    }
+
+                    if (data.spiderSerie2.length > 0) {
+                        myChart.data.datasets.push({
+                            label: data.serieName2,
+                            data: data.spiderSerie2,
+                            borderColor: '#cd5b1c',
+                            backgroundColor: 'transparent',
+                            pointBackgroundColor: '#cd5b1c',
+                            borderDash: [4],
+                            borderWidth: 1
+                        });
+                    }
+
+                    myChart.update();
+                    $('#radarChartIDT').html(data.partialHtml);
+                }
+            });
+        });
+   });
+</script>
+{% endput %}
+
+{%put styles %}
+<style>
+    /* Estilo base para Select2 */
+    .select2-container {
+        width: 100% !important; /* Fuerza al selector a ocupar todo el ancho */
+        cursor: pointer;
+    }
+    .select2-container .select2-selection--single,
+    .select2-container .select2-selection--multiple {
+        font-size: var(--font-size-m);
+        border-radius: 0 !important;
+        border: 1px solid var(--color-primary) !important;
+        color: var(--color-text);
+        padding: 5px;
+        height: 36px !important;
+        margin-top: 1px;
+        font-family: var(--font-family-primary);
+    }
+
+    /* Flecha en el selector simple */
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+        top:6px !important;
+        content: "\25BC"; /* Flecha Unicode */
+    }
+    /* Color de fondo y texto al seleccionar una opción */
+    .select2-container--default .select2-results__option[aria-selected="true"] {
+        background-color: #dedede !important; /* Fondo naranja */
+        color: var(--color-text) !important;
+    }
+
+    /* Hover en las opciones */
+    .select2-container--default .select2-results__option--highlighted[aria-selected] {
+        background-color: #dedede !important; /* Fondo naranja en hover */
+        color: var(--color-text) !important;
+    }
+
+    /* Flecha en el selector múltiple */
+    .select2-container--default .select2-selection--multiple::after {
+        content: "\25BC"; /* Flecha Unicode */
+        font-size: 10px;
+        color: #999;
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__placeholder {
+        color: var(--color-text) !important;
+    }
+
+</style>
+{% endput %}

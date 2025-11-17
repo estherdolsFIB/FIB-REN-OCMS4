@@ -1,0 +1,42 @@
+<div class="u-relative">
+    <picture class="u-images u-images--background">
+        <img src="{{ 'assets/images/ultimasnoticias.jpg'|theme }}" />
+    </picture>
+    <div class="o-wrapper o-wrapper--l u-pdv-xh">
+        <div class="c-title--v1 u-align-center u-color-secondary" data-aos="fade-up" data-aos-duration="1000">{{ 'Últimas noticias'|_ }}</div>
+        <div class="o-layout o-layout--gutter-l u-mrt-xxxl">
+            {% for article in articles %}
+            <div class="o-layout__item u-1/3@m" data-aos="fade-up" data-aos-duration="1000" {% if loop.index == 2 %}data-aos-delay="200"{% elseif loop.index == 3 %}data-aos-delay="400"{% endif %}>
+                <div class="c-news-card">
+                    {% if article.photo %}
+                    <picture class="u-images u-images--75">
+                        <img src="{{ this.site.code == 'ca' and article.photo_ca ? article.photo_ca.thumb(auto,auto) : article.photo.thumb(auto,auto) }}" alt="{{ article.title|striptags|raw }}" />
+                    </picture>
+                    {% endif %}
+                    <div class="c-news-card__container u-flex-column u-flex-between@m">
+                        <h3 class="c-news-card__title u-pdb-none@m u-mrb-s">
+                            {{ article.title|striptags('<strong><em><u>')|raw }}
+                        </h3>
+                        <div>
+                            <div class="c-prensa__item--date  u-pdb-none@m u-pdb-m u-flex-self-left">
+                                {{ article.published_at|date('d/m/Y') }}
+                            </div>
+                            <div>
+                                <a class="c-btn--primary u-uppercase u-mrt-xl@m" href="{{ 'noticia'|page({slug: article.slug}) }}">{{ 'Leer más'|_ }}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="u-mrt-l u-mrt-xh@m" data-aos="fade-up" data-aos-duration="1000">
+            <a class="c-btn--link-arrow" href="{{ 'noticias'|page }}">
+            <img class="svg" src="{{ 'assets/images/arrow.svg'|theme }}" />
+            <div class="c-line-animation c-line-animation--secondary">
+            {{ 'Ver todas las noticias'|_ }}
+            </div>
+            </a>
+        </div>
+    </div>
+</div>

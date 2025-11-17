@@ -1,0 +1,10 @@
+name: DocSessions
+form: $/rw/impulsabalears/models/docsession/fields.yaml
+modelClass: Rw\Impulsabalears\Models\DocSession
+defaultRedirect: rw/impulsabalears/docsessions
+create:
+    redirect: 'rw/impulsabalears/docsessions/update/:id'
+    redirectClose: rw/impulsabalears/docsessions
+update:
+    redirect: rw/impulsabalears/docsessions
+    redirectClose: rw/impulsabalears/docsessions

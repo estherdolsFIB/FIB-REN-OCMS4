@@ -1,0 +1,666 @@
+[IcgRankingInfo]
+==
+
+<div class="o-layout o-layout--gutter-l">
+    <div class="o-layout__item u-2/2@s">
+        <!-- margin-top: calc(var(--space-l)*-1.5);margin-bottom: calc(var(--space-m)*-1);  -->
+    <div  class=" u-pdv-xs c-description--v1" style="font-weight: 600 !important; text-transform: uppercase; margin-left: 8px; margin-bottom: calc(var(--space-m)*-1);">
+        <p>{{'Ranking' |_}} ICG</p>
+    </div>
+    <div id="filtresICG1" class="u-pdv-xs" style="padding-top: 0px;">
+        <div class="c-icg-filters c-icg-filters__orange">
+            <label id="FRankingICG">
+                <!--name="apas_list" id="{{ apa.id}}"
+                onclick="$(this).data('request-data', {
+                    checked: getApasEjesValues()
+                    })"
+                data-request="EscaparateCasesList::onChangeFilters"
+                data-trigger=".apas_list input[type=checkbox]"
+                data-trigger-condition="checked"
+                data-request-update="EscaparateCasesList/list: '#js-content'"
+                value="{{ apa.id |raw }}"-->
+            <input type="checkbox" name="icg_filters" id="FRankingCBICG" onclick="canviaTaulaICG(this.value);"
+                    value="ICG"
+                    ><span style=" cursor: pointer;">ICG</span>
+            </label>
+        </div>
+        {% for i in 0..2 %}
+        <div class="c-icg-filters c-icg-filters__black">
+            <label id="FRankingS{{i}}">
+            <input type="checkbox" name="icg_filters" onclick="canviaTaulaICG(this.value);"
+                    value="S{{selector_icg_s[i]}}"
+                    ><span style=" cursor: pointer;">{{'Subíndice'|_}} {{selector_icg_s[i]|raw}}</span>
+            </label>
+        </div>
+        {% endfor %}
+    </div>
+        <br/>
+    <div class="u-pdv-xs c-description--v1">
+    </div>
+        <div id="filtresICG2" class="u-pdv-xs" style="padding-top: 0px; cursor: pointer;">
+
+            {% for i in 1..11 %}
+            <div class="c-icg-filters c-icg-filters__secondary">
+                <label id="FRankingP{{ i }}">
+                <input type="checkbox" name="icg_filters" onclick="canviaTaulaICG(this.value);"
+                        value="P{{ i }}"
+                ><span style=" cursor: pointer;">Pilar {{i|raw}}</span>
+                </label>
+            </div>
+            {% endfor %}
+    </div>
+    </div>
+
+    <div class="o-layout__item u-1/2@s">
+    <div style="position:relative; margin-bottom: 100px;">
+        <div id="filtre_eixos" class="u-pdv-xs c-description--v1" style="font-weight: 600 !important; text-transform: uppercase; margin-left: 8px; margin-bottom: calc(var(--space-m)*-1);">
+            <p>{{'Ranking' |_}} ICG+S </p>
+        </div>
+        <div id="filtresICGS1" class="u-pdv-xs" style="padding-top: 0px; cursor: pointer;">
+            <div class="c-icg-filters c-icg-filters__orange">
+                <label id="FRankingICGS">
+                <input type="checkbox" name="icg_filters" onclick="canviaTaulaICG(this.value);"
+                        value="ICGS"><span style=" cursor: pointer;">ICG+S</span>
+                </label>
+            </div>
+            <div class="c-icg-filters c-icg-filters__black">
+                <label id="FRankingSA">
+                <input type="checkbox" name="icg_filters" onclick="canviaTaulaICG(this.value);"
+                        value="SA"
+                        ><span style=" cursor: pointer;">{{'ICG+'}} S<sub>A</sub></span>
+                </label>
+            </div>
+            <div class="c-icg-filters c-icg-filters__black">
+                <label id="FRankingSS">
+                <input type="checkbox" name="icg_filters" onclick="canviaTaulaICG(this.value);"
+                        value="SS"
+                        ><span style=" cursor: pointer;">{{'ICG+'}} S<sub>S</sub></span>
+                </label>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+<!--descripcions-->
+<div class="hoverRanking c-tooltip-icg c-tooltip-icg--condensed c-tooltip-icg__primary" id="defRankingICG">
+    <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{desc_icg[this.site.code][0]}}</p>
+</div>
+<div class="hoverRanking c-tooltip-icg c-tooltip-icg--condensed c-tooltip-icg__primary" id="defRankingICGS">
+    <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{desc_icgs[this.site.code][0]}}</p>
+</div>
+{% for i in 0..2 %}
+    <div class="hoverRanking c-tooltip-icg c-tooltip-icg--condensed c-tooltip-icg__grey" id="defRankingS{{i}}">
+        <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{desc_s[this.site.code][i]}}</p>
+    </div>
+{% endfor %}
+<div class="hoverRanking c-tooltip-icg c-tooltip-icg--condensed c-tooltip-icg__grey" id="defRankingSA">
+    <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{desc_ss[this.site.code][0]}}</p>
+</div>
+<div class="hoverRanking c-tooltip-icg c-tooltip-icg--condensed c-tooltip-icg__grey" id="defRankingSS">
+    <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{desc_ss[this.site.code][1]}}</p>
+</div>
+{% for i in 1..11 %}
+    <div class="hoverRanking c-tooltip-icg c-tooltip-icg--condensed c-tooltip-icg__secondary" id="defRankingP{{i}}">
+        <p class="c-tooltip-icg__description u-mrt-xs u-align-left" style="font-size:var(--font-size-s)">{{desc_p[this.site.code][i-1]}}</p>
+    </div>
+{% endfor %}
+
+<span id="rankingICG-content">
+    {% partial 'Aplicacions/ICG/rankingTable' %}
+</span>
+
+
+{% put scripts %}
+<script>
+
+    $("input[name='icg_filters']").on('change', function() {
+        $("input[name='icg_filters']").not(this).prop('checked', false);
+    });
+
+   /* $.request('IcgRankingInfo::onFilterICG', {
+        update: {
+            'Aplicacions/ICG/rankingTable': '#DTrankingICG'
+        },
+        beforeUpdate: function() {
+            $('#DTrankingICG').DataTable();
+            console.log($('#DTrankingICG'));
+        }
+    });   */
+
+    function canviaTaulaICG(valor){
+        $(".divrankingICG").hide();
+        $(".DTranking"+valor).show();
+        $.fn.dataTable.tables( {visible: true, api: true} ).columns.adjust();
+    }
+
+    $(document).ready(function(){
+        /** DESCRIPCIONS I POSICIÓ DEL RATOLÍ **/
+        $(document).mousemove(function(e){
+                var y = e.pageY-0;
+                var x = e.pageX+20;
+                $('.hoverRanking').css('top', y).css('left', x);
+            });
+
+            $("#FRankingICG").on('mouseenter',function(){
+                $("#defRankingICG").css('display', 'block');
+
+            });
+            $("#FRankingICG").on('mouseleave',function(){
+                $("#defRankingICG").css('display', 'none');
+
+            });
+
+            $("#FRankingICGS").on('mouseenter',function(){
+                $("#defRankingICGS").css('display', 'block');
+
+            });
+            $("#FRankingICGS").on('mouseleave',function(){
+                $("#defRankingICGS").css('display', 'none');
+
+            });
+            for (let i = 0; i <3; i++){
+                $("#FRankingS"+i).on('mouseenter',function(){
+                    $("#defRankingS"+i).css('display', 'block');
+                });
+                $("#FRankingS"+i).on('mouseleave',function(){
+                    $("#defRankingS"+i).css('display', 'none');
+                });
+            }
+
+            $("#FRankingSA").on('mouseenter',function(){
+                $("#defRankingSA").css('display', 'block');
+
+            });
+            $("#FRankingSA").on('mouseleave',function(){
+                $("#defRankingSA").css('display', 'none');
+
+            });
+
+            $("#FRankingSS").on('mouseenter',function(){
+                $("#defRankingSS").css('display', 'block');
+
+            });
+            $("#FRankingSS").on('mouseleave',function(){
+                $("#defRankingSS").css('display', 'none');
+
+            });
+
+            for (let i = 1; i <=11; i++){
+                $("#FRankingP"+i).on('mouseenter',function(){
+                    $("#defRankingP"+i).css('display', 'block');
+
+                });
+                $("#FRankingP"+i).on('mouseleave',function(){
+                    $("#defRankingP"+i).css('display', 'none');
+
+                });
+            }
+
+            $("#FRankingCBICG").prop('checked',true);
+            /*** PROPIETATS DATATABLE ***/
+    $.extend($.fn.dataTable.defaults, {
+        "paging": false,
+        //ordering: false,
+        "bLengthChange": false,
+        "searching": true,
+        "showNEntries" : false,
+        "bInfo" : false
+    });
+
+
+    let t = $('#DTrankingICG').DataTable({
+            "order": [
+                [3, "asc"]
+            ],
+            "scrollY": "750px",
+            "scrollCollapse" : true,
+            "oLanguage": {
+                "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                "sSearchPlaceholder": "{{'Buscar'|_}}...",
+            },
+            "columnDefs": [ {
+                        "targets": 'no-sort',
+                        "orderable": false,
+                } ],
+        });
+
+        t.on('order.dt', function(){
+            t.column(0, {order:'applied'}).nodes().each(function(cell,i){
+                cell.innerHTML = i+1;
+            });
+        }).draw();
+
+    t.columns.adjust().draw();
+    let ts = $('#DTrankingICGS').DataTable({
+            "order": [
+                [3, "asc"]
+            ],
+            "scrollY": "750px",
+            "scrollCollapse" : true,
+            "oLanguage": {
+                "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                "sSearchPlaceholder": "{{'Buscar'|_}}...",
+            },
+            "columnDefs": [ {
+                        "targets": 'no-sort',
+                        "orderable": false,
+                } ],
+        });
+
+        ts.on('order.dt', function(){
+            ts.column(0, {order:'applied'}).nodes().each(function(cell,i){
+                cell.innerHTML = i+1;
+            });
+        }).draw();
+
+    ts.columns.adjust().draw();
+
+
+    let tS1 = $('#DTrankingSI').DataTable({
+            "order": [
+                [3, "asc"]
+            ],
+            "scrollY": "750px",
+            "scrollCollapse" : true,
+            "oLanguage": {
+                "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                "sSearchPlaceholder": "{{'Buscar'|_}}...",
+            },
+            "columnDefs": [ {
+                        "targets": 'no-sort',
+                        "orderable": false,
+                } ],
+
+        });
+
+        tS1.on('order.dt', function(){
+            tS1.column(0, {order:'applied'}).nodes().each(function(cell,i){
+                cell.innerHTML = i+1;
+            });
+        }).draw();
+
+        tS1.columns.adjust().draw();
+
+
+        let tS2 = $('#DTrankingSII').DataTable({
+                "order": [
+                    [3, "asc"]
+                ],
+                "scrollY": "750px",
+                "scrollCollapse" : true,
+                "oLanguage": {
+                    "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    "sSearchPlaceholder": "{{'Buscar'|_}}...",
+                },
+                "columnDefs": [ {
+                            "targets": 'no-sort',
+                            "orderable": false,
+                    } ],
+
+            });
+
+            tS2.on('order.dt', function(){
+                tS2.column(0, {order:'applied'}).nodes().each(function(cell,i){
+                    cell.innerHTML = i+1;
+                });
+            }).draw();
+            tS2.columns.adjust().draw();
+
+
+        let tS3 = $('#DTrankingSIII').DataTable({
+                "order": [
+                    [3, "asc"]
+                ],
+                "scrollY": "750px",
+                "scrollCollapse" : true,
+                "oLanguage": {
+                    "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    "sSearchPlaceholder": "{{'Buscar'|_}}...",
+                },
+                "columnDefs": [ {
+                            "targets": 'no-sort',
+                            "orderable": false,
+                    } ],
+
+            });
+
+            tS3.on('order.dt', function(){
+                tS3.column(0, {order:'applied'}).nodes().each(function(cell,i){
+                    cell.innerHTML = i+1;
+                });
+            }).draw();
+            tS3.columns.adjust().draw();
+
+
+        let tSA = $('#DTrankingSA').DataTable({
+                "order": [
+                    [3, "asc"]
+                ],
+                "scrollY": "750px",
+                "scrollCollapse" : true,
+                "oLanguage": {
+                    "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    "sSearchPlaceholder": "{{'Buscar'|_}}...",
+                },
+                "columnDefs": [ {
+                            "targets": 'no-sort',
+                            "orderable": false,
+                    } ],
+
+            });
+
+            tSA.on('order.dt', function(){
+                        tSA.column(0, {order:'applied'}).nodes().each(function(cell,i){
+                    cell.innerHTML = i+1;
+                });
+            }).draw();
+            tSA.columns.adjust().draw();
+
+
+            let tSS = $('#DTrankingSS').DataTable({
+                    "order": [
+                        [3, "asc"]
+                    ],
+                    "scrollY": "750px",
+                    "scrollCollapse" : true,
+                    "oLanguage": {
+                        "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        "sSearchPlaceholder": "{{'Buscar'|_}}...",
+                    },
+                    "columnDefs": [ {
+                                "targets": 'no-sort',
+                                "orderable": false,
+                        } ],
+
+                });
+
+                tSS.on('order.dt', function(){
+                    tSS.column(0, {order:'applied'}).nodes().each(function(cell,i){
+                        cell.innerHTML = i+1;
+                    });
+                }).draw();
+                tSS.columns.adjust().draw();
+
+let tP1 = $('#DTrankingP1').DataTable({
+        "order": [
+            [3, "asc"]
+        ],
+        "scrollY": "750px",
+        "scrollCollapse" : true,
+        "oLanguage": {
+            "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            "sSearchPlaceholder": "{{'Buscar'|_}}...",
+        },
+        "columnDefs": [ {
+                    "targets": 'no-sort',
+                    "orderable": false,
+            } ],
+
+    });
+
+    tP1.on('order.dt', function(){
+        tP1.column(0, {order:'applied'}).nodes().each(function(cell,i){
+            cell.innerHTML = i+1;
+        });
+    }).draw();
+    tP1.columns.adjust().draw();
+
+
+let tP2 = $('#DTrankingP2').DataTable({
+        "order": [
+            [3, "asc"]
+        ],
+        "scrollY": "750px",
+        "scrollCollapse" : true,
+        "oLanguage": {
+            "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            "sSearchPlaceholder": "{{'Buscar'|_}}...",
+        },
+        "columnDefs": [ {
+                    "targets": 'no-sort',
+                    "orderable": false,
+            } ],
+
+    });
+
+    tP2.on('order.dt', function(){
+        tP2.column(0, {order:'applied'}).nodes().each(function(cell,i){
+            cell.innerHTML = i+1;
+        });
+    }).draw();
+    tP2.columns.adjust().draw();
+
+
+let tP3 = $('#DTrankingP3').DataTable({
+        "order": [
+            [3, "asc"]
+        ],
+        "scrollY": "750px",
+        "scrollCollapse" : true,
+        "oLanguage": {
+            "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            "sSearchPlaceholder": "{{'Buscar'|_}}...",
+        },
+        "columnDefs": [ {
+                    "targets": 'no-sort',
+                    "orderable": false,
+            } ],
+
+    });
+
+    tP3.on('order.dt', function(){
+        tP3.column(0, {order:'applied'}).nodes().each(function(cell,i){
+            cell.innerHTML = i+1;
+        });
+    }).draw();
+    tP3.columns.adjust().draw();
+
+
+let tP4 = $('#DTrankingP4').DataTable({
+        "order": [
+            [3, "asc"]
+        ],
+        "scrollY": "750px",
+        "scrollCollapse" : true,
+        "oLanguage": {
+            "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            "sSearchPlaceholder": "{{'Buscar'|_}}...",
+        },
+        "columnDefs": [ {
+                    "targets": 'no-sort',
+                    "orderable": false,
+            } ],
+
+    });
+
+    tP4.on('order.dt', function(){
+        tP4.column(0, {order:'applied'}).nodes().each(function(cell,i){
+            cell.innerHTML = i+1;
+        });
+    }).draw();
+    tP4.columns.adjust().draw();
+
+
+let tP5 = $('#DTrankingP5').DataTable({
+        "order": [
+            [3, "asc"]
+        ],
+        "scrollY": "750px",
+        "scrollCollapse" : true,
+        "oLanguage": {
+            "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            "sSearchPlaceholder": "{{'Buscar'|_}}...",
+        },
+        "columnDefs": [ {
+                    "targets": 'no-sort',
+                    "orderable": false,
+            } ],
+
+    });
+
+    tP5.on('order.dt', function(){
+        tP5.column(0, {order:'applied'}).nodes().each(function(cell,i){
+            cell.innerHTML = i+1;
+        });
+    }).draw();
+    tP5.columns.adjust().draw();
+
+
+let tP6 = $('#DTrankingP6').DataTable({
+        "order": [
+            [3, "asc"]
+        ],
+        "scrollY": "750px",
+        "scrollCollapse" : true,
+        "oLanguage": {
+            "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            "sSearchPlaceholder": "{{'Buscar'|_}}...",
+        },
+        "columnDefs": [ {
+                    "targets": 'no-sort',
+                    "orderable": false,
+            } ],
+
+    });
+
+    tP6.on('order.dt', function(){
+        tP6.column(0, {order:'applied'}).nodes().each(function(cell,i){
+            cell.innerHTML = i+1;
+        });
+    }).draw();
+    tP6.columns.adjust().draw();
+
+
+let tP7 = $('#DTrankingP7').DataTable({
+        "order": [
+            [3, "asc"]
+        ],
+        "scrollY": "750px",
+        "scrollCollapse" : true,
+        "oLanguage": {
+            "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            "sSearchPlaceholder": "{{'Buscar'|_}}...",
+        },
+        "columnDefs": [ {
+                    "targets": 'no-sort',
+                    "orderable": false,
+            } ],
+
+    });
+
+    tP7.on('order.dt', function(){
+        tP7.column(0, {order:'applied'}).nodes().each(function(cell,i){
+            cell.innerHTML = i+1;
+        });
+    }).draw();
+    tP7.columns.adjust().draw();
+
+
+let tP8 = $('#DTrankingP8').DataTable({
+        "order": [
+            [3, "asc"]
+        ],
+        "scrollY": "750px",
+        "scrollCollapse" : true,
+        "oLanguage": {
+            "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            "sSearchPlaceholder": "{{'Buscar'|_}}...",
+        },
+        "columnDefs": [ {
+                    "targets": 'no-sort',
+                    "orderable": false,
+            } ],
+
+    });
+
+    tP8.on('order.dt', function(){
+        tP8.column(0, {order:'applied'}).nodes().each(function(cell,i){
+            cell.innerHTML = i+1;
+        });
+    }).draw();
+    tP8.columns.adjust().draw();
+
+
+let tP9 = $('#DTrankingP9').DataTable({
+        "order": [
+            [3, "asc"]
+        ],
+        "scrollY": "750px",
+        "scrollCollapse" : true,
+        "oLanguage": {
+            "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            "sSearchPlaceholder": "{{'Buscar'|_}}...",
+        },
+        "columnDefs": [ {
+                    "targets": 'no-sort',
+                    "orderable": false,
+            } ],
+
+    });
+
+    tP9.on('order.dt', function(){
+        tP9.column(0, {order:'applied'}).nodes().each(function(cell,i){
+            cell.innerHTML = i+1;
+        });
+    }).draw();
+    tP9.columns.adjust().draw();
+
+
+let tP10 = $('#DTrankingP10').DataTable({
+        "order": [
+            [3, "asc"]
+        ],
+        "scrollY": "750px",
+        "scrollCollapse" : true,
+        "oLanguage": {
+            "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            "sSearchPlaceholder": "{{'Buscar'|_}}...",
+        },
+        "columnDefs": [ {
+                    "targets": 'no-sort',
+                    "orderable": false,
+            } ],
+
+    });
+
+    tP10.on('order.dt', function(){
+        tP10.column(0, {order:'applied'}).nodes().each(function(cell,i){
+            cell.innerHTML = i+1;
+        });
+    }).draw();
+    tP10.columns.adjust().draw();
+
+
+let tP11 = $('#DTrankingP11').DataTable({
+        "order": [
+            [3, "asc"]
+        ],
+        "scrollY": "750px",
+        "scrollCollapse" : true,
+        "oLanguage": {
+            "sSearch": "",//Buscar:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            "sSearchPlaceholder": "{{'Buscar'|_}}...",
+        },
+        "columnDefs": [ {
+                    "targets": 'no-sort',
+                    "orderable": false,
+            } ],
+
+    });
+
+    tP11.on('order.dt', function(){
+        tP11.column(0, {order:'applied'}).nodes().each(function(cell,i){
+            cell.innerHTML = i+1;
+        });
+    }).draw();
+    tP11.columns.adjust().draw();
+
+
+
+    $('#rankingICG').click( function (e) {
+        $.fn.dataTable.tables( {visible: true, api: true} ).columns.adjust();
+    } );
+
+   });
+</script>
+{% endput %}

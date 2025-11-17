@@ -1,0 +1,21 @@
+fields:
+    name:
+        label: 'rw.impulsabalears::lang.fields.name'
+        span: auto
+        type: text
+    description:
+        label: 'rw.impulsabalears::lang.fields.description'
+        size: large
+        span: full
+        type: richeditor
+        toolbarButtons: fullscreen|bold|italic|underline|color|align|formatOL|formatUL|quote|insertHR-insertLink|insertTable|undo|redo|clearFormatting|selectAll|html
+        comment: 'rw.impulsabalears::lang.comment.color_primary'
+    image:
+        label: 'rw.impulsabalears::lang.fields.image'
+        span: auto
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        type: fileupload

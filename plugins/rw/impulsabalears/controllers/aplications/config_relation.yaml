@@ -1,0 +1,9 @@
+alertSystem:
+    label: 'rw.impulsabalears::lang.fields.alert_system'
+    view:
+        form: '$/rw/impulsabalears/models/alertsystem/fields.yaml'
+        toolbarButtons: update|delete
+        showSearch: false
+    manage:
+        form: '$/rw/impulsabalears/models/alertsystem/fields.yaml'
+        list: '$/rw/impulsabalears/models/alertsystem/columns.yaml'

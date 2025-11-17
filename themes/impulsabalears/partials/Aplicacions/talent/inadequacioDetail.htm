@@ -1,0 +1,185 @@
+<!-- DADES DESAJUST-->
+<div class="o-layout__item u-2/2@l" style="padding-bottom: var(--space-xs);">
+    <div  id="sankeyNodes1" style="display: none;">{{ sankeyNodes1|json_encode() }}</div>
+    <div  id="totalOferta1" style="display: none;">{{ totalOferta1 }}</div>
+    <div  id="totalDemanda1" style="display: none;">{{ totalDemanda1 }}</div>
+    <div  id="sankeyName1" style="display: none;">{{ mismatchSankey[0].name_sankey }}</div>
+    <div  id="sankeyNodes2" style="display: none;">{{ sankeyNodes2|json_encode() }}</div>
+    <div  id="totalOferta2" style="display: none;">{{ totalOferta2 }}</div>
+    <div  id="totalDemanda2" style="display: none;">{{ totalDemanda2 }}</div>
+    <div  id="sankeyName2" style="display: none;">{{ mismatchSankey[1].name_sankey }}</div>
+    <div  id="sankeyNodes3" style="display: none;">{{ sankeyNodes3|json_encode() }}</div>
+    <div  id="totalOferta3" style="display: none;">{{ totalOferta3 }}</div>
+    <div  id="totalDemanda3" style="display: none;">{{ totalDemanda3 }}</div>
+    <div  id="sankeyName3" style="display: none;">{{ mismatchSankey[2].name_sankey }}</div>
+    <div  id="numSankeys" style="display: none;">{{ numSankeys }}</div>
+    <!--evolucions temporals-->
+    <div id="mismatches1_1" style="display: none;">{{ mismatches1_1|json_encode() }}</div>
+    <div id="mismatches1_2" style="display: none;">{{ mismatches1_2|json_encode() }}</div>
+    <div id="mismatches1_3" style="display: none;">{{ mismatches1_3|json_encode() }}</div>
+    
+    <div id="mismatches2_1" style="display: none;">{{ mismatches2_1|json_encode() }}</div>
+    <div id="mismatches2_2" style="display: none;">{{ mismatches2_2|json_encode() }}</div>
+    <div id="mismatches2_3" style="display: none;">{{ mismatches2_3|json_encode() }}</div>
+    
+    <div id="mismatches3_1" style="display: none;">{{ mismatches3_1|json_encode() }}</div>
+    <div id="mismatches3_2" style="display: none;">{{ mismatches3_2|json_encode() }}</div>
+    <div id="mismatches3_3" style="display: none;">{{ mismatches3_3|json_encode() }}</div>
+
+    <div class="c-carousel__item"  style="background-color: var(--color-text); ">
+        <div class="c-carousel__title"> 
+            
+            <span data-tooltip="desajust_qualificacions" class="js-tooltip">{{'Indicador de desajuste en cualificaciones' |_}}
+                    <img data-tooltip="desajust_qualificacions" class="js-tooltip hover_distance" src="{{ 'assets/images/info-tooltip.svg'|theme }}" alt="" style="width:4%; cursor:pointer;" />
+                </span>
+        </div>
+    </div>  
+</div>
+{% if numSankeys == 1 %}
+<div class="o-layout__item u-3/3@s" style="padding-bottom: var(--space-xs);">
+{% elseif numSankeys == 2 %}
+<div class="o-layout__item u-1/2@s" style="padding-bottom: var(--space-xs);">
+    <div class="o-layout__item u-3/3@s">
+        <div class="c-carousel__item" style="padding: var(--space-xs);">
+            <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)"> 
+                {{mismatchSankey[0].name_sankey}}
+            </div>
+        </div>  
+    </div>
+{% elseif numSankeys == 3 %}
+<div class="o-layout__item u-1/3@s" style="padding-bottom: var(--space-xs);">
+    <div class="o-layout__item u-3/3@s">
+        <div class="c-carousel__item" style="padding: var(--space-xs);">
+            <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)"> 
+                {{mismatchSankey[0].name_sankey}}
+            </div>
+        </div>  
+    </div>
+{% endif %}
+    <div class="o-layout o-layout--gutter-s">
+        <div class="o-layout__item u-1/3@s">
+            <div class="c-carousel__item"  style="background-color: var(--color-secondary); ">
+                <div class="c-carousel__content" style="font-size: var(--font-size-s);"> 
+                    {{'Total' |_}}<br><br>
+                </div>
+                <div class="c-carousel__title"> 
+                    {{ mismatchSankey[0].year1_total|number_format(1,',','.') }}%
+                </div>
+            </div>  
+        </div>
+        <div class="o-layout__item u-1/3@s" style="padding-left: var(--space-xs);">
+            <div class="c-carousel__item"  style="background-color: var(--color-primary-light); ">
+                <div class="c-carousel__content" style="font-size: var(--font-size-s);"> 
+                    {{'Sobrecualificación' |_}}<br><br>
+                </div>
+                <div class="c-carousel__title"> 
+                    {{ mismatchSankey[0].year1_over|number_format(1,',','.') }}%
+                </div>
+            </div>  
+        </div>
+        <div class="o-layout__item u-1/3@s" style="padding-left: var(--space-xs);">
+            <div class="c-carousel__item"  style="background-color: var(--color-primary-light); ">
+                <div class="c-carousel__content" style="font-size: var(--font-size-s);"> 
+                    {{'Infracualificación' |_}}<br><br>
+                </div>
+                <div class="c-carousel__title"> 
+                    {{ mismatchSankey[0].year1_under|number_format(1,',','.') }}%
+                </div>
+            </div>  
+        </div>
+    </div>
+</div>
+
+    {% if numSankeys > 1 %}
+    <div class="o-layout__item u-1/{{ numSankeys }}@s" style="padding-bottom: var(--space-xs);">
+        <div class="o-layout__item u-3/3@s">
+            <div class="c-carousel__item" style="padding: var(--space-xs);">
+                <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)"> 
+                    {{mismatchSankey[1].name_sankey}}
+                </div>
+            </div>  
+        </div>
+        <div class="o-layout o-layout--gutter-s">
+            <div class="o-layout__item u-1/3@s">
+                <div class="c-carousel__item"  style="background-color: var(--color-secondary); ">
+                    <div class="c-carousel__content" style="font-size: var(--font-size-s);"> 
+                        {{'Total' |_}}<br><br>
+                    </div>
+                    <div class="c-carousel__title"> 
+                        {{ mismatchSankey[1].year1_total|number_format(1,',','.') }}%
+                    </div>
+                </div>  
+            </div>
+            <div class="o-layout__item u-1/3@s" style="padding-left: var(--space-xs);">
+                <div class="c-carousel__item"  style="background-color: var(--color-primary-light); ">
+                    <div class="c-carousel__content" style="font-size: var(--font-size-s);"> 
+                        {{'Sobrecualificación' |_}}<br><br>
+                    </div>
+                    <div class="c-carousel__title"> 
+                        {{ mismatchSankey[1].year1_over|number_format(1,',','.') }}%
+                    </div>
+                </div>  
+            </div>
+            <div class="o-layout__item u-1/3@s" style="padding-left: var(--space-xs);">
+                <div class="c-carousel__item"  style="background-color: var(--color-primary-light); ">
+                    <div class="c-carousel__content" style="font-size: var(--font-size-s);"> 
+                        {{'Infracualificación' |_}}<br><br>
+                    </div>
+                    <div class="c-carousel__title"> 
+                        {{ mismatchSankey[1].year1_under|number_format(1,',','.') }}%
+                    </div>
+                </div>  
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if numSankeys == 3 %}
+    <div class="o-layout__item u-1/3@s" style="padding-bottom: var(--space-xs);">
+        <div class="o-layout__item u-3/3@s">
+            <div class="c-carousel__item" style="padding: var(--space-xs);">
+                <div class="c-carousel__content" style="font-weight: 700 ;color:var(--color-text)"> 
+                    {{mismatchSankey[2].name_sankey}}
+                </div>
+            </div>  
+        </div>
+        <div class="o-layout o-layout--gutter-s">
+            <div class="o-layout__item u-1/3@s">
+                <div class="c-carousel__item"  style="background-color: var(--color-secondary); ">
+                    <div class="c-carousel__content" style="font-size: var(--font-size-s);"> 
+                        {{'Total' |_}}<br><br>
+                    </div>
+                    <div class="c-carousel__title"> 
+                        {{ mismatchSankey[2].year1_total|number_format(1,',','.') }}%
+                    </div>
+                </div>  
+            </div>
+            <div class="o-layout__item u-1/3@s" style="padding-left: var(--space-xs);">
+                <div class="c-carousel__item"  style="background-color: var(--color-primary-light); ">
+                    <div class="c-carousel__content" style="font-size: var(--font-size-s);"> 
+                        {{'Sobrecualificación' |_}}<br><br>
+                    </div>
+                    <div class="c-carousel__title"> 
+                        {{ mismatchSankey[2].year1_over|number_format(1,',','.') }}%
+                    </div>
+                </div>  
+            </div>
+            <div class="o-layout__item u-1/3@s" style="padding-left: var(--space-xs);">
+                <div class="c-carousel__item"  style="background-color: var(--color-primary-light); ">
+                    <div class="c-carousel__content" style="font-size: var(--font-size-s);"> 
+                        {{'Infracualificación' |_}}<br><br>
+                    </div>
+                    <div class="c-carousel__title"> 
+                        {{ mismatchSankey[2].year1_under|number_format(1,',','.') }}%
+                    </div>
+                </div>  
+            </div>
+        </div>
+    </div>
+    {% endif %}
+<div class="o-layout__item u-2/2@l u-flex">
+    <div class="c-carousel__item" style="background-color: var(--color-soft-grey); padding: 10px;">
+        <a class="bold u-flex u-flex-middle u-color-white c-line-animation c-line-animation--white" 
+        href="#" data-toggle-class="is-active" data-toggle-class-item="modal-temp" data-toggle-class-not-this>{{'Revisa la evolución temporal' |_}}</a>
+    </div>
+</div>

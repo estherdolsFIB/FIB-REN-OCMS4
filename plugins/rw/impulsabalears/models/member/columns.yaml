@@ -1,0 +1,24 @@
+columns:
+    name:
+        label: 'rw.impulsabalears::lang.impulsabalears.name'
+        type: text
+        searchable: true
+        sortable: true
+    surname:
+        label: 'rw.impulsabalears::lang.impulsabalears.surname'
+        type: text
+        searchable: true
+        sortable: true
+    treatment_id:
+        label: 'rw.impulsabalears::lang.impulsabalears.treatment'
+        type: text
+        searchable: true
+        sortable: true
+        select: name
+        relation: treatment
+    curriculum:
+        label: CV
+        type: switch
+        searchable: true
+        sortable: true
+        relation: curriculum
