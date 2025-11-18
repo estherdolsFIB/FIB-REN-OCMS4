@@ -11,7 +11,8 @@ function onStart() {
 
     $logo = base64_encode(file_get_contents(themes_path('impulsabalears/assets/images/logo.svg')));
 
-    return PDF::loadTemplate('cv', ['logo' => $logo, 'member' => $member])
+     return PDF::loadTemplate('cv', ['logo' => $logo, 'member' => $member,])
+        ->setIsRemoteEnabled(true)
         ->stream($member->id);
 }
 ?>

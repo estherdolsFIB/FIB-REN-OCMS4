@@ -147,10 +147,9 @@ class PdfController extends Controller
         $pdf = PDF::loadTemplate('rating-calc'.$calc, $data);
 //dd($pdf);
         // Devuelve el PDF como una respuesta para descargar
-        return Response::make($pdf->output(), 200, [
-            'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline; filename="irating_result.pdf"',
-        ]);
+        return PDF::loadTemplate('rating-calc'.$calc, $data)
+            ->setIsRemoteEnabled(true)   
+            ->stream('irating_result.pdf');
     }
 
     
@@ -199,10 +198,9 @@ class PdfController extends Controller
         $pdf = PDF::loadTemplate('esg-reporting', $data);
 
         // Devuelve el PDF como una respuesta para descargar
-        return Response::make($pdf->output(), 200, [
-            'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline; filename="iesg_resultados.pdf"',
-        ]);
+        return PDF::loadTemplate('esg-reporting', $data)
+            ->setIsRemoteEnabled(true)   
+            ->stream('iesg_resultados.pdf');
     }
 
 }
