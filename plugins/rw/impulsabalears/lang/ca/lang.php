@@ -302,6 +302,7 @@
     'account' => [
         'invalid_user' => 'No es va trobar un usuari amb les credencials proporcionades',
         'inactive_user' => 'Aquest usuari encara no ha validat el seu email. Revisa el teu correu',
+        'activation_email_sent' => 'S\'ha enviat un correu d\'activació a la teva adreça d\'email.'
     ],
     'session' => [
         'logout' => 'La seva sessió s\'ha tancat amb èxit.',

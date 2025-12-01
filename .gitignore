@@ -23,6 +23,7 @@ _ide_helper.php
 .phpunit.result.cache
 nbproject
 .phpstorm.meta.php
+.vscode/
 
 storage
 config_impulsa

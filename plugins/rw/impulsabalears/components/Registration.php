@@ -40,12 +40,7 @@ class Registration extends \RainLab\User\Components\Registration
 
             $user = $this->createNewUser($data);
 
-            if ($event = $this->fireSystemEvent('rainlab.user.register', [$user])) {
-                return $event;
-            }
-
             $profile = \Rw\Impulsabalears\Models\Profile::getFromUser($user);
-
             if (!empty($data['company'])) {
                 $profile->update([
                     'company' => $data['company'],
@@ -152,13 +147,10 @@ class Registration extends \RainLab\User\Components\Registration
                 }
             }
 
-            Flash::success(Lang::get('rw.impulsabalears::lang.success.register'));
+            $user->setUrlForEmailVerification(Cms::pageUrl('index'));
+            $user->sendEmailVerificationNotification();
 
-            Auth::login($user);
-
-            if ($redirect = Cms::redirectIntendedFromPost()) {
-                return $redirect;
-            }
+            Flash::success(Lang::get('rw.impulsabalears::lang.account.activation_email_sent'));
         } catch (Exception $ex) {
             if (Request::ajax()) {
                 throw $ex;
@@ -208,9 +200,7 @@ class Registration extends \RainLab\User\Components\Registration
             'legal.required' => Lang::get('rw.impulsabalears::lang.errors.legal')
         ];
 
-        if ($this->loginAttribute() !== UserSettings::LOGIN_USERNAME) {
-            unset($rules['username']);
-        }
+        unset($rules['username']);
 
         Validator::make(
             $input,
@@ -261,52 +251,5 @@ class Registration extends \RainLab\User\Components\Registration
     public function canRegister(): bool
     {
         return UserSettings::get('allow_registration');
-    }
-
-        /**
-     * Sends the activation email to a user
-     * @param  User $user
-     * @return void
-     */
-    protected function sendActivationEmail($user)
-    {
-        $code = implode('!', [$user->id, $user->getActivationCode()]);
-
-        $link = $this->makeActivationUrl($code);
-
-        $data = [
-            'name' => $user->first_name,
-            'surname' => $user->last_name,
-            'link' => $link,
-            'code' => $code
-        ];
-
-        Mail::send('rw.impulsabalears::mail.activate', $data, function($message) use ($user) {
-            $message->to($user->email, $user->name);
-        });
-    }
-
-        /**
-     * Returns a link used to activate the user account.
-     * @return string
-     */
-    protected function makeActivationUrl($code)
-    {
-        $params = [
-            $this->property('paramCode') => $code
-        ];
-
-        if ($pageName = $this->property('activationPage')) {
-            $url = $this->pageUrl($pageName, $params);
-        }
-        else {
-            $url = $this->currentPageUrl($params);
-        }
-
-        if (strpos($url, $code) === false) {
-            $url .= '?activate=' . $code;
-        }
-
-        return $url;
     }
 }

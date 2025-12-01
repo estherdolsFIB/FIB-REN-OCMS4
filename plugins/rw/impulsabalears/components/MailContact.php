@@ -7,7 +7,6 @@ use October\Rain\Support\Facades\Flash;
 use Rw\Impulsabalears\Models\ContactMail;
 use Rw\Impulsabalears\Models\MailSubject;
 use Illuminate\Support\Facades\Lang;
-use Illuminate\Support\Facades\Redirect;
 use Validator;
 
 /**
@@ -53,7 +52,7 @@ class MailContact extends ComponentBase
             'legal'       => 'accepted',
             'file' => 'sometimes|mimes:jpg,bmp,png,gif,jpeg,pdf,docx,odt,txt'
         ];
-        
+
         $messages = [
             'name.required' => Lang::get('rw.impulsabalears::lang.messages.invalid_name'),
             'surname.required' => Lang::get('rw.impulsabalears::lang.messages.invalid_surname'),
@@ -77,14 +76,14 @@ class MailContact extends ComponentBase
             $legal = 1;
         }
 
-        $subject_id = Input::get('subject');
-        $type = Input::get('type');
+        $subject_id = post('subject');
+        $type = post('type');
         $name = post('name');
         $email = post('email');
 
-        $contact = new ContactMail([
+        $contact = ContactMail::create([
             'name' => $name,
-            'surname' => post('surname'),
+            'surnames' => post('surname'),
             'company' => post('company'),
             'position' => post('position'),
             'email' => $email,
@@ -99,17 +98,8 @@ class MailContact extends ComponentBase
             $contact->file = Input::file('file');
         }
 
-        /*$subject = MailSubject::where('id', $subject_id)->first();*/
-
-        /*if ($subject) {
-            $contact->subject = $subject;
-            $contact->save();
-        }*/
-
         unset($vars['message']);
         $vars['content'] = post('message');
-
-        /*$contact->save();*/
 
         Mail::send(
             'rw.impulsabalears::mail.contacto',

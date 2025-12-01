@@ -195,6 +195,10 @@ body>p.flash-message.error,
 body div.oc-flash-message.error {
     background: var(--color-secondary) !important;
 }
+body>p.flash-message.info,
+body div.oc-flash-message.info {
+    background: var(--color-secondary) !important;
+}
 .oc-progress-bar.is-ajax {
     background: var(--color-primary) !important;
 }

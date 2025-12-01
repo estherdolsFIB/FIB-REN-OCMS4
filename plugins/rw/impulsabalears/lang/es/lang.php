@@ -302,6 +302,7 @@
     'account' => [
         'invalid_user' => 'No se encontró un usuario con las credenciales proporcionadas',
         'inactive_user' => 'Este usuario todavía no ha validado su email. Revisa tu correo',
+        'activation_email_sent' => 'Se ha envíado un correo de activación a tu dirección de email.'
     ],
     'session' => [
         'logout' => '¡Ha terminado exitosamente su sesión!',

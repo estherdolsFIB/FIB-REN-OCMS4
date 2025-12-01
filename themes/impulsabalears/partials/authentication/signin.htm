@@ -5,7 +5,7 @@
             <i class="fal fa-times"></i>
         </a>
         <div class="c-login__title u-align-center">{{'Login de usuario'|_}}</div>
-        <form class="u-mrt-xl" data-request="onLogin" data-request-flash data-request-redirect="{{ 'area-privada'|page(false) }}">
+        <form class="u-mrt-xl" data-request="onLogin" data-request-flash data-request-redirect="{{ this.page.id|page }}">
             <input id="urlHash" type="hidden" name="urlHash" value="" />
             <input class="c-login__input u-mrb-m" type="text" name="email" placeholder="{{'Correo electrónico'|_}}" />
             <input class="c-login__input u-mrb-m" type="password" name="password" placeholder="{{'Contraseña'|_}}" />

@@ -61,7 +61,7 @@ class ResetPassword extends \RainLab\User\Components\ResetPassword
 
         $token = Password::createToken($user);
 
-        $link = $user->passwordResetUrl ?: Cms::entryUrl('resetPassword');
+        $link = Cms::pageUrl('index', ['reset' => $token]);
         $link .= str_contains($link, '?') ? '&' : '?';
         $link .= http_build_query([
             'reset' => $token,
@@ -78,7 +78,7 @@ class ResetPassword extends \RainLab\User\Components\ResetPassword
 
         if (App::getLocale() == "es") {
             $mailToSend = "rw.impulsabalears::mail.reset_passwdes";
-        } elseIf (App::getLocale() == "ca") {
+        } elseif (App::getLocale() == "ca") {
             $mailToSend = "rw.impulsabalears::mail.reset_passwdca";
         }
 
@@ -91,46 +91,17 @@ class ResetPassword extends \RainLab\User\Components\ResetPassword
 
     public function onResetPassword()
     {
-        $rules = [
-            'code'     => 'required',
-            'password' => 'required|between:' . UserModel::getMinPasswordLength() . ',255'
-        ];
-
-        $validation = Validator::make(post(), $rules);
-        if ($validation->fails()) {
-            throw new ValidationException($validation);
+        if ($response = $this->actionResetPassword()) {
+            return $response;
         }
 
-        $errorFields = ['code' => Lang::get(/*Invalid activation code supplied.*/'rainlab.user::lang.account.invalid_activation_code')];
-
-        /*
-         * Break up the code parts
-         */
-        $parts = explode('!', post('code'));
-        if (count($parts) != 2) {
-            throw new ValidationException($errorFields);
+        if ($flash = Cms::flashFromPost(__("Your password has been reset"))) {
+            Lang::get('rw.impulsabalears::lang.success.reset_success');
         }
 
-        list($userId, $code) = $parts;
-
-        if (!strlen(trim($userId)) || !strlen(trim($code)) || !$code) {
-            throw new ValidationException($errorFields);
+        if ($redirect = Cms::redirectFromPost()) {
+            return $redirect;
         }
-
-        if (!$user = Auth::findUserById($userId)) {
-            throw new ValidationException($errorFields);
-        }
-
-        if (!$user->attemptResetPassword($code, post('password'))) {
-            throw new ValidationException($errorFields);
-        }
-
-        // Check needed for compatbility with legacy systems
-        if (method_exists(\RainLab\User\Classes\AuthManager::class, 'clearThrottleForUserId')) {
-            Auth::clearThrottleForUserId($user->id);
-        }
-
-        Flash::success(Lang::get('rw.impulsabalears::lang.success.reset_success'));
     }
 
     /**

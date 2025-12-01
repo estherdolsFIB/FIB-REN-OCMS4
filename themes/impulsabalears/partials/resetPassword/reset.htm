@@ -5,11 +5,8 @@
 <div class="c-login__title u-align-center">{{'Restablecer contraseña'|_}}</div>
 
 <form data-request="onResetPassword" class="u-mrt-xl u-align-center" data-request-flash>
-
-    <input class="c-login__input u-mrb-m"  name="code" type="hidden" class="form-control" value="{{ __SELF__.code }}" placeholder="{{'Codigo'|_}}" required>
-
+    <input type="hidden" name="token" value="{{ __SELF__.token }}" />
+    <input type="hidden" name="email" value="{{ __SELF__.email }}" />
     <input class="c-login__input u-mrb-m" type="password" name="password" placeholder="{{'Contraseña'|_}}" />
-
     <input class="c-btn--text c-btn--big c-btn--confirm" type="submit" value="{{'Confirmar'|_}}" />
-
 </form>

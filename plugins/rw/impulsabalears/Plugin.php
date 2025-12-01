@@ -103,6 +103,7 @@ use Rw\Impulsabalears\Components\EspecializacionInterregionalInfo;
 use Rw\Impulsabalears\Components\Focus4Info;
 use Rw\Impulsabalears\Components\CIHHackathonInfo;
 use Rw\Impulsabalears\Components\CIHHackathonDetail;
+use Rw\Impulsabalears\Components\Registration;
 use Rw\Impulsabalears\Models\Aplication;
 use Rw\Impulsabalears\Models\FocusApp;
 use Rw\Impulsabalears\Models\ImpulseCompany;
@@ -210,6 +211,7 @@ class Plugin extends PluginBase
             EmpresaDinamicaInfo::class => 'EmpresaDinamicaInfo',
             CIHHackathonInfo::class => 'CIHHackathonInfo',
             CIHHackathonDetail::class => 'CIHHackathonDetail',
+            Registration::class => 'CustomRegistration'
         ];
     }
 
@@ -237,8 +239,6 @@ class Plugin extends PluginBase
         Schema::defaultStringLength(191);
 
         $this->extendRainlabUser();
-
-        //$this->extendCaptcha();
 
         \Event::listen('cms.sitePicker.overrideParam', function($page, $params, $currentSite, $proposedSite) {
             if ($page->baseFileName == 'noticia') {
@@ -322,7 +322,6 @@ class Plugin extends PluginBase
                 ]);
 
                 if ($tags == [] && $user->profile && ($user->profile->is_newsletter || $user->profile->is_position || $user->profile->is_specialisation || $user->profile->is_dynamics || $user->profile->is_exporter || $user->profile->is_activation || $user->profile->is_events)) {
-
                     // actualizar las tags
                     $tags = [
                         [

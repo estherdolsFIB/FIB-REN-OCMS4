@@ -2,115 +2,135 @@
     <div id="calendar"></div>
 </div>
 
-    {% for meeting in meetings %}
+{% for meeting in meetings %}
 <div class="u-bg-color-shade-200 u-pdv-xl calendarEventInfo" id="m{{ meeting.id }}" style="display: none">
     <div class="o-wrapper o-wrapper--l" data-aos="fade-up" data-aos-duration="1000">
         <div class="o-layout o-layout--gutter-m u-flex-middle">
             <div class="o-layout__item u-2/3@m">
-                {% if "now"|date("Y-m-d") < meeting.date|date("Y-m-d") %}
-                <div class="c-title--v1 u-mrb-s">
+                {% if "now"|date("Y-m-d") < meeting.date|date("Y-m-d") %} <div class="c-title--v1 u-mrb-s">
                     {% for text in texts %}
                     {% if text.key == 'calendar-event-info-no-pierdas' %}
                     {{ text.content|raw }}
                     {% endif %}
                     {% endfor %}
-                </div>
-                {% endif %}
-<!--                fer que si hi ha més d'una data se posin totes-->
-                <div class="c-title--small u-color-shade-800 u-mrb-s">
-                    {% if meeting.date_end %}
-                    {% if meeting.date_end|date('Y-m-d') == meeting.date|date_modify("+1 day")|date('Y-m-d') %}
-                    <p>{{ meeting.date|date("d") }} {{ 'y'|_ }} {{ meeting.date_end|date("d") }} {{ months[this.site.code][(meeting.date_end|date("m"))-1] }} {{ 'de'|_ }} {{ meeting.date|date('Y') }}</p>
-                    {% else %}
-                    <p>{{ meeting.date|date("d") }} {{ months[this.site.code][(meeting.date|date("m"))-1] }} {{ 'al'|_ }} {{ meeting.date_end|date("d") }} {{ months[this.site.code][(meeting.date_end|date("m"))-1] }} {{ 'de'|_ }} {{ meeting.date|date('Y') }}</p>
-                    {% endif %}
-                    {% else %}
-                    <p>{{ meeting.date|date("d") }} {{ months[this.site.code][(meeting.date|date("m"))-1] }} {{ 'de'|_ }} {{ meeting.date|date('Y') }}</p>
-                    {% endif %}
-                </div>
-                <div class="c-title--v4 u-color-text u-mrb-s">{{ meeting.name|trim|raw }}</div>
-                <div class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary aos-init aos-animate">
-                    {% if meeting.location %}
-                    <p class="c-events-info">{{ 'Lugar'|_ }}: {{ meeting.location }}</p>
-                        {% endif %}
-                        {% if meeting.initiative %}
-                    <p class="c-events-info">{{ 'Iniciativa estratégica'|_ }}: <a href="{{ 'iniciativas'|page({ slug:meeting.initiative.slug })}}" target="_blank">{{ meeting.initiative.name }}</a> </p>
-                        {% endif %}
-                        {% if meeting.intervention %}
-                    <p class="c-events-info">{{ 'Actuación'|_ }}: {{ meeting.intervention.name }}</p>
-                        {% endif %}
-                        {% if meeting.date|date('G') != 0 %}
-                    <p class="c-events-info">{{ 'Hora'|_ }}: {{ meeting.date|date('H:i') }}h </p>
-                        {% endif %}
-                        {% if meeting.organizers %}
-                    <p class="c-events-info">{{ 'Con el apoyo de'|_ }}: {{ meeting.organizers }} </p>
-                        {% endif %}
-                        {% if meeting.video_url %}
-                    <p class="c-events-info"><a href="{{ meeting.video_url }}" target="_blank">{{ 'Ver vídeo'|_ }}</a></p>
-                        {% endif %}
-
-                    {% if meeting.page_url!="" %}
-                    <a class="c-events-info" href="{{ meeting.page_url }}" target="_blank">{{ 'Accede a la web del evento'|_ }}</a>
-                    {% endif %}
-                </div>
-            </div>
-            {% if "now"|date("Y-m-d") < meeting.date|date("Y-m-d") and meeting.is_register %}
-            <div class="o-layout__item u-1/3@m u-align-right u-mrt-l u-mrt-none@m">
-                <a href="#" class="c-btn--primary c-btn u-pdh-xl" data-toggle-class="is-active" data-toggle-class-item="modal-meeting{{ meeting.id }}" data-toggle-class-not-this>{{ 'Inscríbete'|_ }}</a>
             </div>
             {% endif %}
+            <!--                fer que si hi ha més d'una data se posin totes-->
+            <div class="c-title--small u-color-shade-800 u-mrb-s">
+                {% if meeting.date_end %}
+                {% if meeting.date_end|date('Y-m-d') == meeting.date|date_modify("+1 day")|date('Y-m-d') %}
+                <p>{{ meeting.date|date("d") }} {{ 'y'|_ }} {{ meeting.date_end|date("d") }} {{
+                    months[this.site.code][(meeting.date_end|date("m"))-1] }} {{ 'de'|_ }} {{ meeting.date|date('Y') }}
+                </p>
+                {% else %}
+                <p>{{ meeting.date|date("d") }} {{ months[this.site.code][(meeting.date|date("m"))-1] }} {{ 'al'|_ }} {{
+                    meeting.date_end|date("d") }} {{ months[this.site.code][(meeting.date_end|date("m"))-1] }} {{ 'de'|_
+                    }} {{ meeting.date|date('Y') }}</p>
+                {% endif %}
+                {% else %}
+                <p>{{ meeting.date|date("d") }} {{ months[this.site.code][(meeting.date|date("m"))-1] }} {{ 'de'|_ }} {{
+                    meeting.date|date('Y') }}</p>
+                {% endif %}
+            </div>
+            <div class="c-title--v4 u-color-text u-mrb-s">{{ meeting.name|trim|raw }}</div>
+
+            <div
+                class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary aos-init aos-animate">
+                {% if meeting.location %}
+                <p class="c-events-info">{{ 'Lugar'|_ }}: {{ meeting.location }}</p>
+                {% endif %}
+                {% if meeting.initiative %}
+                <p class="c-events-info">{{ 'Iniciativa estratégica'|_ }}: <a
+                        href="{{ 'iniciativas'|page({ slug:meeting.initiative.slug })}}" target="_blank">{{
+                        meeting.initiative.name }}</a> </p>
+                {% endif %}
+                {% if meeting.intervention %}
+                <p class="c-events-info">{{ 'Actuación'|_ }}: {{ meeting.intervention.name }}</p>
+                {% endif %}
+                {% if meeting.date|date('G') != 0 %}
+                <p class="c-events-info">{{ 'Hora'|_ }}: {{ meeting.date|date('H:i') }}h </p>
+                {% endif %}
+                {% if meeting.organizers %}
+                <p class="c-events-info">{{ 'Con el apoyo de'|_ }}: {{ meeting.organizers }} </p>
+                {% endif %}
+                {% if meeting.video_url %}
+                <p class="c-events-info"><a href="{{ meeting.video_url }}" target="_blank">{{ 'Ver vídeo'|_ }}</a></p>
+                {% endif %}
+
+                {% if meeting.page_url!="" %}
+                <a class="c-events-info" href="{{ meeting.page_url }}" target="_blank">{{ 'Accede a la web del evento'|_
+                    }}</a>
+                {% endif %}
+            </div>
         </div>
+        {% if "now"|date("Y-m-d") < meeting.date|date("Y-m-d") and meeting.is_register %} <div
+            class="o-layout__item u-1/3@m u-align-right u-mrt-l u-mrt-none@m">
+            <a href="#" class="c-btn--primary c-btn u-pdh-xl" data-toggle-class="is-active"
+                data-toggle-class-item="modal-meeting{{ meeting.id }}" data-toggle-class-not-this>{{ 'Inscríbete'|_
+                }}</a>
     </div>
+    {% endif %}
 </div>
-    {% endfor %}
+</div>
+</div>
+{% endfor %}
 {% for intervention in interventions %}
 <div class="u-bg-color-shade-200 u-pdv-xl calendarEventInfo" id="i{{ intervention.id }}" style="display: none">
     <div class="o-wrapper o-wrapper--l" data-aos="fade-up" data-aos-duration="1000">
         <div class="o-layout o-layout--gutter-m u-flex-middle">
             <div class="o-layout__item u-2/3@m">
-                {% if "now"|date("Y-m-d") < intervention.date|date("Y-m-d") %}
-                <div class="c-title--v1 u-mrb-s">
+                {% if "now"|date("Y-m-d") < intervention.date|date("Y-m-d") %} <div class="c-title--v1 u-mrb-s">
                     {% for text in texts %}
                     {% if text.key == 'calendar-event-info-no-pierdas' %}
                     {{ text.content|raw }}
                     {% endif %}
                     {% endfor %}
+            </div>
+            {% endif %}
+            <div class="c-title--small u-color-shade-800 u-mrb-s">
+                {% if intervention.date_end %}
+                {% if intervention.date_end|date('Y-m-d') == intervention.date|date_modify("+1 day")|date('Y-m-d') %}
+                <p>{{ intervention.date|date("d") }} {{ 'y'|_ }} {{ intervention.date_end|date("d") }} {{
+                    months[this.site.code][(intervention.date_end|date("m"))-1] }} {{ 'de'|_ }} {{
+                    intervention.date|date('Y') }}</p>
+                {% else %}
+                <p>{{ intervention.date|date("d") }} {{ months[this.site.code][(intervention.date|date("m"))-1] }} {{
+                    'al'|_ }} {{ intervention.date_end|date("d") }} {{
+                    months[this.site.code][(intervention.date_end|date("m"))-1] }} {{ 'de'|_ }} {{
+                    intervention.date|date('Y') }}</p>
+                {% endif %}
+                {% else %}
+                <p>{{ intervention.date|date("d") }} {{ months[this.site.code][(intervention.date|date("m"))-1] }} {{
+                    'de'|_ }} {{ intervention.date|date('Y') }}</p>
+                {% endif %}
+            </div>
+            <div class="c-title--v4 u-color-text u-mrb-s">{{ intervention.name|trim|raw }}</div>
+
+            <div
+                class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary aos-init aos-animate">
+                {% if intervention.organizers %}
+                <p class="c-events-info">{{ 'Organiza'|_ }}: {{ intervention.organizers }}</p>
+                {% endif %}
+                {% if intervention.context_of %}
+                <div class="c-events-info">
+                    <p>{{ 'En el marco de'|_ }}: {{ intervention.context_of|striptags('<em><b><strong><u>')|raw }}</p>
                 </div>
                 {% endif %}
-                <div class="c-title--small u-color-shade-800 u-mrb-s">
-                    {% if intervention.date_end %}
-                    {% if intervention.date_end|date('Y-m-d') == intervention.date|date_modify("+1 day")|date('Y-m-d') %}
-                    <p>{{ intervention.date|date("d") }} {{ 'y'|_ }} {{ intervention.date_end|date("d") }} {{ months[this.site.code][(intervention.date_end|date("m"))-1] }} {{ 'de'|_ }} {{ intervention.date|date('Y') }}</p>
-                    {% else %}
-                    <p>{{ intervention.date|date("d") }} {{ months[this.site.code][(intervention.date|date("m"))-1] }} {{ 'al'|_ }} {{ intervention.date_end|date("d") }} {{ months[this.site.code][(intervention.date_end|date("m"))-1] }} {{ 'de'|_ }} {{ intervention.date|date('Y') }}</p>
-                    {% endif %}
-                    {% else %}
-                    <p>{{ intervention.date|date("d") }} {{ months[this.site.code][(intervention.date|date("m"))-1] }} {{ 'de'|_ }} {{ intervention.date|date('Y') }}</p>
-                    {% endif %}
-                </div>
-                <div class="c-title--v4 u-color-text u-mrb-s">{{ intervention.name|trim|raw }}</div>
-                <div class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary aos-init aos-animate">
-                    {% if intervention.organizers %}
-                    <p class="c-events-info">{{ 'Organiza'|_ }}: {{ intervention.organizers }}</p>
-                    {% endif %}
-                    {% if intervention.context_of %}
-                    <div class="c-events-info"><p>{{ 'En el marco de'|_ }}:  {{ intervention.context_of|striptags('<em><b><strong><u>')|raw }}</p> </div>
-                    {% endif %}
-                    {% if intervention.date|date('G') != '00' %}
-                    <p>{{ 'Hora'|_ }}: {{ intervention.date|date('G:i') }}h </p>
-                     {% endif %}
-                    {% if intervention.location %}
-                    <p class="c-events-info">{{ 'Lugar'|_ }}: {{ intervention.location }}</p>
-                    {% endif %}
-                </div>
+                {% if intervention.date|date('G') != '00' %}
+                <p>{{ 'Hora'|_ }}: {{ intervention.date|date('G:i') }}h </p>
+                {% endif %}
+                {% if intervention.location %}
+                <p class="c-events-info">{{ 'Lugar'|_ }}: {{ intervention.location }}</p>
+                {% endif %}
             </div>
-            <!--{% if "now"|date("Y-m-d") < intervention.date|date("Y-m-d") %}
+        </div>
+        <!--{% if "now"|date("Y-m-d") < intervention.date|date("Y-m-d") %}
             <div class="o-layout__item u-1/3@m u-align-right u-mrt-l u-mrt-none@m">
                 <a href="#" class="c-btn&#45;&#45;primary c-btn u-pdh-xl" data-toggle-class="is-active" data-toggle-class-item="modal-intervention{{ intervention.id }}" data-toggle-class-not-this>{{ 'Inscríbete'|_ }}</a>
             </div>
             {% endif %}-->
-        </div>
     </div>
+</div>
 </div>
 {% endfor %}
 {% for session in sessions %}
@@ -118,68 +138,74 @@
     <div class="o-wrapper o-wrapper--l" data-aos="fade-up" data-aos-duration="1000">
         <div class="o-layout o-layout--gutter-m u-flex-middle">
             <div class="o-layout__item u-2/3@m">
-                {% if "now"|date("Y-m-d") < session.date|date("Y-m-d") %}
-                <div class="c-title--v1 u-mrb-s">
+                {% if "now"|date("Y-m-d") < session.date|date("Y-m-d") %} <div class="c-title--v1 u-mrb-s">
                     {% for text in texts %}
                     {% if text.key == 'calendar-event-info-no-pierdas' %}
                     {{ text.content|raw }}
                     {% endif %}
                     {% endfor %}
-                </div>
-                {% endif %}
-                <div class="c-title--small u-color-shade-800 u-mrb-s">
-                    {% if session.date_end and session.duration %}
-                    <p>{{ session.date|date("d") }} {{ months[this.site.code][(session.date|date("m"))-1] }} {{ 'al'|_ }} {{ session.date_end|date("d") }} {{ months[this.site.code][(session.date_end|date("m"))-1] }} {{ 'de'|_ }} {{ session.date|date('Y') }}</p>
-                    {% elseif session.date_end and not session.duration %}
-                    <p>{{ session.date|date("d") }} {{ months[this.site.code][(session.date|date("m"))-1] }} {{ 'al'|_ }} {{ session.date_end|date("d") }} {{ months[this.site.code][(session.date_end|date("m"))-1] }} {{ 'de'|_ }} {{ session.date|date('Y') }}</p>
-                    {% elseif not session.date_end and session.duration %}
-                    <p>{{ session.date|date("d") }} {{ months[this.site.code][(session.date|date("m"))-1] }} {{ 'de'|_ }} {{ session.date|date('Y') }}</p>
-                    {% else %}
-                    <p>{{ session.date|date("d/m") }} {{ 'de'|_ }} {{ session.date|date('Y') }}</p>
-                    {% endif %}
-                </div>
-                <div class="c-title--v4 u-color-text u-mrb-s">{{ session.serie.name }}</div>
-                <div class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary aos-init aos-animate">
-                    <p class="u-color-primary u-font-size-l">{{ 'Sesión'|_ }} {{ session.number }}</p>
-                    {% if session.date|date('G') != 0 %}
-                    <p class="c-events-info">{{ 'Hora'|_ }}: {{ session.date|date('G') }}h</p>
-                    {% endif %}
-                    {% if session.duration %}
-                    <p class="c-events-info">{{ 'Duración'|_ }}: {{ session.duration }} </p>
-                    {% endif %}
-                    {% if session.goal %}
-                    <p class="c-events-info">{{ 'Objetivos'|_ }}: {{ session.goal|striptags('<strong><em><u>')|raw }}  </p>
-                    {% endif %}
-                    {% if session.main_aspects %}
-                    <p class="c-events-info">{{ 'Aspectos principales'|_ }}: {{ session.main_aspects|raw }}  </p>
-                    {% endif %}
-                </div>
             </div>
-            <!--{% if "now"|date("Y-m-d") < session.date|date("Y-m-d") %}
+            {% endif %}
+            <div class="c-title--small u-color-shade-800 u-mrb-s">
+                {% if session.date_end and session.duration %}
+                <p>{{ session.date|date("d") }} {{ months[this.site.code][(session.date|date("m"))-1] }} {{ 'al'|_ }} {{
+                    session.date_end|date("d") }} {{ months[this.site.code][(session.date_end|date("m"))-1] }} {{ 'de'|_
+                    }} {{ session.date|date('Y') }}</p>
+                {% elseif session.date_end and not session.duration %}
+                <p>{{ session.date|date("d") }} {{ months[this.site.code][(session.date|date("m"))-1] }} {{ 'al'|_ }} {{
+                    session.date_end|date("d") }} {{ months[this.site.code][(session.date_end|date("m"))-1] }} {{ 'de'|_
+                    }} {{ session.date|date('Y') }}</p>
+                {% elseif not session.date_end and session.duration %}
+                <p>{{ session.date|date("d") }} {{ months[this.site.code][(session.date|date("m"))-1] }} {{ 'de'|_ }} {{
+                    session.date|date('Y') }}</p>
+                {% else %}
+                <p>{{ session.date|date("d/m") }} {{ 'de'|_ }} {{ session.date|date('Y') }}</p>
+                {% endif %}
+            </div>
+            <div class="c-title--v4 u-color-text u-mrb-s">{{ session.serie.name }}</div>
+
+            <div
+                class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary aos-init aos-animate">
+
+                <p class="u-color-primary u-font-size-l"> {% if session.serie and session.serie.dynamic %}
+                    {{ session.serie.dynamic.name }} ·
+                    {% endif %}{{ 'Sesión'|_ }} {{ session.number }}</p>
+                {% if session.date|date('G') != 0 %}
+                <p class="c-events-info">{{ 'Hora'|_ }}: {{ session.date|date('G') }}h</p>
+                {% endif %}
+                {% if session.duration %}
+                <p class="c-events-info">{{ 'Duración'|_ }}: {{ session.duration }} </p>
+                {% endif %}
+                {% if session.goal %}
+                <p class="c-events-info">{{ 'Objetivos'|_ }}: {{ session.goal|striptags('<strong><em><u>')|raw }} </p>
+                {% endif %}
+                {% if session.main_aspects %}
+                <p class="c-events-info">{{ 'Aspectos principales'|_ }}: {{ session.main_aspects|raw }} </p>
+                {% endif %}
+            </div>
+        </div>
+        <!--{% if "now"|date("Y-m-d") < session.date|date("Y-m-d") %}
             <div class="o-layout__item u-1/3@m u-align-right u-mrt-l u-mrt-none@m">
                 <a href="#" class="c-btn&#45;&#45;primary c-btn u-pdh-xl" data-toggle-class="is-active" data-toggle-class-item="modal-session{{ session.id }}" data-toggle-class-not-this>{{ 'Inscríbete'|_ }}</a>
             </div>
             {% endif %}-->
-        </div>
     </div>
+</div>
 </div>
 {% endfor %}
 
 {% for meeting in meetings %}
-{% if "now"|date("Y-m-d") < meeting.date|date("Y-m-d") %}
-<div class="c-modal" data-toggle-class-item="modal-meeting{{ meeting.id }}" data-clickoutside-target>
+{% if "now"|date("Y-m-d") < meeting.date|date("Y-m-d") %} <div class="c-modal"
+    data-toggle-class-item="modal-meeting{{ meeting.id }}" data-clickoutside-target>
     <div class="c-modal__container c-modal__container--m" data-clickoutside>
-        <a class="c-modal__close" data-toggle-class="is-active" data-toggle-class-item="modal-meeting{{ meeting.id }}" data-toggle-close-all
-           data-toggle-class-not-this href="#">
+        <a class="c-modal__close" data-toggle-class="is-active" data-toggle-class-item="modal-meeting{{ meeting.id }}"
+            data-toggle-close-all data-toggle-class-not-this href="#">
             <i class="fal fa-times"></i>
         </a>
         <div class="c-login__title u-align-center"> {{ 'Inscríbete en'|_ }}: {{ meeting.name|striptags }} </div>
-        <form id="meetingInscription"
-              method="POST"
-              data-request="EventsCalendar::onSend"
-              data-request-success="document.getElementById('meetingInscription').reset();"
-              data-request-files data-request-flash
-              class="u-pdt-xl">
+        <form id="meetingInscription" method="POST" data-request="EventsCalendar::onSend"
+            data-request-success="document.getElementById('meetingInscription').reset();" data-request-files
+            data-request-flash class="u-pdt-xl">
             <div class="c-login__container">
                 <div class="c-login__required u-align-right u-mrb-s">* {{'Campos requeridos'|_}}</div>
                 <div class="o-layout o-layout--gutter-m">
@@ -198,7 +224,8 @@
                         <input class="c-login__input" type="text" name="position" placeholder="{{'Cargo'|_}}*" />
                     </div>
                     <div class="o-layout__item">
-                        <input class="c-login__input" type="text" name="phone" placeholder="{{'Teléfono de contacto'|_}}*" />
+                        <input class="c-login__input" type="text" name="phone"
+                            placeholder="{{'Teléfono de contacto'|_}}*" />
                     </div>
                     <div class="o-layout__item">
                         <input class="c-login__input" type="text" name="email" placeholder="{{'Email'|_}}*" />
@@ -211,17 +238,19 @@
                 </div>
                 <div class="o-layout__item u-1/2 u-2/3@m u-flex u-flex-right">
                     <label class="c-login__check">
-                        <input type="checkbox" name="politicas" /> <span>{{'He leido y acepto la'|_}} <a class="c-btn--link-arrow c-line-animation--primary c-line-animation c-btn--register-modal" href="{{ 'politica-privacidad'|page }}">{{'Política de privacidad'|_}}</a></span>
+                        <input type="checkbox" name="politicas" /> <span>{{'He leido y acepto la'|_}} <a
+                                class="c-btn--link-arrow c-line-animation--primary c-line-animation c-btn--register-modal"
+                                href="{{ 'politica-privacidad'|page }}">{{'Política de privacidad'|_}}</a></span>
                     </label>
                 </div>
             </div>
         </form>
     </div>
-</div>
-{% endif %}
-{% endfor %}
+    </div>
+    {% endif %}
+    {% endfor %}
 
-<!--{% for intervention in interventions %}
+    <!--{% for intervention in interventions %}
 {% if "now"|date("Y-m-d") < intervention.date|date("Y-m-d") %}
 <div class="c-modal" data-toggle-class-item="modal-intervention{{ intervention.id }}" data-clickoutside-target>
     <div class="c-modal__container c-modal__container&#45;&#45;m" data-clickoutside>
@@ -275,7 +304,7 @@
 {% endif %}
 {% endfor %}-->
 
-<!--{% for session in sessions %}
+    <!--{% for session in sessions %}
 {% if "now"|date("Y-m-d") < session.date|date("Y-m-d") %}
 <div class="c-modal" data-toggle-class-item="modal-session{{ session.id }}" data-clickoutside-target>
     <div class="c-modal__container c-modal__container&#45;&#45;m" data-clickoutside>
@@ -329,25 +358,25 @@
 {% endif %}
 {% endfor %}-->
 
-{% put scripts %}
-<script>
-
-    let events = '{{ events }}'.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#039;/g, '\'');
-
-    //tratamiento para campos richeditor
-    events = events.replaceAll('<p>', '').replaceAll('</p>', '').replaceAll('\r', '').replaceAll('\n', '').replaceAll('<em>', '').replaceAll('</em>', '').replaceAll('<u>', '').replaceAll('</u>', '').replaceAll('<strong>', '').replaceAll('</strong>', '');
-
-    events = JSON.parse(events);
-
-    document.addEventListener('DOMContentLoaded', function () {
-        events.forEach((event) => cal.addEvent(event));
-    });
-
-
-
-</script>
+    {% put scripts %}
     <script>
-        $('document').ready( function () {
+
+        let events = '{{ events }}'.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#039;/g, '\'');
+
+        //tratamiento para campos richeditor
+        events = events.replaceAll('<p>', '').replaceAll('</p>', '').replaceAll('\r', '').replaceAll('\n', '').replaceAll('<em>', '').replaceAll('</em>', '').replaceAll('<u>', '').replaceAll('</u>', '').replaceAll('<strong>', '').replaceAll('</strong>', '');
+
+        events = JSON.parse(events);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            events.forEach((event) => cal.addEvent(event));
+        });
+
+
+
+    </script>
+    <script>
+        $('document').ready(function () {
             if ($(document.location.hash).length) {
                 let anchor = document.location.hash;
                 $('.calendarEventInfo').each(function () {
@@ -360,4 +389,4 @@
             }
         });
     </script>
-{% endput %}
+    {% endput %}
