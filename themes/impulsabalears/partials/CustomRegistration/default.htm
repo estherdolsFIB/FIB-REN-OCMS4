@@ -19,6 +19,8 @@
               method="POST"
               data-request="onRegister"
               data-request-flash
+              data-request-error="grecaptcha.reset();"
+              data-request-success="grecaptcha.reset();"
               class="u-pdt-xl">
             <input type="hidden" name="language" value="{{ this.site.code }}"/>
             <div class="c-login__container">
