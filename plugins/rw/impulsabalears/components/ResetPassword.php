@@ -59,32 +59,8 @@ class ResetPassword extends \RainLab\User\Components\ResetPassword
             throw new ApplicationException(Lang::get('rw.impulsabalears::lang.account.inactive_user'));
         }
 
-        $token = Password::createToken($user);
-
-        $link = Cms::pageUrl('index', ['reset' => $token]);
-        $link .= str_contains($link, '?') ? '&' : '?';
-        $link .= http_build_query([
-            'reset' => $token,
-            'email' => $user->getEmailForPasswordReset()
-        ]);
-
-        $data = [
-            'name' => $user->first_name,
-            'lastname' => $user->last_name,
-            'username' => $user->username,
-            'link' => $link,
-            'code' => Password::createToken($user)
-        ];
-
-        if (App::getLocale() == "es") {
-            $mailToSend = "rw.impulsabalears::mail.reset_passwdes";
-        } elseif (App::getLocale() == "ca") {
-            $mailToSend = "rw.impulsabalears::mail.reset_passwdca";
-        }
-
-        Mail::send($mailToSend, $data, function($message) use ($user) {
-            $message->to($user->email, $user->full_name);
-        });
+        $user->setUrlForPasswordReset(Cms::pageUrl('index'));
+        $user->sendPasswordResetNotification(Password::createToken($user));
 
         Flash::success(Lang::get('rw.impulsabalears::lang.success.sent_mail_reset'));
     }
