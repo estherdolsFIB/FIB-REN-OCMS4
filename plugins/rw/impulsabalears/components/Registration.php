@@ -200,8 +200,6 @@ class Registration extends \RainLab\User\Components\Registration
             'legal.required' => Lang::get('rw.impulsabalears::lang.errors.legal')
         ];
 
-        unset($rules['username']);
-
         Validator::make(
             $input,
             $rules,
@@ -235,6 +233,7 @@ class Registration extends \RainLab\User\Components\Registration
             'first_name' => $input['first_name'],
             'last_name' => $input['last_name'],
             'email' => $input['email'],
+            'username' => $input['email'],
             'password' => $input['password'],
             'password_confirmation' => $input['password_confirmation'],
             'activated_at' => $userActivation ? Carbon::now()->toDateTimeString() : null
