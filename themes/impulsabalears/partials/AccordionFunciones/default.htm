@@ -1,16 +1,16 @@
 <div class="o-wrapper o-wrapper--l u-pdv-l" data-aos="fade-up" data-aos-duration="1000">
     <div class="c-title--small-v2 c-title__h2 u-mrb-m">
         {% for text in texts %}
-            {% if text.key == 'about-funciones-title' %}
-                {{ text.content|raw }}
-            {% endif %}
+        {% if text.key == 'about-funciones-title' %}
+        {{ text.content|raw }}
+        {% endif %}
         {% endfor %}
     </div>
     <div class="c-description--v1" data-aos-delay="300">
         {% for text in texts %}
-            {% if text.key == 'about-funciones-content' %}
-                {{ text.content|raw }}
-            {% endif %}
+        {% if text.key == 'about-funciones-content' %}
+        {{ text.content|raw }}
+        {% endif %}
         {% endfor %}
     </div>
     {# <div class="u-mrb-m u-align-right c-accordion__controls" data-aos-delay="400">
@@ -26,40 +26,57 @@
                     <p> {{ type.description|raw }} </p>
                 </div>
                 {% if type.image_es or type.image_ca %}
-                    <picture class="u-1/2@m u-pdv-l" style="margin: auto;">
-                        <img class="svg svg-text" src="{% if this.site.code == 'es' %}{{type.image_es.thumb(auto,auto)}}{% elseif this.site.code == 'ca' %}{{type.image_ca.thumb(auto,auto)}}{% endif %}" alt="">
-                    </picture>
+                <picture class="u-1/2@m u-pdv-l" style="margin: auto;">
+                    <img class="svg svg-text"
+                        src="{% if activeLocale == 'es' %}{{type.image_es.thumb(auto,auto)}}{% elseif activeLocale == 'ca' %}{{type.image_ca.thumb(auto,auto)}}{% endif %}"
+                        alt="">
+                </picture>
                 {% endif %}
-                {% if loop.index == 2 %}
-                <div class="c-description--v1">
-                    <p>{{ 'Actualmente, está integrada por'|_ }}:</p>
-                </div>
-                {% endif %}
-                <div class="c-description--v1 u-pdh-l@m c-description--underlined-links c-description--underlined-links-secondary">
-                    {% for member in type.members %}
+                <div
+                    class="c-description--v1 u-pdh-l@m c-description--underlined-links c-description--underlined-links-secondary u-flex u-flex-wrap">
+
+                    <div class="u-w-1/1 u-w-1/2@m">
+                        {% for member in type.members|slice(0, (type.members|length / 2)|round(0, 'ceil')) %}
                         <p>
                             <b>{{ member.name }} {{ member.surname }}</b>
-
-                                <br/> {{ member.position }}
-                                <br/> <a href="mailto:{{ member.email }}">{{ member.email }}</a>
-
-                            <br/>
+                            <br /> {{ member.position }}
+                            <br /> <a href="mailto:{{ member.email }}">{{ member.email }}</a>
+                            <br />
                             {% if member.curriculum %}
-                                <a style="font-size: 14px" href="#" data-toggle-class="is-active" data-toggle-class-item="modal-cv{{ member.id }}" data-toggle-class-not-this>{{ 'Ver CV'|_ }}</a>
+                            <a style="font-size: 14px" href="#" data-toggle-class="is-active"
+                                data-toggle-class-item="modal-cv{{ member.id }}" data-toggle-class-not-this>{{ 'Ver
+                                CV'|_ }}</a>
                             {% endif %}
                         </p>
-                    {% endfor %}
+                        {% endfor %}
+                    </div>
+
+                    <div class="u-w-1/1 u-w-1/2@m u-pdl-xl@m">
+                        {% for member in type.members|slice((type.members|length / 2)|round(0, 'ceil')) %}
+                        <p>
+                            <b>{{ member.name }} {{ member.surname }}</b>
+                            <br /> {{ member.position }}
+                            <br /> <a href="mailto:{{ member.email }}">{{ member.email }}</a>
+                            <br />
+                            {% if member.curriculum %}
+                            <a style="font-size: 14px" href="#" data-toggle-class="is-active"
+                                data-toggle-class-item="modal-cv{{ member.id }}" data-toggle-class-not-this>{{ 'Ver
+                                CV'|_ }}</a>
+                            {% endif %}
+                        </p>
+                        {% endfor %}
+                    </div>
                 </div>
             </div>
         </div>
         {% endfor %}
-
     </div>
     <!-- CV -->
     {% for member in funcMembers %}
     <div class="c-modal" data-toggle-class-item="modal-cv{{ member.id }}" data-clickoutside-target>
         <div class="c-modal__container" data-clickoutside>
-            <a class="c-modal__close c-modal__close--fit" data-toggle-class="is-active" data-toggle-class-item="modal-cv{{ member.id }}" data-toggle-class-not-this href="#">
+            <a class="c-modal__close c-modal__close--fit" data-toggle-class="is-active"
+                data-toggle-class-item="modal-cv{{ member.id }}" data-toggle-class-not-this href="#">
                 <i class="fal fa-times"></i>
             </a>
             <div class="o-layout o-layout--gutter-xh@m u-flex-middle u-pdb-l@m">
@@ -92,12 +109,10 @@
                 </a>
                 {% endif %}
                 <a target="_blank" href="{{ 'pdf-cv'|page({member: member.id}) }}">
-                   <div class="c-line-animation c-line-animation--primary">{{ 'Descargar pdf'|_ }}</div>
+                    <div class="c-line-animation c-line-animation--primary">{{ 'Descargar pdf'|_ }}</div>
                 </a>
             </div>
         </div>
     </div>
     {% endfor %}
 </div>
-
-

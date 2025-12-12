@@ -22,14 +22,14 @@ localeUrl[ca] = "/qui-som"
 <div class="u-position-relative c-banner-heading u-flex u-flex-middle">
     {% component 'pageHeaderDetails::nosotros' %}
     <div class="o-wrapper o-wrapper--l u-pdv-xxh">
-        <div class="u-color-shade-0 c-banner-heading__title u-mrb-xl"><h1>{{ 'Nosotros'|_ }}</h1></div>
+        <div class="u-color-shade-0 c-banner-heading__title u-mrb-xl">{{ 'Nosotros'|_ }}</div>
         <div class="u-flex u-flex-column u-flex-row@m c-banner-heading__subitems">
             <a href="#{{ 'sobre-nosotros'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdr-m">
                 {% for text in texts %}
                     {% if text.key == 'about-sobre-nosotros-title' %}
                         {{ text.content|raw }}
                     {% endif %}
-                {% endfor %}
+                {% endfor %} 
             </a>
             <a href="#{{ 'estructura'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdh-m">
                 {% for text in texts %}
@@ -132,13 +132,6 @@ c5.026,0,9.101-4.075,9.101-9.1c0-5.025-4.074-9.101-9.101-9.101H139.218" />
             {% endif %}
         {% endfor %}
     </div>
-    <div class="c-title--small-v2 c-title__h2 u-mrb-m">
-        {% for text in texts %}
-            {% if text.key == 'about-organigrama-title' %}
-                {{ text.content|raw }}
-            {% endif %}
-        {% endfor %}
-    </div>
     <div class="c-description--v1" data-aos-delay="300">
         {% for text in texts %}
             {% if text.key == 'about-organigrama-content' %}
@@ -148,13 +141,46 @@ c5.026,0,9.101-4.075,9.101-9.1c0-5.025-4.074-9.101-9.101-9.101H139.218" />
         </div>
 
     <picture class="c-organigrama__image u-3/4@m u-mrt-xl" style="margin: auto;" data-aos-delay="400">
-        <source srcset="{% if this.site.code == 'es' %}{{ 'assets/images/organigrama.png'|theme }}{% elseif this.site.code == 'ca' %}{{ 'assets/images/organigrama_ca.png'|theme }}{% endif %}"
+        <source srcset="{% if activeLocale == 'es' %}{{ 'assets/images/organigrama.png'|theme }}{% elseif activeLocale == 'ca' %}{{ 'assets/images/organigrama_ca.png'|theme }}{% endif %}"
                 media="(min-width: 478px)">
-        <img src="{% if this.site.code == 'es' %}{{'assets/images/organigrama_web_mobile.svg'|theme}}{% elseif this.site.code == 'ca' %}{{'assets/images/organigrama_web_mobile_ca.svg'|theme}}{% endif %}" alt="{{ 'Organigrama'|_ }}">
+        <img src="{% if activeLocale == 'es' %}{{'assets/images/organigrama_web_mobile.svg'|theme}}{% elseif activeLocale == 'ca' %}{{'assets/images/organigrama_web_mobile_ca.svg'|theme}}{% endif %}" alt="{{ 'Organigrama'|_ }}">
     </picture>
 </div>
 <!-- Gobernanza -->
 {% component 'AccordionGobernanza' %}
+
+<!-- Dirección técnica -->
+<div class="o-wrapper o-wrapper--l u-pdv-l" data-aos="fade-up" data-aos-duration="1000">
+    <div class="c-title--small-v2 c-title__h2 u-mrb-m">
+        {% for text in texts %}
+            {% if text.key == 'about-dirtecnica-title' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="c-description--v1" data-aos-delay="300">
+        {% for text in texts %}
+            {% if text.key == 'about-dirtecnica-content' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="c-description--v1 u-pdh-l@m  c-description--underlined-links c-description--underlined-links-secondary">
+        {% for member in director[0].members %}
+            <p>
+                <b>{{ member.name }} {{ member.surname }}</b>
+                
+                    <br/> <span style="text-transform: uppercase; color:var(--color-text)">{{ member.position }}</span>
+                    <br/> <a href="mailto:{{ member.email }}">{{ member.email }}</a>
+                
+                <br/>
+                {% if member.curriculum %}
+                    <a style="font-size: 14px" href="#" data-toggle-class="is-active" data-toggle-class-item="modal-cv{{ member.id }}" data-toggle-class-not-this>{{ 'Ver CV'|_ }}</a>
+                {% endif %}
+            </p>
+        {% endfor %}
+    </div>
+</div>
 <!-- Funciones -->
 {% component 'AccordionFunciones' %}
 <span class="anchor-offset-header" id="{{ 'actuacion'|_ }}" href=""></span>

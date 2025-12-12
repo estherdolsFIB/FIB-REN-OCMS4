@@ -25,13 +25,17 @@ class AccordionFunciones extends ComponentBase
 
     public function onRun()
     {
-        $types = UsFunction::get();
+        $types = UsFunction::where('id', '!=', 1)->get();
         $funcMembers = Member::has('functions')->get();
         $translator = Translator::instance();
         $activeLocale = $translator->getLocale();
 
+        $director = UsFunction::where('id', '1')->get();
+
         $this->page['funcTypes'] = $types;
         $this->page['funcMembers'] = $funcMembers;
         $this->page['activeLocale'] = $activeLocale;
+
+        $this->page['director'] = $director;
     }
 }
