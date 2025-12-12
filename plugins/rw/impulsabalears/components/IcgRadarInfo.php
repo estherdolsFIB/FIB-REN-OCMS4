@@ -64,13 +64,21 @@ class IcgRadarInfo extends ComponentBase
         $translator = Translator::instance();
         $activeLocale = $translator->getLocale();
         $nuts = Input::get('SelRegionsICG');
-        if ($nuts!=null){
+        
+        // Inicializar variables vacías
+        $this->page['ICGSpiderRegion'] = [];
+        $this->page['ICGSpiderRegion2'] = [];
+        $this->page["ICGspiderRegionDetail"] = null;
+        $this->page["ICGspiderRegionDetail2"] = null;
+        
+        if ($nuts!=null && count($nuts)>0){
         // $rama = post('selector_rama');
             $ICGspiderRegion = IcgRadarChart::where('level','>',0)->where('nuts',$nuts[0])->orderby('order_radar')->pluck('current_score')->toArray();
             $ICGspiderRegionDetail = IcgRadarChart::where('level',0)->where('nuts',$nuts[0])->get();
 
-            $ICGspiderRegion2 = null;
-            $ICGspiderRegionDetail2 = null;
+            $this->page['ICGSpiderRegion'] = array_values($ICGspiderRegion);
+            $this->page["ICGspiderRegionDetail"] = $ICGspiderRegionDetail;
+            
             if (count($nuts)>1){
                 $ICGspiderRegion2 = IcgRadarChart::where('level','>',0)->where('nuts',$nuts[1])->orderby('order_radar')->pluck('current_score')->toArray();
                 $ICGspiderRegionDetail2 = IcgRadarChart::where('level',0)->where('nuts',$nuts[1])->get();
@@ -78,9 +86,7 @@ class IcgRadarInfo extends ComponentBase
                 $this->page["ICGspiderRegionDetail2"] = $ICGspiderRegionDetail2;
             }
             //dd($branch);
-            $this->page['ICGSpiderRegion'] = array_values($ICGspiderRegion);
             $this->page['activeLocale'] = $activeLocale;
-            $this->page["ICGspiderRegionDetail"] = $ICGspiderRegionDetail;
            // dd($ICGspiderRegionDetail);
         }
         $ICGspiderBalearsDetail = IcgRadarChart::where('level',0)->where('nuts','ES53')->get();

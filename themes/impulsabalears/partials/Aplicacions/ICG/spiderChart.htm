@@ -206,6 +206,23 @@
                             .find('input[type="checkbox"]')
                                 .removeAttr( 'disabled' );
                     }
+                    
+                    // Disparar el request AJAX manualmente
+                    console.log('Valores seleccionados:', $(element).val());
+                    $.request('IcgRadarInfo::onFilter', {
+                        data: { SelRegionsICG: $(element).val() },
+                        update: { 'Aplicacions/ICG/spiderChartDetail': '#radarChartICG' },
+                        complete: function() {
+                            console.log('Request completado, esperando actualización del DOM...');
+                            // Esperar a que el DOM se actualice
+                            setTimeout(function() {
+                                addDataset();
+                            }, 300);
+                        },
+                        error: function(jqXHR, textStatus, errorThrown) {
+                            console.error('Error en la petición:', textStatus, errorThrown);
+                        }
+                    });
                 }
             });
         });
@@ -213,41 +230,79 @@
 
 
         function addDataset(){
-            var dadesRegio1 = JSON.parse($("#radarRegion").text());
-            var dadesRegio2 = JSON.parse($("#radarRegion2").text());
-            //var seleccio = $( "#SelRegionsICG option:selected" );
-          //  console.log(seleccio);
-            var newDataset=null, newDataset2=null;
-            if (dadesRegio1!="" && dadesRegio1!="[]"){
-                newDataset={
-                    label: $("#ICGspiderRegionDetail").text(),
-                    data: JSON.parse($("#radarRegion").text()),//[42.3, 41.6, 67.8, 67.6, 56.5, 40, 49.5, 25.2, 62.6, 43.1, 37.1],//@json($data['data']),
+            console.log('addDataset llamado');
+            
+            // Verificar que los elementos existen antes de intentar leerlos
+            if (!$("#radarRegion").length) {
+                console.error("No se encontró el elemento radarRegion");
+                return;
+            }
+
+            var radarRegionText = $("#radarRegion").text().trim();
+            var radarRegion2Text = $("#radarRegion2").length ? $("#radarRegion2").text().trim() : "";
+            
+            console.log('radarRegionText:', radarRegionText);
+            console.log('radarRegion2Text:', radarRegion2Text);
+            
+            var dadesRegio1 = [];
+            var dadesRegio2 = [];
+            
+            try {
+                if (radarRegionText && radarRegionText !== '[]' && radarRegionText !== '') {
+                    dadesRegio1 = JSON.parse(radarRegionText);
+                }
+            } catch(e) {
+                console.error('Error parsing radarRegionText:', e);
+            }
+            
+            try {
+                if (radarRegion2Text && radarRegion2Text !== '[]' && radarRegion2Text !== '') {
+                    dadesRegio2 = JSON.parse(radarRegion2Text);
+                }
+            } catch(e) {
+                console.error('Error parsing radarRegion2Text:', e);
+            }
+            
+            console.log('dadesRegio1:', dadesRegio1);
+            console.log('dadesRegio2:', dadesRegio2);
+            
+            // Eliminar datasets anteriores (mantener solo Balears)
+            myChart.data.datasets.splice(1, myChart.data.datasets.length - 1);
+            
+            var newDataset = null, newDataset2 = null;
+            
+            if (dadesRegio1 && dadesRegio1.length > 0) {
+                var label1 = $("#ICGspiderRegionDetail").text().trim();
+                console.log('Creando dataset 1 con label:', label1);
+                newDataset = {
+                    label: label1,
+                    data: dadesRegio1,
                     borderColor: '#666',
                     borderDash:[4],
                     backgroundColor: 'transparent',
                     pointBackgroundColor: '#666',
                     borderWidth: 1
                 };
+                myChart.data.datasets.push(newDataset);
             }
-            if (dadesRegio2!="" && dadesRegio2!=null && dadesRegio2!="[]"){
-                newDataset2={
-                    label: $("#ICGspiderRegionDetail2").text(),
-                    data: JSON.parse($("#radarRegion2").text()),//[42.3, 41.6, 67.8, 67.6, 56.5, 40, 49.5, 25.2, 62.6, 43.1, 37.1],//@json($data['data']),
+            
+            if (dadesRegio2 && dadesRegio2.length > 0) {
+                var label2 = $("#ICGspiderRegionDetail2").text().trim();
+                console.log('Creando dataset 2 con label:', label2);
+                newDataset2 = {
+                    label: label2,
+                    data: dadesRegio2,
                     borderColor: '#cd5b1c',
                     borderDash:[4],
                     backgroundColor: 'transparent',
                     pointBackgroundColor: '#cd5b1c',
                     borderWidth: 1
                 };
-            }
-            myChart.data.datasets.splice(1, 2);
-            myChart.data.datasets.push(newDataset);
-
-            if (dadesRegio2!="" && dadesRegio2!=null && dadesRegio2!="[]"){
                 myChart.data.datasets.push(newDataset2);
             }
+            
+            console.log('Datasets actuales:', myChart.data.datasets.length);
             myChart.update();
-
         }
 
     </script>
