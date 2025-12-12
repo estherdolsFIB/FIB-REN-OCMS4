@@ -8,19 +8,19 @@ localeUrl[ca] = "memories/memoria-2023"
 <div class="u-position-relative c-banner-memories u-flex u-flex-middle" style="background: rgb(205,91,28,0.3);">
     <video class="u-images u-images--background-video" src="{{'assets/images/videos/ones2.mp4'|theme}}" autoplay="true" muted="true" loop="true">
     </video>
-
+    
     <div class="o-wrapper o-wrapper--l u-pdv-xxh">
         <div class="u-color-shade-0 c-banner-heading__title u-mrb-xl" style="font-size:90px;">
-            {% if this.site.code == 'es' %}Memoria 2023{% else %}Memòria 2023{% endif %}</div>
+            {% if activeLocale == 'es' %}Memoria 2023{% else %}Memòria 2023{% endif %}</div> 
            <div class="u-color-shade-0 c-banner-heading__subitems u-mrb-xl" style="font-size:50px;">
-                {% if this.site.code == 'es' %}
+                {% if activeLocale == 'es' %}
                     Un ejercicio con la vista puesta en el futuro
                 {% else %}
                     Un exercici posant la vista en el futur
                 {% endif %}
-            </div>
+            </div> 
             <div class="u-align-center u-align-left@m">
-                <a class="c-btn--primary c-btn--big u-uppercase u-mrt-s u-mrt-xxxl@m" target="_blank" href="{% if this.site.code == 'es' %} https://impulsabalears.org/pdf/general/memoria_2023.pdf {% else %} https://impulsabalears.org/pdf/general/memoria_2023_ca.pdf {% endif %}" tabindex="-1">{% if this.site.code == 'es' %} Descargar {% else %} Descarregar {% endif %}</a>
+                <a class="c-btn--primary c-btn--big u-uppercase u-mrt-s u-mrt-xxxl@m" target="_blank" href="{% if activeLocale == 'es' %} https://impulsabalears.org/pdf/general/memoria_2023.pdf {% else %} https://impulsabalears.org/pdf/general/memoria_2023_ca.pdf {% endif %}" tabindex="-1">{% if activeLocale == 'es' %} Descargar {% else %} Descarregar {% endif %}</a>
             </div>
             <a href="#{{ 'presentacion'|_ }}">
             <div class="u-align-center" style="position: absolute; left: calc(50% - 80px); bottom:2px;width: 80px;">
@@ -36,16 +36,16 @@ localeUrl[ca] = "memories/memoria-2023"
 
 <div class="o-wrapper o-wrapper--l u-pdt-xxl" id="{{ 'presentacion'|_ }}">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000"  style="padding-top: 100px;">
-        {% if this.site.code == 'es' %} Presentación {% else %} Presentació {% endif %}
-    </div>
+        {% if activeLocale == 'es' %} Presentación {% else %} Presentació {% endif %}
+    </div>    
     <div class="c-description--v1" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000" style="text-align: justify;">
-        {% if this.site.code == 'es' %}
+        {% if activeLocale == 'es' %}
             <p>Balears está inmersa en la dinámica de cambio y transformación que sacude en forma de riesgos y oportunidades a regiones y países de todo el planeta. A lo largo de 2023, los récords de actividad recogidos en distintos sectores de nuestro tejido han compartido titulares con la persistente espiral inflacionista, el endurecimiento de las condiciones crediticias a razón de la política monetaria restrictiva del Banco Central Europeo y la incertidumbre que planea sobre la solidez de la recuperación de las principales economías europeas. Como telón de fondo, la geopolítica –tensionada por el segundo año de guerra en Ucrania y el conflicto en Israel y Palestina–, la agenda climática –con grandes capítulos abiertos en transición energética, economía circular o descarbonización– y la imparable demanda social –respecto de avanzar hacia esquemas que aseguren el potencial de la sociedad para contribuir y beneficiarse del progreso económico.
                 <br>
                 <br>Nada que parezca nuevo, pero que, sin embargo, apunta más que nunca a futuro. Y es que, este último ejercicio nos ha demostrado cuán importante es forjar resiliencia y entrenar la creación de valor a largo plazo, precisamente porque la realidad se ejecuta con un <em>tempo</em> altamente acelerado. Oído el mensaje, en IMPULSA BALEARS hemos creído conveniente invitar a los actores de las islas a abordar un ejercicio de <em>forward thinking</em> colectivo orientado a dar forma al futuro de Balears. Un futuro regenerativo que, desde la formulación de una nueva visión-región 2050, pone el foco del progreso en la naturaleza y las personas para alcanzar nuevas cotas de prosperidad.</p>
-
+            
             <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-primary" style="margin-left: 70px; font-size: 20px; font-weight: 600;">Sí, hemos puesto la vista en el futuro de manera muy ambiciosa, pero completamente posible si empezamos a pensar, decidir y actuar de manera alineada, compartiendo conocimiento y desde un liderazgo positivo que armoniza intereses, sinergias y resultados</p>
-
+            
             <p>
                 <br>A raíz de esta importante cuestión, 2023 ha sido para nosotros el ejercicio idóneo para proponer y desplegar la apuesta por el tránsito hacia un sistema turístico circular en Balears. Una apuesta a la altura del desafío en materia de desarrollo regional que afronta el archipiélago, entendemos que válida y muy interesante para forjar nuevas ventajas competitivas, reorientar el liderazgo turístico y acercar nuestros niveles de renta, nuevamente, a los de las regiones más avanzadas de la UE-27.
                 <br>
@@ -56,23 +56,23 @@ localeUrl[ca] = "memories/memoria-2023"
                 <br>
             </p>
             <div style="width: 42%; float: right; margin-left: 40px; margin-top: 10px;"><img src="https://impulsabalears.org/themes/impulsabalears/assets/images/memoria-2023/patronat_250923.jpeg" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 8px 8px 0px;" class="fr-fic fr-dii"> <span style="color:var(--color-text); font-size: var(--font-size-ms);  float:right;">Patronato 25/09/2023</span></div>
-
+            
             <p>Se abren, pues, nuevos horizontes que implican renovar el vocabulario que manejamos a la hora de interpretar la realidad, de gestionar los negocios, de entender el ejercicio de la política pública, así como los criterios que determinan nuestros pasos a la hora de consumir, dotar, invertir, asignar, ahorrar… y, en última instancia, nuestro futuro. Seguiremos el trayecto que nos marca el <em>checkpoint</em> que hemos realizado al inicio de la legislatura 2023-2027 e hilaremos mucho más fino, con el apoyo de los actores que forman parte de nuestra masa crítica –patronos, colaboradores y aliados–, alguna de las cuestiones que hemos empezado a trabajar este año, como son la inversión responsable, la complejidad económica del tejido productivo, la internacionalización empresarial o la adecuación del talento.
                 <br>
                 <br>En IMPULSA BALEARS, fieles a nuestra misión, deseamos estar cerca de los actores que toman decisiones en torno a las grandes reformulaciones que rondan nuestro archipiélago. Una manera de que el futuro no quede tan lejos.</p>
-
+            
             <p>
                 <br>
             </p>
-
+            
             <p style="text-align:right;">El Patronato</p>
         {% else %}
             <p>Les Balears estan immerses en la dinàmica de canvi i transformació que sacseja en forma de riscos i oportunitats les regions i els països arreu del planeta. Al llarg de 2023, els rècords d’activitat recollits en sectors distints del nostre teixit han compartit titulars amb la persistent espiral inflacionista, l’enduriment de les condicions creditícies arran de la política monetària restrictiva del Banc Central Europeu i la incertesa sobre la solidesa de la recuperació de les principals economies europees. Com a teló de fons, la geopolítica –en tensió pel segon any de guerra a Ucraïna i el conflicte a Israel i Palestina–, l’agenda climàtica –amb grans capítols oberts en transició energètica, economia circular o descarbonització– i la imparable demanda social –per avançar cap a esquemes que assegurin el potencial de la societat per contribuir i beneficiar-se del progrés econòmic.
                 <br>
                 <br>Res que sembli nou, però que, això no obstant, apunta més que mai cap al futur. I és que aquest darrer exercici ens ha demostrat com és d’important forjar resiliència i entrenar la creació de valor a llarg termini, precisament perquè la realitat s’executa amb un tempo altament accelerat. Entès el missatge, a IMPULSA BALEARS hem cregut convenient convidar als actors de les illes a abordar un exercici de <em>forward thinking</em> col·lectiu orientat a donar forma al futur de les Balears. Un futur regeneratiu que, des de la formulació d’una nova visió-regió 2050, posa el focus del progrés en la natura i les persones per assolir noves fites de prosperitat.</p>
-
+            
             <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-primary" style="margin-left: 70px; font-size: 20px; font-weight: 600;">Sí, hem posat la vista en el futur de manera molt ambiciosa, però completament possible si començam a pensar, decidir i actuar de manera alineada, compartint coneixement i des d’un lideratge positiu que harmonitza els interessos, les sinergies i els resultats</p>
-
+            
             <p>
                 <br>Arran d’aquest qüestió tan important, 2023 ha estat per a nosaltres l’exercici idoni per proposar i desplegar l’aposta pel trànsit cap a un sistema turístic circular a les Balears. Una aposta a l’alçada del desafiament en termes de desenvolupament regional que afronta l’arxipèlag, entenem que vàlida i molt interessant per forjar nous avantatges competitius, reorientar el lideratge turístic i apropar els nostres nivells de renda, novament, als de les regions més avançades de la UE-27.
                 <br>
@@ -83,25 +83,25 @@ localeUrl[ca] = "memories/memoria-2023"
                 <br>
             </p>
             <div style="width: 42%; float: right; margin-left: 40px; margin-top: 10px;"><img src="https://impulsabalears.org/themes/impulsabalears/assets/images/memoria-2023/patronat_250923.jpeg" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 8px 8px 0px;" class="fr-fic fr-dii"> <span style="color:var(--color-text); font-size: var(--font-size-ms);  float:right;">Patronat 25/09/2023</span></div>
-
+            
             <p>S’obrin, doncs, nous horitzons que impliquen renovar el vocabulari que empram a l’hora d’interpretar la realitat, gestionar els negocis, entendre l’exercici de la política pública, així com els criteris que determinen les nostres passes a l’hora de consumir, dotar, invertir, assignar, estalviar... i, en darrera instància, el nostre futur. Seguirem el trajecte que ens marca el <em>checkpoint</em> que hem dut a terme a l’inici de la legislatura 2023-2027 i filarem molt més prim, amb el suport dels actors que formen part de la nostra massa crítica –patrons, col·laboradors i aliats– algunes de les qüestions que hem començat a treballar enguany, com són la inversió responsable, la complexitat econòmica del teixit productiu, la internacionalització empresarial o l’adequació del talent.
                 <br>
                 <br>A IMPULSA BALEARS, fidels a la nostra missió, desitgem estar a prop dels actors que prenen decisions al voltant de les grans reformulacions que ronden el nostre arxipèlag. Una manera de que el futur no quedi tan enfora.</p>
-
+            
             <p>
                 <br>
             </p>
-
+            
             <p style="text-align:right;">El Patronat</p>
         {% endif %}
-
+        
     </div>
 </div>
 
 
 <div class="o-wrapper o-wrapper--l u-pdt-xxl" id="{{ 'sobre'|_ }}">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px;">
-        {% if this.site.code == 'es' %}
+        {% if activeLocale == 'es' %}
             Creemos en la creación de valor compartido
         {% else %}
             Creiem en la creació de valor compartit
@@ -109,7 +109,7 @@ localeUrl[ca] = "memories/memoria-2023"
     </div>
 
     <div class="c-description--v1" data-aos-delay="300">
-        {% if this.site.code == 'es' %}
+        {% if activeLocale == 'es' %}
             <p>Nuestra misión, desde nuestro nacimiento, es facilitar la toma de decisiones de los actores regionales en sus respectivos procesos de reformulación estratégica y contribuir, de este modo, al impulso de la competitividad global de Balears.</p>
         {% else %}
             <p>La nostra missió, des del nostre naixement, és facilitar la presa de decisions dels actors regionals en els seus processos de reformulació estratègica i contribuir, d’aquesta manera, a l’impuls de la competitivitat global de les Balears.</p>
@@ -120,9 +120,9 @@ localeUrl[ca] = "memories/memoria-2023"
             <div class="c-courses_item">
                 <span href="#" class="c-courses-item_link">
                 <div class="c-courses-item_bg"></div>
-
+    
                 <div class="c-courses-item_title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                     Damos respuesta a los desafíos globales en clave balear<br/><br/>
                     {% else %}
                         Donam resposta als desafiaments globals en clau balear<br/><br/>
@@ -133,9 +133,9 @@ localeUrl[ca] = "memories/memoria-2023"
             <div class="c-courses_item">
                 <span href="#" class="c-courses-item_link">
                 <div class="c-courses-item_bg"></div>
-
+    
                 <div class="c-courses-item_title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Creamos soluciones de inteligencia económica orientadas a incrementar la base de conocimiento estratégico de los actores de las islas
                     {% else %}
                         Cream solucions d’intel·ligència econòmica orientades a incrementar la base de coneixement estratègic dels actors de les illes
@@ -146,9 +146,9 @@ localeUrl[ca] = "memories/memoria-2023"
             <div class="c-courses_item">
                 <span href="#" class="c-courses-item_link">
                 <div class="c-courses-item_bg"></div>
-
+    
                 <div class="c-courses-item_title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Forjamos un liderazgo positivo capaz de agilizar las transformaciones esenciales que rondan el archipiélago<br/><br/>
                     {% else %}
                         Forjam un lideratge positiu capaç d’agilitzar les transformacions essencials que ronden l’arxipèlag<br/><br/>
@@ -159,9 +159,9 @@ localeUrl[ca] = "memories/memoria-2023"
             <div class="c-courses_item">
                 <span href="#" class="c-courses-item_link">
                 <div class="c-courses-item_bg"></div>
-
+    
                 <div class="c-courses-item_title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Establecemos espacios y dinámicas de colaboración para que los actores formulen visiones de futuro sistémicas y nuevas guías para la acción
                     {% else %}
                         Establim espais i dinàmiques de col·laboració perquè els actors formulin visions de futur sistèmiques i noves guies per a l’acció
@@ -176,45 +176,45 @@ localeUrl[ca] = "memories/memoria-2023"
 <!--CIFRAS-->
 <div class="o-wrapper o-wrapper--l u-pdt-xxl" id="{{ 'cifras'|_ }}">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 30px;">
-        {% if this.site.code == 'es' %}
+        {% if activeLocale == 'es' %}
             Actualizamos marcadores
         {% else %}
             Actualitzam marcadors
         {% endif %}
     </div>
-
+    
     <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 40px;">
         <div class="c-image-card__card o-layout__item u-1/2@l u-1/2@m u-align-center" data-aos="fade-up" data-aos-duration="1000">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 <img src="{{'assets/images/memoria-2023/comunicacio/xifres1.svg'|theme}}" style="width: 85%;">
             {% else %}
                 <img src="{{'assets/images/memoria-2023/comunicacio/xifres1_CA.svg'|theme}}" style="width: 85%;">
             {% endif %}
         </div>
         <div class="c-image-card__card o-layout__item u-1/2@l u-1/2@m u-align-center">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 <img src="{{'assets/images/memoria-2023/comunicacio/xifres2.svg'|theme}}" style="width: 85%;">
             {% else %}
                 <img src="{{'assets/images/memoria-2023/comunicacio/xifres2_CA.svg'|theme}}" style="width: 85%;">
             {% endif %}
         </div>
         <div class="c-image-card__card o-layout__item u-2/2@l u-1/2@m u-align-center">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 <img src="{{'assets/images/memoria-2023/comunicacio/xifres3.svg'|theme}}" style="width: 90%;">
             {% else %}
                 <img src="{{'assets/images/memoria-2023/comunicacio/xifres3_CA.svg'|theme}}" style="width: 90%;">
             {% endif %}
         </div>
     </div>
-
+    
     <div class="c-title--small-v2 c-title__h2 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 80px;">
-        {% if this.site.code == 'es' %}
+        {% if activeLocale == 'es' %}
             Reconocimientos
         {% else %}
             Reconeixements
         {% endif %}
     </div>
-
+    
     <div class="o-layout o-layout--gutter-l">
         <div class="c-image-card__card o-layout__item u-1/2@l u-1/1@m">
             <div class="c-image-card__item">
@@ -222,7 +222,7 @@ localeUrl[ca] = "memories/memoria-2023"
                     <img src="{{'assets/images/memoria-2023/premi_111223.jpg'|theme}}" alt="Patronato · Lanzamiento nueva web (2022)">
                 </picture>
                 <div style="position: relative; padding: 30px 20px; background: rgb(66,66,66,0.8); top: -120px; height: 120px;font-size: var(--font-size-l);">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         <p style="line-height: var(--line-height-m);">IMPULSA BALEARS recibe una Mención especial en los galardones del Fomento de Turismo de Mallorca 2023</p>
                     {% else %}
                         <p style="line-height: var(--line-height-m);">IMPULSA BALEARS rep una Menció especial en els guardons del Foment de Turisme de Mallorca 2023</p>
@@ -236,7 +236,7 @@ localeUrl[ca] = "memories/memoria-2023"
                     <img src="{{'assets/images/memoria-2023/premi_241123.jpg'|theme}}" alt="Patronato · Lanzamiento nueva web (2022)">
                 </picture>
                 <div style="position: relative; padding: 30px 20px; background: rgb(66,66,66,0.8); top: -120px; height: 120px;font-size: var(--font-size-l);">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         <p style="line-height: var(--line-height-m);">IMPULSA BALEARS reconocida como ‘Aliado de honor’ en el <br/>XIX Congreso de Hoteleros Españoles 2023</p>
                     {% else %}
                         <p style="line-height: var(--line-height-m);">IMPULSA BALEARS reconeguda com 'Aliat d'honor' en el <br/>XIX Congrés d'Hotelers Espanyols 2023</p>
@@ -244,13 +244,13 @@ localeUrl[ca] = "memories/memoria-2023"
                 </div>
             </div>
         </div>
-    </div>
+    </div>  
 </div>
 
 
 <div class="o-wrapper o-wrapper--l u-pdt-xxl" id="{{ 'iniciativas'|_ }}" data-aos="fade-up" data-aos-duration="1000">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
-        {% if this.site.code == 'es' %} Nuestra actuación {% else %} La nostra actuació {% endif %}
+        {% if activeLocale == 'es' %} Nuestra actuación {% else %} La nostra actuació {% endif %}
     </div>
 
     <!-- IE 1 -->
@@ -259,12 +259,12 @@ localeUrl[ca] = "memories/memoria-2023"
     </div>
     <div class="u-mrb-m" data-aos-delay="300">
         <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-grey">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 Monitorizamos la posición de las islas en el entramado regional europeo
             {% else %}
                 Monitoritzam la posició de les illes en l'entramat regional europeu
             {% endif %}
-
+            
         </p>
     </div>
     <div class="c-grid-items" data-aos="fade-up" data-aos-duration="1000">
@@ -274,14 +274,14 @@ localeUrl[ca] = "memories/memoria-2023"
                     i|circular
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Monitoriza y toma posición en el tránsito circular de Balears
                         {% else %}
                             Monitoritza i pren posicions en el trànsit circular de les Balears
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
             </div>
             <svg style="opacity: 0.5; width:80%" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="icircular" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-100 50 995.3 100" overflow="visible" xml:space="preserve">
             <g>
@@ -302,27 +302,27 @@ localeUrl[ca] = "memories/memoria-2023"
                     c-0.1-3-2.6-5.2-5.4-5.2c-0.7,0-1.4,0.1-2.1,0.4c-28.7,11.7-48.1,41.6-43.8,75.4c4.1,32,30.2,57.6,62.3,61.1
                     c42.9,4.7,79.2-28.7,79.2-70.6C363.7,351.9,343.3,325.3,315.1,315.9z"/>
             </g>
-            </svg>
+            </svg>  
         </div>
         <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         i|posicionamiento, número 9
                     {% else %}
                         i|posicionament, número 9
                     {% endif %}
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Monitorizando el tránsito circular: de la apuesta a la estrategia
                         {% else %}
-                            Monitoritzant el trànsit circular: de l’aposta a l’estratègia
+                            Monitoritzant el trànsit circular: de l’aposta a l’estratègia 
                         {% endif %}
-
+                        
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos"> {% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos"> {% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/posicionament-9.jpg'|theme}}">
                 </picture>
@@ -331,7 +331,7 @@ localeUrl[ca] = "memories/memoria-2023"
         <div class="c-grid-items__item-alternative u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Sistema turístico circular
                         <br/><br/>
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">El avance hacia un sistema turístico circular tiene un elevado potencial para materializar una nueva apuesta de desarrollo para Balears, que orienta su visión a un futuro regenerativo para el archipiélago.</p><br/>
@@ -347,36 +347,36 @@ localeUrl[ca] = "memories/memoria-2023"
                 </div>
             </div>
         </div>
-        <div class="c-grid-items__item aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <div class="c-grid-items__item aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"> 
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
                     Meeting<br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Abriendo el tránsito circular
                         {% else %}
-                            Obrint el trànsit circular
+                            Obrint el trànsit circular 
                         {% endif %}
                     </p>
                 </div>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/meeting_230323.jpg'|theme}}">
                 </picture>
-
+                
                 <div class="c-grid-items__bg u-bg-color-tertiary">
                     <a class="c-grid-items__plus" href="https://www.youtube.com/watch?v=0dZJ_bNbvLs" target="_blank">+</a> <!-- crear clase -->
                 </div>
-            </div>
+            </div>           
         </div>
         <div class="c-grid-items__item aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
                     Meeting<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
                             Monitorizando el tránsito circular: de la apuesta a la estrategia
                         {% else %}
-                            Monitoritzant el trànsit circular: de l’aposta a l’estratègia
+                            Monitoritzant el trànsit circular: de l’aposta a l’estratègia 
                         {% endif %}
                     </p>
                 </div>
@@ -386,20 +386,20 @@ localeUrl[ca] = "memories/memoria-2023"
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/meeting_091123.jpg'|theme}}">
                 </picture>
-                <span class="c-grid-items__patro">{% if this.site.code == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
+                <span class="c-grid-items__patro">{% if activeLocale == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
                 <svg style="opacity: 1; width:25%; z-index:1" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                     x="0px" y="0px" viewBox="490 -880 595.3 441.9" overflow="visible" xml:space="preserve">
                 <g>
-                    <polygon fill="#FFFFFF" points="120.3,382.4 116,401.2 135.8,401.2 124.2,459.7 143.9,459.7 155.5,401.2 175.3,401.2 179.6,382.4
+                    <polygon fill="#FFFFFF" points="120.3,382.4 116,401.2 135.8,401.2 124.2,459.7 143.9,459.7 155.5,401.2 175.3,401.2 179.6,382.4 	
                         "/>
                     <polygon fill="#FFFFFF" points="187.5,382.4 171.5,459.7 191.3,459.7 207.2,382.4 	"/>
                     <g>
                         <path fill="#FFFFFF" d="M264.3,385.4c-4.7-3-13.6-3-21.8-3h-26.1l-15.8,77.3h20l6.1-29.5h8.4l6.1,29.5h20.7l-7.6-33.4
                             c4.1-2.3,14.2-5.5,16.6-23.2C272.1,395.5,269.9,388.9,264.3,385.4 M233.2,398.2h6.1c2.8,0,8.1-0.5,10.4,1.8
                             c1.1,1.1,1.6,2.7,1.5,4.8c-0.1,3.1-1.8,6-4.3,7.1c-2.7,1.3-4.9,2.3-11.1,2.3h-6.2L233.2,398.2z"/>
-                        <polygon fill="#FFFFFF" points="335.6,382.4 313.5,413.7 303.2,382.4 285.2,382.4 269.3,459.7 289,459.7 297.5,417.6 305.8,440.1
+                        <polygon fill="#FFFFFF" points="335.6,382.4 313.5,413.7 303.2,382.4 285.2,382.4 269.3,459.7 289,459.7 297.5,417.6 305.8,440.1 
                             312.4,440.1 328.9,416.4 319.3,459.7 339.4,459.7 355.3,382.4 		"/>
-                        <polygon fill="#FFFFFF" points="406.2,398 409.7,382.4 365.2,382.4 349.3,459.7 394.4,459.7 397.9,444.1 372,444.1 375,428.3
+                        <polygon fill="#FFFFFF" points="406.2,398 409.7,382.4 365.2,382.4 349.3,459.7 394.4,459.7 397.9,444.1 372,444.1 375,428.3 
                             398.4,428.3 401.8,412.6 378.4,412.6 380.9,398 		"/>
                         <path fill="#FFFFFF" d="M478.6,404.7c-9-59.3-87.8-88.1-171.3-79.8c-47,4.7-89.5,22.2-116.7,47h20.6
                             c21.7-15.3,51.4-26.6,85.3-30.5c73.7-8.5,135.6,17.2,142.4,63.9c6.9,47.4-51.1,87.4-124.3,93.9c-51.7,4.6-97.7-6.6-122.2-28.6
@@ -407,7 +407,7 @@ localeUrl[ca] = "memories/memoria-2023"
                     </g>
                 </g>
             </svg>
-            </div>
+            </div> 
         </div>
     </div>
     <div class="c-grid-items" style="grid-template-columns: 1fr 2fr;height: 390px;" data-aos="fade-up" data-aos-duration="1000">
@@ -442,18 +442,18 @@ localeUrl[ca] = "memories/memoria-2023"
                 </g>
             </g>
             </svg>
-
+            
         </div>
         <div class="c-grid-items__item-alternative u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}Ágora{% else %}Àgora{% endif %} Impulsa
+                    {% if activeLocale == 'es' %}Ágora{% else %}Àgora{% endif %} Impulsa
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Sesión 2022/C/2 · Transitando hacia un sistema turístico circular<br/>Taller con Circle Economy
                         {% else %}
-                            Sessió 2022/C/2 · Transitant cap a un sistema turístico circular<br/>Taller amb Circle Economy
+                            Sessió 2022/C/2 · Transitant cap a un sistema turístico circular<br/>Taller amb Circle Economy 
                         {% endif %}
                     </p>
                 </div>
@@ -463,24 +463,24 @@ localeUrl[ca] = "memories/memoria-2023"
             </div>
         </div>
     </div>
-    <br><br><br>
+    <br><br><br>   
     <div class="c-grid-items" data-aos="fade-up" data-aos-duration="1000">
-
+        
         <div class="c-grid-items__item u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}i|posicionamiento {% else %}i|posicionament{% endif %}, número 8
+                    {% if activeLocale == 'es' %}i|posicionamiento {% else %}i|posicionament{% endif %}, número 8
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-
-                        {% if this.site.code == 'es' %}
+                        
+                        {% if activeLocale == 'es' %}
                             Un <i>checkpoint</i> al inicio de una nueva legislatura
                         {% else %}
-                            Un <i>checkpoint</i> a l'inici d'una nova legislatura
+                            Un <i>checkpoint</i> a l'inici d'una nova legislatura 
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/posicionament-8.jpg'|theme}}">
                 </picture>
@@ -492,16 +492,16 @@ localeUrl[ca] = "memories/memoria-2023"
                     i|global
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Suma a tu cuadro de mandos la vigilancia de los impulsores de la competividad
                         {% else %}
-                            Suma als teus comandaments la vigilància dels impulsors de la competitivitat
+                            Suma als teus comandaments la vigilància dels impulsors de la competitivitat 
                         {% endif %}
                     </p>
                 </div>
-
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}
-                    <span style="text-align: right; padding-left: 40px;">{% if this.site.code == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
+                
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %} 
+                    <span style="text-align: right; padding-left: 40px;">{% if activeLocale == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
                 </span>
 
             </div>
@@ -553,7 +553,7 @@ localeUrl[ca] = "memories/memoria-2023"
                                 />
                         </g>
                     </g>
-
+                    
             </svg>
             <!-- icona i|global -->
             <svg style="opacity: 0.5; width:80%" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="iglobal" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-100 50 995.3 100" overflow="visible" xml:space="preserve">
@@ -585,14 +585,14 @@ localeUrl[ca] = "memories/memoria-2023"
         <div class="c-grid-items__item u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Servicio de coyuntura económica
                     {% else %}
                         Servei de cojuntura econòmica
                     {% endif %}
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Boletín trimestral · Evolución económica
                         {% else %}
                             Butlletí trimestral · Evolución económica
@@ -600,7 +600,7 @@ localeUrl[ca] = "memories/memoria-2023"
                     </p>
                 </div>
                 <span style="font-size: var(--font-size-ms)">
-                    <span style="text-align: right; padding-left: 140px;">{% if this.site.code == 'es' %}Contratado por:{% else %}Contractat per:{% endif %}</span>
+                    <span style="text-align: right; padding-left: 140px;">{% if activeLocale == 'es' %}Contratado por:{% else %}Contractat per:{% endif %}</span>
                 </span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/caeb_informe.jpg'|theme}}">
@@ -652,7 +652,7 @@ localeUrl[ca] = "memories/memoria-2023"
                                 />
                         </g>
                     </g>
-
+                    
                 </svg>
             </div>
         </div>
@@ -665,7 +665,7 @@ localeUrl[ca] = "memories/memoria-2023"
     </div>
     <div class="u-mrb-m" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000">
         <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-grey">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 Detectamos oportunidades para producir nuevos bienes y servicios con más valor
             {% else %}
                 Detectem oportunitats per produir nous béns i serveis amb més valor
@@ -676,18 +676,18 @@ localeUrl[ca] = "memories/memoria-2023"
         <div class="c-grid-items__item-alternative u-bg-color-text aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %} i|especialización {% else %} i|especialització {% endif %}
+                    {% if activeLocale == 'es' %} i|especialización {% else %} i|especialització {% endif %} 
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Evalúa las bases de conocimiento disponibles en tu entorno local
                         {% else %}
-                            Avalua les bases de coneixement disponibles en el teu entorn local
+                            Avalua les bases de coneixement disponibles en el teu entorn local 
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}
-                    <span style="text-align: right; padding-left: 50px;">{% if this.site.code == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %} 
+                    <span style="text-align: right; padding-left: 50px;">{% if activeLocale == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
                 </span>
             </div>
             <svg style="width:50%" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="goib" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-130 -850 995.3 100" overflow="visible" xml:space="preserve">
@@ -763,7 +763,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         </g>
                     </g>
                 </g>
-            </svg>
+            </svg>  
 
             <svg style="opacity: 0.3;" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="iespecialitzacio" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-100 50 995.3 100" overflow="visible" xml:space="preserve">
                 <g>
@@ -787,22 +787,22 @@ localeUrl[ca] = "memories/memoria-2023"
                     <path fill="#FEFDFA" d="M325.2,603c-11.4,0-20.5-9.3-20.3-20.6c0.2-11.1,9.3-20.2,20.4-20.2c11,0,20.4,9.4,20.4,20.3
                         C345.7,593.8,336.5,603,325.2,603z"/>
                 </g>
-            </svg>
+            </svg>  
         </div>
         <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %} i|producción {% else %} i|producció {% endif %} , número 7
+                    {% if activeLocale == 'es' %} i|producción {% else %} i|producció {% endif %} , número 7
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Convertir la construcción en algo más que una actividad necesaria
                         {% else %}
-                            Convertir la construcció en quelcom més que una activitat necessària
+                            Convertir la construcció en quelcom més que una activitat necessària 
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/produccio-7.jpg'|theme}}">
                 </picture>
@@ -811,7 +811,7 @@ localeUrl[ca] = "memories/memoria-2023"
         <div class="c-grid-items__item-alternative u-bg-color-primary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Tejido productivo y nuevas oportunidades de creación de valor
                         <br/><br/>
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">Monitorizar la estructura productiva del archipiélago es clave en un entorno tan cambiante como el actual, pues las oportunidades para crear valor están incrementando al compás del surgimiento de nuevos modelos de negocio que permiten a los actores colaborar estratégicamente derribando las fronteras sectoriales más tradicionales. </p><br/>
@@ -825,12 +825,12 @@ localeUrl[ca] = "memories/memoria-2023"
                 </div>
             </div>
         </div>
-        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"> 
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <picture class="u-images u-images--background">
                     <img src="{{'assets/images/memoria-2023/industria_orange.jpg'|theme}}">
                 </picture>
-            </div>
+            </div>           
         </div>
     </div>
 
@@ -840,7 +840,7 @@ localeUrl[ca] = "memories/memoria-2023"
     </div>
     <div class="u-mrb-m" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000">
         <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-grey">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 Calibramos el músculo inversor del tejido balear e identificamos nuevos nichos de  negocio
             {% else %}
                 Calibram el múscul inversor del teixit balear i identifiquem nous nínxols de negoci
@@ -854,14 +854,14 @@ localeUrl[ca] = "memories/memoria-2023"
                     i|empresa
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Aproxima el retorno de la inversión en tus segmentos de operaciones
                         {% else %}
-                            Aproxima el retorn de la inversió en els teus segments d’operacions
+                            Aproxima el retorn de la inversió en els teus segments d’operacions 
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
             </div>
             <svg style="opacity: 0.4; width:90%" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="iempresa" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-100 50 995.3 100" overflow="visible" xml:space="preserve">
                 <path fill="#FFFFFF" d="M393.8,549.4c12.8-11.7,25.8-23.7,38.2-35c-26.6-41.2-18.9-59.5,26.6-70.8c0-17.1,0-34.2,0-50.7
@@ -870,16 +870,16 @@ localeUrl[ca] = "memories/memoria-2023"
                 c45.9,9.5,54.2,29.1,27.9,65.9c13.5,15,25.3,28.1,36.4,40.4c40.7-27.3,59.9-19.2,71.3,26.8c17.4,0,35.1,0,52.4,0
                 C333.8,531.9,353.3,524,393.8,549.4z M228.5,424.1c-0.8-36.5,30.5-68.5,67.9-69.3c37.4-0.8,69.9,29.7,70.8,66.4
                 c0.9,36.8-29.9,68.1-67.9,69.1C261.9,491.4,229.3,460.9,228.5,424.1z"/>
-            </svg>
+            </svg>  
         </div>
         <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %} i|tópicos {% else %} i|tòpics {% endif %}, número 8
+                    {% if activeLocale == 'es' %} i|tópicos {% else %} i|tòpics {% endif %}, número 8
                     <br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">{% if this.site.code == 'es' %} Inversión {% else %} Inversió {% endif %}responsable</p>
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">{% if activeLocale == 'es' %} Inversión {% else %} Inversió {% endif %}responsable</p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/topics-8.jpg'|theme}}">
                 </picture>
@@ -888,7 +888,7 @@ localeUrl[ca] = "memories/memoria-2023"
         <div class="c-grid-items__item-alternative u-bg-color-text aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Músculo financiero e inversión responsable
                         <br/><br/>
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">Integrar la sostenibilidad en el propósito y gestión de la empresa de Balears abre, en estos momentos, múltiples y diversas puertas a la creación de valor a largo plazo. Una cuestión relevante ante la necesidad de reforzar la resiliencia y rearmar las estrategias económico-financieras después de un <i>shock</i> tan intenso como la última pandemia. </p><br/>
@@ -902,40 +902,40 @@ localeUrl[ca] = "memories/memoria-2023"
                 </div>
             </div>
         </div>
-        <div class="c-grid-items__item aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <div class="c-grid-items__item aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"> 
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %} i|negocios {% else %} i|negocis {% endif %}, número 6<br/><br/>
+                    {% if activeLocale == 'es' %} i|negocios {% else %} i|negocis {% endif %}, número 6<br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             ¿Por qué es un buen momento para invertir en sostenibilidad?
                         {% else %}
-                            Per què és un bon moment per invertir en sostenibilitat?
+                            Per què és un bon moment per invertir en sostenibilitat? 
                         {% endif %}
                     </p>
                 </div>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/negocis-6.jpg'|theme}}">
-                </picture>
-                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
-            </div>
+                </picture>  
+                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>  
+            </div>  
         </div>
         <div class="c-grid-items__item aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
                     Meeting<br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Músculo financiero e inversión responsable
                         {% else %}
-                            Múscul financer i inversió responsable
+                            Múscul financer i inversió responsable 
                         {% endif %}
                     </p>
                 </div>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/meeting_290623.jpg'|theme}}">
                 </picture>
-                <span class="c-grid-items__patro">{% if this.site.code == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
+                <span class="c-grid-items__patro">{% if activeLocale == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
                 <svg style="opacity: 1; width:25%; z-index:1" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="colonya" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                     x="0px" y="0px" viewBox="490 -880 595.3 441.9" overflow="visible" xml:space="preserve">
                     <g>
@@ -1098,7 +1098,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         </g>
                     </g>
                 </svg>
-            </div>
+            </div> 
         </div>
     </div>
     <div class="c-grid-items" style="grid-template-columns: 1fr 2fr;height: 390px;" data-aos="fade-up" data-aos-duration="1000">
@@ -1141,7 +1141,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         C885.3,536.3,871.3,550.4,857.3,562.2z"/>
                 </g>
             </svg>
-
+            
         </div>
         <div class="c-grid-items__item-alternative u-bg-color-primary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
@@ -1149,7 +1149,7 @@ localeUrl[ca] = "memories/memoria-2023"
                     i|rating
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Chequea y posiciona la <i>performance</i> económico-financiera de tu empresa
                         {% else %}
                             Testeja i posiciona la <i>performance</i> economicofinancera de la teva empresa
@@ -1193,7 +1193,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         <path fill="#FFFFFF" d="M382.2,444.3c0.2,0,0.4-0.1,0.5,0c0.1,0.1,0.2,0.4,0.3,0.6c-0.4,0-0.7,0-1.1,0
                             C382.1,444.7,382.1,444.5,382.2,444.3z"/>
                     </g>
-                </svg>
+                </svg>  
             </div>
         </div>
 </div>
@@ -1204,7 +1204,7 @@ localeUrl[ca] = "memories/memoria-2023"
     </div>
     <div class="u-mrb-m" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000">
         <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-grey">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 Evaluamos las relaciones comerciales de las islas con el resto del mundo
             {% else %}
                 Avaluam les relacions comercials de les illes amb la resta del món
@@ -1218,18 +1218,18 @@ localeUrl[ca] = "memories/memoria-2023"
                     i|exporta
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Explora la posición de 128 productos locales en 238 mercados del mundo
                         {% else %}
                             Explora la posició de 128 productes locals en 238 mercats del món
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}
-                    <span style="text-align: right; padding-left: 50px;">{% if this.site.code == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %} 
+                    <span style="text-align: right; padding-left: 50px;">{% if activeLocale == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
                 </span>
             </div>
-
+            
             <svg style="width:50%" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="goib" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-130 -850 995.3 100" overflow="visible" xml:space="preserve">
                 <g>
                     <path fill="#FFFFFF" d="M121.5,183.7c0-10.3,5.2-15.2,13.7-15.2c8.5,0,13.7,4.9,13.7,15.2c0,10.2-5.2,15.1-13.7,15.1
@@ -1303,7 +1303,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         </g>
                     </g>
                 </g>
-            </svg>
+            </svg> 
             <svg style="opacity: 0.3;" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="iexporta" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-100 50 995.3 100" overflow="visible" xml:space="preserve">
                 <g>
                     <path fill-rule="evenodd" fill="#FFFFFF" d="M409.4,403.4c-5-1.3-8-4.5-13.6-5.1c-2.9-17.2-10.5-29.9-17.9-42.6
@@ -1330,22 +1330,22 @@ localeUrl[ca] = "memories/memoria-2023"
                             c5.2-5,11.7-7.5,19.6-7.5c5.5,0,11.5,1.7,18,4.9l-6,12.4c-4.6-3-8.9-4.5-13-4.5c-6.9,0-11.6,4.5-13.9,13.6H384.6z"/>
                     </g>
                 </g>
-            </svg>
+            </svg>  
         </div>
         <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %} i|mercados {% else %} i|mercats {% endif %}, número 5
+                    {% if activeLocale == 'es' %} i|mercados {% else %} i|mercats {% endif %}, número 5
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Posición comercial exterior de Balears 2022
                         {% else %}
-                            Posició comercial exterior de les Balears 2022
+                            Posició comercial exterior de les Balears 2022 
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/mercats-5.jpg'|theme}}">
                 </picture>
@@ -1354,7 +1354,7 @@ localeUrl[ca] = "memories/memoria-2023"
         <div class="c-grid-items__item-alternative u-bg-color-secondary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Posición exportadora y flujos globales
                         <br/><br/>
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">Balears ha conseguido evadir las turbulencias que afectan a las cadenas globales de valor con una posición exportadora que diversifica al máximo la cesta de bienes y recompone la nómina de socios comerciales. Particularmente, la presencia exterior de los bienes agroalimentarios e industriales de las islas se resume en un <i>portfolio</i> de 169 socios comerciales a lo largo del mundo. </p><br/>
@@ -1368,12 +1368,12 @@ localeUrl[ca] = "memories/memoria-2023"
                 </div>
             </div>
         </div>
-        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"> 
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <picture class="u-images u-images--background">
                     <img src="{{'assets/images/memoria-2023/peces_lego2.jpg'|theme}}">
                 </picture>
-            </div>
+            </div>           
         </div>
     </div>
 
@@ -1383,7 +1383,7 @@ localeUrl[ca] = "memories/memoria-2023"
     </div>
     <div class="u-mrb-m" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000">
         <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-grey">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 Trazamos vías de progreso sobre las capacidades y activos del archipiélago
             {% else %}
                 Tracem vies de progrés sobre les capacitats i actius de l’arxipèlag
@@ -1397,18 +1397,18 @@ localeUrl[ca] = "memories/memoria-2023"
                     i|CIRCHOT
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Mide e impulsa el progreso circular de tu negocio hotelero
                         {% else %}
-                            Mesura i impulsa el progrés circular del teu negoci hoteler
+                            Mesura i impulsa el progrés circular del teu negoci hoteler 
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
             </div>
             <svg style="opacity: 0.5;" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="icirchot" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-100 50 995.3 100" overflow="visible" xml:space="preserve">
                 <g>
-
+	
                     <image width="221" height="252" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN0AAAD8CAYAAADzNKGJAAAACXBIWXMAAAsSAAALEgHS3X78AAAX
             jUlEQVR4nGJkGILg////ewe7qxkZGZ0HgTNGwWADDAwMAAAAAP//GlKZbihkNmqD0cw7zAADAwMA
             AAD//xoymW4kZjgYGM14wwgwMDAAAAAA//8aEpluJGc4GBjNeMMEMDAwAAAAAP//GvSZbjTDIcBo
@@ -1519,7 +1519,7 @@ localeUrl[ca] = "memories/memoria-2023"
             SUVORK5CYII=" transform="matrix(1 0 0 1 187 294.9)">
                 </image>
             </g>
-            </svg>
+            </svg>  
         </div>
         <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
@@ -1527,14 +1527,14 @@ localeUrl[ca] = "memories/memoria-2023"
                     i|palanca, número 7
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             ¿Por qué y cómo elevar la ambición circular de la planta hotelera balear?
                         {% else %}
-                            Per què i com elevar l’ambició circular de la planta hotelera balear?
+                            Per què i com elevar l’ambició circular de la planta hotelera balear? 
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/palanca-7.jpg'|theme}}">
                 </picture>
@@ -1543,7 +1543,7 @@ localeUrl[ca] = "memories/memoria-2023"
         <div class="c-grid-items__item-alternative u-bg-color-shade-400 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Circularidad hotelera y competitividad
                         <br/><br/>
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">La posición de destino líder en economía circular sigue abierta y está al alcance del archipiélago. Si como región queremos intentarlo, encontramos en la planta hotelera un gran aliado para iniciar este importante tránsito, de manera que apostamos por convertirla en el ‘laboratorio de circularidad’ de Balears. </p><br/>
@@ -1555,15 +1555,15 @@ localeUrl[ca] = "memories/memoria-2023"
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">Després de tres exercicis acompanyant l’avanç de l’actual model de negoci hoteler cap a aquest nou paradigma de producció i consum, sabem que, avui, les principals companyies de les illes ja estan percebent l’economia circular com una via de transformació al servei de la creació de més valor. </p>
                     {% endif %}
                 </div>
-
+                
             </div>
         </div>
-        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"> 
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
                     Meeting<br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Abriendo el tránsito circular
                         {% else %}
                             Obrint el trànsit circular
@@ -1573,12 +1573,12 @@ localeUrl[ca] = "memories/memoria-2023"
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/meeting_161023.jpg'|theme}}">
                 </picture>
-
+                
                 <div class="c-grid-items__bg u-bg-color-tertiary">
                     <a class="c-grid-items__plus" href="https://www.youtube.com/watch?v=RRm0v9sAguY" target="_blank" style="left:43% !important">+</a> <!-- crear clase -->
                 </div>
-
-                <span class="c-grid-items__patro" style="margin-left: 74%;">{% if this.site.code == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
+                
+                <span class="c-grid-items__patro" style="margin-left: 74%;">{% if activeLocale == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
                 <svg style="opacity: 1; width:15%; z-index:1" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="fehm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="500 -1240 841.9 595.3" overflow="visible" xml:space="preserve">
                     <g>
                         <g>
@@ -1700,7 +1700,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         </g>
                     </g>
                     </svg>
-            </div>
+            </div>           
         </div>
     </div>
     <div class="c-grid-items" style="grid-template-columns: 1fr 2fr;height: 390px;" data-aos="fade-up" data-aos-duration="1000">
@@ -1735,19 +1735,19 @@ localeUrl[ca] = "memories/memoria-2023"
                 </g>
             </g>
             </svg>
-
+            
         </div>
         <div class="c-grid-items__item-alternative u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Unidad de estrategia
                     {% else %}
                         Unitat d'estratègia
                     {% endif %}
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Sesión 2023/A/1 · Compañías hoteleras y tránsito circular
                         {% else %}
                             Sessió 2023/A/1 · Companyies hoteleres i trànsit circular
@@ -1765,17 +1765,17 @@ localeUrl[ca] = "memories/memoria-2023"
         <div class="c-grid-items__item-alternative u-bg-color-primary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %} i|talento {% else %} i|talent {% endif %}
+                    {% if activeLocale == 'es' %} i|talento {% else %} i|talent {% endif %}
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Sitúa los actuales desajustes en competencias del mercado laboral balear
                         {% else %}
-                            Situa els actuals desajustos en competències del mercat laboral balear
+                            Situa els actuals desajustos en competències del mercat laboral balear 
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
             </div>
             <svg style="opacity: 0.5;" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="icirchot" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="20 -90 995.3 100" overflow="visible" xml:space="preserve">
                 <g>
@@ -1806,7 +1806,7 @@ localeUrl[ca] = "memories/memoria-2023"
                     <path fill="#FFFFFF" d="M498.1,288.5c15.4,15.4,31.3,31.1,47.8,47.5c-32.5,0-64,0-96.1,0C466.1,320,482.1,304.3,498.1,288.5z"/>
                     <path fill="#FFFFFF" d="M623.1,162.4c0,32.6,0,64.2,0,95c-15.6-15.5-31.5-31.4-47.5-47.3C590.7,194.9,606.5,179,623.1,162.4z"/>
                 </g>
-            </svg>
+            </svg>  
         </div>
         <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
@@ -1814,14 +1814,14 @@ localeUrl[ca] = "memories/memoria-2023"
                     i|palanca, número 6
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Anticipando el talento para el tránsito hacia un sistema turístico circular
                         {% else %}
-                            Anticipant el talent per al trànsit cap a un sistema turístic circular
+                            Anticipant el talent per al trànsit cap a un sistema turístic circular 
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"  href="https://impulsabalears.org/es/sala-prensa/recursos#logotipos">{% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/palanca-6.jpg'|theme}}">
                 </picture>
@@ -1830,7 +1830,7 @@ localeUrl[ca] = "memories/memoria-2023"
         <div class="c-grid-items__item-alternative u-bg-color-shade-400 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Talento y tránsito circular
                         <br/><br/>
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">El mercado laboral es, sin duda, una de las esferas candidatas a verse más afectadas por el escenario disruptivo que anticipan las megatendencias globales, especialmente, las relacionadas con la tecnología y la transformación de los patrones de consumo y producción. En este sentido, entidades de reconocido prestigio internacional vaticinan que más de 100 millones de trabajadores en el mundo cambiarán de ocupación para ajustarse a las nuevas demandas del tejido productivo, de aquí a un horizonte temporal tan cercano como 2030.</p><br/>
@@ -1842,15 +1842,15 @@ localeUrl[ca] = "memories/memoria-2023"
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">Les Balears no són, per suposat, alienes a aquest escenari. De fet, l’èxit d’una nova aposta de desenvolupament regional, com és el trànsit cap a un sistema turístic circular, descansa, en un bon grau, en la capacitat de l’arxipèlag per dotar, assignar i aprofitar el talent. </p>
                     {% endif %}
                 </div>
-
+                
             </div>
         </div>
-        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"> 
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <picture class="u-images u-images--background">
                     <img src="{{'assets/images/memoria-2023/llibreria2.jpg'|theme}}">
                 </picture>
-            </div>
+            </div>           
         </div>
     </div>
 </div>
@@ -1858,17 +1858,17 @@ localeUrl[ca] = "memories/memoria-2023"
 <!--reN timeline-->
 <div class="o-wrapper o-wrapper--l u-pdt-xxl" id="{{ 'ren'|_ }}">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000"  style="padding-top: 100px;">
-        {% if this.site.code == 'es' %} Movimiento {% else %} Moviment {% endif %} re<sup>N</sup>
+        {% if activeLocale == 'es' %} Movimiento {% else %} Moviment {% endif %} re<sup>N</sup>
     </div>
     <section class="c-timeline js-c-timeline">
         <div class="container max-width-lg c-timeline__container">
           <div class="c-timeline__block">
             <div class="c-timeline__img c-timeline__img--picture">
             </div> <!-- c-timeline__img -->
-
+    
             <div class="c-timeline__content text-component">
                 <h2>
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Formulamos una visión-región 2050
                     {% else %}
                         Formulam una visió-regió 2050
@@ -1876,27 +1876,27 @@ localeUrl[ca] = "memories/memoria-2023"
                 </h2>
               <img src="{{'assets/images/memoria-2023/timeline/vision-region.png'|theme}}">
               <p class="color-contrast-medium">
-
-                {% if this.site.code == 'es' %}
-                    Proponemos apuntar a un futuro regenerativo para Balears que pone el foco del progreso en la naturaleza y las personas para alcanzar nuevas aspiraciones de bienestar.
+                
+                {% if activeLocale == 'es' %}
+                    Proponemos apuntar a un futuro regenerativo para Balears que pone el foco del progreso en la naturaleza y las personas para alcanzar nuevas aspiraciones de bienestar. 
                 {% else %}
                     Proposam apuntar cap a un futur regeneratiu per a les Balears que posa el focus del progrés en la natura i les persones per assolir noves aspiracions de benestar.
                 {% endif %}
               </p>
-
+    
               <div class="flex justify-between items-center">
-                <span class="c-timeline__date">7 {% if this.site.code == 'es' %} Marzo {% else %} Març {% endif %}</span>
+                <span class="c-timeline__date">7 {% if activeLocale == 'es' %} Marzo {% else %} Març {% endif %}</span>
               </div>
             </div> <!-- c-timeline__content -->
           </div> <!-- c-timeline__block -->
-
+    
           <div class="c-timeline__block">
             <div class="c-timeline__img c-timeline__img--movie">
             </div> <!-- c-timeline__img -->
-
+    
             <div class="c-timeline__content text-component">
               <h2>
-                {% if this.site.code == 'es' %}
+                {% if activeLocale == 'es' %}
                     Iniciamos el tránsito circular
                 {% else %}
                     Iniciam el trànsit circular
@@ -1904,52 +1904,52 @@ localeUrl[ca] = "memories/memoria-2023"
              </h2>
               <img src="{{'assets/images/memoria-2023/timeline/circle-economy.jpg'|theme}}">
               <p class="color-contrast-medium">
-                {% if this.site.code == 'es' %}
-                    Efectuamos una evaluación inicial del tránsito hacia un sistema turístico circular con Circle Economy y actores de las islas.
+                {% if activeLocale == 'es' %}
+                    Efectuamos una evaluación inicial del tránsito hacia un sistema turístico circular con Circle Economy y actores de las islas. 
                 {% else %}
-                    Efectuam una avaluació inicial del trànsit cap a un sistema turístic circular amb Circle Economy i actors de les illes.
+                    Efectuam una avaluació inicial del trànsit cap a un sistema turístic circular amb Circle Economy i actors de les illes. 
                 {% endif %}
             </p>
-
+              
               <div class="flex justify-between items-center">
-                <span class="c-timeline__date">23 {% if this.site.code == 'es' %} Marzo {% else %} Març {% endif %}</span>
+                <span class="c-timeline__date">23 {% if activeLocale == 'es' %} Marzo {% else %} Març {% endif %}</span>
               </div>
             </div> <!-- c-timeline__content -->
           </div> <!-- c-timeline__block -->
-
+    
           <div class="c-timeline__block">
             <div class="c-timeline__img c-timeline__img--picture">
             </div> <!-- c-timeline__img -->
-
+    
             <div class="c-timeline__content text-component u-bg-color-secondary">
-              <h2 style="color:var(--color-shade-0)">{% if this.site.code == 'es' %} Nueva plataforma {% else %} Nova plataforma {% endif %} re<sup>N</sup></h2>
+              <h2 style="color:var(--color-shade-0)">{% if activeLocale == 'es' %} Nueva plataforma {% else %} Nova plataforma {% endif %} re<sup>N</sup></h2>
               <img src="{{'assets/images/memoria-2023/timeline/reN.jpg'|theme}}">
               <p class="color-contrast-medium" style="color:var(--color-shade-0)">
-                re<sup>N</sup> ·
-                {% if this.site.code == 'es' %}
+                re<sup>N</sup> · 
+                {% if activeLocale == 'es' %}
                     Movimiento regenerativo para el futuro de Balears estrena espacio web diseñado para facilitar la gobernanza <i>multistakeholder</i> que demandan virajes estratégicos tan relevantes como el tránsito circular.  <br/>
                 {% else %}
-                    Moviment regeneratiu per al futur de les Balears estrena un espai web orientat a facilitar la governança <i>multistakeholder</i> que demanden viratges estratègics tan rellevants com el trànsit circular.
+                    Moviment regeneratiu per al futur de les Balears estrena un espai web orientat a facilitar la governança <i>multistakeholder</i> que demanden viratges estratègics tan rellevants com el trànsit circular.  
                 {% endif %}
-
+                
             </p>
-
+    
               <div class="flex justify-between items-center">
-                <span class="c-timeline__date">23 {% if this.site.code == 'es' %} Marzo {% else %} Març {% endif %}</span>
+                <span class="c-timeline__date">23 {% if activeLocale == 'es' %} Marzo {% else %} Març {% endif %}</span>
               </div>
             </div> <!-- c-timeline__content -->
           </div> <!-- c-timeline__block -->
-
+    
           <div class="c-timeline__block">
             <div class="c-timeline__img c-timeline__img--location">
             </div> <!-- c-timeline__img -->
-
+    
             <div class="c-timeline__content text-component">
               <h2>I Circular Innovation Hackathon</h2>
               <img src="{{'assets/images/memoria-2023/timeline/Hackathon_130423.jpg'|theme}}">
               <p class="color-contrast-medium">
-
-                {% if this.site.code == 'es' %}
+                    
+                {% if activeLocale == 'es' %}
                     200 estudiantes de grado superior dan soluciones a los retos presentados por Hotelbeds (<i>main partner</i>), Autovidal, Endesa, Estel Ingeniería y Obras, Hipercentro, Grupo Iberostar, Sampol Ingeniería y Obras y Tirme. <br/>
                     <a href="https://www.youtube.com/watch?v=ljO-qaaIPvA" target="_blank" class="c-line-animation c-line-animation--primary" style="float:right; color:var(--color-primary)">Video</a>
                 {% else %}
@@ -1957,22 +1957,22 @@ localeUrl[ca] = "memories/memoria-2023"
                     <a href="https://www.youtube.com/watch?v=ljO-qaaIPvA" target="_blank" class="c-line-animation c-line-animation--primary" style="float:right; color:var(--color-primary)">Vídeo</a>
                 {% endif %}
                 </p>
-
+    
               <div class="flex justify-between items-center">
                 <span class="c-timeline__date">20-22 Abril</span>
               </div>
             </div> <!-- c-timeline__content -->
           </div> <!-- c-timeline__block -->
-
+    
           <div class="c-timeline__block">
             <div class="c-timeline__img c-timeline__img--location">
             </div> <!-- c-timeline__img -->
-
+    
             <div class="c-timeline__content text-component">
-              <h2>Pinball {% if this.site.code == 'es' %} turístico {% else %} turístic {% endif %}</h2>
+              <h2>Pinball {% if activeLocale == 'es' %} turístico {% else %} turístic {% endif %}</h2>
               <img src="{{'assets/images/memoria-2023/timeline/pinball.jpg'|theme}}">
               <p class="color-contrast-medium">
-                {% if this.site.code == 'es' %}
+                {% if activeLocale == 'es' %}
                     Confirmamos que el tránsito hacia un sistema turístico circular no entiende de fronteras sectoriales invitando a los actores a descubrir cómo influyen en la formación del multiplicador turístico de Balears. <br/>
                     <a href="https://www.youtube.com/watch?v=k7BFpYS6NiM" target="_blank" class="c-line-animation c-line-animation--primary" style="float:right; color:var(--color-primary)">Video</a>
                 {% else %}
@@ -1980,34 +1980,34 @@ localeUrl[ca] = "memories/memoria-2023"
                     <a href="https://www.youtube.com/watch?v=k7BFpYS6NiM" target="_blank" class="c-line-animation c-line-animation--primary" style="float:right; color:var(--color-primary)">Vídeo</a>
                 {% endif %}
               </p>
-
+    
               <div class="flex justify-between items-center">
-                <span class="c-timeline__date">25 {% if this.site.code == 'es' %} Septiembre {% else %} Setembre {% endif %}</span>
+                <span class="c-timeline__date">25 {% if activeLocale == 'es' %} Septiembre {% else %} Setembre {% endif %}</span>
               </div>
             </div> <!-- c-timeline__content -->
           </div> <!-- c-timeline__block -->
-
+    
           <div class="c-timeline__block">
             <div class="c-timeline__img c-timeline__img--movie">
             </div> <!-- c-timeline__img -->
-
+    
             <div class="c-timeline__content text-component">
-              <h2>{% if this.site.code == 'es' %} Escaparate {% else %} Mostrador {% endif %} re<sup>N</sup></h2>
-              {% if this.site.code == 'es' %}
+              <h2>{% if activeLocale == 'es' %} Escaparate {% else %} Mostrador {% endif %} re<sup>N</sup></h2>
+              {% if activeLocale == 'es' %}
                 <img src="{{'assets/images/memoria-2023/timeline/escaparate.jpg'|theme}}">
               {% else %}
               <img src="{{'assets/images/memoria-2023/timeline/escaparate_ca.jpg'|theme}}">
                 {% endif %}
               <p class="color-contrast-medium">
-                {% if this.site.code == 'es' %}
-                    Sembramos la semilla del <i>hub</i> de iniciativas circulares de Balears, proyectando e inspirando a partes iguales la acción en los ámbitos que son prioritarios para el tránsito.
+                {% if activeLocale == 'es' %}
+                    Sembramos la semilla del <i>hub</i> de iniciativas circulares de Balears, proyectando e inspirando a partes iguales la acción en los ámbitos que son prioritarios para el tránsito. 
                 {% else %}
-                    Sembram la llavor del <i>hub</i> d’iniciatives circulars de les Balears, projectant i inspirant a parts iguals l’acció en els àmbits que són prioritaris per al trànsit.
+                    Sembram la llavor del <i>hub</i> d’iniciatives circulars de les Balears, projectant i inspirant a parts iguals l’acció en els àmbits que són prioritaris per al trànsit.  
                 {% endif %}
               </p>
-
+    
               <div class="flex justify-between items-center">
-                <span class="c-timeline__date">31 {% if this.site.code == 'es' %} Diciembre {% else %} Desembre {% endif %}</span>
+                <span class="c-timeline__date">31 {% if activeLocale == 'es' %} Diciembre {% else %} Desembre {% endif %}</span>
               </div>
             </div> <!-- c-timeline__content -->
           </div> <!-- c-timeline__block -->
@@ -2019,7 +2019,7 @@ localeUrl[ca] = "memories/memoria-2023"
 <!--Intervenciones-->
 <div class="o-wrapper o-wrapper--l u-pdt-xxl" id="{{ 'intervenciones'|_ }}" data-aos="fade-up" data-aos-duration="1000">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000"  style="padding-top: 100px; ">
-        {% if this.site.code == 'es' %}Dónde hemos estado {% else %}On hem estat{% endif %}
+        {% if activeLocale == 'es' %}Dónde hemos estado {% else %}On hem estat{% endif %}
     </div>
 
     <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
@@ -2030,7 +2030,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'ASINEM' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Nuevas perspectivas sectoriales
                         {% else %}
                             Noves perspectives sectorials
@@ -2049,7 +2049,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'Illeslex' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        V {% if this.site.code == 'es' %}Foro{% else %}Fòrum{% endif %} Illeslex
+                        V {% if activeLocale == 'es' %}Foro{% else %}Fòrum{% endif %} Illeslex
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2061,14 +2061,14 @@ localeUrl[ca] = "memories/memoria-2023"
             <div class="c-image-card__item">
                 <div class="c-image-card__bg-orange">
                     <div class="c-image-card__bg-orange--title">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Ayuntamiento de Pollença
                         {% else %}
                             Ajuntament de Pollença
                         {% endif %}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             VXL Feria de Artesanía de Pollença
                         {% else %}
                             XL Fira d'Artesania de Pollença
@@ -2130,10 +2130,10 @@ localeUrl[ca] = "memories/memoria-2023"
             <div class="c-image-card__item">
                 <div class="c-image-card__bg-orange">
                     <div class="c-image-card__bg-orange--title">
-                        {% if this.site.code == 'es' %}Cátedra{% else %}Càtedra{% endif %} del Mar-Iberostar
+                        {% if activeLocale == 'es' %}Cátedra{% else %}Càtedra{% endif %} del Mar-Iberostar
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Economía azul: reconocimiento y desarrollo
                         {% else %}
                             Economia blava: reconeixement i desenvolupament
@@ -2167,10 +2167,10 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'Marilles Foundation' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Relevancia del mar y la costa para la economía y el bienestar de los ciudadanos
                         {% else %}
-                            Rellevància del mar i la costa per a l'economia i el benestar dels ciutadans
+                            Rellevància del mar i la costa per a l'economia i el benestar dels ciutadans 
                         {% endif %}
                     </div>
                 </div>
@@ -2201,10 +2201,10 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'FUEIB' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Mejores habilidades, mejores trabajos, mejores vidas
                         {% else %}
-                            Millors habilitats, millors llocs de treball, millors vides
+                            Millors habilitats, millors llocs de treball, millors vides 
                         {% endif %}
                     </div>
                 </div>
@@ -2220,7 +2220,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'Foro El Económico' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             El impacto de la tecnología
                         {% else %}
                             L'impacte de la tecnologia
@@ -2239,7 +2239,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'Mallorca Diario' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             El turismo que viene
                         {% else %}
                             El turisme que ve
@@ -2258,7 +2258,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'SOIB' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             ¿Dónde está el acelerador del talento?
                         {% else %}
                             On és l'acceleador del talent
@@ -2277,7 +2277,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'CIFP Juníper Serra' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             El valor de la naturaleza
                         {% else %}
                             El valor de la naturalesa
@@ -2296,7 +2296,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'CIM & UNWTO' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             II Cumbre Destinos Sostenibles
                         {% else %}
                             II Cimera Destinacions Sostenibles
@@ -2315,7 +2315,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'FEBT' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Contribución sectorial del transporte por carretera a la competitividad global de Balears
                         {% else %}
                             Contribució sectorial del transport per carretera a la competitivitat global de les Balears
@@ -2334,7 +2334,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'SMAP' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Economía circular, repensando el progreso
                         {% else %}
                             Economia circular, repensant el progrés
@@ -2353,7 +2353,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'PalmaActiva' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Turismo sostenible
                         {% else %}
                             Turisme sostenible
@@ -2372,7 +2372,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'Parlament de les Illes Balears' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             ¿Qué significa el Estatuto para ti?
                         {% else %}
                             Què significa l'Estatut per a tu?
@@ -2406,7 +2406,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'MAPFRE' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             La economía circular y las inversiones sostenibles
                         {% else %}
                             L'economia circular i les inversions sostenibles
@@ -2425,7 +2425,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'CES Balears' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             La economía circular: ¿una vía de progreso para Balears?
                         {% else %}
                             L'economia circular: una via de progrés per a les Balears?
@@ -2444,7 +2444,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'UIB' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             La necesidad de impulsar la competitividad global sostenible de Balears
                         {% else %}
                             La necessitat d'impulsar la competitivitat global sostenible de les Balears
@@ -2463,7 +2463,7 @@ localeUrl[ca] = "memories/memoria-2023"
                         {{'GOIB' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Retos de la formación profesional en Balears
                         {% else %}
                             Reptes de la formació professional a les Balears
@@ -2479,14 +2479,14 @@ localeUrl[ca] = "memories/memoria-2023"
             <div class="c-image-card__item">
                 <div class="c-image-card__bg-orange">
                     <div class="c-image-card__bg-orange--title">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Ayuntamiento de Felanitx
                         {% else %}
                             Ajuntament de Felanitx
                         {% endif %}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Cuando la estabilidad de precios domina la escena
                         {% else %}
                             Quan l'estabilitat de preus domina l'escena
@@ -2505,13 +2505,13 @@ localeUrl[ca] = "memories/memoria-2023"
 <!-- SON IMPULSO -->
 <div class="o-wrapper o-wrapper--l u-pdt-xxl aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" id="{{ 'impulso'|_ }}">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000"  style="padding-top: 100px; margin-bottom:-70px !important; ">
-        {% if this.site.code == 'es' %}Son impulso {% else %}Són impuls {% endif %}
+        {% if activeLocale == 'es' %}Son impulso {% else %}Són impuls {% endif %}
     </div>
 
     <!-- PATRONAT -->
-
+    
     <div class="c-title--small-v2 c-title__h2 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top:100px;" id="{{ 'patronato'|_ }}">
-        {% if this.site.code == 'es' %}Patronato {% else %}Patronat {% endif %}
+        {% if activeLocale == 'es' %}Patronato {% else %}Patronat {% endif %}
     </div>
     <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
         <div class="c-image-card__card o-layout__item u-4/4@l u-1/2@m u-align-center">
@@ -2522,32 +2522,29 @@ localeUrl[ca] = "memories/memoria-2023"
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/patronat/CAEB.png'|theme}}">
                 <p class="c-image-card__item--title">Carmen Planas</p>
                 <p class="c-image-card__item--subtitle">
-
-                    {% if this.site.code == 'es' %}
-                        Confederación de Asociaciones Empresariales de Balears
+                    
+                    {% if activeLocale == 'es' %}
+                        Confederación de Asociaciones Empresariales de Balears 
                     {% else %}
                         Confederació d'Associacions Empresarials de les Balears
                     {% endif %}
                 </p>
             </div>
         </div>
-        <div class="c-image-card__card o-layout__item u-2/4@l u-1/2@m u-align-center">
+        <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center"></div>
+        <div class="c-image-card__card o-layout__item u-4/4@l u-1/2@m u-align-center">
             <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-top: 25px; font-size:20px;">
                 {{ 'Vicepresidenta'|_}}
             </div>
         </div>
-        <div class="c-image-card__card o-layout__item u-2/4@l u-1/2@m u-align-center">
-            <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-top: 25px; font-size:20px;">
-                {% if this.site.code == 'es' %}Secretario {% else %}Secretari {% endif %}
-            </div>
-        </div>
+        <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center"></div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/patronat/goib-francina.png'|theme}}">
                 <p class="c-image-card__item--title">Francina Armengol</p>
                 <p class="c-image-card__item--subtitle">Govern de les Illes Balears</p>
                 <p class="c-image-card__item--subtitle" style="font-size:13px;">Primer semestre</p>
-
+               
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
@@ -2555,19 +2552,13 @@ localeUrl[ca] = "memories/memoria-2023"
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/patronat/GOIB.jpg'|theme}}">
                 <p class="c-image-card__item--title">Margalida Prohens</p>
                 <p class="c-image-card__item--subtitle">Govern de les Illes Balears</p>
-                <p class="c-image-card__item--subtitle" style="font-size:13px;">{% if this.site.code == 'es' %}Segundo {% else %}Segon {% endif %} semestre</p>
+                <p class="c-image-card__item--subtitle" style="font-size:13px;">{% if activeLocale == 'es' %}Segundo {% else %}Segon {% endif %} semestre</p>
             </div>
         </div>
-        <div class="c-image-card__card o-layout__item u-2/4@l u-1/2@m u-align-center">
-            <div class="c-image-card__item" style="line-height: var(--line-height-l);">
-                <img class="c-image__rounded" src="{{'assets/images/memoria-2023/patronat/FIB.jpg'|theme}}">
-                <p class="c-image-card__item--title">Antoni Riera</p>
-                <p class="c-image-card__item--subtitle">Fundació Impulsa Balears</p>
-            </div>
-        </div>
+        <div class="c-image-card__card o-layout__item u-2/4@l u-1/2@m u-align-center"></div>
         <div class="c-image-card__card o-layout__item u-2/2@l u-1/2@m u-align-center">
             <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-top: 25px; font-size:20px;">
-                {% if this.site.code == 'es' %}Vocales {% else %}Vocals {% endif %}
+                {% if activeLocale == 'es' %}Vocales {% else %}Vocals {% endif %}
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
@@ -2694,7 +2685,7 @@ localeUrl[ca] = "memories/memoria-2023"
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/patronat/fehm.jpg'|theme}}">
                 <p class="c-image-card__item--title">María Frontera</p>
                 <p class="c-image-card__item--subtitle">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Federación Empresarial Hotelera de Mallorca
                     {% else %}
                         Federació Empresarial Hotelera de Mallorca
@@ -2971,19 +2962,19 @@ localeUrl[ca] = "memories/memoria-2023"
     </div>
     <!-- COMITÈ -->
     <div class="c-title--small-v2 c-title__h2 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px;" id="{{ 'comite'|_ }}">
-        {% if this.site.code == 'es' %}Comité ejecutivo {% else %}Comitè executiu {% endif %}
+        {% if activeLocale == 'es' %}Comité ejecutivo {% else %}Comitè executiu {% endif %}
     </div>
     <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
         <div class="c-image-card__card o-layout__item u-4/4@l u-1/2@m u-align-center">
         <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-bottom: 25px; font-size:20px;">
-            {% if this.site.code == 'es' %}Presidente {% else %}President {% endif %}
+            {% if activeLocale == 'es' %}Presidente {% else %}President {% endif %}
         </div>
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/comite/caeb.jpg'|theme}}">
                 <p class="c-image-card__item--title">Sergio Bertrán</p>
                 <p class="c-image-card__item--subtitle">
-                    {% if this.site.code == 'es' %}
-                        Confederación de Asociaciones Empresariales de Balears
+                    {% if activeLocale == 'es' %}
+                        Confederación de Asociaciones Empresariales de Balears 
                     {% else %}
                         Confederació d'Associacions Empresarials de les Balears
                     {% endif %}
@@ -2992,7 +2983,7 @@ localeUrl[ca] = "memories/memoria-2023"
         </div>
         <div class="c-image-card__card o-layout__item u-2/2@l u-1/2@m u-align-center">
             <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-top: 25px; font-size:20px;">
-                {% if this.site.code == 'es' %}Secretaria {% else %}Secretària {% endif %}
+                {% if activeLocale == 'es' %}Secretaria {% else %}Secretària {% endif %}
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-2/2@l u-1/2@m u-align-center">
@@ -3000,8 +2991,8 @@ localeUrl[ca] = "memories/memoria-2023"
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/comite/fehm.png'|theme}}">
                 <p class="c-image-card__item--title">María José Aguiló</p>
                 <p class="c-image-card__item--subtitle">
-
-                    {% if this.site.code == 'es' %}
+                    
+                    {% if activeLocale == 'es' %}
                         Federación Empresarial Hotelera de Mallorca
                     {% else %}
                         Federació Empresarial Hotelera de Mallorca
@@ -3011,7 +3002,7 @@ localeUrl[ca] = "memories/memoria-2023"
         </div>
         <div class="c-image-card__card o-layout__item u-2/2@l u-1/2@m u-align-center">
             <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-top: 25px; font-size:20px;">
-                {% if this.site.code == 'es' %}Vocales {% else %}Vocals {% endif %}
+                {% if activeLocale == 'es' %}Vocales {% else %}Vocals {% endif %}
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
@@ -3030,7 +3021,7 @@ localeUrl[ca] = "memories/memoria-2023"
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/comite/goib.png'|theme}}">
                 <p class="c-image-card__item--title">Antoni Costa</p>
                 <p class="c-image-card__item--subtitle">Govern de les Illes Balears</p>
-                <p class="c-image-card__item--subtitle" style="font-size:13px;">{% if this.site.code == 'es' %}Segundo {% else %}Segon {% endif %} semestre</p>
+                <p class="c-image-card__item--subtitle" style="font-size:13px;">{% if activeLocale == 'es' %}Segundo {% else %}Segon {% endif %} semestre</p>
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
@@ -3059,9 +3050,33 @@ localeUrl[ca] = "memories/memoria-2023"
         </div>
     </div>
 
+
+    <!-- DIRECCIÓN TÉCNICA-->
+    <div class="c-title--small-v2 c-title__h2 u-mrb-l" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px;" id="{{ 'direccion-tecnica'|_ }}">
+        {% if activeLocale == 'es' %}Dirección técnica {% else %}Direcció tècnica {% endif %}
+    </div>
+    <div class="c-description--v1" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000" style="text-align: justify;">
+        {% if activeLocale == 'es' %}
+            <p>La dirección técnica aporta la orientación conceptual y metodológica necesaria para desplegar con coherencia y solidez analítica la labor de la Fundación. Cuenta con el Dr. Antoni Riera Font, catedrático de Economía Aplicada, que cubre este espacio en el marco de un convenio de colaboración con la Universitat de les Illes Balears.  </p>
+        {% else %}
+            <p>La direcció tècnica aporta l’orientació conceptual i metodològica necessària per desplegar amb coherència i solidesa analítica la labor de la Fundació. Compta amb el Dr. Antoni Riera Font, catedràtic d’Economia Aplicada, que cobreix aquest espai en el marc d’un conveni de col·laboració amb la Universitat de les Illes Balears.</p>
+        {% endif %}
+    </div>
+    <div class="o-layout o-layout--gutter-l u-pdt-m" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m u-align-center"></div>
+        <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m u-align-center">
+            <div class="c-image-card__item" style="line-height: var(--line-height-l);">
+                <img class="c-image__rounded" src="{{'assets/images/memoria-2023/patronat/FIB.jpg'|theme}}">
+                <p class="c-image-card__item--title">Antoni Riera</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Director tècnico {% else %}Director tècnic {% endif %}</p>
+            </div>
+        </div>
+        <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m u-align-center"></div>
+    </div>
+
     <!--COLABORADORS-->
-    <div class="c-title--small-v2 c-title__h2 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px;" id="{{ 'colaboradores'|_ }}">
-        {% if this.site.code == 'es' %}Nuestra red de colaboradores {% else %}La nostra xarxa de col·laboradors {% endif %}
+    <div class="c-title--small-v2 c-title__h2 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px;" id="{{ 'colaboradores'|_ }}">        
+        {% if activeLocale == 'es' %}Nuestra red de colaboradores {% else %}La nostra xarxa de col·laboradors {% endif %}
     </div>
     <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
         <div class="c-image-card__card o-layout__item u-1/5@l u-1/2@m u-align-center">
@@ -3090,7 +3105,7 @@ localeUrl[ca] = "memories/memoria-2023"
             </div>
         </div>
 
-
+        
         <div class="c-image-card__card o-layout__item u-1/5@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="max-width: 150px; padding-top:60px;">
                 <img src="https://impulsabalears.org/storage/app/uploads/public/61b/1ad/32d/61b1ad32da653268495298.svg" alt="NB MEDIA">
@@ -3117,7 +3132,7 @@ localeUrl[ca] = "memories/memoria-2023"
             </div>
         </div>
 
-
+        
         <div class="c-image-card__card o-layout__item u-1/5@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="max-width: 120px; padding-top:40px;">
             </div>
@@ -3138,11 +3153,11 @@ localeUrl[ca] = "memories/memoria-2023"
             </div>
         </div>
     </div>
-
-
+    
+    
     <!--EQUIPO-->
     <div class="c-title--small-v2 c-title__h2 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px;" id="{{ 'equipo'|_ }}">
-        {% if this.site.code == 'es' %}Equipo {% else %}Equip {% endif %}
+        {% if activeLocale == 'es' %}Equipo {% else %}Equip {% endif %}
     </div>
     <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
@@ -3150,62 +3165,55 @@ localeUrl[ca] = "memories/memoria-2023"
         </div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
-                <img class="c-image__rounded" src="{{'assets/images/memoria-2023/patronat/FIB.jpg'|theme}}">
-                <p class="c-image-card__item--title">Antoni Riera</p>
-                <p class="c-image-card__item--subtitle">Director {% if this.site.code == 'es' %}técnico {% else %}tècnic {% endif %}</p>
-            </div>
-        </div>
-        <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
-            <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/equip/aina.jpg'|theme}}">
                 <p class="c-image-card__item--title">Aina M. Ripoll</p>
                 <p class="c-image-card__item--subtitle" style="line-height: var(--line-height-s) !important;">
-                    {% if this.site.code == 'es' %}
-                        Directora Unidad de inteligencia económica
+                    {% if activeLocale == 'es' %}
+                        Directora Unidad de inteligencia económica 
                     {% else %}
-                        Directora Unitat d'intel·ligència econòmica
+                        Directora Unitat d'intel·ligència econòmica 
                     {% endif %}
                 </p>
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
-
-        </div>
-        <div class="c-image-card__card o-layout__item u-1/5@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/equip/cosme.jpg'|theme}}">
                 <p class="c-image-card__item--title">Cosme Garcías</p>
-                <p class="c-image-card__item--subtitle">{% if this.site.code == 'es' %}Técnico {% else %}Tècnic {% endif %} analista</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Técnico {% else %}Tècnic {% endif %} analista</p>
             </div>
         </div>
-        <div class="c-image-card__card o-layout__item u-1/5@l u-1/2@m u-align-center">
+        <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
+
+        </div>
+        <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/equip/llorenc.jpg'|theme}}">
                 <p class="c-image-card__item--title">Llorenç Femenías</p>
-                <p class="c-image-card__item--subtitle">{% if this.site.code == 'es' %}Técnico {% else %}Tècnic {% endif %} analista</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Técnico {% else %}Tècnic {% endif %} analista</p>
             </div>
         </div>
-        <div class="c-image-card__card o-layout__item u-1/5@l u-1/2@m u-align-center">
+        <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/equip/laurac.jpg'|theme}}">
                 <p class="c-image-card__item--title">Laura Company</p>
-                <p class="c-image-card__item--subtitle">{% if this.site.code == 'es' %}Técnica {% else %}Tècnica {% endif %} analista</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Técnica {% else %}Tècnica {% endif %} analista</p>
             </div>
         </div>
-        <div class="c-image-card__card o-layout__item u-1/5@l u-1/2@m u-align-center">
+        <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/equip/xisco.jpg'|theme}}">
                 <p class="c-image-card__item--title">Xisco Lara</p>
-                <p class="c-image-card__item--subtitle">{% if this.site.code == 'es' %}Técnico {% else %}Tècnic {% endif %} analista</p>
-                <p class="c-image-card__item--subtitle" style="font-size:13px;">{% if this.site.code == 'es' %}Hasta junio {% else %}Fins juny {% endif %}</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Técnico {% else %}Tècnic {% endif %} analista</p>
+                <p class="c-image-card__item--subtitle" style="font-size:13px;">{% if activeLocale == 'es' %}Hasta junio {% else %}Fins juny {% endif %}</p>
             </div>
         </div>
-        <div class="c-image-card__card o-layout__item u-1/5@l u-1/2@m u-align-center">
+        <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/equip/laurag.jpg'|theme}}">
                 <p class="c-image-card__item--title">Laura Garau</p>
-                <p class="c-image-card__item--subtitle">{% if this.site.code == 'es' %}Técnica {% else %}Tècnic {% endif %} analista</p>
-                <p class="c-image-card__item--subtitle" style="font-size:13px;">{% if this.site.code == 'es' %}Hasta abril {% else %}Fins abril {% endif %}</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Técnica {% else %}Tècnic {% endif %} analista</p>
+                <p class="c-image-card__item--subtitle" style="font-size:13px;">{% if activeLocale == 'es' %}Hasta abril {% else %}Fins abril {% endif %}</p>
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
@@ -3222,7 +3230,7 @@ localeUrl[ca] = "memories/memoria-2023"
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/equip/esther.jpg'|theme}}">
                 <p class="c-image-card__item--title">Esther Dols</p>
-                <p class="c-image-card__item--subtitle">{% if this.site.code == 'es' %}Técnica informática {% else %}Tècnica informàtica {% endif %}</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Técnica informática {% else %}Tècnica informàtica {% endif %}</p>
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">

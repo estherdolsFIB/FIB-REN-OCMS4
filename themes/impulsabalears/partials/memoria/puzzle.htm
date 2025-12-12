@@ -1,0 +1,127 @@
+<style>
+    .c-puzzle-wrapper {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .c-puzzle-title {
+        background-color: #383a39;
+        color: white;
+        padding: 20px 40px;
+        font-weight: bold;
+        font-size: 18px;
+        text-transform: uppercase;
+        /*border-radius: 15px;*/
+        margin-bottom: 10px;
+    }
+
+    .c-puzzle-container {
+        display: flex;
+        width: 100%;
+        position: relative;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .c-puzzle-container--reverse {
+        flex-direction: row-reverse;
+    }
+
+    .c-puzzle__image {
+        width: 30%;
+        position: relative;
+        z-index: 1;
+    }
+
+    .c-puzzle__text {
+        width: 70%;
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .c-puzzle__content-wrapper {
+        background-color: white;
+        height: 100%;
+        width: 100%;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        /*border-radius: 15px;*/
+        border: 8px solid;
+    }
+
+    .c-puzzle__image-wrapper {
+        height: 100%;
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        /*border-radius: 15px;*/
+        border: 8px solid;
+    }
+
+    @media (max-width: 768px) {
+        .c-puzzle-title {
+            padding: 15px 30px;
+            font-size: 16px;
+        }
+
+        .c-puzzle-container,
+        .c-puzzle-container--reverse {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .c-puzzle__image,
+        .c-puzzle__text {
+            width: 100%;
+        }
+
+        .c-puzzle__content-wrapper {
+            padding: 30px;
+            border-width: 10px;
+        }
+
+        .c-puzzle__image-wrapper {
+            min-height: 250px;
+            border-width: 10px;
+        }
+    }
+</style>
+
+<div class="c-puzzle-wrapper">
+    {% if title %}
+    <div
+        class="c-puzzle-title"
+        style="background-color: {{ borderColor|default('#383A39') }};"
+    >
+        {{ title }}
+    </div>
+    {% endif %}
+
+    <div
+        class="c-puzzle-container {{ reverse == 'true' ? 'c-puzzle-container--reverse' : '' }}"
+    >
+        <!-- Image Piece -->
+        <div class="c-puzzle__image">
+            <div
+                class="c-puzzle__image-wrapper"
+                style="background-image: url('{{ image }}'); border-color: {{ borderColor|default('#383A39') }};"
+            ></div>
+        </div>
+
+        <!-- Text Piece -->
+        <div class="c-puzzle__text">
+            <div
+                class="c-puzzle__content-wrapper"
+                style="border-color: {{ borderColor|default('#383A39') }};"
+            >
+                {{ content|raw }}
+            </div>
+        </div>
+    </div>
+</div>

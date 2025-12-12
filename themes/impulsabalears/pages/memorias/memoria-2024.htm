@@ -10,19 +10,19 @@ localeUrl[ca] = "memories/memoria-2024"
 <div class="u-position-relative c-banner-memories u-flex u-flex-middle" style="background: rgb(205,91,28,0.3);">
     <video class="u-images u-images--background-video" src="{{'assets/images/videos/swing3.mp4'|theme}}" autoplay="true" muted="true" loop="true">
     </video>
-
+    
     <div class="o-wrapper o-wrapper--l u-pdv-xxh">
         <div class="u-color-shade-0 c-banner-heading__title u-mrb-xl" style="font-size:90px;">
-            {% if this.site.code == 'es' %}Memoria 2024{% else %}Memòria 2024{% endif %}</div>
+            {% if activeLocale == 'es' %}Memoria 2024{% else %}Memòria 2024{% endif %}</div> 
            <div class="u-color-shade-0 c-banner-heading__subitems u-mrb-xl" style="font-size:50px;">
-                {% if this.site.code == 'es' %}
+                {% if activeLocale == 'es' %}
                     10 años creando valor compartido
                 {% else %}
                     10 anys creant  valor compartit
                 {% endif %}
-            </div>
+            </div> 
            <div class="u-align-center u-align-left@m">
-                <a class="c-btn--primary c-btn--big u-uppercase u-mrt-s u-mrt-xxxl@m" target="_blank" href="{% if this.site.code == 'es' %} https://impulsabalears.org/pdf/general/memoria_2024.pdf {% else %} https://impulsabalears.org/pdf/general/memoria_2024_ca.pdf {% endif %}" tabindex="-1">{% if this.site.code == 'es' %} Descargar {% else %} Descarregar {% endif %}</a>
+                <a class="c-btn--primary c-btn--big u-uppercase u-mrt-s u-mrt-xxxl@m" target="_blank" href="{% if activeLocale == 'es' %} https://impulsabalears.org/pdf/general/memoria_2024.pdf {% else %} https://impulsabalears.org/pdf/general/memoria_2024_ca.pdf {% endif %}" tabindex="-1">{% if activeLocale == 'es' %} Descargar {% else %} Descarregar {% endif %}</a>
             </div>
             <a href="#{{ 'presentacion'|_ }}">
             <div class="u-align-center" style="position: absolute; left: calc(50% - 80px); bottom:2px;width: 80px;">
@@ -39,10 +39,10 @@ localeUrl[ca] = "memories/memoria-2024"
 <!-- PRESENTACIÓN -->
 <div class="o-wrapper o-wrapper--l u-pdt-xxl" id="{{ 'presentacion'|_ }}">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000"  style="padding-top: 100px;">
-        {% if this.site.code == 'es' %} Presentación {% else %} Presentació {% endif %}
-    </div>
+        {% if activeLocale == 'es' %} Presentación {% else %} Presentació {% endif %}
+    </div>    
     <div class="c-description--v1" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000" style="text-align: justify;">
-        {% if this.site.code == 'es' %}
+        {% if activeLocale == 'es' %}
             <p>
                 Com un niño o niña que disfruta sobre un columpio, con ilusión y cogiendo cada vez más impulso para llegar más lejos. Así hemos afrontado y celebrado nuestro décimo aniversario este año en IMPULSA BALEARS. Decidimos elegir esta imagen para ilustrar esta década porque en la Fundación trabajamos para alinear capacidades, vencer inercias, y contribuir a elevar las aspiraciones de progreso y bienestar de nuestra sociedad. Y lo hacemos desde un proyecto cuyo resultado es incremental y progresivo.
                 <br>
@@ -50,35 +50,35 @@ localeUrl[ca] = "memories/memoria-2024"
                 <br>
                 <br>Por ello, el proyecto fundacional se planificó con una ambición clara: facilitar y acelerar la transformación productiva para garantizar mayores niveles de bienestar a la sociedad de Balears. Desde entonces, la Fundación ha consolidado su trayectoria y se ha convertido en un referente regional en la creación de valor compartido, siendo pionera en la integración de vectores como la inteligencia económica y la dinámica colaborativa en la toma de decisiones de los actores públicos y privados de las islas.
             </p>
-
+            
             <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-primary" style="margin-left: 70px; font-size: 20px; font-weight: 600;">Sentimos una gran satisfacción al ver que hace diez años dibujamos una hoja de ruta, a la que, a lo largo de este tiempo, se han sumado más y diversos actores. Así, hemos conseguido ejercer un impacto positivo y transformador sobre el territorio, lo que ahora nos permite, además, abrir nuevas etapas en nuestra trayectoria</p>
-
+            
             <p>
-                <br>Hoy en día, IMPULSA BALEARS cuenta con el apoyo de 65 patronos, que representan el 18,8% del producto interior bruto del archipiélago. Una masa crítica que no solo ha permitido desplegar actuaciones en torno a nuestras cinco iniciativas estratégicas, sino que actúa como tractor de nuevas propuestas estratégicas y proyectos piloto sobre el terreno.
+                <br>Hoy en día, IMPULSA BALEARS cuenta con el apoyo de 65 patronos, que representan el 18,8% del producto interior bruto del archipiélago. Una masa crítica que no solo ha permitido desplegar actuaciones en torno a nuestras cinco iniciativas estratégicas, sino que actúa como tractor de nuevas propuestas estratégicas y proyectos piloto sobre el terreno. 
                 <br>
-                <br>Una labor que se ha materializado en la creación de un marco específico, coherente y completo, que empezó poniendo sobre la mesa el paradigma de la competitividad global para Balears y ha terminado perfilando y abriendo nuevas vías de progreso, como la economía circular, convertida ahora en un verdadero principio estratégico del cambio hacia el futuro al que apuntamos desde IMPULSA BALEARS: un futuro regenerativo.
+                <br>Una labor que se ha materializado en la creación de un marco específico, coherente y completo, que empezó poniendo sobre la mesa el paradigma de la competitividad global para Balears y ha terminado perfilando y abriendo nuevas vías de progreso, como la economía circular, convertida ahora en un verdadero principio estratégico del cambio hacia el futuro al que apuntamos desde IMPULSA BALEARS: un futuro regenerativo. 
                 <br>
                 <br>Así, empezamos el ejercicio presentando la nueva actualización del índice de competitividad global, que pone de manifiesto que debemos redoblar esfuerzos en materia de eficiencia, innovación y sostenibilidad para mejorar nuestra posición y cumplir, sobre todo, con el proyecto que demanda el entorno europeo. En una muestra clara del impacto transformador de la Fundación, unos meses después, el Patronato emitió la Declaración para el impulso de la productividad en Balears, en un decidido intento de provocar un punto de inflexión en la estrategia competitiva del archipiélago que permita fijar nuevos objetivos de progreso y bienestar a la sociedad.
                 <br>
                 <br>
             </p>
             <div style="width: 100%; margin-top: 10px;"><center><img src="{{'assets/images/memoria-2024/meetingX-gran.jpg'|theme}}" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 8px 8px 0px;" class="fr-fic fr-dii"></center><span style="color:var(--color-text); font-size: var(--font-size-ms);">10º Aniversario · 26 de septiembre</span></div>
-
+            
             <br>
             <p>
-                En este sentido, seguimos dedicando esfuerzos a generar nuevas soluciones de inteligencia económica y dotar espacios de dinámicas de trabajo orientadas a avanzar en la articulación de la Estrategia del tránsito hacia un sistema turístico circular. Una apuesta de desarrollo regional en toda regla, a nuestra manera de entender, válida y muy interesante para seguir prosperando, asegurando el necesario equilibrio entre economía, sociedad y medio ambiente. Así las cosas, cerramos el ejercicio inmersos en la elaboración del que será el primer <i>roadmap</i> circular de Balears, apoyados en el Movimiento re<sup>N</sup> como principal herramienta de gobernanza de los actores en tiempo real y sobre el territorio.
+                En este sentido, seguimos dedicando esfuerzos a generar nuevas soluciones de inteligencia económica y dotar espacios de dinámicas de trabajo orientadas a avanzar en la articulación de la Estrategia del tránsito hacia un sistema turístico circular. Una apuesta de desarrollo regional en toda regla, a nuestra manera de entender, válida y muy interesante para seguir prosperando, asegurando el necesario equilibrio entre economía, sociedad y medio ambiente. Así las cosas, cerramos el ejercicio inmersos en la elaboración del que será el primer <i>roadmap</i> circular de Balears, apoyados en el Movimiento re<sup>N</sup> como principal herramienta de gobernanza de los actores en tiempo real y sobre el territorio. 
                 <br>
                 <br>Todo ello, dejando espacio a las inquietudes de nuestros patronos, colaboradores y aliados, que en este décimo aniversario nos han llevado a desplegar nuevas actuaciones en materia de productividad y valor a largo plazo, inversión extranjera y especialización productiva, <i>branding</i> e internacionalización de productos y servicios con sello balear, integración de criterios ESG en las estrategias corporativas, innovación turística y aprovechamiento del talento, entre otras.<br>
-                <br>
-                Hoy, diez años después de nuestro nacimiento, celebramos el viaje apasionante que emprendimos con gratitud y satisfechos de los hitos alcanzados. Y, eso sí, seguimos cogiendo impulso con la misma ilusión con la que empezamos.
+                <br> 
+                Hoy, diez años después de nuestro nacimiento, celebramos el viaje apasionante que emprendimos con gratitud y satisfechos de los hitos alcanzados. Y, eso sí, seguimos cogiendo impulso con la misma ilusión con la que empezamos. 
                 <br>
                 <br>¡Gracias por formar parte de nuestra historia y hacer crecer este proyecto fundacional!
             </p>
-
+            
             <p>
                 <br>
             </p>
-
+            
             <p style="text-align:right;">El Patronato</p>
         {% else %}
         <p>
@@ -86,47 +86,47 @@ localeUrl[ca] = "memories/memoria-2024"
             <br>
             <br>IMPULSA BALEARS va néixer el 26 de setembre de 2014, per mà de la CAEB, el Govern de les Illes Balears i la FEHM, i el compromís de 18 empreses que s’incorporaren al Patronat en els primers mesos. En aquell moment, ja s’anticipaven reptes per mantenir l’arxipèlag entre les regions europees més avançades, per tal com s’evidenciava una pèrdua continua de posicions de les illes en els principals rànquings europeus, no només en termes de competitivitat i els seus determinants, sinó també en matèria de prosperitat.
             <br>
-            <br>Per això, el projecte fundacional es va planificar amb una ambició clara: facilitar i accelerar la transformació productiva per garantir majors nivells de benestar a la societat de les Balears. Des d’aleshores, la Fundació ha consolidat la seva trajectòria i s’ha convertit en un referent regional en la creació de valor compartit, sent pionera en la integració de vectors com la intel·ligència econòmica i la dinàmica col·laborativa en la presa de decisions dels actors públics i privats de les illes.
+            <br>Per això, el projecte fundacional es va planificar amb una ambició clara: facilitar i accelerar la transformació productiva per garantir majors nivells de benestar a la societat de les Balears. Des d’aleshores, la Fundació ha consolidat la seva trajectòria i s’ha convertit en un referent regional en la creació de valor compartit, sent pionera en la integració de vectors com la intel·ligència econòmica i la dinàmica col·laborativa en la presa de decisions dels actors públics i privats de les illes. 
         </p>
-
+        
         <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-primary" style="margin-left: 70px; font-size: 20px; font-weight: 600;">Sentim una gran satisfacció quan veiem que fa deu anys dibuixàrem un full de ruta, al qual, al llarg d’aquest temps, s’hi han sumat més i diversos actors. Així, hem aconseguit exercir un impacte positiu i transformador sobre el territori que ara ens permet, a més, obrir etapes noves a la nostra trajectòria</p>
-
+        
         <p>
-            <br>En aquests moments, IMPULSA BALEARS compta amb el suport de 65 patrons, que representen el 18,8% del producte interior brut de l’arxipèlag. Una massa crítica que no només ha permès desplegar actuacions al voltant de les nostres cinc iniciatives estratègiques, sinó que actua com a tractor de noves propostes estratègiques i projectes pilot sobre el terreny.
+            <br>En aquests moments, IMPULSA BALEARS compta amb el suport de 65 patrons, que representen el 18,8% del producte interior brut de l’arxipèlag. Una massa crítica que no només ha permès desplegar actuacions al voltant de les nostres cinc iniciatives estratègiques, sinó que actua com a tractor de noves propostes estratègiques i projectes pilot sobre el terreny.  
             <br>
-            <br>Una labor que s’ha materialitzat en la creació d’un marc específic, coherent i complet per prendre noves decisions que va començar posant sobre la taula el paradigma de la competitivitat global per a les Balears i ha acabat perfilant i obrint noves vies de progrés, com l’economia circular, convertida ara en un vertader principi estratègic del canvi cap al futur que des d’IMPULSA BALEARS apuntam: un futur regeneratiu.
+            <br>Una labor que s’ha materialitzat en la creació d’un marc específic, coherent i complet per prendre noves decisions que va començar posant sobre la taula el paradigma de la competitivitat global per a les Balears i ha acabat perfilant i obrint noves vies de progrés, com l’economia circular, convertida ara en un vertader principi estratègic del canvi cap al futur que des d’IMPULSA BALEARS apuntam: un futur regeneratiu. 
             <br>
-            <br>Així, vàrem començar aquest exercici presentant la nova actualització de l’índex de competitivitat global, que posa de manifest la necessitat de redoblar esforços en matèria d’eficiència, innovació i sostenibilitat per tal de millorar la nostra posició i complir, sobretot, amb el projecte que demana l’entorn europeu. En una mostra clara de l’impacte transformador de la Fundació, uns mesos després, el Patronat va emetre la Declaració per a l’impuls de la productivitat de les Balears, en un intent decidit de provocar un punt d’inflexió en l’estratègia competitiva de l’arxipèlag que permetés fixar nous objectius de progrés i benestar a la nostra societat.
+            <br>Així, vàrem començar aquest exercici presentant la nova actualització de l’índex de competitivitat global, que posa de manifest la necessitat de redoblar esforços en matèria d’eficiència, innovació i sostenibilitat per tal de millorar la nostra posició i complir, sobretot, amb el projecte que demana l’entorn europeu. En una mostra clara de l’impacte transformador de la Fundació, uns mesos després, el Patronat va emetre la Declaració per a l’impuls de la productivitat de les Balears, en un intent decidit de provocar un punt d’inflexió en l’estratègia competitiva de l’arxipèlag que permetés fixar nous objectius de progrés i benestar a la nostra societat. 
             <br>
             <br>
         </p>
         <div style="width: 100%; margin-top: 10px;"><center><img src="{{'assets/images/memoria-2024/meetingX-gran.jpg'|theme}}" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 8px 8px 0px;" class="fr-fic fr-dii"></center><span style="color:var(--color-text); font-size: var(--font-size-ms);">10è Aniversari · 26 de setembre</span></div>
-
+        
         <br>
         <p>
-            En aquest sentit, hem seguit dedicant esforços a generar noves solucions d’intel·ligència econòmica i dotar espais de dinàmiques de treball orientades a avançar en l’articulació i desplegament de l’Estratègia de trànsit cap a un sistema turístic circular a les Balears. Una aposta de desenvolupament regional en tota regla, a la nostra manera d’entendre-la, vàlida i molt interessant per seguir prosperant assegurant l’equilibri necessari entre economia, societat i medi ambient. Així les coses, tancam l’exercici immersos en l’elaboració del que serà el primer <i>roadmap</i> circular de les Balears, servint-nos del Moviment re<sup>N</sup> com a principal eina de governança dels actors en temps real i sobre el territori.
+            En aquest sentit, hem seguit dedicant esforços a generar noves solucions d’intel·ligència econòmica i dotar espais de dinàmiques de treball orientades a avançar en l’articulació i desplegament de l’Estratègia de trànsit cap a un sistema turístic circular a les Balears. Una aposta de desenvolupament regional en tota regla, a la nostra manera d’entendre-la, vàlida i molt interessant per seguir prosperant assegurant l’equilibri necessari entre economia, societat i medi ambient. Així les coses, tancam l’exercici immersos en l’elaboració del que serà el primer <i>roadmap</i> circular de les Balears, servint-nos del Moviment re<sup>N</sup> com a principal eina de governança dels actors en temps real i sobre el territori. 
             <br>
             <br>Tot plegat, deixant espai a les inquietuds dels nostres patrons, col·laboradors i aliats, que en aquest desè aniversari ens han dut a desplegar noves actuacions en matèria de productivitat i valor a llarg termini, inversió estrangera i especialització productiva, <i>branding</i> i internacionalització dels productes i serveis amb segell local, integració de criteris ESG a les estratègies corporatives, innovació turística i aprofitament del talent, entre d’altres.<br>
             <br>
-            Amb tot, avui, deu anys després del nostre naixement, celebram, el viatge apassionant que vàrem emprendre amb gratitud i satisfets de les fites assolides. I, això sí, seguim agafant impuls amb la mateixa il·lusió de quan vàrem començar.
+            Amb tot, avui, deu anys després del nostre naixement, celebram, el viatge apassionant que vàrem emprendre amb gratitud i satisfets de les fites assolides. I, això sí, seguim agafant impuls amb la mateixa il·lusió de quan vàrem començar.  
             <br>
             <br>Gràcies per formar part de la nostra història i fer créixer aquest projecte fundacional!
         </p>
-
+        
         <p>
             <br>
         </p>
-
+            
             <p style="text-align:right;">El Patronat</p>
         {% endif %}
-
+        
     </div>
 </div>
 
 <!-- DESTACADOS  -->
 <div class="o-wrapper o-wrapper--l u-pdt-xxl" id="{{ 'sobre'|_ }}">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px;">
-        {% if this.site.code == 'es' %}
+        {% if activeLocale == 'es' %}
             10 años creando valor compartido
         {% else %}
             10 anys creant valor compartit
@@ -134,7 +134,7 @@ localeUrl[ca] = "memories/memoria-2024"
     </div>
 
     <div class="c-description--v1" data-aos-delay="300">
-        {% if this.site.code == 'es' %}
+        {% if activeLocale == 'es' %}
             <p>Nuestra misión, desde nuestro nacimiento, es facilitar la toma de decisiones de los actores regionales en sus respectivos procesos de reformulación estratégica y contribuir, de este modo, al impulso de la competitividad global de Balears.</p>
         {% else %}
             <p>La nostra missió, des del nostre naixement, és facilitar la presa de decisions dels actors regionals en els seus processos de reformulació estratègica i contribuir, d’aquesta manera, a l’impuls de la competitivitat global de les Balears.</p>
@@ -145,9 +145,9 @@ localeUrl[ca] = "memories/memoria-2024"
             <div class="c-courses_item">
                 <span href="#" class="c-courses-item_link">
                 <div class="c-courses-item_bg"></div>
-
+    
                 <div class="c-courses-item_title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                     Damos respuesta a los desafíos globales en clave balear<br/><br/>
                     {% else %}
                         Donam resposta als desafiaments globals en clau balear<br/><br/>
@@ -158,9 +158,9 @@ localeUrl[ca] = "memories/memoria-2024"
             <div class="c-courses_item">
                 <span href="#" class="c-courses-item_link">
                 <div class="c-courses-item_bg"></div>
-
+    
                 <div class="c-courses-item_title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Creamos soluciones de inteligencia económica orientadas a incrementar la base de conocimiento estratégico de los actores de las islas
                     {% else %}
                         Cream solucions d’intel·ligència econòmica orientades a incrementar la base de coneixement estratègic dels actors de les illes
@@ -171,9 +171,9 @@ localeUrl[ca] = "memories/memoria-2024"
             <div class="c-courses_item">
                 <span href="#" class="c-courses-item_link">
                 <div class="c-courses-item_bg"></div>
-
+    
                 <div class="c-courses-item_title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Forjamos un liderazgo positivo capaz de agilizar las transformaciones esenciales que rondan el archipiélago<br/><br/>
                     {% else %}
                         Forjam un lideratge positiu capaç d’agilitzar les transformacions essencials que ronden l’arxipèlag<br/><br/>
@@ -184,9 +184,9 @@ localeUrl[ca] = "memories/memoria-2024"
             <div class="c-courses_item">
                 <span href="#" class="c-courses-item_link">
                 <div class="c-courses-item_bg"></div>
-
+    
                 <div class="c-courses-item_title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Establecemos espacios y dinámicas de colaboración para que los actores formulen visiones de futuro sistémicas y nuevas guías para la acción
                     {% else %}
                         Establim espais i dinàmiques de col·laboració perquè els actors formulin visions de futur sistèmiques i noves guies per a l’acció
@@ -201,42 +201,42 @@ localeUrl[ca] = "memories/memoria-2024"
 <!--CIFRAS-->
 <div class="o-wrapper o-wrapper--l u-pdt-xxl" id="{{ 'cifras'|_ }}">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 30px;">
-        {% if this.site.code == 'es' %}
+        {% if activeLocale == 'es' %}
             Actualizamos marcadores
         {% else %}
             Actualitzam marcadors
         {% endif %}
     </div>
-
+    
     <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 40px;">
         <div class="c-image-card__card o-layout__item u-1/2@l u-1/2@m u-align-center" data-aos="fade-up" data-aos-duration="1000">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 <img src="{{'assets/images/memoria-2024/xifres/xifres_1_ES.svg'|theme}}" style="width: 85%;">
             {% else %}
                 <img src="{{'assets/images/memoria-2024/xifres/xifres_1_CA.svg'|theme}}" style="width: 85%;">
             {% endif %}
         </div>
         <div class="c-image-card__card o-layout__item u-1/2@l u-1/2@m u-align-center">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 <img src="{{'assets/images/memoria-2024/xifres/xifres_2_ES.svg'|theme}}" style="width: 85%;">
             {% else %}
                 <img src="{{'assets/images/memoria-2024/xifres/xifres_2_CA.svg'|theme}}" style="width: 85%;">
             {% endif %}
         </div>
         <div class="c-image-card__card o-layout__item u-2/2@l u-1/2@m u-align-center">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 <img src="{{'assets/images/memoria-2024/xifres/xifres_3_ES.svg'|theme}}" style="width: 90%;">
             {% else %}
                 <img src="{{'assets/images/memoria-2024/xifres/xifres_3_CA.svg'|theme}}" style="width: 90%;">
             {% endif %}
         </div>
-    </div>
+    </div>  
 </div>
 
 
 <div class="o-wrapper o-wrapper--l u-pdt-xxl" id="{{ 'iniciativas'|_ }}" data-aos="fade-up" data-aos-duration="1000" style="margin-top: 80px;">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
-        {% if this.site.code == 'es' %} Nuestra actuación {% else %} La nostra actuació {% endif %}
+        {% if activeLocale == 'es' %} Nuestra actuación {% else %} La nostra actuació {% endif %}
     </div>
 
     <!-- IE 1 -->
@@ -245,12 +245,12 @@ localeUrl[ca] = "memories/memoria-2024"
     </div>
     <div class="u-mrb-m" data-aos-delay="300">
         <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-grey">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 Monitorizamos la posición de las islas en el entramado regional europeo
             {% else %}
                 Monitoritzam la posició de les illes en l'entramat regional europeu
             {% endif %}
-
+            
         </p>
     </div>
     <div class="c-grid-items" data-aos="fade-up" data-aos-duration="1000">
@@ -260,41 +260,41 @@ localeUrl[ca] = "memories/memoria-2024"
                     i|ICG
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Posiciona Balears en el <i>ranking</i> de competitividad global de las 234 regiones de la UE-27
                         {% else %}
                             Posiciona les Balears en el rànquing de competitivitat global de les 234 regions de la UE-27
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
             </div>
             <svg style="opacity: 0.5; width:80%" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="icircular" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-100 -320 995.3 100" overflow="visible" xml:space="preserve">
             <g>
                   <path d="M267.83,10.91l-16.06-9.34-2.58,14.82C166.64-23.26,67.58,11.52,27.94,94.08c-16.94,35.28-20.86,75.42-11.05,113.31l-16.88-.36,6.09,17.6c25.06,71.85,92.46,120.3,168.56,121.16h2.07c99.22.38,179.96-79.74,180.34-178.96.25-64.18-33.77-123.62-89.23-155.93ZM185.23,141.98c-2.94-1.18-6.07-1.8-9.24-1.81-13.93.03-25.22,11.31-25.24,25.24,0,1.44.15,2.87.41,4.28-12.12,8.08-24.98,15-38.41,20.65-3.36-7.96-5.11-16.5-5.16-25.14-.15-36.84,29.59-66.82,66.42-66.97,13.52-.06,26.74,4,37.91,11.63-7.9,11.51-16.85,22.26-26.74,32.11h.05ZM100.98,124.69l-4.34,9.45-23.44-10.74,4.23-9.45,23.54,10.74ZM84.25,100.37c0-8.1,6.56-14.66,14.66-14.66s14.66,6.56,14.66,14.66-6.56,14.66-14.66,14.66-14.66-6.56-14.66-14.66h0ZM93.18,182.97l-25.5,3.87-1.55-10.33,25.5-3.87,1.55,10.33ZM76.66,137.34c8.1.03,14.64,6.62,14.61,14.71-.03,8.1-6.62,14.64-14.71,14.61-8-.03-14.49-6.46-14.61-14.45,0-8.1,6.56-14.66,14.66-14.66.02,0,.03,0,.05,0v-.21ZM70.06,202.9c2.23-7.75,10.32-12.23,18.08-10,2.4.69,4.58,1.98,6.34,3.76-8.01,2.6-16.17,4.75-24.42,6.45v-.21ZM133.76,68.68c0-8.1,6.56-14.66,14.66-14.66s14.66,6.56,14.66,14.66-6.56,14.66-14.66,14.66-14.66-6.56-14.66-14.66h0ZM171.09,54.17h10.33v25.81h-10.33v-25.81ZM204.95,82.51c-8.1.03-14.68-6.51-14.71-14.61-.03-8.1,6.51-14.68,14.61-14.71,8.1-.03,14.68,6.51,14.71,14.61,0,.02,0,.03,0,.05,0,8.08-6.53,14.63-14.61,14.66ZM108.41,18.08c18.09-8.56,37.64-13.64,57.61-14.97.56-.13,1.1-.34,1.6-.62h2.74v25.4h10.33V2.49h6.45c.61.28,1.25.48,1.91.62,20.76,1.34,41.05,6.8,59.68,16.06v.72c-2.27,13.38-5.73,26.52-10.33,39.29-36.98-21.06-82.19-21.61-119.67-1.45l-21.58-33.81c3.72-2.07,7.43-4.03,11.25-5.83ZM16.73,194.85l24.57-3.92-1.55-10.33-24.26,4.03c0-1.91-.46-3.87-.62-5.83-.15-.66-.38-1.3-.67-1.91v-21.32c.41-2.48.93-4.9,1.24-7.38,1.88-15.78,5.9-31.24,11.93-45.95l22.61,10.33,4.03-9.4-22.61-10.33c10.62-21.2,25.78-39.79,44.4-54.46l21.89,34.12c-23.11,19.36-38.08,46.71-41.92,76.61-2.71,18.7-.94,37.77,5.16,55.65-12.84,2.04-25.82,2.99-38.82,2.84h-2.43c-1.24-4.23-2.17-8.47-2.94-12.75ZM174.96,319.99c-58.55-.71-111.71-34.31-137.48-86.89,110.8-5.16,205.15-82.24,232.31-189.77,67.84,51.16,81.36,147.62,30.2,215.46-29.54,39.17-75.99,61.9-125.04,61.2Z" style="fill: #fff;"/>
 
             </g>
-            </svg>
+            </svg>  
         </div>
         <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         i|posicionamiento, número 10
                     {% else %}
                         i|posicionament, número 10
                     {% endif %}
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Posición competitiva de Balears 2024
                         {% else %}
-                            Posició competitiva de les Balears 2024
+                            Posició competitiva de les Balears 2024 
                         {% endif %}
-
+                        
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"> {% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"> {% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/posicionament-10.jpg'|theme}}">
                 </picture>
@@ -303,7 +303,7 @@ localeUrl[ca] = "memories/memoria-2024"
         <div class="c-grid-items__item-alternative u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Competitividad global y bienestar
                         <br/><br/>
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">Alcanzar una posición ventajosa en los <i>rankings</i> de competitividad global revela que una región es atractiva en el mercado exterior y, a la vez, próspera en el interior. Partiendo de esta doble premisa, el índice de competitividad global señala que las islas se sitúan en la posición 153 del <i>ranking</i> de 234 regiones de la UE-27, un resultado que, sin duda, puede mejorar con mayores dosis de eficiencia, innovación y sostenibilidad.</p><br/>
@@ -317,23 +317,23 @@ localeUrl[ca] = "memories/memoria-2024"
                 </div>
             </div>
         </div>
-        <div class="c-grid-items__item aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <div class="c-grid-items__item aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"> 
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
                     Meeting<br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Competitividad y bienestar ¿conjugamos en futuro?
                         {% else %}
-                            Competitivitat i benestar, conjugam en futur?
+                            Competitivitat i benestar, conjugam en futur? 
                         {% endif %}
                     </p>
                 </div>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/meeting_260224.jpg'|theme}}">
                 </picture>
-
-                <span class="c-grid-items__patro">{% if this.site.code == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
+                
+                <span class="c-grid-items__patro">{% if activeLocale == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
                 <!-- logo trablisa -->
                 <svg style="opacity: 1; width:25%; z-index:1" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                     x="0px" y="0px" viewBox="890 -1230 595.3 441.9" overflow="visible" xml:space="preserve">
@@ -367,9 +367,9 @@ localeUrl[ca] = "memories/memoria-2024"
                         <path id="Layer-18" data-name="Layer" d="M792.59,111.4c0,3.84-1.47,5.31-4.75,5.31h-1.7v-10.64h1.7c3.28,0,4.87,1.35,4.75,5.31v.02Z" style="fill: #fff;"/>
                         <path id="Layer-19" data-name="Layer" d="M632.28,107c1.02.91,1.58,2.49,1.58,4.65,0,2.49-.91,4.19-2.39,4.87-.1,0-.1.1-.23.1h-.1c-.46.23-.91.33-1.47.33h-.89c-.33,0-.56-.1-.79-.23-.23-.1-.46-.23-.68-.33-.1,0-.1-.1-.23-.1l-.23-.23c-1.02-.91-1.58-2.49-1.58-4.65,0-2.49.91-4.19,2.39-4.87.1,0,.1-.1.23-.1h.1c.46-.23.91-.33,1.47-.33h.89c.33,0,.56.1.79.23.23.1.46.23.68.33.1,0,.1.1.23.1.1.1.23.1.23.23Z" style="fill: #fff;"/>
                     </g>
-                    </g>
+                    </g>                    
             </svg>
-            </div>
+            </div>           
         </div>
         <div class="c-grid-items__item-alternative u-bg-color-primary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
@@ -377,14 +377,14 @@ localeUrl[ca] = "memories/memoria-2024"
                     i|global
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Suma a tu cuadro de mandos la vigilancia de los impulsores de la competitividad
                         {% else %}
                             Suma al teu quadre de comandament la vigilància dels impulsors de la competitivitat
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
             </div>
             <svg style="opacity: 0.5; width:80%" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="iglobal" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-100 50 995.3 100" overflow="visible" xml:space="preserve">
                 <g>
@@ -410,29 +410,29 @@ localeUrl[ca] = "memories/memoria-2024"
                     <path fill="#FFFFFF" d="M302.5,435.2c-0.1,2.3,2.6,6.9,3.9,6.9c10-0.5,20-1.8,27.6-2.6v-27h-28.5
                         C304.2,420.8,302.8,428,302.5,435.2z"/>
                 </g>
-                </svg>
+                </svg> 
         </div>
     </div>
     <div class="c-grid-items" style="grid-template-columns: 1fr 2fr;height: 390px;" data-aos="fade-up" data-aos-duration="1000">
         <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="height: 390px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         i|posicionamiento, número 11
                     {% else %}
                         i|posicionament, número 11
                     {% endif %}
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Productividad y prosperidad, un binomio irrenunciable en Balears
                         {% else %}
                             Productivitat i prosperitat, un binomi irrenunciable a les Balears
                         {% endif %}
-
+                        
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"> {% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"> {% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img style="height: 390px;" src="{{'assets/images/memoria-2024/posicionament-11.jpg'|theme}}">
                 </picture>
@@ -441,14 +441,14 @@ localeUrl[ca] = "memories/memoria-2024"
         <div class="c-grid-items__item-alternative u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                     Declaración del Patronato para el impulso de la productividad en Balears
                     {% else %}
                     Declaració del Patronat per a l’impuls de la productivitat a les Balears
                     {% endif %}
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Sesión 22 de abril
                         {% else %}
                             Sessió 22 d’abril
@@ -456,7 +456,7 @@ localeUrl[ca] = "memories/memoria-2024"
                     </p>
                 </div>
                 <div class="c-grid-items__bg u-bg-color-tertiary" style="height: 390px;">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                     <a class="c-grid-items__plus" style="margin-left: 50px;" href="https://impulsabalears.org/pdf/general/declaracio_220424.pdf" target="_blank">+</a> <!-- crear clase -->
                     {% else %}
                     <a class="c-grid-items__plus" style="margin-left: 50px;"  href="https://impulsabalears.org/pdf/general/declaracio_ca_220424.pdf" target="_blank">+</a>
@@ -468,7 +468,7 @@ localeUrl[ca] = "memories/memoria-2024"
             </div>
         </div>
     </div>
-    <br>
+    <br> 
     <div class="c-grid-items" data-aos="fade-up" data-aos-duration="1000">
         <div class="c-grid-items__item u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
@@ -482,7 +482,7 @@ localeUrl[ca] = "memories/memoria-2024"
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
                     Meeting<br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Transformando la incertidumbre en resiliencia
                         {% else %}
                             Transformant la incertesa en resiliència
@@ -492,8 +492,8 @@ localeUrl[ca] = "memories/memoria-2024"
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/meeting_150224.jpg'|theme}}">
                 </picture>
-
-                <span class="c-grid-items__patro" style="left: -80px; top:-40px;">{% if this.site.code == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
+                
+                <span class="c-grid-items__patro" style="left: -80px; top:-40px;">{% if activeLocale == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
                 <!-- logo trablisa -->
                 <?xml version="1.0" encoding="UTF-8"?>
                 <svg id="Capa_1" style="width: 30%; z-index:1; top:290px; left: 220px;" class="c-grid-items__info-icon" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 149.43 93.36">
@@ -569,19 +569,19 @@ localeUrl[ca] = "memories/memoria-2024"
                     </g>
                 </g>
                 </svg>
-            </div>
+            </div>        
         </div>
         <div class="c-grid-items__item u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Servicio de coyuntura económica
                     {% else %}
                         Servei de conjuntura econòmica
                     {% endif %}
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Boletín trimestral · Evolución económica
                         {% else %}
                             Butlletí trimestral · Evolució econòmica
@@ -589,7 +589,7 @@ localeUrl[ca] = "memories/memoria-2024"
                     </p>
                 </div>
                 <span style="font-size: var(--font-size-ms)">
-                    <span style="text-align: right; padding-left: 140px;">{% if this.site.code == 'es' %}Contratado por:{% else %}Contractat per:{% endif %}</span>
+                    <span style="text-align: right; padding-left: 140px;">{% if activeLocale == 'es' %}Contratado por:{% else %}Contractat per:{% endif %}</span>
                 </span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2023/caeb_informe.jpg'|theme}}">
@@ -641,14 +641,14 @@ localeUrl[ca] = "memories/memoria-2024"
                                 />
                         </g>
                     </g>
-
+                    
                 </svg>
             </div>
         </div>
     </div>
-    <br>
-    <br>
-    <br>
+    <br> 
+    <br> 
+    <br> 
 
     <div class="c-grid-items" data-aos="fade-up" data-aos-duration="1000">
         <div class="c-grid-items__item-alternative u-bg-color-primary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
@@ -657,14 +657,14 @@ localeUrl[ca] = "memories/memoria-2024"
                     i|circular
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Monitoriza y toma posición en el tránsito circular de Balears
                         {% else %}
                             Monitoritza i pren posicions en el trànsit circular de les Balears
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
             </div>
             <svg style="opacity: 0.5; width:80%" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="icircular" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-100 50 995.3 100" overflow="visible" xml:space="preserve">
             <g>
@@ -685,37 +685,37 @@ localeUrl[ca] = "memories/memoria-2024"
                     c-0.1-3-2.6-5.2-5.4-5.2c-0.7,0-1.4,0.1-2.1,0.4c-28.7,11.7-48.1,41.6-43.8,75.4c4.1,32,30.2,57.6,62.3,61.1
                     c42.9,4.7,79.2-28.7,79.2-70.6C363.7,351.9,343.3,325.3,315.1,315.9z"/>
             </g>
-            </svg>
+            </svg>  
         </div>
         <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Primer <i>roadmap</i> circular en Balears
                     {% else %}
                         Primer <i>roadmap</i> circular a les Balears
                     {% endif %}
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Confeccionamos la hoja de ruta para avanzar en el tránsito hacia un sistema turístico circular
                         {% else %}
                         Confeccionam el full de ruta per avançar en el trànsit cap a un sistema turístic circular
                         {% endif %}
-
+                        
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)"> {% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)"> {% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/roadmap-circular.jpg'|theme}}">
                 </picture>
-
+                
             </div>
         </div>
         <div class="c-grid-items__item-alternative u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Sistema turístico circular
                         <br/><br/>
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">Si verdaderamente el avance hacia un sistema turístico circular tiene un elevado potencial para materializar una nueva apuesta de desarrollo en Balears, cabe dar nuevos pasos para compartir estrategia y pasar a la acción. Abordar el proceso de confeccionar la primera hoja de ruta circular del archipiélago supone todo un reto para todos los actores implicados, pero también la gran oportunidad de disponer de un potente instrumento de cambio.</p><br/>
@@ -729,17 +729,17 @@ localeUrl[ca] = "memories/memoria-2024"
                 </div>
             </div>
         </div>
-
-        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        
+        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"> 
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Unidad de estrategia
                     {% else %}
                         Unitat d'estrategia
                     {% endif %}<br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Sesión 2024/B/1 · Proyectos circulares: RE-Linen, una apuesta por el reciclaje de textiles en hostelería
                         {% else %}
                             Sessió 2024/B/1 · Projectes circulars: RE-Linen, una aposta pel reciclatge de tèxtils a l’hoteleria
@@ -749,7 +749,7 @@ localeUrl[ca] = "memories/memoria-2024"
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/UE-polarier-011024.jpg'|theme}}">
                 </picture>
-                <span class="c-grid-items__patro" style="margin-left: 68%;">{% if this.site.code == 'es' %}Con la participación de:{% else %}Amb la participació de:{% endif %}</span>
+                <span class="c-grid-items__patro" style="margin-left: 68%;">{% if activeLocale == 'es' %}Con la participación de:{% else %}Amb la participació de:{% endif %}</span>
                 <!-- logo polarier -->
                 <svg style="opacity: 1; width:18%; z-index:1" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="fehm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="570 -1240 841.9 595.3" overflow="visible" xml:space="preserve">
                     <g>
@@ -777,9 +777,9 @@ localeUrl[ca] = "memories/memoria-2024"
                           <polygon points="482.93 15.31 470.14 20.71 490.24 49.03 480.68 76 492.8 72.49 503.03 43.64 482.93 15.31" style="fill: #fff;"/>
                         </g>
                       </g>
-
+                    
                     </svg>
-            </div>
+            </div>           
         </div>
     </div>
     <div class="c-grid-items" style="grid-template-columns: 1fr 2fr;height: 390px;" data-aos="fade-up" data-aos-duration="1000">
@@ -814,19 +814,19 @@ localeUrl[ca] = "memories/memoria-2024"
                 </g>
             </g>
             </svg>
-
+            
         </div>
         <div class="c-grid-items__item-alternative u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px; height: 410px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Ágora-Impulsa
                     {% else %}
                         Àgora-Impulsa
                     {% endif %}
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Series de sesiones 2024/A y 2024/B · Elaborando el primer <i>roadmap</i> circular de Balears
                         {% else %}
                         Sèries de sessions 2024/A i 2024/B · Elaborant el primer <i>roadmap</i> circular de les Balears
@@ -836,7 +836,7 @@ localeUrl[ca] = "memories/memoria-2024"
                 <picture class="u-images u-images--background u-images--zoom">
                     <img style="height: 410px;" src="{{'assets/images/memoria-2024/agora-sessio.jpg'|theme}}">
                 </picture>
-                <span class="c-grid-items__patro" style="margin-left: 80%;">{% if this.site.code == 'es' %}Talleres con:{% else %}Tallers amb:{% endif %}</span>
+                <span class="c-grid-items__patro" style="margin-left: 80%;">{% if activeLocale == 'es' %}Talleres con:{% else %}Tallers amb:{% endif %}</span>
                 <!-- logo fi group -->
                 <svg style="opacity: 1; width:15%; z-index:1" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="fehm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="700 -1540 841.9 595.3" overflow="visible" xml:space="preserve">
                     <g>
@@ -865,7 +865,7 @@ localeUrl[ca] = "memories/memoria-2024"
             </div>
         </div>
     </div>
-
+    
 
 
     <!-- IE 2 -->
@@ -874,7 +874,7 @@ localeUrl[ca] = "memories/memoria-2024"
     </div>
     <div class="u-mrb-m" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000">
         <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-grey">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 Detectamos oportunidades para producir nuevos bienes y servicios con más valor
             {% else %}
                 Detectam oportunitats per produir nous béns i serveis amb més valor
@@ -885,17 +885,17 @@ localeUrl[ca] = "memories/memoria-2024"
         <div class="c-grid-items__item-alternative u-bg-color-text aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %} i|especialización {% else %} i|especialització {% endif %}
+                    {% if activeLocale == 'es' %} i|especialización {% else %} i|especialització {% endif %} 
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Evalúa las bases de conocimiento disponibles en tu entorno local
                         {% else %}
-                            Avalua les bases de coneixement disponibles en el teu entorn local
+                            Avalua les bases de coneixement disponibles en el teu entorn local 
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %} 
                 </span>
             </div>
             <svg style="opacity: 0.3;" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="iespecialitzacio" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-100 50 995.3 100" overflow="visible" xml:space="preserve">
@@ -920,22 +920,22 @@ localeUrl[ca] = "memories/memoria-2024"
                     <path fill="#FEFDFA" d="M325.2,603c-11.4,0-20.5-9.3-20.3-20.6c0.2-11.1,9.3-20.2,20.4-20.2c11,0,20.4,9.4,20.4,20.3
                         C345.7,593.8,336.5,603,325.2,603z"/>
                 </g>
-            </svg>
+            </svg>  
         </div>
         <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %} i|producción {% else %} i|producció {% endif %} , número 8
+                    {% if activeLocale == 'es' %} i|producción {% else %} i|producció {% endif %} , número 8
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             La inversión extranjera directa, una herramienta clave para impulsar la generación de valor en Balears
                         {% else %}
                             La inversió estrangera directa, una eina clau per impulsar la generació de valor a les Balears
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/produccio-8.jpg'|theme}}">
                 </picture>
@@ -944,7 +944,7 @@ localeUrl[ca] = "memories/memoria-2024"
         <div class="c-grid-items__item-alternative u-bg-color-primary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Inversión extranjera y tejido productivo
                         <br/><br/>
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">Monitorizar la estructura productiva es clave cuando las oportunidades para crear valor incrementan si se consigue atraer y orientar la inversión extranjera directa de manera eficiente. Y es que, la inversión extranjera directa es una importante vía de transmisión de nuevas tecnologías y conocimiento que permite generar nuevas ventajas competitivas para las empresas receptoras de las islas.</p><br/>
@@ -958,12 +958,12 @@ localeUrl[ca] = "memories/memoria-2024"
                 </div>
             </div>
         </div>
-        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"> 
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <picture class="u-images u-images--background">
                     <img src="{{'assets/images/memoria-2024/tecnologia_orange.jpg'|theme}}">
                 </picture>
-            </div>
+            </div>           
         </div>
     </div>
 
@@ -973,7 +973,7 @@ localeUrl[ca] = "memories/memoria-2024"
     </div>
     <div class="u-mrb-m" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000">
         <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-grey">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 Calibramos el músculo inversor del tejido balear e identificamos nuevos nichos de negocio
             {% else %}
                 Calibram el múscul inversor del teixit balear i identificam nous nínxols de negoci
@@ -987,14 +987,14 @@ localeUrl[ca] = "memories/memoria-2024"
                     i|ESG
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Calibra el alcance de tu estrategia de sostenibilidad
                         {% else %}
                             Calibra l’abast de la teva estratègia de sostenibilitat
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
             </div>
             <svg id="iesg" style="opacity: 0.4; width:30%; left:150px; top:170px;" class="c-grid-items__info-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347.23 345.8">
                 <path d="M157.57,168.98s-.71-1.43-1.43-1.43c-.71-.71-1.43-1.43-2.14-2.85-7.84-7.84-17.11-11.41-22.1-11.41s-2.85,0-4.28,1.43-1.43,4.99,0,8.56c1.43,5.7,5.7,12.12,10.69,17.11,10.69,10.69,22.82,13.55,25.67,10.69.71-.71,1.43-2.14,1.43-3.56,0,0,0-2.14-.71-4.99-1.43-4.28-3.56-8.56-7.13-12.83h0v-.71Z" style="fill: #fff;"/>
@@ -1002,16 +1002,16 @@ localeUrl[ca] = "memories/memoria-2024"
                 <path d="M315.14,154.01c-.71-3.56-2.85-32.8-24.95-64.17l-3.56-4.99,21.39-21.39-25.67-25.67-21.39,21.39c-3.56-2.14-25.67-21.39-62.74-27.81h-6.42V0h-37.08v30.66c-3.56.71-32.8,2.85-64.17,24.95l-4.99,3.56-21.39-21.39-25.67,25.67,21.39,21.39c-2.14,3.56-21.39,25.67-27.81,63.46v6.42H0v37.08h30.66c.71,3.56,2.85,32.08,24.95,63.46l3.56,4.99-21.39,21.39,25.67,25.67,21.39-21.39c2.85,1.43,25.67,21.39,64.17,28.52h6.42v31.37h37.08v-30.66c3.56-.71,32.8-2.85,64.17-24.95l4.99-3.56,20.68,20.68,25.67-25.67-20.68-20.68,3.56-4.99c22.1-31.37,24.24-60.6,25.67-64.17h30.66v-37.08h-30.66l-1.43-.71ZM238.14,255.25c-37.08-26.38-92.69-26.38-130.48,0-24.24-19.25-39.93-49.2-39.93-82.71,0-57.75,47.06-104.81,104.81-104.81s104.81,47.06,104.81,104.81-15.69,63.46-39.93,82.71h.71Z" style="fill: #fff;"/>
                 <path d="M172.54,110.51c-4.28,0-10.69,9.98-10.69,25.67s6.42,25.67,10.69,25.67,2.14,0,3.56-1.43c0-.71,1.43-1.43,2.14-2.14,2.85-4.28,5.7-12.12,5.7-21.39,0-15.69-6.42-25.67-10.69-25.67h0l-.71-.71Z" style="fill: #fff;"/>
                 <path d="M170.4,168.98h4.99v57.75h-4.99v-57.75Z" style="fill: #fff;"/>
-              </svg>
+              </svg> 
         </div>
         <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %} i|negocios {% else %} i|negocis {% endif %}, número 7
+                    {% if activeLocale == 'es' %} i|negocios {% else %} i|negocis {% endif %}, número 7
                     <br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">{% if this.site.code == 'es' %} Por qué eres más rentable si eres una empresa con propósito {% else %} Per què ets més rendible si ets una empresa amb propòstit {% endif %}</p>
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">{% if activeLocale == 'es' %} Por qué eres más rentable si eres una empresa con propósito {% else %} Per què ets més rendible si ets una empresa amb propòstit {% endif %}</p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/negocis-7.jpg'|theme}}">
                 </picture>
@@ -1020,7 +1020,7 @@ localeUrl[ca] = "memories/memoria-2024"
         <div class="c-grid-items__item-alternative u-bg-color-text aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Estrategias para crear valor a largo plazo
                         <br/><br/>
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">Integrar la sostenibilidad en el propósito y gestión de la empresa de Balears abre, en estos momentos, múltiples y diversas puertas a la creación de valor a largo plazo.</p><br/>
@@ -1036,7 +1036,7 @@ localeUrl[ca] = "memories/memoria-2024"
                 </div>
             </div>
         </div>
-        <div class="c-grid-items__item aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <div class="c-grid-items__item aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"> 
             <div class="c-grid-items__item-content u-bg-color-text" style="padding:50px;">
                 <svg class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="picto_patrons" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                  x="0px" y="0px" viewBox="700 -230 1050 1050" overflow="visible" xml:space="preserve" style="width: 50%; opacity: 0.5;">
@@ -1076,22 +1076,22 @@ localeUrl[ca] = "memories/memoria-2024"
                         C885.3,536.3,871.3,550.4,857.3,562.2z"/>
                 </g>
             </svg>
-            </div>
+            </div>  
         </div>
         <div class="c-grid-items__item aos-init aos-animate u-bg-color-primary" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
                     i|rating<br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Chequea y posiciona la <i>performance</i> económico-financiera de tu empresa
                         {% else %}
                             Testeja i posiciona la <i>performance</i> economicofinancera de la teva empresa
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
-            </div>
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
+            </div> 
             <svg style="opacity: 0.4; width:90%" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="iempresa" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-100 50 995.3 100" overflow="visible" xml:space="preserve">
                 <g>
                     <path fill="#FFFFFF" d="M383,445.2c-11.1,6.6-14.7,13.1-11.9,24.8c5.2,21.5,8.3,43.5,11.9,65.4c0.6,3.5-0.7,7.3-1,11
@@ -1129,21 +1129,21 @@ localeUrl[ca] = "memories/memoria-2024"
                     <path fill="#FFFFFF" d="M382.2,444.3c0.2,0,0.4-0.1,0.5,0c0.1,0.1,0.2,0.4,0.3,0.6c-0.4,0-0.7,0-1.1,0
                         C382.1,444.7,382.1,444.5,382.2,444.3z"/>
                 </g>
-            </svg>
+            </svg>  
         </div>
     </div>
-    <br>
+    <br> 
     <div class="c-grid-items" data-aos="fade-up" data-aos-duration="1000">
         <div class="c-grid-items__item u-bg-color-secondary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Unidad de estrategia
                     {% else %}
                         Unitat d'estratègia
                     {% endif %}<br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Sesión 2024/A/2 · ¿Por qué la productividad es importante?
                         {% else %}
                             Sessió 2024/A/2 · Per què la productivitat és important?
@@ -1153,8 +1153,8 @@ localeUrl[ca] = "memories/memoria-2024"
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/UE-machotels-140324.jpg'|theme}}">
                 </picture>
-
-                <span class="c-grid-items__patro" style="left: -30px;">{% if this.site.code == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
+                
+                <span class="c-grid-items__patro" style="left: -30px;">{% if activeLocale == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
                 <!-- logo mac -->
                 <?xml version="1.0" encoding="UTF-8"?>
                 <svg style="opacity: 1; width:24%; z-index:1" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="caeb" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -1185,18 +1185,18 @@ localeUrl[ca] = "memories/memoria-2024"
                         <path d="M906.59,66.27c.08,4.97,4.25,6.97,8.74,6.97,3.29,0,7.45-1.28,7.45-5.29,0-3.45-4.73-4.65-12.9-6.41-6.57-1.44-13.14-3.77-13.14-11.06,0-10.58,9.14-13.3,18.03-13.3s17.39,3.04,18.27,13.22h-10.82c-.32-4.41-3.69-5.61-7.77-5.61-2.56,0-6.33.48-6.33,3.85,0,4.09,6.41,4.65,12.9,6.17,6.65,1.52,13.14,3.93,13.14,11.62,0,10.9-9.46,14.42-18.91,14.42s-18.99-3.61-19.47-14.58h10.82Z" style="fill: #fff;"/>
                       </g>
                     </svg>
-            </div>
+            </div>        
         </div>
         <div class="c-grid-items__item u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Unidad de estrategia
                     {% else %}
                         Unitat d'estratègia
                     {% endif %}<br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Sesión 2024/A/2 · Estrategias para crear valor a largo plazo
                         {% else %}
                             Sessió 2024/A/2 · Estratègies per crear valor a llarg termini
@@ -1204,7 +1204,7 @@ localeUrl[ca] = "memories/memoria-2024"
                     </p>
                 </div>
                 <span style="font-size: var(--font-size-ms)">
-                    <span style="text-align: right; padding-left: 140px;">{% if this.site.code == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
+                    <span style="text-align: right; padding-left: 140px;">{% if activeLocale == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
                 </span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/UE-riu-120724.jpg'|theme}}">
@@ -1222,7 +1222,7 @@ localeUrl[ca] = "memories/memoria-2024"
                           <path d="M362.6,1138.42c-9-59.3-87.8-88.1-171.3-79.8-47,4.7-89.5,22.2-116.7,47h20.6c21.7-15.3,51.4-26.6,85.3-30.5,73.7-8.5,135.6,17.2,142.4,63.9,6.9,47.4-51.1,87.4-124.3,93.9-51.7,4.6-97.7-6.6-122.2-28.6h-19.9c26.8,34.3,92.3,52.5,157.1,46.6,87.8-7.9,157.8-54.8,149-112.5" style="fill: #fff;"/>
                         </g>
                       </g>
-                      <path d="M618.18,77.23c-3.65-6.38-6.44-10.82-8.49-13.86,12.48-4.72,21.24-15.62,21.24-29.89,0-25.29-20.74-33.47-41.04-33.47h-45.28v102.98h21.2v-37.1h10.3c1.64,0,3.24.03,4.84.07,2.5.15,6.79,1.27,9.91,6.34,3.26,5.38,4.98,9.03,9.87,17.17,5.38,8.91,10.79,15.2,20.34,15.2,12.03,0,13.66-11.68,13.66-11.68-7.54-2.44-12.92-9.44-16.54-15.76ZM592.14,49.22h-26.35v-30.74h26.35c9.69,0,16.67,5.3,16.67,15.45,0,9.54-6.97,15.29-16.67,15.29ZM659.91.01v102.98h21.2V15.75C681.11-.67,659.91.01,659.91.01ZM777.51.01v58c0,15.9-5.17,26.96-22.19,26.96s-21.73-11.08-21.73-26.96V15.75C733.59-.67,712.38.01,712.38.01v59.52c0,26.2,12.17,45.13,42.94,45.13s43.39-20.9,43.39-45.13V.01h-21.2ZM544.68,127.98c.33-.04.59-.06.78-.06,1.29,0,1.93.65,1.93,1.96v6.95h9.91v-8.85c.33-.04.59-.06.78-.06,1.29,0,1.93.65,1.93,1.96v18.98h-2.71v-9.66h-9.91v9.66h-2.71v-20.88ZM582.34,138.33c0,3.41-.79,6.09-2.37,8.06-1.58,1.96-3.82,2.95-6.73,2.95-1.91,0-3.53-.44-4.85-1.33s-2.32-2.16-3.01-3.82c-.69-1.66-1.03-3.6-1.03-5.83s.37-4.09,1.12-5.74,1.81-2.89,3.18-3.74c1.37-.85,2.99-1.28,4.86-1.28s3.49.43,4.8,1.29c1.31.86,2.31,2.1,2.99,3.71s1.03,3.52,1.03,5.72ZM579.5,138.36c0-2.7-.51-4.77-1.54-6.2-1.03-1.43-2.53-2.15-4.5-2.15s-3.58.71-4.64,2.13c-1.06,1.42-1.59,3.5-1.59,6.22s.52,4.86,1.57,6.34c1.05,1.49,2.57,2.23,4.57,2.23s3.52-.75,4.57-2.24c1.05-1.5,1.57-3.6,1.57-6.33ZM590.1,130.38h-6.61c-.06-.29-.09-.58-.09-.87,0-.44.18-.79.53-1.08.35-.28.81-.42,1.37-.42h14.31c.04.29.06.53.06.72,0,.5-.17.9-.51,1.2-.34.3-.81.45-1.39.45h-4.92v18.48h-2.74v-18.48ZM602.41,128.01h12.03c.04.21.06.43.06.66,0,1.12-.63,1.68-1.9,1.68h-7.48v6.42h7.08v2.4h-7.08v7.36h7.92c.62,0,1.1.15,1.43.44.33.29.5.71.5,1.25,0,.21-.01.43-.03.65h-12.53v-20.85ZM618.27,127.98c.33-.04.59-.06.78-.06,1.29,0,1.93.65,1.93,1.96v16.61h7.23c.6,0,1.06.15,1.39.44s.48.7.48,1.22c0,.23-.01.47-.03.72h-11.78v-20.88ZM642.99,131.38c-.54-.42-1.18-.75-1.93-1s-1.51-.37-2.28-.37c-1.25,0-2.2.28-2.87.83s-1,1.31-1,2.29c0,.56.13,1.05.39,1.48s.69.81,1.29,1.15c.6.34,1.57.72,2.9,1.14,1.89.6,3.27,1.4,4.15,2.38.87.99,1.31,2.22,1.31,3.69,0,1.97-.63,3.53-1.89,4.66-1.26,1.13-2.98,1.7-5.16,1.7-1.14,0-2.21-.12-3.19-.37-.99-.25-1.76-.58-2.32-1-.52-.33-.78-.72-.78-1.15,0-.21.09-.48.26-.83s.4-.69.67-1.04c.79.64,1.65,1.14,2.57,1.5.92.35,1.86.53,2.79.53,1.37,0,2.42-.32,3.15-.95.73-.63,1.09-1.51,1.09-2.63,0-.69-.12-1.28-.37-1.78-.25-.5-.65-.93-1.22-1.29-.56-.36-1.4-.72-2.52-1.08-1.56-.46-2.74-.94-3.54-1.45-.8-.51-1.4-1.13-1.79-1.85-.4-.73-.59-1.59-.59-2.59,0-1.21.28-2.23.84-3.09.56-.85,1.35-1.51,2.35-1.96s2.17-.69,3.48-.69c.83,0,1.68.1,2.56.31s1.6.49,2.18.84c.42.25.72.49.9.73.19.24.28.49.28.76,0,.44-.34,1-1.03,1.68-.08-.08-.18-.17-.3-.26-.12-.09-.25-.19-.39-.3ZM667.27,145.97c-1.04,1.12-2.08,1.94-3.12,2.46-1.04.52-2.16.78-3.37.78-1.41,0-2.62-.25-3.62-.76-1-.51-1.76-1.23-2.29-2.17-.53-.94-.79-2.02-.79-3.24,0-1.62.45-3.03,1.36-4.24s2.19-2.15,3.85-2.84c-.52-.66-.88-1.27-1.08-1.82-.2-.55-.3-1.17-.3-1.85,0-.91.24-1.73.73-2.45.49-.72,1.14-1.27,1.96-1.65.82-.38,1.72-.58,2.7-.58,1.5,0,2.75.34,3.77,1.03.46.33.69.71.69,1.12,0,.39-.31.93-.93,1.62h-.31c-.54-.52-1.05-.89-1.53-1.11-.48-.22-1.01-.33-1.59-.33-.81,0-1.46.23-1.96.69-.5.46-.75,1.06-.75,1.81,0,.46.1.91.3,1.36.2.45.55.99,1.04,1.64.54.67,1.11,1.37,1.7,2.1.59.74,1.19,1.48,1.79,2.21.6.74,1.17,1.44,1.71,2.1.62-1.52.95-3.13.97-4.83,0-.75-.01-1.3-.03-1.65h5.02v2.03h-2.74c-.1,2.41-.64,4.57-1.62,6.48l3.99,4.89c-.54.25-1.05.37-1.53.37-.81,0-1.5-.31-2.06-.93l-1.96-2.24ZM660.63,137.83c-1.29.54-2.26,1.24-2.93,2.09s-1,1.83-1,2.93c0,1.21.38,2.18,1.14,2.93.76.75,1.76,1.12,3.01,1.12.98,0,1.84-.21,2.59-.64s1.51-1.14,2.28-2.13l-5.08-6.3ZM682.92,128.08c1.29-.19,2.92-.28,4.89-.28,2.79,0,4.82.47,6.09,1.42,1.28.95,1.92,2.46,1.92,4.54,0,1.06-.19,2.01-.58,2.85-.38.84-.92,1.54-1.62,2.09s-1.49.93-2.38,1.14l5.7,9.04c-.35.19-.84.28-1.46.28-.93,0-1.67-.41-2.21-1.22l-4.86-7.6h-2.77v8.54h-2.71v-20.79ZM687.84,138.02c3.43,0,5.14-1.37,5.14-4.11,0-1.35-.38-2.32-1.15-2.92-.77-.59-2.09-.89-3.96-.89-.98,0-1.72.04-2.24.12v7.79h2.21ZM700.22,128.01h12.03c.04.21.06.43.06.66,0,1.12-.63,1.68-1.9,1.68h-7.48v6.42h7.08v2.4h-7.08v7.36h7.92c.62,0,1.1.15,1.43.44.33.29.5.71.5,1.25,0,.21-.01.43-.03.65h-12.53v-20.85ZM725.87,131.38c-.54-.42-1.18-.75-1.93-1s-1.51-.37-2.28-.37c-1.25,0-2.2.28-2.87.83s-1,1.31-1,2.29c0,.56.13,1.05.39,1.48s.69.81,1.29,1.15c.6.34,1.57.72,2.9,1.14,1.89.6,3.27,1.4,4.15,2.38.87.99,1.31,2.22,1.31,3.69,0,1.97-.63,3.53-1.89,4.66-1.26,1.13-2.98,1.7-5.16,1.7-1.14,0-2.21-.12-3.19-.37-.99-.25-1.76-.58-2.32-1-.52-.33-.78-.72-.78-1.15,0-.21.09-.48.26-.83s.4-.69.67-1.04c.79.64,1.65,1.14,2.57,1.5.92.35,1.86.53,2.79.53,1.37,0,2.42-.32,3.15-.95.73-.63,1.09-1.51,1.09-2.63,0-.69-.12-1.28-.37-1.78-.25-.5-.65-.93-1.22-1.29-.56-.36-1.4-.72-2.52-1.08-1.56-.46-2.74-.94-3.54-1.45-.8-.51-1.4-1.13-1.79-1.85-.4-.73-.59-1.59-.59-2.59,0-1.21.28-2.23.84-3.09.56-.85,1.35-1.51,2.35-1.96s2.17-.69,3.48-.69c.83,0,1.68.1,2.56.31s1.6.49,2.18.84c.42.25.72.49.9.73.19.24.28.49.28.76,0,.44-.34,1-1.03,1.68-.08-.08-.18-.17-.3-.26-.12-.09-.25-.19-.39-.3ZM748.99,138.33c0,3.41-.79,6.09-2.37,8.06-1.58,1.96-3.82,2.95-6.73,2.95-1.91,0-3.53-.44-4.85-1.33s-2.32-2.16-3.01-3.82c-.69-1.66-1.03-3.6-1.03-5.83s.37-4.09,1.12-5.74,1.81-2.89,3.18-3.74c1.37-.85,2.99-1.28,4.86-1.28s3.49.43,4.8,1.29c1.31.86,2.31,2.1,2.99,3.71s1.03,3.52,1.03,5.72ZM746.16,138.36c0-2.7-.51-4.77-1.54-6.2-1.03-1.43-2.53-2.15-4.5-2.15s-3.58.71-4.64,2.13c-1.06,1.42-1.59,3.5-1.59,6.22s.52,4.86,1.57,6.34c1.05,1.49,2.57,2.23,4.57,2.23s3.52-.75,4.57-2.24c1.05-1.5,1.57-3.6,1.57-6.33ZM753.36,128.08c1.29-.19,2.92-.28,4.89-.28,2.79,0,4.82.47,6.09,1.42,1.28.95,1.92,2.46,1.92,4.54,0,1.06-.19,2.01-.58,2.85-.38.84-.92,1.54-1.62,2.09s-1.49.93-2.38,1.14l5.7,9.04c-.35.19-.84.28-1.46.28-.93,0-1.67-.41-2.21-1.22l-4.86-7.6h-2.77v8.54h-2.71v-20.79ZM758.28,138.02c3.43,0,5.14-1.37,5.14-4.11,0-1.35-.38-2.32-1.15-2.92-.77-.59-2.09-.89-3.96-.89-.98,0-1.72.04-2.24.12v7.79h2.21ZM774.55,130.38h-6.61c-.06-.29-.09-.58-.09-.87,0-.44.18-.79.53-1.08.35-.28.81-.42,1.37-.42h14.31c.04.29.06.53.06.72,0,.5-.17.9-.51,1.2-.34.3-.81.45-1.39.45h-4.92v18.48h-2.74v-18.48ZM796.65,131.38c-.54-.42-1.18-.75-1.93-1s-1.51-.37-2.28-.37c-1.25,0-2.2.28-2.87.83s-1,1.31-1,2.29c0,.56.13,1.05.39,1.48s.69.81,1.29,1.15c.6.34,1.57.72,2.9,1.14,1.89.6,3.27,1.4,4.15,2.38.87.99,1.31,2.22,1.31,3.69,0,1.97-.63,3.53-1.89,4.66-1.26,1.13-2.98,1.7-5.16,1.7-1.14,0-2.21-.12-3.19-.37-.99-.25-1.76-.58-2.32-1-.52-.33-.78-.72-.78-1.15,0-.21.09-.48.26-.83s.4-.69.67-1.04c.79.64,1.65,1.14,2.57,1.5.92.35,1.86.53,2.79.53,1.37,0,2.42-.32,3.15-.95.73-.63,1.09-1.51,1.09-2.63,0-.69-.12-1.28-.37-1.78-.25-.5-.65-.93-1.22-1.29-.56-.36-1.4-.72-2.52-1.08-1.56-.46-2.74-.94-3.54-1.45-.8-.51-1.4-1.13-1.79-1.85-.4-.73-.59-1.59-.59-2.59,0-1.21.28-2.23.84-3.09.56-.85,1.35-1.51,2.35-1.96s2.17-.69,3.48-.69c.83,0,1.68.1,2.56.31s1.6.49,2.18.84c.42.25.72.49.9.73.19.24.28.49.28.76,0,.44-.34,1-1.03,1.68-.08-.08-.18-.17-.3-.26-.12-.09-.25-.19-.39-.3Z" style="fill: #fff;"/>
+                      <path d="M618.18,77.23c-3.65-6.38-6.44-10.82-8.49-13.86,12.48-4.72,21.24-15.62,21.24-29.89,0-25.29-20.74-33.47-41.04-33.47h-45.28v102.98h21.2v-37.1h10.3c1.64,0,3.24.03,4.84.07,2.5.15,6.79,1.27,9.91,6.34,3.26,5.38,4.98,9.03,9.87,17.17,5.38,8.91,10.79,15.2,20.34,15.2,12.03,0,13.66-11.68,13.66-11.68-7.54-2.44-12.92-9.44-16.54-15.76ZM592.14,49.22h-26.35v-30.74h26.35c9.69,0,16.67,5.3,16.67,15.45,0,9.54-6.97,15.29-16.67,15.29ZM659.91.01v102.98h21.2V15.75C681.11-.67,659.91.01,659.91.01ZM777.51.01v58c0,15.9-5.17,26.96-22.19,26.96s-21.73-11.08-21.73-26.96V15.75C733.59-.67,712.38.01,712.38.01v59.52c0,26.2,12.17,45.13,42.94,45.13s43.39-20.9,43.39-45.13V.01h-21.2ZM544.68,127.98c.33-.04.59-.06.78-.06,1.29,0,1.93.65,1.93,1.96v6.95h9.91v-8.85c.33-.04.59-.06.78-.06,1.29,0,1.93.65,1.93,1.96v18.98h-2.71v-9.66h-9.91v9.66h-2.71v-20.88ZM582.34,138.33c0,3.41-.79,6.09-2.37,8.06-1.58,1.96-3.82,2.95-6.73,2.95-1.91,0-3.53-.44-4.85-1.33s-2.32-2.16-3.01-3.82c-.69-1.66-1.03-3.6-1.03-5.83s.37-4.09,1.12-5.74,1.81-2.89,3.18-3.74c1.37-.85,2.99-1.28,4.86-1.28s3.49.43,4.8,1.29c1.31.86,2.31,2.1,2.99,3.71s1.03,3.52,1.03,5.72ZM579.5,138.36c0-2.7-.51-4.77-1.54-6.2-1.03-1.43-2.53-2.15-4.5-2.15s-3.58.71-4.64,2.13c-1.06,1.42-1.59,3.5-1.59,6.22s.52,4.86,1.57,6.34c1.05,1.49,2.57,2.23,4.57,2.23s3.52-.75,4.57-2.24c1.05-1.5,1.57-3.6,1.57-6.33ZM590.1,130.38h-6.61c-.06-.29-.09-.58-.09-.87,0-.44.18-.79.53-1.08.35-.28.81-.42,1.37-.42h14.31c.04.29.06.53.06.72,0,.5-.17.9-.51,1.2-.34.3-.81.45-1.39.45h-4.92v18.48h-2.74v-18.48ZM602.41,128.01h12.03c.04.21.06.43.06.66,0,1.12-.63,1.68-1.9,1.68h-7.48v6.42h7.08v2.4h-7.08v7.36h7.92c.62,0,1.1.15,1.43.44.33.29.5.71.5,1.25,0,.21-.01.43-.03.65h-12.53v-20.85ZM618.27,127.98c.33-.04.59-.06.78-.06,1.29,0,1.93.65,1.93,1.96v16.61h7.23c.6,0,1.06.15,1.39.44s.48.7.48,1.22c0,.23-.01.47-.03.72h-11.78v-20.88ZM642.99,131.38c-.54-.42-1.18-.75-1.93-1s-1.51-.37-2.28-.37c-1.25,0-2.2.28-2.87.83s-1,1.31-1,2.29c0,.56.13,1.05.39,1.48s.69.81,1.29,1.15c.6.34,1.57.72,2.9,1.14,1.89.6,3.27,1.4,4.15,2.38.87.99,1.31,2.22,1.31,3.69,0,1.97-.63,3.53-1.89,4.66-1.26,1.13-2.98,1.7-5.16,1.7-1.14,0-2.21-.12-3.19-.37-.99-.25-1.76-.58-2.32-1-.52-.33-.78-.72-.78-1.15,0-.21.09-.48.26-.83s.4-.69.67-1.04c.79.64,1.65,1.14,2.57,1.5.92.35,1.86.53,2.79.53,1.37,0,2.42-.32,3.15-.95.73-.63,1.09-1.51,1.09-2.63,0-.69-.12-1.28-.37-1.78-.25-.5-.65-.93-1.22-1.29-.56-.36-1.4-.72-2.52-1.08-1.56-.46-2.74-.94-3.54-1.45-.8-.51-1.4-1.13-1.79-1.85-.4-.73-.59-1.59-.59-2.59,0-1.21.28-2.23.84-3.09.56-.85,1.35-1.51,2.35-1.96s2.17-.69,3.48-.69c.83,0,1.68.1,2.56.31s1.6.49,2.18.84c.42.25.72.49.9.73.19.24.28.49.28.76,0,.44-.34,1-1.03,1.68-.08-.08-.18-.17-.3-.26-.12-.09-.25-.19-.39-.3ZM667.27,145.97c-1.04,1.12-2.08,1.94-3.12,2.46-1.04.52-2.16.78-3.37.78-1.41,0-2.62-.25-3.62-.76-1-.51-1.76-1.23-2.29-2.17-.53-.94-.79-2.02-.79-3.24,0-1.62.45-3.03,1.36-4.24s2.19-2.15,3.85-2.84c-.52-.66-.88-1.27-1.08-1.82-.2-.55-.3-1.17-.3-1.85,0-.91.24-1.73.73-2.45.49-.72,1.14-1.27,1.96-1.65.82-.38,1.72-.58,2.7-.58,1.5,0,2.75.34,3.77,1.03.46.33.69.71.69,1.12,0,.39-.31.93-.93,1.62h-.31c-.54-.52-1.05-.89-1.53-1.11-.48-.22-1.01-.33-1.59-.33-.81,0-1.46.23-1.96.69-.5.46-.75,1.06-.75,1.81,0,.46.1.91.3,1.36.2.45.55.99,1.04,1.64.54.67,1.11,1.37,1.7,2.1.59.74,1.19,1.48,1.79,2.21.6.74,1.17,1.44,1.71,2.1.62-1.52.95-3.13.97-4.83,0-.75-.01-1.3-.03-1.65h5.02v2.03h-2.74c-.1,2.41-.64,4.57-1.62,6.48l3.99,4.89c-.54.25-1.05.37-1.53.37-.81,0-1.5-.31-2.06-.93l-1.96-2.24ZM660.63,137.83c-1.29.54-2.26,1.24-2.93,2.09s-1,1.83-1,2.93c0,1.21.38,2.18,1.14,2.93.76.75,1.76,1.12,3.01,1.12.98,0,1.84-.21,2.59-.64s1.51-1.14,2.28-2.13l-5.08-6.3ZM682.92,128.08c1.29-.19,2.92-.28,4.89-.28,2.79,0,4.82.47,6.09,1.42,1.28.95,1.92,2.46,1.92,4.54,0,1.06-.19,2.01-.58,2.85-.38.84-.92,1.54-1.62,2.09s-1.49.93-2.38,1.14l5.7,9.04c-.35.19-.84.28-1.46.28-.93,0-1.67-.41-2.21-1.22l-4.86-7.6h-2.77v8.54h-2.71v-20.79ZM687.84,138.02c3.43,0,5.14-1.37,5.14-4.11,0-1.35-.38-2.32-1.15-2.92-.77-.59-2.09-.89-3.96-.89-.98,0-1.72.04-2.24.12v7.79h2.21ZM700.22,128.01h12.03c.04.21.06.43.06.66,0,1.12-.63,1.68-1.9,1.68h-7.48v6.42h7.08v2.4h-7.08v7.36h7.92c.62,0,1.1.15,1.43.44.33.29.5.71.5,1.25,0,.21-.01.43-.03.65h-12.53v-20.85ZM725.87,131.38c-.54-.42-1.18-.75-1.93-1s-1.51-.37-2.28-.37c-1.25,0-2.2.28-2.87.83s-1,1.31-1,2.29c0,.56.13,1.05.39,1.48s.69.81,1.29,1.15c.6.34,1.57.72,2.9,1.14,1.89.6,3.27,1.4,4.15,2.38.87.99,1.31,2.22,1.31,3.69,0,1.97-.63,3.53-1.89,4.66-1.26,1.13-2.98,1.7-5.16,1.7-1.14,0-2.21-.12-3.19-.37-.99-.25-1.76-.58-2.32-1-.52-.33-.78-.72-.78-1.15,0-.21.09-.48.26-.83s.4-.69.67-1.04c.79.64,1.65,1.14,2.57,1.5.92.35,1.86.53,2.79.53,1.37,0,2.42-.32,3.15-.95.73-.63,1.09-1.51,1.09-2.63,0-.69-.12-1.28-.37-1.78-.25-.5-.65-.93-1.22-1.29-.56-.36-1.4-.72-2.52-1.08-1.56-.46-2.74-.94-3.54-1.45-.8-.51-1.4-1.13-1.79-1.85-.4-.73-.59-1.59-.59-2.59,0-1.21.28-2.23.84-3.09.56-.85,1.35-1.51,2.35-1.96s2.17-.69,3.48-.69c.83,0,1.68.1,2.56.31s1.6.49,2.18.84c.42.25.72.49.9.73.19.24.28.49.28.76,0,.44-.34,1-1.03,1.68-.08-.08-.18-.17-.3-.26-.12-.09-.25-.19-.39-.3ZM748.99,138.33c0,3.41-.79,6.09-2.37,8.06-1.58,1.96-3.82,2.95-6.73,2.95-1.91,0-3.53-.44-4.85-1.33s-2.32-2.16-3.01-3.82c-.69-1.66-1.03-3.6-1.03-5.83s.37-4.09,1.12-5.74,1.81-2.89,3.18-3.74c1.37-.85,2.99-1.28,4.86-1.28s3.49.43,4.8,1.29c1.31.86,2.31,2.1,2.99,3.71s1.03,3.52,1.03,5.72ZM746.16,138.36c0-2.7-.51-4.77-1.54-6.2-1.03-1.43-2.53-2.15-4.5-2.15s-3.58.71-4.64,2.13c-1.06,1.42-1.59,3.5-1.59,6.22s.52,4.86,1.57,6.34c1.05,1.49,2.57,2.23,4.57,2.23s3.52-.75,4.57-2.24c1.05-1.5,1.57-3.6,1.57-6.33ZM753.36,128.08c1.29-.19,2.92-.28,4.89-.28,2.79,0,4.82.47,6.09,1.42,1.28.95,1.92,2.46,1.92,4.54,0,1.06-.19,2.01-.58,2.85-.38.84-.92,1.54-1.62,2.09s-1.49.93-2.38,1.14l5.7,9.04c-.35.19-.84.28-1.46.28-.93,0-1.67-.41-2.21-1.22l-4.86-7.6h-2.77v8.54h-2.71v-20.79ZM758.28,138.02c3.43,0,5.14-1.37,5.14-4.11,0-1.35-.38-2.32-1.15-2.92-.77-.59-2.09-.89-3.96-.89-.98,0-1.72.04-2.24.12v7.79h2.21ZM774.55,130.38h-6.61c-.06-.29-.09-.58-.09-.87,0-.44.18-.79.53-1.08.35-.28.81-.42,1.37-.42h14.31c.04.29.06.53.06.72,0,.5-.17.9-.51,1.2-.34.3-.81.45-1.39.45h-4.92v18.48h-2.74v-18.48ZM796.65,131.38c-.54-.42-1.18-.75-1.93-1s-1.51-.37-2.28-.37c-1.25,0-2.2.28-2.87.83s-1,1.31-1,2.29c0,.56.13,1.05.39,1.48s.69.81,1.29,1.15c.6.34,1.57.72,2.9,1.14,1.89.6,3.27,1.4,4.15,2.38.87.99,1.31,2.22,1.31,3.69,0,1.97-.63,3.53-1.89,4.66-1.26,1.13-2.98,1.7-5.16,1.7-1.14,0-2.21-.12-3.19-.37-.99-.25-1.76-.58-2.32-1-.52-.33-.78-.72-.78-1.15,0-.21.09-.48.26-.83s.4-.69.67-1.04c.79.64,1.65,1.14,2.57,1.5.92.35,1.86.53,2.79.53,1.37,0,2.42-.32,3.15-.95.73-.63,1.09-1.51,1.09-2.63,0-.69-.12-1.28-.37-1.78-.25-.5-.65-.93-1.22-1.29-.56-.36-1.4-.72-2.52-1.08-1.56-.46-2.74-.94-3.54-1.45-.8-.51-1.4-1.13-1.79-1.85-.4-.73-.59-1.59-.59-2.59,0-1.21.28-2.23.84-3.09.56-.85,1.35-1.51,2.35-1.96s2.17-.69,3.48-.69c.83,0,1.68.1,2.56.31s1.6.49,2.18.84c.42.25.72.49.9.73.19.24.28.49.28.76,0,.44-.34,1-1.03,1.68-.08-.08-.18-.17-.3-.26-.12-.09-.25-.19-.39-.3Z" style="fill: #fff;"/>                    
                 </svg>
             </div>
         </div>
@@ -1267,7 +1267,7 @@ localeUrl[ca] = "memories/memoria-2024"
     </div>
     <div class="u-mrb-m" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000">
         <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-grey">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 Evaluamos las relaciones comerciales de las islas con el resto del mundo
             {% else %}
                 Avaluam les relacions comercials de les illes amb la resta del món
@@ -1281,17 +1281,17 @@ localeUrl[ca] = "memories/memoria-2024"
                     i|exporta
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Explora la posición de 128 productos locales en 238 mercados del mundo
                         {% else %}
                             Explora la posició de 128 productes locals en 238 mercats del món
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %} 
                 </span>
             </div>
-
+            
 
             <svg style="opacity: 0.3;" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="iexporta" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-100 50 995.3 100" overflow="visible" xml:space="preserve">
                 <g>
@@ -1319,22 +1319,22 @@ localeUrl[ca] = "memories/memoria-2024"
                             c5.2-5,11.7-7.5,19.6-7.5c5.5,0,11.5,1.7,18,4.9l-6,12.4c-4.6-3-8.9-4.5-13-4.5c-6.9,0-11.6,4.5-13.9,13.6H384.6z"/>
                     </g>
                 </g>
-            </svg>
+            </svg>  
         </div>
         <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %} i|mercados {% else %} i|mercats {% endif %}, número 6
+                    {% if activeLocale == 'es' %} i|mercados {% else %} i|mercats {% endif %}, número 6
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             La marca, el mejor pasaporte para conquistar el mercado exterior
                         {% else %}
                             La marca, el millor passaport per conquerir el mercat exterior
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/mercats-6.jpg'|theme}}">
                 </picture>
@@ -1343,7 +1343,7 @@ localeUrl[ca] = "memories/memoria-2024"
         <div class="c-grid-items__item-alternative u-bg-color-secondary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Branding e internacionalización
                         <br/><br/>
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">La imagen de marca es un activo intangible clave para las empresas de Balears que  abordan su apertura al exterior, ya sea exportando sus productos y servicios u expandiendo su operativa en otros países. Y es que, los esfuerzos y recursos orientados al <i>branding</i>, al objeto de construir y mantener una marca sólida, facilitan la aventura internacional a la hora de entrar a nuevos mercados, abrir nuevas líneas de negocio o producto, crear confianza y credibilidad en el extranjero y, por supuesto, disponer de un potente vector de diferenciación. </p><br/>
@@ -1357,12 +1357,12 @@ localeUrl[ca] = "memories/memoria-2024"
                 </div>
             </div>
         </div>
-        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"> 
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
                     Meeting<br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Branding, cultivando el valor de los intangibles
                         {% else %}
                             Branding, cultivant el valor dels intangibles
@@ -1371,8 +1371,8 @@ localeUrl[ca] = "memories/memoria-2024"
                 </div>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/meeting_160524.jpg'|theme}}">
-                </picture>
-                <span class="c-grid-items__patro" style="margin-left: 78%;">{% if this.site.code == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
+                </picture>                
+                <span class="c-grid-items__patro" style="margin-left: 78%;">{% if activeLocale == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
                 <!-- logo ESTEL -->
                 <svg style="opacity: 1; width:15%; z-index:1" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="fehm" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="650 -1450 841.9 595.3" overflow="visible" xml:space="preserve">
                     <g>
@@ -1385,9 +1385,9 @@ localeUrl[ca] = "memories/memoria-2024"
                           <path d="M362.6,1149.72c-9-59.3-87.8-88.1-171.3-79.8-47,4.7-89.5,22.2-116.7,47h20.6c21.7-15.3,51.4-26.6,85.3-30.5,73.7-8.5,135.6,17.2,142.4,63.9,6.9,47.4-51.1,87.4-124.3,93.9-51.7,4.6-97.7-6.6-122.2-28.6h-19.9c26.8,34.3,92.3,52.5,157.1,46.6,87.8-7.9,157.8-54.8,149-112.5" style="fill: #fff;"/>
                         </g>
                       </g>
-                      <path d="M755.17,159.5c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM633.86,159.5c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM714.73,98.84c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM674.3,119.06c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM674.3,78.62c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM633.86,119.06c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM593.43,119.06c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM608.93,60.02c-3.29,10.21-13.06,16.35-23.7,16.35-16.9,0-25.57-13.39-25.57-28.97s9.11-29.3,25.79-29.3,24.8,14.48,24.36,29.96h-40.49c0,4.39.22,8.45,2.3,12.62,2.63,5.27,8.45,8.45,14.27,8.45,6.62,0,11.59-3.48,14.24-9.11h8.81ZM569.76,41.7c.33-8.78,6.36-17.01,15.69-17.01,9.88,0,15.03,7.79,14.92,17.01h-30.62ZM657.85,60.02c0-5.92-6.03-7.57-10.86-8.45l-9.11-1.65c-8.56-1.65-16.35-5.6-16.35-15.47,0-11.52,10.64-16.35,20.85-16.35s19.31,3.73,22.05,14.04l-7.9,1.65c-2.2-6.14-7.9-8.78-14.27-8.78-5.05,0-11.85,1.97-11.85,8.12s5.05,7.35,9.99,8.12l8.12,1.43c4.06.77,8.23,1.54,11.63,3.84,4.39,2.96,6.69,7.57,6.69,12.62,0,.3,0,.59-.02.88h-8.98ZM682.07,44.77v-18.87h-3.94v-6.8h3.94V5.27l8.56-.88v14.7h14.59v6.8h-14.59v18.87h-8.56ZM783.64,75.28V0h-8.56v75.28h8.56ZM713.16,60.02c-1.42-3.85-2.14-8.14-2.14-12.62,0-15.36,9.11-29.3,25.79-29.3s24.8,14.48,24.36,29.96h-40.49c0,4.16.2,8.02,1.99,11.96h-9.51ZM721.12,41.7h30.62c.11-9.22-5.05-17.01-14.92-17.01-9.33,0-15.36,8.23-15.69,17.01Z" style="fill: #fff; fill-rule: evenodd;"/>
+                      <path d="M755.17,159.5c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM633.86,159.5c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM714.73,98.84c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM674.3,119.06c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM674.3,78.62c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM633.86,119.06c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM593.43,119.06c0-6.87,5.57-12.44,12.44-12.44s12.44,5.57,12.44,12.44-5.57,12.44-12.44,12.44-12.44-5.57-12.44-12.44ZM608.93,60.02c-3.29,10.21-13.06,16.35-23.7,16.35-16.9,0-25.57-13.39-25.57-28.97s9.11-29.3,25.79-29.3,24.8,14.48,24.36,29.96h-40.49c0,4.39.22,8.45,2.3,12.62,2.63,5.27,8.45,8.45,14.27,8.45,6.62,0,11.59-3.48,14.24-9.11h8.81ZM569.76,41.7c.33-8.78,6.36-17.01,15.69-17.01,9.88,0,15.03,7.79,14.92,17.01h-30.62ZM657.85,60.02c0-5.92-6.03-7.57-10.86-8.45l-9.11-1.65c-8.56-1.65-16.35-5.6-16.35-15.47,0-11.52,10.64-16.35,20.85-16.35s19.31,3.73,22.05,14.04l-7.9,1.65c-2.2-6.14-7.9-8.78-14.27-8.78-5.05,0-11.85,1.97-11.85,8.12s5.05,7.35,9.99,8.12l8.12,1.43c4.06.77,8.23,1.54,11.63,3.84,4.39,2.96,6.69,7.57,6.69,12.62,0,.3,0,.59-.02.88h-8.98ZM682.07,44.77v-18.87h-3.94v-6.8h3.94V5.27l8.56-.88v14.7h14.59v6.8h-14.59v18.87h-8.56ZM783.64,75.28V0h-8.56v75.28h8.56ZM713.16,60.02c-1.42-3.85-2.14-8.14-2.14-12.62,0-15.36,9.11-29.3,25.79-29.3s24.8,14.48,24.36,29.96h-40.49c0,4.16.2,8.02,1.99,11.96h-9.51ZM721.12,41.7h30.62c.11-9.22-5.05-17.01-14.92-17.01-9.33,0-15.36,8.23-15.69,17.01Z" style="fill: #fff; fill-rule: evenodd;"/>                    
                 </svg>
-            </div>
+            </div>              
         </div>
     </div>
 
@@ -1397,7 +1397,7 @@ localeUrl[ca] = "memories/memoria-2024"
     </div>
     <div class="u-mrb-m" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000">
         <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-grey">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 Trazamos vías de progreso sobre las capacidades y activos del archipiélago
             {% else %}
                 Traçam vies de progrés sobre les capacitats i actius de l’arxipèlag
@@ -1409,17 +1409,17 @@ localeUrl[ca] = "memories/memoria-2024"
         <div class="c-grid-items__item-alternative u-bg-color-primary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %} i|talento {% else %} i|talent {% endif %}
+                    {% if activeLocale == 'es' %} i|talento {% else %} i|talent {% endif %}
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Sitúa los actuales desajustes en competencias del mercado laboral balear
                         {% else %}
-                            Situa els actuals desajustos en competències del mercat laboral balear
+                            Situa els actuals desajustos en competències del mercat laboral balear 
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Aplicaciones] {% else %}[Aplicacions]{% endif %}</span>
             </div>
             <svg style="opacity: 0.5;" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="icirchot" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="20 -90 995.3 100" overflow="visible" xml:space="preserve">
                 <g>
@@ -1450,7 +1450,7 @@ localeUrl[ca] = "memories/memoria-2024"
                     <path fill="#FFFFFF" d="M498.1,288.5c15.4,15.4,31.3,31.1,47.8,47.5c-32.5,0-64,0-96.1,0C466.1,320,482.1,304.3,498.1,288.5z"/>
                     <path fill="#FFFFFF" d="M623.1,162.4c0,32.6,0,64.2,0,95c-15.6-15.5-31.5-31.4-47.5-47.3C590.7,194.9,606.5,179,623.1,162.4z"/>
                 </g>
-            </svg>
+            </svg>  
         </div>
         <div class="c-grid-items__item-alternative aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
@@ -1458,14 +1458,14 @@ localeUrl[ca] = "memories/memoria-2024"
                     i|palanca, número 8
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Talento y competitividad: equilibrar para impulsar
                         {% else %}
                             Talent i competitivitat: equilibrar per impulsar
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/palanca-8.jpg'|theme}}">
                 </picture>
@@ -1474,7 +1474,7 @@ localeUrl[ca] = "memories/memoria-2024"
         <div class="c-grid-items__item-alternative u-bg-color-shade-400 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Reactivando la innovación
                         <br/><br/>
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">En un mundo cada vez más dinámico e interconectado, las empresas y, por extensión, los países y regiones que priorizan la innovación parten de una mejor posición para afrontar los nuevos escenarios de tránsito.</p><br/>
@@ -1488,7 +1488,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         <p style="font-size:var(--font-size-m) !important; font-weight: normal;">L’aposta d’articular un sistema d’innovació eficaç i potent, alineat a l’agenda de futur de les illes, és clau per forjar nous avantatges competitius basats en la generació de béns i serveis diferenciats que pivotin sobre la millora de la productivitat.</p>
                     {% endif %}
                 </div>
-
+                
             </div>
         </div>
         <div class="c-grid-items__item aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
@@ -1497,25 +1497,25 @@ localeUrl[ca] = "memories/memoria-2024"
                     i|palanca, número 9
                     <br/><br/>
                     <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             La innovación como palanca clave de la competitividad global de Balears ¿la reactivamos?
                         {% else %}
                             La innovació com a palanca clau de la competitivitat global de les Balears, la reactivam?
                         {% endif %}
                     </p>
                 </div>
-                <span style="font-size: var(--font-size-ms)">{% if this.site.code == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
+                <span style="font-size: var(--font-size-ms)">{% if activeLocale == 'es' %}[Publicaciones] {% else %}[Publicacions]{% endif %}</span>
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/palanca-9.jpg'|theme}}">
                 </picture>
-            </div>
+            </div>           
         </div>
         <div class="c-grid-items__item aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:50px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
                     Meeting<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
                             Innovación turística
                         {% else %}
                             Innovació turística
@@ -1523,7 +1523,7 @@ localeUrl[ca] = "memories/memoria-2024"
                     </p>
                 </div>
                 <div class="c-grid-items__bg  u-bg-color-tertiary">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                     <a class="c-grid-items__plus" href="https://impulsabalears.org/es/actividades/meetings/meeting-innovacion" target="_blank">+</a> <!-- crear clase -->
                     {% else %}
                     <a class="c-grid-items__plus" href="https://impulsabalears.org/ca/activitats/meetings/meeting-innovaci%C3%B3" target="_blank">+</a>
@@ -1532,7 +1532,7 @@ localeUrl[ca] = "memories/memoria-2024"
                 <picture class="u-images u-images--background u-images--zoom">
                     <img src="{{'assets/images/memoria-2024/meeting_301024.jpg'|theme}}">
                 </picture>
-                <span class="c-grid-items__patro" style="left: -120px;">{% if this.site.code == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
+                <span class="c-grid-items__patro" style="left: -120px;">{% if activeLocale == 'es' %}Con el apoyo de:{% else %}Amb el suport de:{% endif %}</span>
                 <svg style="opacity: 1; width:45%; z-index:1" class="c-grid-items__info-icon" version="1.2" baseProfile="tiny" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                     x="0px" y="0px" viewBox="700 -730 595.3 441.9" overflow="visible" xml:space="preserve">
                     <g>
@@ -1578,9 +1578,9 @@ localeUrl[ca] = "memories/memoria-2024"
                         </g>
                         <path d="M486.58,11.87c-1.62-4.62-5.43-6.24-10.05-6.24-2.43,0-4.74.58-6.7,2.19-1.85,1.62-2.89,3.81-2.89,6.24,0,5.78,4.62,7.16,9.36,8.2,1.62.35,4.62.81,4.62,3s-2.31,2.89-4.16,2.89c-2.77,0-4.74-.92-5.55-3.81l-5.78,1.27c1.16,5.2,5.78,7.39,10.74,7.39,2.66,0,5.55-.46,7.74-2.19,2.08-1.62,3.35-4.04,3.35-6.7s-1.27-4.85-3.47-6.24c-1.85-1.27-4.74-1.73-6.93-2.19-1.5-.23-3.81-.69-3.81-2.66,0-2.08,1.96-2.43,3.7-2.43,2.31,0,3.81.92,4.62,3.12l5.2-1.85ZM507.15,32.66c-.35-.92-.35-1.96-.35-3v-9.24c0-2.31.23-4.51-1.85-6.12-1.62-1.27-4.27-1.73-6.24-1.73-4.16,0-8.78,1.39-9.36,6.12l5.43.46c0-1.96,1.62-2.89,3.47-2.89.81,0,1.85.23,2.31.92.58.69.46,1.73.46,2.66v.58c-2.43.23-5.55.35-7.86,1.27-2.66.92-4.39,3-4.39,5.89,0,3.7,2.77,5.55,6.24,5.55,3,0,4.62-1.16,6.24-3.47,0,1.04,0,2.08.23,3.12h5.66v-.12ZM501.02,24c0,1.39,0,2.54-.81,3.81-.69,1.04-1.73,1.62-2.89,1.62-1.62,0-2.54-1.04-2.54-2.66,0-2.89,4.04-3.35,6.12-3.58v.81h.12ZM515.7,21.57c0-2.08.35-5.08,3.12-5.08,3.12,0,3.12,4.16,3.12,6.35,0,2.08,0,6.24-3.23,6.24-1.04,0-1.85-.46-2.43-1.39-.58-.92-.69-2.19-.69-3.35v-2.77h.12ZM509.92,32.66h3.12c.35-1.04.58-2.19,1.27-3,1.39,2.31,2.77,3.47,5.66,3.47,5.89,0,7.97-5.08,7.97-10.28,0-4.62-1.73-10.28-7.28-10.28-2.19,0-3.81.92-4.85,2.89h-.12V6.09h-5.66v26.57h-.12ZM547.58,32.66c-.35-.92-.35-1.96-.35-3v-9.24c0-2.31.23-4.51-1.85-6.12-1.62-1.27-4.27-1.73-6.24-1.73-4.16,0-8.78,1.39-9.36,6.12l5.31.58c0-1.96,1.62-2.89,3.47-2.89.81,0,1.85.23,2.31.92.58.69.46,1.73.46,2.66v.46c-2.43.23-5.55.35-7.86,1.27-2.66.92-4.39,3-4.39,5.89,0,3.7,2.77,5.55,6.24,5.55,3,0,4.62-1.16,6.24-3.47,0,1.04,0,2.08.23,3.12h5.78v-.12ZM541.34,24c0,1.39,0,2.54-.81,3.81-.69,1.04-1.73,1.62-2.89,1.62-1.62,0-2.54-1.04-2.54-2.66,0-2.89,4.04-3.35,6.12-3.58v.81h.12ZM567.11,32.66V6.09h-5.66v9.01c-1.27-1.85-2.77-2.54-4.97-2.54-5.78,0-7.16,5.78-7.16,10.51s1.5,10.05,7.05,10.05c2.54,0,4.16-1.39,5.2-3.47h.12v3.12h5.43v-.12ZM561.44,24.46c0,.92,0,1.96-.46,2.89s-1.39,1.62-2.54,1.62c-2.89,0-3.12-3.58-3.12-5.78,0-2.31.12-6.58,3.35-6.58,2.66,0,2.77,3.23,2.77,5.2,0,0,0,2.66,0,2.66ZM588.13,23.76c0-2.66-.35-5.43-1.96-7.74-1.62-2.19-4.51-3.47-7.16-3.47-6.12,0-9.59,4.74-9.59,10.51s3.81,9.94,9.7,9.94c6.7,0,9.01-5.78,9.01-6.82l-5.31-.35c0,1.85-1.73,3.12-3.47,3.12-2.43,0-3.81-1.85-3.81-4.27v-.92s12.59,0,12.59,0ZM575.42,20.41c.23-2.19,1.16-4.16,3.7-4.16s3.23,1.96,3.35,4.16h-7.05ZM590.67,32.66h5.66V6.09h-5.66v26.57ZM599.22,32.66h5.66V6.09h-5.66v26.57ZM711.86,32.78c-5.89,0-8.43-5.2-8.43-10.28,0-5.43,3.12-10.17,9.01-10.17s8.55,4.97,8.55,10.17c0,5.55-3.12,10.28-9.13,10.28M716.36,17.18c-.92-1.39-2.54-2.31-4.27-2.31-1.85,0-3.58,1.04-4.39,2.77-.69,1.39-.92,3.35-.92,4.85,0,1.73.23,3.81,1.16,5.31.81,1.5,2.54,2.43,4.27,2.43,1.96,0,3.58-1.04,4.51-2.77.81-1.5.92-3.35.92-4.97,0-1.85-.23-3.81-1.27-5.31M695.68,5.97h3.35v3.35h-3.35v-3.35ZM695.8,12.91h3v19.87c0,1.5-.12,3.23-1.04,4.51-1.04,1.5-2.89,2.08-4.62,2.08-.92,0-1.96-.12-2.89-.35v-2.43c.69.23,1.39.35,2.19.35,2.89,0,3.23-1.62,3.23-4.04V12.91h.12ZM687.02,5.97h3.35v3.35h-3.35v-3.35ZM679.28,28.5h0c-1.04,2.43-3.35,4.27-6.12,4.27-1.96,0-3.81-.69-4.97-2.19-1.27-1.62-1.5-3.81-1.5-5.89v-11.78h3v11.9c0,1.16.12,2.54.69,3.58s1.96,1.85,3.12,1.85c1.62,0,3-.69,4.04-1.96,1.16-1.5,1.5-3.12,1.5-4.97v-10.4h3v19.52h-2.77v-3.93h0ZM659.18,28.73h-.12c-1.04,2.54-3,4.04-5.89,4.04-5.66,0-7.74-5.43-7.74-10.17s2.43-10.28,7.97-10.28c3,0,4.51,1.27,6.01,3.7l1.16-3.12h1.5v25.99h-3v-10.17h.12ZM659.18,21.57c0-1.73-.35-3.7-1.62-5.08-.81-.92-2.19-1.62-3.58-1.62-4.04,0-5.08,4.62-5.08,7.86s1.04,7.62,5.08,7.62c1.96,0,3.47-1.27,4.27-2.89.69-1.27.92-2.66.92-4.16v-1.73ZM638.38,18.34c-.81,1.39-.92,2.66-.92,4.16v9.82h-3V12.91h2.66v4.62h.12c.92-2.66,2.54-5.08,5.78-5.08l1.16.12v2.89h-.58c-2.43-.12-4.04.92-5.2,2.89M620.94,32.78c-2.54,0-5.31-.58-7.05-2.54-1.96-2.19-2.08-4.85-2.08-7.51V5.97h3.35v16.75c0,1.62,0,3.7,1.04,5.08,1.04,1.62,3.35,2.08,5.08,2.08s3.58-.58,4.74-1.85c1.27-1.5,1.27-3.47,1.27-5.31V5.97h2.77v16.75c0,2.66-.12,5.08-1.96,7.16-1.73,2.08-4.39,2.89-7.16,2.89M690.25,32.43h-3V12.91h3v19.52ZM473.3,46.06c1.04,0,2.08,0,3,.58,1.04.69,1.62,1.62,1.62,2.89,0,1.5-1.04,2.43-2.31,2.77h0c1.62.35,2.77,1.62,2.77,3.23,0,1.16-.69,2.19-1.62,2.77-.92.69-2.19.69-3.35.69h-5.89v-12.94h5.78ZM470.53,51.26h2.08c.58,0,1.16,0,1.62-.35.35-.23.58-.69.58-1.16s-.23-.92-.69-1.16-1.27-.23-1.73-.23h-1.85s0,2.89,0,2.89ZM470.53,56.69h2.08c.58,0,1.27,0,1.73-.23s.69-.81.69-1.39c0-.46-.35-1.04-.69-1.27-.46-.23-1.04-.23-1.5-.23h-2.19v3.12h-.12ZM485.54,59.12c-.12-.46-.12-.92-.12-1.5-.81,1.16-1.62,1.73-3.12,1.73-1.73,0-3-.92-3-2.77,0-1.39.92-2.43,2.19-2.89,1.16-.46,2.66-.46,3.81-.58v-.23c0-.46,0-.92-.23-1.27s-.69-.46-1.16-.46c-.92,0-1.73.46-1.73,1.39l-2.66-.23c.23-2.31,2.54-3,4.62-3,1.04,0,2.31.23,3.12.92,1.04.81.92,1.85.92,3v4.51c0,.46,0,.92.23,1.5h-2.89v-.12ZM485.31,54.49c-1.04.12-3,.35-3,1.73,0,.81.46,1.27,1.27,1.27.58,0,1.04-.35,1.39-.81.35-.58.35-1.16.35-1.85v-.35ZM489.82,49.41h2.66v1.62h0c.58-1.27,1.39-1.85,2.77-1.85.92,0,1.85.23,2.43,1.04.58.69.58,1.96.58,2.77v6.01h-2.77v-5.08c0-1.04.12-2.43-1.27-2.43-.46,0-.92.23-1.16.69-.23.58-.35,1.16-.35,1.73v5.2h-2.77v-9.7h-.12ZM505.99,53.11c0-.92-.46-1.73-1.5-1.73-1.5,0-1.73,1.5-1.73,2.77,0,1.16,0,2.89,1.62,2.89,1.04,0,1.5-.81,1.62-1.73l2.66.12c-.23,2.43-2.08,3.81-4.39,3.81-2.89,0-4.62-2.08-4.62-4.97s1.85-5.08,4.85-5.08c2.19,0,4.04,1.5,4.27,3.7l-2.77.23ZM515.93,59.12c-.12-.46-.12-1.04-.12-1.5-.81,1.16-1.62,1.73-3.12,1.73-1.73,0-3-.92-3-2.77,0-1.39.92-2.43,2.19-2.89,1.16-.46,2.66-.46,3.81-.58v-.23c0-.46,0-.92-.23-1.27s-.69-.46-1.16-.46c-.92,0-1.73.46-1.73,1.39l-2.66-.23c.23-2.31,2.54-3,4.62-3,1.04,0,2.31.23,3.12.92,1.04.81.92,1.85.92,3v4.51c0,.46,0,.92.23,1.5h-2.89v-.12ZM515.58,54.49c-1.04.12-3,.35-3,1.73,0,.81.46,1.27,1.27,1.27.58,0,1.04-.35,1.39-.81.35-.58.35-1.16.35-1.85v-.35ZM528.98,59.12h-3.12v-13.05h4.97c1.27,0,2.43,0,3.58.69,1.16.81,1.73,1.96,1.73,3.23s-.46,2.54-1.39,3.35c-1.16.92-2.31.92-3.7.92h-1.96v4.85h-.12ZM530.71,51.95c.69,0,1.39,0,1.85-.58.23-.35.46-.69.46-1.16s-.23-1.04-.58-1.39c-.46-.35-1.16-.35-1.73-.35h-1.73v3.47h1.73ZM539.49,49.41v1.85h0c.23-1.04.81-2.08,2.08-1.96h.46v2.77c-2.19-.12-2.43,1.62-2.43,3.35v3.7h-2.77v-9.7h2.66ZM546.08,59.12h-2.77v-9.7h2.77v9.7ZM546.08,48.6h-2.77v-2.77h2.77v2.77ZM552.78,59.12h-2.19l-3.35-9.7h2.89l1.85,6.12,1.85-6.12h2.08l-3.12,9.7ZM562.37,59.12c-.12-.46-.12-1.04-.12-1.5-.81,1.16-1.62,1.73-3.12,1.73-1.73,0-3-.92-3-2.77,0-1.39.92-2.43,2.19-2.89,1.16-.46,2.66-.46,3.81-.58v-.23c0-.46,0-.92-.23-1.27s-.69-.46-1.16-.46c-.92,0-1.73.46-1.73,1.39l-2.66-.23c.23-2.31,2.54-3,4.62-3,1.04,0,2.31.23,3.12.92,1.04.81.92,1.85.92,3v4.51c0,.46,0,.92.23,1.5h-2.89v-.12ZM562.14,54.49c-1.04.12-3,.35-3,1.73,0,.81.46,1.27,1.27,1.27.58,0,1.04-.35,1.39-.81.35-.58.35-1.16.35-1.85v-.35ZM572.42,59.12v-1.5h0c-.58,1.04-1.39,1.73-2.54,1.73-2.77,0-3.47-2.66-3.47-4.97s.69-5.2,3.58-5.2c1.04,0,1.85.35,2.43,1.27v-4.39h2.77v13.05h-2.77ZM572.3,53.8c0-.92-.12-2.54-1.39-2.54-1.62,0-1.62,2.08-1.62,3.23,0,1.04.12,2.77,1.5,2.77.46,0,1.04-.35,1.27-.81s.23-.92.23-1.39v-1.27ZM582.7,59.12c-.12-.46-.12-1.04-.12-1.5-.81,1.16-1.62,1.73-3.12,1.73-1.73,0-3-.92-3-2.77,0-1.39.92-2.43,2.19-2.89,1.16-.46,2.66-.46,3.81-.58v-.23c0-.46,0-.92-.23-1.27s-.69-.46-1.16-.46c-.92,0-1.73.46-1.73,1.39l-2.66-.23c.23-2.31,2.54-3,4.62-3,1.04,0,2.31.23,3.12.92,1.04.81.92,1.85.92,3v4.51c0,.46,0,.92.23,1.5h-2.89v-.12ZM582.47,54.49c-1.04.12-3,.35-3,1.73,0,.81.46,1.27,1.27,1.27.58,0,1.04-.35,1.39-.81.35-.58.35-1.16.35-1.85v-.35Z" style="fill: #fff;"/>
                       </g>
-
+                    
             </svg>
-            </div>
+            </div> 
         </div>
     </div>
 
@@ -1590,7 +1590,7 @@ localeUrl[ca] = "memories/memoria-2024"
     </div>
     <div class="u-mrb-m" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000">
         <p class="u-mrt-xl c-description--v1 aos-init aos-animate c-tabs-docs__body-quote u-mrt-xl u-color-grey">
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
                 Movimiento regenerativo para el futuro de Balears
             {% else %}
                 Moviment regeneratiu per al futur de les Balears
@@ -1606,20 +1606,20 @@ localeUrl[ca] = "memories/memoria-2024"
                 </picture>
             </div>
         </div>
-
+        
         <div class="c-grid-items__item u-bg-color-primary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding: 35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Campaña ¡Súmate al Movimiento re<sup>N</sup>!
                     {% else %}
                         Campanya Suma’t al Moviment re<sup>N</sup>!
                     {% endif %}<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        A lo largo del ejercicio hemos abierto canales para identificar y sumar actores de las islas al apasionante proceso de confeccionar el primer <i>roadmap</i> circular de Balears. Reforzar nuestra presencia en redes sociales ha sido un buen aliado.
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        A lo largo del ejercicio hemos abierto canales para identificar y sumar actores de las islas al apasionante proceso de confeccionar el primer <i>roadmap</i> circular de Balears. Reforzar nuestra presencia en redes sociales ha sido un buen aliado. 
                         {% else %}
-                        Al llarg de l’exercici hem obert canals per identificar i sumar actors de les illes al procés apassionant de confeccionar el primer <i>roadmap</i> circular de les Balears. Reforçar la nostra presència a les xarxes socials ha estat un bon aliat.
+                        Al llarg de l’exercici hem obert canals per identificar i sumar actors de les illes al procés apassionant de confeccionar el primer <i>roadmap</i> circular de les Balears. Reforçar la nostra presència a les xarxes socials ha estat un bon aliat. 
                         {% endif %}
                     </p>
                 </div>
@@ -1631,20 +1631,20 @@ localeUrl[ca] = "memories/memoria-2024"
                 </picture>
             </div>
         </div>
-
+        
         <div class="c-grid-items__item u-bg-color-primary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Aglutinamos...
                     {% else %}
                         Aglutinam...
                     {% endif %}<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        … a los actores de las islas en torno a una visión-región compartida y, juntos, creamos la primera comunidad de economía circular de Balears. Articular un modelo de gobernanza flexible y <i>multistakeholder</i> es fundamental para formular e implementar con éxito la estrategia de tránsito hacia un sistema turístico circular en Balears.
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        … a los actores de las islas en torno a una visión-región compartida y, juntos, creamos la primera comunidad de economía circular de Balears. Articular un modelo de gobernanza flexible y <i>multistakeholder</i> es fundamental para formular e implementar con éxito la estrategia de tránsito hacia un sistema turístico circular en Balears. 
                         {% else %}
-                        … els actors de les illes al voltant d’una visió-regió compartida i, junts, cream la primera comunitat d’economia circular de les Balears. Articular un model de governança flexible i <i>multistakeholder</i> és fonamental per formular i implementar amb èxit l’estratègia de trànsit cap a un sistema turístic circular a les Balears.
+                        … els actors de les illes al voltant d’una visió-regió compartida i, junts, cream la primera comunitat d’economia circular de les Balears. Articular un model de governança flexible i <i>multistakeholder</i> és fonamental per formular i implementar amb èxit l’estratègia de trànsit cap a un sistema turístic circular a les Balears. 
                         {% endif %}
                     </p>
                 </div>
@@ -1663,20 +1663,20 @@ localeUrl[ca] = "memories/memoria-2024"
                 </picture>
             </div>
         </div>
-
+        
         <div class="c-grid-items__item u-bg-color-primary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding: 35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Defendemos nuestra apuesta regenerativa en Bruselas
                     {% else %}
                         Defensam la nostra aposta regenerativa a Brussel·les
                     {% endif %}<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        Viajamos al Consejo Económico y Social Europeo para exponer la oportunidad y contenido del documento de trabajo ‘Turismo en la UE: la sostenibilidad como motor de la competitividad a largo plazo’, promovido por CEOE.
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        Viajamos al Consejo Económico y Social Europeo para exponer la oportunidad y contenido del documento de trabajo ‘Turismo en la UE: la sostenibilidad como motor de la competitividad a largo plazo’, promovido por CEOE. 
                         {% else %}
-                        Viatjam al Consell Econòmic i Social Europeu per exposar l’oportunitat i el contingut del document de treball ‘Turisme a la UE: la sostenibilitat com a motor de la competitivitat a llarg termini’, promogut per CEOE.
+                        Viatjam al Consell Econòmic i Social Europeu per exposar l’oportunitat i el contingut del document de treball ‘Turisme a la UE: la sostenibilitat com a motor de la competitivitat a llarg termini’, promogut per CEOE. 
                         {% endif %}
                     </p>
                 </div>
@@ -1685,20 +1685,20 @@ localeUrl[ca] = "memories/memoria-2024"
                 </picture>
             </div>
         </div>
-
+        
         <div class="c-grid-items__item u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Conectamos...
                     {% else %}
                         Connectam...
                     {% endif %}<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        … intereses, expectativas e iniciativas de actores que buscan oportunidades de colaboración y crecimiento dentro de la economía circular. Porque tejer redes es indispensable, también exploramos vías para conectar nuestra propuesta con la de instituciones y entidades afines del entorno nacional y europeo.
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        … intereses, expectativas e iniciativas de actores que buscan oportunidades de colaboración y crecimiento dentro de la economía circular. Porque tejer redes es indispensable, también exploramos vías para conectar nuestra propuesta con la de instituciones y entidades afines del entorno nacional y europeo. 
                         {% else %}
-                        … interessos, expectatives i iniciatives d’actors que cerquen oportunitats de col·laboració i creixement dins de l’economia circular. Perquè fer xarxa és indispensable, també exploram vies per connectar la nostra proposta amb la d’institucions i entitats afins de l’entorn nacional i europeu.
+                        … interessos, expectatives i iniciatives d’actors que cerquen oportunitats de col·laboració i creixement dins de l’economia circular. Perquè fer xarxa és indispensable, també exploram vies per connectar la nostra proposta amb la d’institucions i entitats afins de l’entorn nacional i europeu. 
                         {% endif %}
                     </p>
                 </div>
@@ -1712,14 +1712,14 @@ localeUrl[ca] = "memories/memoria-2024"
         <div class="c-grid-items__item u-bg-color-secondary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding: 35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Participamos en el Foro Económico y Social del Mediterráneo
                     {% else %}
                         Participam en el Fòrum Econòmic i Social de la Mediterrània
                     {% endif %}<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        Nos sumamos al consejo local de este foro, organizado por Prensa Ibérica, y Antoni Riera, nuestro director técnico, actúa como comisario de los encuentros sobre turismo y cambio climático.
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        Nos sumamos al consejo local de este foro, organizado por Prensa Ibérica, y Antoni Riera, nuestro director técnico, actúa como comisario de los encuentros sobre turismo y cambio climático. 
                         {% else %}
                         Ens sumam al consell local d’aquest fòrum, organitzat per Prensa Ibérica, i Antoni Riera, el nostre director tècnic, actua com a comissari de les trobades sobre turisme i canvi climàtic.
                         {% endif %}
@@ -1730,20 +1730,20 @@ localeUrl[ca] = "memories/memoria-2024"
                 </picture>
             </div>
         </div>
-
+        
         <div class="c-grid-items__item u-bg-color-primary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding: 35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Compartimos experiencia circular con actores de Argentina
                     {% else %}
                         Compartim experiència circular amb actors d’Argentina
                     {% endif %}<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        Intercambiamos experiencia sobre el terreno con la Agencia para el Desarrollo Económico de Córdoba, de la mano de La Menorquina, Casa Balear de Córdoba, nuestro aliado en Latinoamérica desde 2022.
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        Intercambiamos experiencia sobre el terreno con la Agencia para el Desarrollo Económico de Córdoba, de la mano de La Menorquina, Casa Balear de Córdoba, nuestro aliado en Latinoamérica desde 2022. 
                         {% else %}
-                        Intercamviam experiència sobre el terreny amb l’Agència per al Desenvolupament Econòmic de Córdoba, per mà de La Menorquina, Casa Balear de Córdoba, el nostre aliat a Llatinoamèrica des de 2022.
+                        Intercamviam experiència sobre el terreny amb l’Agència per al Desenvolupament Econòmic de Córdoba, per mà de La Menorquina, Casa Balear de Córdoba, el nostre aliat a Llatinoamèrica des de 2022. 
                         {% endif %}
                     </p>
                 </div>
@@ -1752,20 +1752,20 @@ localeUrl[ca] = "memories/memoria-2024"
                 </picture>
             </div>
         </div>
-
+        
         <div class="c-grid-items__item u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding: 35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Hablamos de re<sup>N</sup> con universitarios de Hamburgo
                     {% else %}
                         Parlam de re<sup>N</sup> amb universitaris d’Hamburg
                     {% endif %}<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        Nos visita una delegación de estudiantes de la Hamburg School of Business Administration (HSBA) interesados en la gestión de la innovación y aprovechamos para mostrarles nuestro recorrido en economía circular.
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        Nos visita una delegación de estudiantes de la Hamburg School of Business Administration (HSBA) interesados en la gestión de la innovación y aprovechamos para mostrarles nuestro recorrido en economía circular. 
                         {% else %}
-                        Ens visita una delegació d’estudiants de l’Hamburg School of Business Administration (HSBA) interessats en la gestió de la innovació i aprofitam per mostrar-los el nostre recorregut en economia circular.
+                        Ens visita una delegació d’estudiants de l’Hamburg School of Business Administration (HSBA) interessats en la gestió de la innovació i aprofitam per mostrar-los el nostre recorregut en economia circular. 
                         {% endif %}
                     </p>
                 </div>
@@ -1785,20 +1785,20 @@ localeUrl[ca] = "memories/memoria-2024"
                 </picture>
             </div>
         </div>
-
+        
         <div class="c-grid-items__item u-bg-color-primary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding: 35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         II Circular Innovation Hackathon
                     {% else %}
                         II Circular Innovation Hackathon
                     {% endif %}<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        150 estudiantes universitarios y de formación profesional dan soluciones en una competición de formato 24 horas a los retos circulares reales planteados por Adalmo, Bongrup, Polarier, Sampol, Tirme y Urbia Services.
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        150 estudiantes universitarios y de formación profesional dan soluciones en una competición de formato 24 horas a los retos circulares reales planteados por Adalmo, Bongrup, Polarier, Sampol, Tirme y Urbia Services.  
                         {% else %}
-                        150 estudiants universitaris i de formació professional donen solucions en una competició de format 24 hores als reptes circulars reals plantejats per Adalmo, Bongrup, Polarier, Sampol, Tirme i Urbia Services.
+                        150 estudiants universitaris i de formació professional donen solucions en una competició de format 24 hores als reptes circulars reals plantejats per Adalmo, Bongrup, Polarier, Sampol, Tirme i Urbia Services. 
                         {% endif %}
                     </p>
                 </div>
@@ -1810,20 +1810,20 @@ localeUrl[ca] = "memories/memoria-2024"
                 </picture>
             </div>
         </div>
-
+        
         <div class="c-grid-items__item u-bg-color-secondary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Movilizamos...
                     {% else %}
                         Mobilitzam...
                     {% endif %}<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        … a empresas, administraciones, academia y todo tipo de entidades para identificar oportunidades, intercambiar conocimiento y experiencia y, sobre todo, fijar y alinear agendas de tránsito en torno a prioridades circulares en Agua, Energía, Alimentos, Materiales, Movilidad y Territorio-Mar.
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        … a empresas, administraciones, academia y todo tipo de entidades para identificar oportunidades, intercambiar conocimiento y experiencia y, sobre todo, fijar y alinear agendas de tránsito en torno a prioridades circulares en Agua, Energía, Alimentos, Materiales, Movilidad y Territorio-Mar. 
                         {% else %}
-                        … a empreses, administracions, acadèmia i tot tipus d’entitats per identificar oportunitats, intercanviar coneixement i experiència i, sobretot, per fixar i alinear agendes de trànsit al voltant de prioritats circulars en Aigua, Energia, Aliments, Materials, Mobilitat i Territori-Mar.
+                        … a empreses, administracions, acadèmia i tot tipus d’entitats per identificar oportunitats, intercanviar coneixement i experiència i, sobretot, per fixar i alinear agendes de trànsit al voltant de prioritats circulars en Aigua, Energia, Aliments, Materials, Mobilitat i Territori-Mar. 
                         {% endif %}
                     </p>
                 </div>
@@ -1866,37 +1866,37 @@ localeUrl[ca] = "memories/memoria-2024"
                 </picture>
             </div>
         </div>
-
+        
         <div class="c-grid-items__item u-bg-color-text aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding: 35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Escaparate re<sup>N</sup>
                     {% else %}
                         Mostrador re<sup>N</sup>
                     {% endif %}<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        De cada vez son más las iniciativas circulares que comparten su <i>making of</i> y facilitan que soluciones ganadoras sean replicables o escalables, incluso en otros contextos. Y se convierten, así, en aceleradoras del tránsito circular en Balears.
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        De cada vez son más las iniciativas circulares que comparten su <i>making of</i> y facilitan que soluciones ganadoras sean replicables o escalables, incluso en otros contextos. Y se convierten, así, en aceleradoras del tránsito circular en Balears.  
                         {% else %}
-                        De cada vegada són més les iniciatives circulars que comparteixen el seu <i>making of</i> i faciliten que solucions guanyadores es puguin replicar o escalar, fins i tot en altres contexts. I és així com es converteixen en acceleradores del trànsit circular de les Balears.
+                        De cada vegada són més les iniciatives circulars que comparteixen el seu <i>making of</i> i faciliten que solucions guanyadores es puguin replicar o escalar, fins i tot en altres contexts. I és així com es converteixen en acceleradores del trànsit circular de les Balears. 
                         {% endif %}
                     </p>
                 </div>
             </div>
         </div>
-
+        
         <div class="c-grid-items__item u-bg-color-tertiary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding:35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Proyectamos...
                     {% else %}
                         Projectam...
                     {% endif %}<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        … el <i>momentum</i> en el que se encuentra la economía circular en nuestras islas tomando el pulso a las iniciativas que ya están activas. Y sembramos, así, una de las semillas del que puede llegar a ser el primer <i>hub</i> circular de Balears.
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        … el <i>momentum</i> en el que se encuentra la economía circular en nuestras islas tomando el pulso a las iniciativas que ya están activas. Y sembramos, así, una de las semillas del que puede llegar a ser el primer <i>hub</i> circular de Balears.  
                         {% else %}
                         … el <i>momentum</i> en què es troba l’economia circular a les nostres illes prenent el pols a les iniciatives que ja estan actives. I sembram, així, una de les llavors del que pot arribar a ser el primer <i>hub</i> circular de les Balears.
                         {% endif %}
@@ -1912,22 +1912,22 @@ localeUrl[ca] = "memories/memoria-2024"
         <div class="c-grid-items__item u-bg-color-secondary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding: 35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                     Arabella Hospitality, Bodegues Macià Batle y Tirme
                     {% else %}
                     Arabella Hospitality, Bodegues Macià Batle i Tirme
                     {% endif %}<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        Cercle, el primer vino circular de Balears
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        Cercle, el primer vino circular de Balears 
                         {% else %}
                         Cercle, el primer vi circular de les Balears
                         {% endif %}
                     </p>
                 </div>
-
+                
                 <div class="c-grid-items__bg  u-bg-color-tertiary">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                     <a class="c-grid-items__plus" href="https://impulsabalears.org/es/reN/escaparate/cercle_es" target="_blank">+</a> <!-- crear clase -->
                     {% else %}
                     <a class="c-grid-items__plus" href="https://impulsabalears.org/ca/reN/aparador/cercle_es" target="_blank">+</a> <!-- crear clase -->
@@ -1938,21 +1938,21 @@ localeUrl[ca] = "memories/memoria-2024"
                 </picture>
             </div>
         </div>
-
+        
         <div class="c-grid-items__item u-bg-color-primary aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding: 35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
                     Pintures Toni Planas<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        Tratamiento y pintura, la segunda vida de un mueble
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        Tratamiento y pintura, la segunda vida de un mueble 
                         {% else %}
-                        Tractament i pintura, la segona vida d’un moble
+                        Tractament i pintura, la segona vida d’un moble 
                         {% endif %}
                     </p>
                 </div>
                 <div class="c-grid-items__bg  u-bg-color-tertiary">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                     <a class="c-grid-items__plus" href="https://impulsabalears.org/es/reN/escaparate/toni_planas_es" target="_blank">+</a> <!-- crear clase -->
                     {% else %}
                     <a class="c-grid-items__plus" href="https://impulsabalears.org/ca/reN/aparador/toni_planas_es" target="_blank">+</a> <!-- crear clase -->
@@ -1963,21 +1963,21 @@ localeUrl[ca] = "memories/memoria-2024"
                 </picture>
             </div>
         </div>
-
+        
         <div class="c-grid-items__item u-bg-color-shade-600 aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <div class="c-grid-items__item-content" style="padding: 35px;">
                 <div class="c-grid-items__title-v2 u-font-weight-bold c-banner-prensa__title">
                     Wattzer Autovidal<br/><br/>
-                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;">
-                        {% if this.site.code == 'es' %}
-                        Movilidad sostenible y compartida
+                    <p style="font-size:var(--font-size-m) !important; font-weight: normal;"> 
+                        {% if activeLocale == 'es' %}
+                        Movilidad sostenible y compartida 
                         {% else %}
                         Mobilitat sostenible i compartida
                         {% endif %}
                     </p>
                 </div>
                 <div class="c-grid-items__bg  u-bg-color-tertiary">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                     <a class="c-grid-items__plus" href="https://impulsabalears.org/es/reN/escaparate/wattzer_es" target="_blank">+</a> <!-- crear clase -->
                     {% else %}
                     <a class="c-grid-items__plus" href="https://impulsabalears.org/ca/reN/aparador/wattzer_es" target="_blank">+</a> <!-- crear clase -->
@@ -1994,15 +1994,15 @@ localeUrl[ca] = "memories/memoria-2024"
 <!--X ANIVERSARIO-->
 <div class="o-wrapper o-wrapper--l u-pdt-xxl" id="{{ 'aniversario'|_ }}">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000"  style="padding-top: 100px;">
-        {% if this.site.code == 'es' %} ¡Celebramos 10 años! {% else %} Celebram 10 anys! {% endif %}
+        {% if activeLocale == 'es' %} ¡Celebramos 10 años! {% else %} Celebram 10 anys! {% endif %}
     </div>
     <!-- GRAELLA -->
-
+     
     <div class="o-layout u-mrb-m aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000">
         <div class="o-layout__item u-3/4@m u-align-center">
             <iframe style="height:100%; width:99%; min-height: 450px; " allowfullscreen src="https://www.youtube.com/embed/yieL1f2V9Ps?si=y52Nr4eRnWjNRO1-" frameBorder="0" autoplay=0>
             </iframe>
-        </div>
+        </div> 
         <div class="u-pdl-s o-layout__item u-1/4@m u-align-center">
             <div class="c-grid-blocks__item u-bg-color-text" style="background: var(--color-text); display: block; align-content:center;">
                 <img type="svg" src="{{ 'assets/images/FIB_10ANYS_blanc.svg'|theme }}">
@@ -2017,16 +2017,16 @@ localeUrl[ca] = "memories/memoria-2024"
     </div>
 
     <div class="c-description--v1 u-pdt-xxl" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000" style="text-align: justify;">
-
-            {% if this.site.code == 'es' %}
+        
+            {% if activeLocale == 'es' %}
             <p>El pasado 26 de septiembre celebramos el <span>Meeting · Especial 10º Aniversario</span> en la Rafa Nadal Academy. Una cita a la que nos acompañaron más de 200 asistentes, entre ellos, patronos y colaboradores de la Fundación, autoridades y representantes de la sociedad civil, y en la que también participaron de forma especial Carmen Planas, Rafa Nadal, Antonio Garamendi y Margalida Prohens.</p>
             <p>De la mano de ponentes de excepción, recorrimos un itinerario de cuatro etapas, en el que pusimos sobre la mesa una mirada profunda y diversa sobre los factores clave que han acompañado la labor de IMPULSA BALEARS a lo largo de estos diez años. Nos centramos en ampliar nuestra visión y abordar la realidad balear desde dos perspectivas, cruzadas y complementarias, la exterior y la interior; para acabar, con todo ese bagaje, proyectando un futuro que pone el foco en la naturaleza y en las personas para abrir una nueva era de desarrollo y bienestar en Balears.</p>
-            {% else %}
+            {% else %} 
             <p>El passat 26 de setembre vàrem celebrar el <span>Meeting · Especial 10è Aniversari</span> a la Rafa Nadal Academy. Una cita a la qual ens varen acompanyar més de 200 assistents, entre ells, patrons i col·laboradors de la Fundació, autoritats i representants de la societat civil, i en la qual també hi varen participar de forma especial Carmen Planas, Rafa Nadal, Antonio Garamendi i Margalida Prohens.</p>
             <p>Per mà de ponents d’excepció, vàrem recórrer un itinerari de quatre etapes, en el qual vam posar sobre la taula una mirada profunda i diversa sobre els factors clau que han acompanyat la labor d’IMPULSA BALEARS al llarg dels últims deu anys. Ens vam centrar en ampliar la nostra visió i abordar la realitat balear des de dues perspectives, creuades i complementàries, l’exterior i la interior; per acabar, amb tot aquest bagatge, projectant un futur que posa el focus en la natura i en les persones per obrir una nova era de desenvolupament i benestar a les Balears.</p>
 
             {% endif %}
-
+        
     </div>
     <!-- TIMELINE -->
     <section class="c-timeline js-c-timeline">
@@ -2034,10 +2034,10 @@ localeUrl[ca] = "memories/memoria-2024"
           <div class="c-timeline__block">
             <div class="c-timeline__img c-timeline__img--picture">
             </div> <!-- c-timeline__img -->
-
+    
             <div class="c-timeline__content text-component">
                 <h2>
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Entrenando la mirada
                     {% else %}
                         Entrenant la mirada
@@ -2045,13 +2045,13 @@ localeUrl[ca] = "memories/memoria-2024"
                 </h2>
               <img src="{{'assets/images/memoria-2024/timeline/etapa1.jpg'|theme}}">
               <p class="color-contrast-medium">
-
-                {% if this.site.code == 'es' %}
+                
+                {% if activeLocale == 'es' %}
                     <b>Diálogos transformadores</b>
                     <br/>
                     <i>Con Jean-Marie del Moral y Antoni Riera</i>
                     <br/><br/>
-                    Empezamos estableciendo una mirada libre de condicionantes que nos acompaña todo el itinerario.
+                    Empezamos estableciendo una mirada libre de condicionantes que nos acompaña todo el itinerario. 
                 {% else %}
                     <b>Diàlegs transformadors</b>
                     <br/>
@@ -2060,20 +2060,20 @@ localeUrl[ca] = "memories/memoria-2024"
                     Començam establint una mirada lliure de condicionants que ens acompanya durant tot l’itinerari.
                 {% endif %}
               </p>
-
+    
               <div class="flex justify-between items-center">
-                <span class="c-timeline__date">{% if this.site.code == 'es' %} Primera etapa {% else %} Primera etapa {% endif %}</span>
+                <span class="c-timeline__date">{% if activeLocale == 'es' %} Primera etapa {% else %} Primera etapa {% endif %}</span>
               </div>
             </div> <!-- c-timeline__content -->
           </div> <!-- c-timeline__block -->
-
+    
           <div class="c-timeline__block">
             <div class="c-timeline__img c-timeline__img--movie">
             </div> <!-- c-timeline__img -->
-
+    
             <div class="c-timeline__content text-component">
               <h2>
-                {% if this.site.code == 'es' %}
+                {% if activeLocale == 'es' %}
                     Tomando perspectiva desde el exterior
                 {% else %}
                     Prenent perspectiva des de l’exterior
@@ -2081,12 +2081,12 @@ localeUrl[ca] = "memories/memoria-2024"
              </h2>
               <img src="{{'assets/images/memoria-2024/timeline/etapa2.jpg'|theme}}">
               <p class="color-contrast-medium">
-                {% if this.site.code == 'es' %}
+                {% if activeLocale == 'es' %}
                     <b>Las revoluciones globales al alcance de Balears</b>
                     <br/>
                     <i>Con Borja Astarloa, Carolina Castillo y Aina Ripoll</i>
                     <br/><br/>
-                    Analizamos e interpretamos riesgos y oportunidades globales en clave balear.
+                    Analizamos e interpretamos riesgos y oportunidades globales en clave balear. 
                 {% else %}
                     <b>Les revolucions globals a l’abast de les Balears</b>
                     <br/>
@@ -2095,22 +2095,22 @@ localeUrl[ca] = "memories/memoria-2024"
                     Analitzam i interpretam riscos i oportunitats globals en clau balear.
                 {% endif %}
             </p>
-
+              
               <div class="flex justify-between items-center">
-                <span class="c-timeline__date">{% if this.site.code == 'es' %} Segunda etapa {% else %} Segona etapa {% endif %}</span>
+                <span class="c-timeline__date">{% if activeLocale == 'es' %} Segunda etapa {% else %} Segona etapa {% endif %}</span>
               </div>
             </div> <!-- c-timeline__content -->
           </div> <!-- c-timeline__block -->
-
+    
           <div class="c-timeline__block">
             <div class="c-timeline__img c-timeline__img--picture">
             </div> <!-- c-timeline__img -->
-
+    
             <div class="c-timeline__content text-component">
-              <h2>{% if this.site.code == 'es' %} Calibrando fuerzas y capacidades {% else %} Calibrant forces i capacitats {% endif %}</h2>
+              <h2>{% if activeLocale == 'es' %} Calibrando fuerzas y capacidades {% else %} Calibrant forces i capacitats {% endif %}</h2>
               <img src="{{'assets/images/memoria-2024/timeline/etapa3.JPG'|theme}}">
               <p class="color-contrast-medium">
-                {% if this.site.code == 'es' %}
+                {% if activeLocale == 'es' %}
                     <b>Conocimiento productivo y creación de valor · Aplicando los prefijos RE- y LAB-</b>
                     <br/>
                     <i>Con Miguel Fluxà, Cecilia Llorens y Sito Luis Salas</i>
@@ -2123,24 +2123,24 @@ localeUrl[ca] = "memories/memoria-2024"
                     <br/><br/>
                     Revisam i calibram les nostres capacitats per formular propostes de valor que ens diferenciïn de la resta.
                 {% endif %}
-
+                
             </p>
-
+    
               <div class="flex justify-between items-center">
-                <span class="c-timeline__date">{% if this.site.code == 'es' %} Tercera etapa {% else %} Tercera etapa {% endif %}</span>
+                <span class="c-timeline__date">{% if activeLocale == 'es' %} Tercera etapa {% else %} Tercera etapa {% endif %}</span>
               </div>
             </div> <!-- c-timeline__content -->
           </div> <!-- c-timeline__block -->
-
+    
           <div class="c-timeline__block">
             <div class="c-timeline__img c-timeline__img--location">
             </div> <!-- c-timeline__img -->
-
+    
             <div class="c-timeline__content text-component">
-              <h2>{% if this.site.code == 'es' %} Proyectando el futuro {% else %} Projectant el futur {% endif %}</h2>
+              <h2>{% if activeLocale == 'es' %} Proyectando el futuro {% else %} Projectant el futur {% endif %}</h2>
               <img src="{{'assets/images/memoria-2024/timeline/etapa4.jpg'|theme}}">
-              <p class="color-contrast-medium">
-                {% if this.site.code == 'es' %}
+              <p class="color-contrast-medium">  
+                {% if activeLocale == 'es' %}
                     <b>Pensamiento regenerativo para una nueva era de desarrollo y bienestar</b>
                     <br/>
                     <i>Con Francisco Cifuentes, Teresa Galí-Izard, Núria Marbà y Antoni Riera</i>
@@ -2154,9 +2154,9 @@ localeUrl[ca] = "memories/memoria-2024"
                     Projectam un futur regeneratiu que harmonitza medi ambient, societat i economia.
                 {% endif %}
                 </p>
-
+    
               <div class="flex justify-between items-center">
-                <span class="c-timeline__date">{% if this.site.code == 'es' %} Cuarta etapa {% else %} Quarta etapa {% endif %}</span>
+                <span class="c-timeline__date">{% if activeLocale == 'es' %} Cuarta etapa {% else %} Quarta etapa {% endif %}</span>
               </div>
             </div> <!-- c-timeline__content -->
           </div> <!-- c-timeline__block -->
@@ -2167,12 +2167,12 @@ localeUrl[ca] = "memories/memoria-2024"
     <div class="c-title--small-v2 c-title__h2 u-mrt-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px; margin-top: -100px;" id="{{ 'ie1'|_ }}">
         {{ 'Galería'|_}}
     </div>
-
+    
     <div class="c-description--v1 u-pdt-l u-pdb-m" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000" style="text-align: justify;">
         <p>
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
             ¿No pudiste asistir o quieres revivir cada detalle? Te invitamos a ver la retransmisión completa del Meeting en nuestro <a class=" c-line-animation c-line-animation--secondary" href="https://www.youtube.com/watch?v=X4RM8zVMffA">canal de Youtube</a>.
-            {% else %}
+            {% else %} 
             No hi vares poder assistir o vols reviure cada detall? Et convidam a veure la retransmissió completa del Meeting al nostre <a class=" c-line-animation c-line-animation--secondary" href="https://www.youtube.com/watch?v=X4RM8zVMffA">canal de Youtube</a>.
             {% endif %}
         </p>
@@ -2195,9 +2195,9 @@ localeUrl[ca] = "memories/memoria-2024"
     </div>
     <div class="c-description--v1 u-pdt-l u-pdb-m" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000" style="text-align: justify;">
         <p>
-            {% if this.site.code == 'es' %}
+            {% if activeLocale == 'es' %}
             Repasamos nuestra trayectoria a través de 10 imágenes que representan algunos de los momentos más importantes de nuestra historia.
-            {% else %}
+            {% else %} 
             Repassem la nostra trajectòria a través de 10 imatges que representen alguns dels moments més importants de la nostra història.
             {% endif %}
         </p>
@@ -2237,7 +2237,7 @@ localeUrl[ca] = "memories/memoria-2024"
 <!--Intervenciones-->
 <div class="o-wrapper o-wrapper--l u-pdt-xxl" id="{{ 'intervenciones'|_ }}" data-aos="fade-up" data-aos-duration="1000">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000"  style="padding-top: 100px; ">
-        {% if this.site.code == 'es' %}Dónde hemos estado {% else %}On hem estat{% endif %}
+        {% if activeLocale == 'es' %}Dónde hemos estado {% else %}On hem estat{% endif %}
     </div>
 
     <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
@@ -2248,8 +2248,8 @@ localeUrl[ca] = "memories/memoria-2024"
                         {{'CEOE' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
-                            Jornada de trabajo 'De escuchar a hacer juntos un turismo mejor'
+                        {% if activeLocale == 'es' %}
+                            Jornada de trabajo 'De escuchar a hacer juntos un turismo mejor' 
                         {% else %}
                             Jornada de treball 'D'escoltar a fer junts un turisme millor'
                         {% endif %}
@@ -2267,7 +2267,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         {{'Urbia Services' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Convención anual
                         {% else %}
                             Convenció anual
@@ -2286,7 +2286,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         {{'Ajuntament de Pollença' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}
+                        {% if activeLocale == 'es' %}
                             Pollença Siglo XXI
                         {% else %}
                             Pollença Segle XXI
@@ -2305,7 +2305,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         {{'Obra Cultural Balear' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                       {% if this.site.code == 'es' %}El país que tenemos, el país que queremos{% else %}El país que tenim, el país que volem{% endif %}
+                       {% if activeLocale == 'es' %}El país que tenemos, el país que queremos{% else %}El país que tenim, el país que volem{% endif %}
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2320,7 +2320,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         {{'Prensa Ibérica' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                       {% if this.site.code == 'es' %}Foro Económico y Social del Mediterráneo{% else %}Fòrum Econòmic i Social del Mediterrani{% endif %}
+                       {% if activeLocale == 'es' %}Foro Económico y Social del Mediterráneo{% else %}Fòrum Econòmic i Social del Mediterrani{% endif %}
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2335,7 +2335,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         {{'Ultima Hora' |_}}
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                       {% if this.site.code == 'es' %}VIII Fòrum El Económico{% else %}VIII Fòrum El Económico{% endif %}
+                       {% if activeLocale == 'es' %}VIII Fòrum El Económico{% else %}VIII Fòrum El Económico{% endif %}
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2350,7 +2350,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         Eticentre
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                       {% if this.site.code == 'es' %}Soluciones de inteligencia para transitar{% else %}Sol·lucions d'intel·ligència per a transitar{% endif %}
+                       {% if activeLocale == 'es' %}Soluciones de inteligencia para transitar{% else %}Sol·lucions d'intel·ligència per a transitar{% endif %}
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2365,7 +2365,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         Endesa
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                       {% if this.site.code == 'es' %}La energía en Balears{% else %} L'energia a Balears{% endif %}
+                       {% if activeLocale == 'es' %}La energía en Balears{% else %} L'energia a Balears{% endif %}
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2395,7 +2395,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         Diario de Mallorca
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}Foro Turismo y cambio climático{% else %} Fòrum 'Turisme i canvi climàtic'{% endif %}
+                        {% if activeLocale == 'es' %}Foro Turismo y cambio climático{% else %} Fòrum 'Turisme i canvi climàtic'{% endif %}
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2410,7 +2410,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         Obra Cultural Balear de Manacor
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}¿Debemos cambiar el modelo productivo?{% else %}Hem de canviar el model productiu?{% endif %}
+                        {% if activeLocale == 'es' %}¿Debemos cambiar el modelo productivo?{% else %}Hem de canviar el model productiu?{% endif %}
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2425,7 +2425,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         CEOE
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}Consejo de turismo CEOE{% else %}Consell de turisme CEOE{% endif %}
+                        {% if activeLocale == 'es' %}Consejo de turismo CEOE{% else %}Consell de turisme CEOE{% endif %}
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2440,7 +2440,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         APD
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}Turismo Ibiza 2024{% else %}Turisme Eivissa 2024{% endif %}
+                        {% if activeLocale == 'es' %}Turismo Ibiza 2024{% else %}Turisme Eivissa 2024{% endif %}
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2455,7 +2455,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         CIFP Juníper Serra
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}Turismo sostenible{% else %}Turisme sostenible{% endif %}
+                        {% if activeLocale == 'es' %}Turismo sostenible{% else %}Turisme sostenible{% endif %}
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2470,7 +2470,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         Turistec
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}Asamblea general ordinaria{% else %}Assemblea general ordinària{% endif %}
+                        {% if activeLocale == 'es' %}Asamblea general ordinaria{% else %}Assemblea general ordinària{% endif %}
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2482,11 +2482,11 @@ localeUrl[ca] = "memories/memoria-2024"
             <div class="c-image-card__item">
                 <div class="c-image-card__bg-orange">
                     <div class="c-image-card__bg-orange--title">
-                        {% if this.site.code == 'es' %}Hosteltur Academy, AEHM Comunidad de Madrid{% else %}Hosteltur Academy, AEHM Comunitat de Madrid{% endif %}
-
+                        {% if activeLocale == 'es' %}Hosteltur Academy, AEHM Comunidad de Madrid{% else %}Hosteltur Academy, AEHM Comunitat de Madrid{% endif %}
+                        
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}Responsabilidad social corporativa y sostenibilidad{% else %}Responsabilitat Social Corporativa i Sostenibilitat{% endif %}
+                        {% if activeLocale == 'es' %}Responsabilidad social corporativa y sostenibilidad{% else %}Responsabilitat Social Corporativa i Sostenibilitat{% endif %}
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2498,7 +2498,7 @@ localeUrl[ca] = "memories/memoria-2024"
             <div class="c-image-card__item">
                 <div class="c-image-card__bg-orange">
                     <div class="c-image-card__bg-orange--title">
-                        KPMG
+                        KPMG                        
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
                         TouristTalks
@@ -2516,7 +2516,7 @@ localeUrl[ca] = "memories/memoria-2024"
                         UBES
                     </div>
                     <div class="c-image-card__bg-orange--subtitle">
-                        {% if this.site.code == 'es' %}Asamblea general ordinaria{% else %}Assemblea general ordinària{% endif %}
+                        {% if activeLocale == 'es' %}Asamblea general ordinaria{% else %}Assemblea general ordinària{% endif %}
                     </div>
                 </div>
                 <picture class="u-images u-images--60">
@@ -2530,19 +2530,19 @@ localeUrl[ca] = "memories/memoria-2024"
 <!-- SON IMPULSO -->
 <div class="o-wrapper o-wrapper--l u-pdt-xxl aos-init aos-animate" data-aos="fade-up" data-aos-duration="1000" id="{{ 'impulso'|_ }}">
     <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000"  style="padding-top: 100px; margin-bottom:-70px !important; ">
-        {% if this.site.code == 'es' %}Son impulso {% else %}Són impuls {% endif %}
+        {% if activeLocale == 'es' %}Son impulso {% else %}Són impuls {% endif %}
     </div>
 
     <!-- PATRONAT -->
-
+    
     <div class="c-title--small-v2 c-title__h2 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top:100px;" id="{{ 'patronato'|_ }}">
-        {% if this.site.code == 'es' %}Patronato {% else %}Patronat {% endif %}
+        {% if activeLocale == 'es' %}Patronato {% else %}Patronat {% endif %}
     </div>
     <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
-        <div class="c-image-card__card o-layout__item u-4/4@l u-1/2@m u-align-center">
-        <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-bottom: 25px; font-size:20px;">
-            {{ 'Presidenta'|_}}
-        </div>
+        <div class="c-image-card__card o-layout__item u-2/4@l u-1/2@m u-align-center">
+            <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-bottom: 25px; font-size:20px;">
+                {{ 'Presidenta'|_}}
+            </div>
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/patronat/GOIB.jpg'|theme}}">
                 <p class="c-image-card__item--title">Margalida Prohens</p>
@@ -2550,39 +2550,25 @@ localeUrl[ca] = "memories/memoria-2024"
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-2/4@l u-1/2@m u-align-center">
-            <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-top: 25px; font-size:20px;">
+            <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-bottom: 25px; font-size:20px;">
                 {{ 'Vicepresidenta'|_}}
             </div>
-        </div>
-        <div class="c-image-card__card o-layout__item u-2/4@l u-1/2@m u-align-center">
-            <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-top: 25px; font-size:20px;">
-                {% if this.site.code == 'es' %}Secretario {% else %}Secretari {% endif %}
-            </div>
-        </div>
-        <div class="c-image-card__card o-layout__item u-2/4@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/patronat/CAEB.png'|theme}}">
                 <p class="c-image-card__item--title">Carmen Planas</p>
                 <p class="c-image-card__item--subtitle">
-
-                    {% if this.site.code == 'es' %}
-                        Confederación de Asociaciones Empresariales de Balears
+                    
+                    {% if activeLocale == 'es' %}
+                        Confederación de Asociaciones Empresariales de Balears 
                     {% else %}
                         Confederació d'Associacions Empresarials de les Balears
                     {% endif %}
                 </p>
             </div>
         </div>
-        <div class="c-image-card__card o-layout__item u-2/4@l u-1/2@m u-align-center">
-            <div class="c-image-card__item" style="line-height: var(--line-height-l);">
-                <img class="c-image__rounded" src="{{'assets/images/memoria-2023/patronat/FIB.jpg'|theme}}">
-                <p class="c-image-card__item--title">Antoni Riera</p>
-                <p class="c-image-card__item--subtitle">Fundació Impulsa Balears</p>
-            </div>
-        </div>
         <div class="c-image-card__card o-layout__item u-2/2@l u-1/2@m u-align-center">
             <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-top: 25px; font-size:20px;">
-                {% if this.site.code == 'es' %}Vocales {% else %}Vocals {% endif %}
+                {% if activeLocale == 'es' %}Vocales {% else %}Vocals {% endif %}
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
@@ -2716,7 +2702,7 @@ localeUrl[ca] = "memories/memoria-2024"
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/patronat/fehm.jpg'|theme}}">
                 <p class="c-image-card__item--title">María Frontera</p>
                 <p class="c-image-card__item--subtitle">
-                    {% if this.site.code == 'es' %}
+                    {% if activeLocale == 'es' %}
                         Federación Empresarial Hotelera de Mallorca
                     {% else %}
                         Federació Empresarial Hotelera de Mallorca
@@ -3035,12 +3021,12 @@ localeUrl[ca] = "memories/memoria-2024"
     </div>
     <!-- COMITÈ -->
     <div class="c-title--small-v2 c-title__h2 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px;" id="{{ 'comite'|_ }}">
-        {% if this.site.code == 'es' %}Comité ejecutivo {% else %}Comitè executiu {% endif %}
+        {% if activeLocale == 'es' %}Comité ejecutivo {% else %}Comitè executiu {% endif %}
     </div>
     <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
         <div class="c-image-card__card o-layout__item u-4/4@l u-1/2@m u-align-center">
         <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-bottom: 25px; font-size:20px;">
-            {% if this.site.code == 'es' %}Presidente {% else %}President {% endif %}
+            {% if activeLocale == 'es' %}Presidente {% else %}President {% endif %}
         </div>
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/comite/goib.png'|theme}}">
@@ -3050,7 +3036,7 @@ localeUrl[ca] = "memories/memoria-2024"
         </div>
         <div class="c-image-card__card o-layout__item u-2/2@l u-1/2@m u-align-center">
             <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-top: 25px; font-size:20px;">
-                {% if this.site.code == 'es' %}Secretaria {% else %}Secretària {% endif %}
+                {% if activeLocale == 'es' %}Secretaria {% else %}Secretària {% endif %}
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-2/2@l u-1/2@m u-align-center">
@@ -3058,8 +3044,8 @@ localeUrl[ca] = "memories/memoria-2024"
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/comite/fehm.png'|theme}}">
                 <p class="c-image-card__item--title">María José Aguiló</p>
                 <p class="c-image-card__item--subtitle">
-
-                    {% if this.site.code == 'es' %}
+                    
+                    {% if activeLocale == 'es' %}
                         Federación Empresarial Hotelera de Mallorca
                     {% else %}
                         Federació Empresarial Hotelera de Mallorca
@@ -3069,7 +3055,7 @@ localeUrl[ca] = "memories/memoria-2024"
         </div>
         <div class="c-image-card__card o-layout__item u-2/2@l u-1/2@m u-align-center">
             <div style="color:var(--color-text); font-weight: bold; text-transform: uppercase; padding-top: 25px; font-size:20px;">
-                {% if this.site.code == 'es' %}Vocales {% else %}Vocals {% endif %}
+                {% if activeLocale == 'es' %}Vocales {% else %}Vocals {% endif %}
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
@@ -3077,8 +3063,8 @@ localeUrl[ca] = "memories/memoria-2024"
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/comite/caeb.jpg'|theme}}">
                 <p class="c-image-card__item--title">Sergio Bertrán</p>
                 <p class="c-image-card__item--subtitle">
-                    {% if this.site.code == 'es' %}
-                        Confederación de Asociaciones Empresariales de Balears
+                    {% if activeLocale == 'es' %}
+                        Confederación de Asociaciones Empresariales de Balears 
                     {% else %}
                         Confederació d'Associacions Empresarials de les Balears
                     {% endif %}
@@ -3108,9 +3094,32 @@ localeUrl[ca] = "memories/memoria-2024"
         </div>
     </div>
 
+    <!-- DIRECCIÓN TÉCNICA-->
+    <div class="c-title--small-v2 c-title__h2 u-mrb-l" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px;" id="{{ 'direccion-tecnica'|_ }}">
+        {% if activeLocale == 'es' %}Dirección técnica {% else %}Direcció tècnica {% endif %}
+    </div>
+    <div class="c-description--v1" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000" style="text-align: justify;">
+        {% if activeLocale == 'es' %}
+            <p>La dirección técnica aporta la orientación conceptual y metodológica necesaria para desplegar con coherencia y solidez analítica la labor de la Fundación. Cuenta con el Dr. Antoni Riera Font, catedrático de Economía Aplicada, que cubre este espacio en el marco de un convenio de colaboración con la Universitat de les Illes Balears.  </p>
+        {% else %}
+            <p>La direcció tècnica aporta l’orientació conceptual i metodològica necessària per desplegar amb coherència i solidesa analítica la labor de la Fundació. Compta amb el Dr. Antoni Riera Font, catedràtic d’Economia Aplicada, que cobreix aquest espai en el marc d’un conveni de col·laboració amb la Universitat de les Illes Balears.</p>
+        {% endif %}
+    </div>
+    <div class="o-layout o-layout--gutter-l u-pdt-m" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m u-align-center"></div>
+        <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m u-align-center">
+            <div class="c-image-card__item" style="line-height: var(--line-height-l);">
+                <img class="c-image__rounded" src="{{'assets/images/memoria-2023/patronat/FIB.jpg'|theme}}">
+                <p class="c-image-card__item--title">Antoni Riera</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Director tècnico {% else %}Director tècnic {% endif %}</p>
+            </div>
+        </div>
+        <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m u-align-center"></div>
+    </div>
+
     <!--COLABORADORS-->
-    <div class="c-title--small-v2 c-title__h2 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px;" id="{{ 'colaboradores'|_ }}">
-        {% if this.site.code == 'es' %}Nuestra red de colaboradores {% else %}La nostra xarxa de col·laboradors {% endif %}
+    <div class="c-title--small-v2 c-title__h2 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px;" id="{{ 'colaboradores'|_ }}">        
+        {% if activeLocale == 'es' %}Nuestra red de colaboradores {% else %}La nostra xarxa de col·laboradors {% endif %}
     </div>
     <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
         <div class="c-image-card__card o-layout__item u-1/5@l u-1/2@m u-align-center">
@@ -3139,7 +3148,7 @@ localeUrl[ca] = "memories/memoria-2024"
             </div>
         </div>
 
-
+        
         <div class="c-image-card__card o-layout__item u-1/5@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="max-width: 150px; padding-top:60px;">
                 <img src="https://impulsabalears.org/storage/app/uploads/public/61b/1ad/32d/61b1ad32da653268495298.svg" alt="NB MEDIA">
@@ -3166,7 +3175,7 @@ localeUrl[ca] = "memories/memoria-2024"
             </div>
         </div>
 
-
+        
         <div class="c-image-card__card o-layout__item u-1/5@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="max-width: 120px; padding-top:40px;">
             </div>
@@ -3187,10 +3196,10 @@ localeUrl[ca] = "memories/memoria-2024"
             </div>
         </div>
     </div>
-
+    
     <!--EQUIPO-->
     <div class="c-title--small-v2 c-title__h2 u-mrb-m" data-aos="fade-up" data-aos-duration="1000" style="padding-top: 100px;" id="{{ 'equipo'|_ }}">
-        {% if this.site.code == 'es' %}Equipo {% else %}Equip {% endif %}
+        {% if activeLocale == 'es' %}Equipo {% else %}Equip {% endif %}
     </div>
     <div class="o-layout o-layout--gutter-l" data-aos="fade-up" data-aos-duration="1000">
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
@@ -3198,60 +3207,53 @@ localeUrl[ca] = "memories/memoria-2024"
         </div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
-                <img class="c-image__rounded" src="{{'assets/images/memoria-2023/patronat/FIB.jpg'|theme}}">
-                <p class="c-image-card__item--title">Antoni Riera</p>
-                <p class="c-image-card__item--subtitle">Director {% if this.site.code == 'es' %}técnico {% else %}tècnic {% endif %}</p>
-            </div>
-        </div>
-        <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
-            <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2024/equip/aina.jpg'|theme}}">
                 <p class="c-image-card__item--title">Aina M. Ripoll</p>
                 <p class="c-image-card__item--subtitle" style="line-height: var(--line-height-s) !important;">
-                    {% if this.site.code == 'es' %}
-                        Directora Unidad de inteligencia económica
+                    {% if activeLocale == 'es' %}
+                        Directora Unidad de inteligencia económica 
                     {% else %}
-                        Directora Unitat d'intel·ligència econòmica
+                        Directora Unitat d'intel·ligència econòmica 
                     {% endif %}
                 </p>
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
-
-        </div>
-        <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/equip/cosme.jpg'|theme}}">
                 <p class="c-image-card__item--title">Cosme Garcías</p>
-                <p class="c-image-card__item--subtitle">{% if this.site.code == 'es' %}Técnico {% else %}Tècnic {% endif %} analista</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Técnico {% else %}Tècnic {% endif %} analista</p>
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
+ 
+        </div>
+        <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/equip/laurac.jpg'|theme}}">
                 <p class="c-image-card__item--title">Laura Company</p>
-                <p class="c-image-card__item--subtitle">{% if this.site.code == 'es' %}Técnica {% else %}Tècnica {% endif %} analista</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Técnica {% else %}Tècnica {% endif %} analista</p>
             </div>
         </div>
-        <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
+        <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2024/equip/mrosa.jpg'|theme}}">
                 <p class="c-image-card__item--title">Maria Rosa Frau</p>
-                <p class="c-image-card__item--subtitle">{% if this.site.code == 'es' %}Técnica {% else %}Tècnica {% endif %} analista</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Técnica {% else %}Tècnica {% endif %} analista</p>
             </div>
         </div>
-        <div class="c-image-card__card o-layout__item u-1/4@l u-1/2@m u-align-center">
+        <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2024/equip/andrea.jpeg'|theme}}">
                 <p class="c-image-card__item--title">Andrea Saigí</p>
-                <p class="c-image-card__item--subtitle">{% if this.site.code == 'es' %}Técnica {% else %}Tècnica {% endif %} analista</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Técnica {% else %}Tècnica {% endif %} analista</p>
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m u-align-center">
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2024/equip/ana.jpg'|theme}}">
                 <p class="c-image-card__item--title">Ana Martínez</p>
-                <p class="c-image-card__item--subtitle">{% if this.site.code == 'es' %}Responsable de comunicación {% else %}Responsable de comunicació {% endif %}</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Responsable de comunicación {% else %}Responsable de comunicació {% endif %}</p>
             </div>
         </div>
         <div class="c-image-card__card o-layout__item u-1/3@l u-1/2@m u-align-center">
@@ -3265,7 +3267,7 @@ localeUrl[ca] = "memories/memoria-2024"
             <div class="c-image-card__item" style="line-height: var(--line-height-l);">
                 <img class="c-image__rounded" src="{{'assets/images/memoria-2023/equip/esther.jpg'|theme}}">
                 <p class="c-image-card__item--title">Esther Dols</p>
-                <p class="c-image-card__item--subtitle">{% if this.site.code == 'es' %}Técnica informática {% else %}Tècnica informàtica {% endif %}</p>
+                <p class="c-image-card__item--subtitle">{% if activeLocale == 'es' %}Técnica informática {% else %}Tècnica informàtica {% endif %}</p>
             </div>
         </div>
     </div>

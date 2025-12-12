@@ -1,0 +1,180 @@
+<div class="c-header header-orange">
+    <div class="o-wrapper o-wrapper--l">
+        <div class="o-layout o-layout--gutter-left-s u-flex-middle">
+            <div class="o-layout__item u-1/5 u-1/5@m">
+                <a href="{{ 'index'|page }}">
+                    <picture class="c-header__logo">
+                        <img
+                            class="svg"
+                            src="{{ 'assets/images/logo_FIB_blanc.svg'|theme }}"
+                            alt="Impulsa Bpictus"
+                        />
+                    </picture>
+                </a>
+            </div>
+            <div
+                class="o-layout__item u-4/5 u-4/5@m u-flex u-flex-middle u-flex-right u-relative u-pdr-xl u-pdr-none@m"
+            >
+                <div class="c-header__menu js-toggle-nav">
+                    <ul class="c-header__menu-items-orange">
+                        <li>
+                            <a href="#{{ 'presentacion'|_ }}"
+                                >{% if activeLocale == 'es' %} Presentación {%
+                                else %} Presentació {% endif %}</a
+                            >
+                        </li>
+                        <li>
+                            <a href="#{{ 'sobre'|_ }}"
+                                >{% if activeLocale == 'es' %} Sobre nosotros {%
+                                else %} Sobre nosaltres {% endif %}</a
+                            >
+                        </li>
+                        <li>
+                            <a href="#{{ 'cifras'|_ }}"
+                                >{% if activeLocale == 'es' %} Cifras {% else %}
+                                Xifres {% endif %}</a
+                            >
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#{{ 'apuesta'|_ }}"
+                                >{% if activeLocale == 'es' %} Nuestra apuesta
+                                {% else %} La nostra aposta {% endif %}
+                            </a>
+                            <div class="c-header__submenu-orange">
+                                <ul class="c-header__submenu-orange-list">
+                                    <li>
+                                        <a href="#{{'estrategia'|_}}">
+                                            {% if activeLocale == 'es' %} La
+                                            Estrategia de tránsito hacia un
+                                            sistema turístico circular {% else
+                                            %} L'Estratègia del trànsit cap a un
+                                            sistema turístic circular {% endif
+                                            %}</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a href="#{{'roadmap'|_}}"
+                                            >{% if activeLocale == 'es' %} El
+                                            primer Roadmap circular de Balears
+                                            {% else %} El primer Roadmap
+                                            circular de les Balears {% endif %}
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#{{'reN'|_}}"
+                                            >{% if activeLocale == 'es' %} El
+                                            Movimiento re<sup>N</sup> {% else %}
+                                            El Moviment re<sup>N</sup> {% endif
+                                            %}</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a href="#{{'ICM'|_}}"
+                                            >{{'Impulsa Circular Meeting 2025'
+                                            |_ }}</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#{{'iniciativas'|_}}"
+                                >{% if activeLocale == 'es' %} Nuestra actuación
+                                {% else %} La nostra actuació {% endif %}</a
+                            >
+                            <div class="c-header__submenu-orange">
+                                <ul class="c-header__submenu-orange-list">
+                                    <li>
+                                        <a href="#{{'ie1'|_}}"
+                                            >{{'Posicionamiento competitivo y
+                                            factores críticos' |_ }}</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a href="#{{'ie2'|_}}"
+                                            >{{'Especialización productiva y
+                                            clusterización' |_ }}</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a href="#{{'ie3'|_}}"
+                                            >{{'Dinámica empresarial' |_ }}</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a href="#{{'ie4'|_}}"
+                                            >{{'Capacidad exportadora' |_ }}</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a href="#{{'ie5'|_}}"
+                                            >{{'Activación de palancas
+                                            estratégicas' |_ }}</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="#{{ 'intervenciones'|_ }}"
+                                >{% if activeLocale == 'es' %} Intervenciones {%
+                                else %} Intervencions {% endif %}</a
+                            >
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#{{ 'impulso'|_ }}"
+                                >{% if activeLocale == 'es' %} Son Impulso {%
+                                else %} Són Impuls {% endif %}</a
+                            >
+                            <div class="c-header__submenu-orange">
+                                <ul class="c-header__submenu-orange-list">
+                                    <li>
+                                        <a href="#{{'patronato'|_}}"
+                                            >{% if activeLocale == 'es' %}
+                                            Patronato {% else %} Patronat {%
+                                            endif %}</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a href="#{{'comite'|_}}"
+                                            >{% if activeLocale == 'es' %}
+                                            Comité ejecutivo {% else %} Comitè
+                                            executiu {% endif %}</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a href="#{{'direccion-tecnica'|_}}"
+                                            >{% if activeLocale == 'es' %}
+                                            Dirección técnica {%
+                                            else %} Direcció tècnica {% endif %}</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a href="#{{'colaboradores'|_}}"
+                                            >{% if activeLocale == 'es' %}
+                                            Colaboradores {% else %}
+                                            Col·laboradors {% endif %}</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a href="#{{'equipo'|_}}"
+                                            >{% if activeLocale == 'es' %}
+                                            Equipo {% else %} Equip {% endif
+                                            %}</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                {% component 'sitePicker' %}
+            </div>
+        </div>
+        <div class="c-header__menu-mb js-toggle-button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
