@@ -1,0 +1,49 @@
+<div class="initiatives-wrapper">
+
+    {% for initiative in initiatives %}
+        <section class="initiative-block">
+
+            <h2>{{ initiative.name }}</h2>
+            <p>{{ initiative.home_desc }}</p>
+
+            {% if initiative.verticals|length %}
+                <ul class="vertical-list">
+
+                    {% for vertical in initiative.verticals %}
+                        <li class="vertical-item">
+
+                            <h3>{{ vertical.name }}</h3>
+                            <p>{{ vertical.description }}</p>
+
+                            {% if vertical.resources|length %}
+                                <ul class="resource-list">
+                                    {% for res in vertical.resources %}
+                                    
+                                        <li class="resource">
+                                            <strong>{{ res.title }}</strong>
+
+                                            {% if res.url %}
+                                                <a href="{{ res.url }}" target="_blank">Abrir</a>
+                                            {% endif %}
+
+                                            {% if res.image %}
+                                                <img src="{{ res.image|media }}" alt="{{ res.title }}">
+                                            {% endif %}
+
+                                            <p>{{ res.desc }}</p>
+                                        </li>
+
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+
+                        </li>
+                    {% endfor %}
+
+                </ul>
+            {% endif %}
+
+        </section>
+    {% endfor %}
+
+</div>

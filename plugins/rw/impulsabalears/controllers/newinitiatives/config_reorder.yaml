@@ -1,0 +1,4 @@
+title: Reordenar iniciativas
+modelClass: Rw\Impulsabalears\Models\NewInitiatives
+nameFrom: name
+sortable: sort_order

@@ -1,18 +1,16 @@
 <?php namespace Rw\Impulsabalears\Components;
 
 use Cms\Classes\ComponentBase;
-use Rw\Impulsabalears\Models\StrategicInitiative;
+use Rw\Impulsabalears\Models\NewInitiatives;
+use RainLab\Translate\Classes\Translator;
 
-/**
- * InitiativesInfo Component
- */
 class InitiativesInfo extends ComponentBase
 {
     public function componentDetails()
     {
         return [
-            'name' => 'initiativesInfo Component',
-            'description' => 'No description provided yet...'
+            'name' => 'InitiativesInfo',
+            'description' => 'Carga la información detallada de una iniciativa estratégica'
         ];
     }
 
@@ -22,17 +20,20 @@ class InitiativesInfo extends ComponentBase
     }
 
     public function onRun()
-    {
-        $slug = $this->param('slug');
+{
+    
+    $slug = $this->param('slug');
 
-        $initiative = StrategicInitiative::transWhere('slug', $slug)->first();
+    $initiative = NewInitiatives::where('slug', $slug)->first();
 
-        if (is_null($initiative)) {
-            $this->setStatusCode(404);
-
-            return $this->controller->run('404');
-        }
-
-        $this->page['initiative'] = $initiative;
+    if (!$initiative) {
+        return $this->controller->run('404');
     }
+
+
+    $initiative->translateContext(app()->getLocale());
+
+    $this->page['initiative'] = $initiative;
+}
+
 }

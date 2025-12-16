@@ -1,13 +1,16 @@
-url = "/:slug"
+url = "/iniciativas/:slug"
 layout = "header_dark"
 title = "Iniciativas"
 
 [viewBag]
-localeUrl[ca] = "/:slug"
+localeUrl[es] = "/iniciativas/:slug"
+localeUrl[ca] = "/iniciatives/:slug"
 
 [InitiativesInfo]
 ==
+
 {% component 'InitiativesInfo' %}
+
 <div class="c-contact-banner--no-margin">
-{% partial 'components/contactBanner' %}
+    {% partial 'components/contactBanner' %}
 </div>

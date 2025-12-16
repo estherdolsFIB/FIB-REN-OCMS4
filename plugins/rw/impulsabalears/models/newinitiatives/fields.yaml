@@ -1,0 +1,41 @@
+fields:
+    name:
+        label: Título
+        span: left
+
+    slug:
+        label: Slug
+        span: right
+        preset:
+            field: name
+            type: slug
+
+    home_desc:
+        label: Eslogan (Home)
+        span: full
+
+    description:
+        label: Descripción larga
+        type: textarea
+        size: large
+        span: full
+
+    color:
+        label: Color (hex o nombre CSS)
+        type: dropdown
+        options:
+            var(--color-primary): "Naranja primario"
+            var(--color-secondary): "Naranja secundario"
+            var(--color-grey): "Gris"
+            var(--color-text): "Text"
+        span: left
+
+    partial_banner:
+        label: Partial Banner
+        type: text
+        span: right
+
+    verticals:
+        label: Verticales
+        type: relation
+        span: full

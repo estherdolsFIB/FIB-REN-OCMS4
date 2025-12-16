@@ -265,7 +265,7 @@ navigation:
         icon: icon-gear
         sideMenu:
             side-menu-users:
-                label: 'Usuarios'
+                label: Usuarios
                 url: rainlab/user/users
                 icon: icon-user
                 permissions:
@@ -389,6 +389,23 @@ navigation:
                 label: 'rw.impulsabalears::lang.plugin.docs'
                 url: rw/impulsabalears/docs
                 icon: icon-file-pdf-o
+    new-initiatives:
+        label: 'Iniciativas estrategicas'
+        url: rw/impulsabalears/newinitiatives
+        icon: icon-life-ring
+        sideMenu:
+            new-initiatives:
+                label: 'Iniciativas estrategicas'
+                url: rw/impulsabalears/newinitiatives
+                icon: icon-th
+            initiatives-verticales:
+                label: 'Iniciativas verticales'
+                url: /rw/impulsabalears/initiativesverticals
+                icon: icon-sitemap
+            Initiatives-Resources:
+                label: 'Iniciativas Resources'
+                url: /rw/impulsabalears/InitiativesResources
+                icon: icon-stethoscope
 permissions:
     gestor:
         tab: gestor

@@ -1,722 +1,773 @@
-1.0.1:
+v1.0.1:
     - 'Initialize plugin.'
-1.0.2:
+v1.0.2:
     - 'Updated table rw_impulsabalears_banners_home'
     - builder_table_update_rw_impulsabalears_home_banners.php
-1.0.3:
+v1.0.3:
     - 'Updated table rw_impulsabalears_home_banners'
     - builder_table_update_rw_impulsabalears_home_banners_2.php
-1.0.4:
+v1.0.4:
     - 'Updated table rw_impulsabalears_home_banners'
     - builder_table_update_rw_impulsabalears_home_banners_3.php
-1.0.5:
+v1.0.5:
     - 'Created table rw_impulsabalears_governance'
     - builder_table_create_rw_impulsabalears_governance.php
-1.0.6:
+v1.0.6:
     - 'Updated table rw_impulsabalears_governance'
     - builder_table_update_rw_impulsabalears_governances.php
-1.0.7:
+v1.0.7:
     - 'Created table rw_impulsabalears_governance_members'
     - builder_table_create_rw_impulsabalears_governance_members.php
-1.0.8:
+v1.0.8:
     - 'Updated table rw_impulsabalears_governance_members'
     - builder_table_update_rw_impulsabalears_members.php
-1.0.9:
+v1.0.9:
     - 'Created table rw_impulsabalears_treatment'
     - builder_table_create_rw_impulsabalears_treatment.php
-1.0.10:
+v1.0.10:
     - 'Updated table rw_impulsabalears_members'
     - builder_table_update_rw_impulsabalears_members_2.php
-1.0.11:
+v1.0.11:
     - 'Updated table rw_impulsabalears_treatment'
     - builder_table_update_rw_impulsabalears_treatments.php
-1.0.12:
+v1.0.12:
     - 'Created table rw_impulsabalears_curriculums'
     - builder_table_create_rw_impulsabalears_curriculums.php
-1.0.13:
+v1.0.13:
     - 'Updated table rw_impulsabalears_curriculums'
     - builder_table_update_rw_impulsabalears_curriculums.php
-1.0.14:
+v1.0.14:
     - 'Created table rw_impulsabalears_home_slides'
     - builder_table_create_rw_impulsabalears_home_slides.php
-1.0.15:
+v1.0.15:
     - 'Updated table rw_impulsabalears_home_slides'
     - builder_table_update_rw_impulsabalears_home_slides.php
-1.0.16:
+v1.0.16:
     - 'Created table rw_impulsabalears_rols'
     - builder_table_create_rw_impulsabalears_rols.php
-1.0.17:
+v1.0.17:
     - 'Updated table rw_impulsabalears_rols'
     - builder_table_update_rw_impulsabalears_roles.php
-1.0.18:
+v1.0.18:
     - 'Updated table rw_impulsabalears_members'
     - builder_table_update_rw_impulsabalears_members_3.php
-1.0.19:
+v1.0.19:
     - 'Created table rw_impulsabalears_types'
     - builder_table_create_rw_impulsabalears_types.php
-1.0.20:
+v1.0.20:
     - 'Created table rw_impulsabalears_impulse_company'
     - builder_table_create_rw_impulsabalears_impulse_company.php
-1.0.21:
+v1.0.21:
     - 'Updated table rw_impulsabalears_impulse_company'
     - builder_table_update_rw_impulsabalears_impulse_company.php
-1.0.22:
+v1.0.22:
     - 'Updated table rw_impulsabalears_impulse_company'
     - builder_table_update_rw_impulsabalears_impulse_company_2.php
-1.0.23:
+v1.0.23:
     - 'Created table rw_impulsabalears_contact'
     - builder_table_create_rw_impulsabalears_contact.php
-1.0.24:
+v1.0.24:
     - 'Created table rw_impulsabalears_mail_subjects'
     - builder_table_create_rw_impulsabalears_mail_subjects.php
-1.0.25:
+v1.0.25:
     - 'Update table rw_impulsabalears_contact'
     - builder_table_update_rw_impulsabalears_contact.php
-1.0.26:
+v1.0.26:
     - 'Created table rw_impulsabalears_company_types'
     - builder_table_create_rw_impulsabalears_company_types.php
-1.0.27:
+v1.0.27:
     - 'Updated table rw_impulsabalears_impulse_company'
     - builder_table_update_rw_impulsabalears_impulse_company_3.php
-1.0.28:
+v1.0.28:
     - 'Updated table rw_impulsabalears_impulse_company'
     - builder_table_update_rw_impulsabalears_impulse_company_4.php
-1.0.29:
+v1.0.29:
     - 'Updated table rw_impulsabalears_contact_mails'
     - builder_table_update_rw_impulsabalears_contact_mails.php
-1.0.30:
+v1.0.30:
     - 'Created table rw_impulsabalears_static_texts'
     - builder_table_create_rw_impulsabalears_static_texts.php
-1.0.31:
+v1.0.31:
     - 'Created table rw_impulsabalears_testimonials'
     - builder_table_create_rw_impulsabalears_testimonials.php
-1.0.32:
+v1.0.32:
     - 'Created table rw_impulsabalears_gov_members'
     - builder_table_create_rw_impulsabalears_gov_members.php
-1.0.33:
+v1.0.33:
     - 'Created table rw_impulsabalears_us_tabs'
     - builder_table_create_rw_impulsabalears_us_tabs.php
-1.0.34:
+v1.0.34:
     - 'Created table rw_impulsabalears_us_quotes'
     - builder_table_create_rw_impulsabalears_us_quotes.php
-1.0.35:
+v1.0.35:
     - 'Updated table rw_impulsabalears_governances'
     - builder_table_update_rw_impulsabalears_governances_2.php
-1.0.36:
+v1.0.36:
     - 'Created table rw_impulsabalears_initiatives'
     - builder_table_create_rw_impulsabalears_initiatives.php
-1.0.37:
+v1.0.37:
     - 'Created table rw_impulsabalears_functions'
     - builder_table_create_rw_impulsabalears_functions.php
-1.0.38:
+v1.0.38:
     - 'Created table rw_impulsabalears_func_members'
     - builder_table_create_rw_impulsabalears_func_members.php
-1.0.39:
+v1.0.39:
     - 'Created table rw_impulsabalears_programs'
     - builder_table_create_rw_impulsabalears_programs.php
-1.0.40:
+v1.0.40:
     - 'Created table rw_impulsabalears_pdfs'
     - builder_table_create_rw_impulsabalears_pdfs.php
-1.0.41:
+v1.0.41:
     - 'Created table rw_impulsabalears_categories'
     - builder_table_create_rw_impulsabalears_categories.php
-1.0.42:
+v1.0.42:
     - 'Updated table rw_impulsabalears_home_slides'
     - builder_table_update_rw_impulsabalears_home_slides_2.php
-1.0.43:
+v1.0.43:
     - 'Created table rw_impulsabalears_home_cards'
     - builder_table_create_rw_impulsabalears_home_cards.php
-1.0.44:
+v1.0.44:
     - 'Created table rw_impulsabalears_card_link_names'
     - builder_table_create_rw_impulsabalears_card_link_names.php
-1.0.45:
+v1.0.45:
     - 'Updated table rw_impulsabalears_home_cards'
     - builder_table_update_rw_impulsabalears_home_cards.php
-1.0.46:
+v1.0.46:
     - 'Created table rw_impulsabalears_home_interests'
     - builder_table_create_rw_impulsabalears_home_interests.php
-1.0.47:
+v1.0.47:
     - 'Updated table rw_impulsabalears_curriculums'
     - builder_table_update_rw_impulsabalears_curriculums_2.php
-1.0.48:
+v1.0.48:
     - 'Updated table rw_impulsabalears_static_texts'
     - builder_table_update_rw_impulsabalears_static_texts.php
-1.0.49:
+v1.0.49:
     - 'Updated table rw_impulsabalears_testimonials'
     - builder_table_update_rw_impulsabalears_testimonials.php
-1.0.50:
+v1.0.50:
     - 'Created table rw_impulsabalears_meetings'
     - builder_table_create_rw_impulsabalears_meetings.php
-1.0.51:
+v1.0.51:
     - 'Updated table rw_impulsabalears_impulse_company'
     - builder_table_update_rw_impulsabalears_impulse_company_5.php
-1.0.52:
+v1.0.52:
     - 'Created table rw_impulsabalears_interventions'
     - builder_table_create_rw_impulsabalears_interventions.php
-1.0.53:
+v1.0.53:
     - 'Created table rw_impulsabalears_strategic_initiatives'
     - builder_table_create_rw_impulsabalears_strategic_initiatives.php
-1.0.54:
+v1.0.54:
     - 'Created table rw_impulsabalears_init_interventions'
     - builder_table_create_rw_impulsabalears_init_interventions.php
-1.0.55:
+v1.0.55:
     - 'Created table rw_impulsabalears_company_class'
     - builder_table_create_rw_impulsabalears_company_class.php
-1.0.56:
+v1.0.56:
     - 'Updated table rw_impulsabalears_impulse_company'
     - builder_table_update_rw_impulsabalears_impulse_company_6.php
-1.0.57:
+v1.0.57:
     - 'Updated table rw_impulsabalears_us_tabs'
     - builder_table_update_rw_impulsabalears_us_tabs.php
-1.0.58:
+v1.0.58:
     - 'Updated table rw_impulsabalears_impulse_company'
     - builder_table_update_rw_impulsabalears_impulse_company_7.php
-1.0.59:
+v1.0.59:
     - 'Updated table rw_impulsabalears_meetings'
     - builder_table_update_rw_impulsabalears_meetings.php
-1.0.60:
+v1.0.60:
     - 'Created table rw_impulsabalears_intervention_events'
     - builder_table_create_rw_impulsabalears_intervention_events.php
-1.0.61:
+v1.0.61:
     - 'Updated table rw_impulsabalears_members'
     - builder_table_update_rw_impulsabalears_members_4.php
-1.0.62:
+v1.0.62:
     - 'Updated table rw_impulsabalears_members'
     - builder_table_update_rw_impulsabalears_members_5.php
-1.0.63:
+v1.0.63:
     - 'Created table rw_impulsabalears_series'
     - builder_table_create_rw_impulsabalears_series.php
-1.0.64:
+v1.0.64:
     - 'Created table rw_impulsabalears_sessions'
     - builder_table_create_rw_impulsabalears_sessions.php
-1.0.65:
+v1.0.65:
     - 'Created table rw_impulsabalears_dynamics'
     - builder_table_create_rw_impulsabalears_dynamics.php
-1.0.66:
+v1.0.66:
     - 'Updated table rw_impulsabalears_series'
     - builder_table_update_rw_impulsabalears_series.php
-1.0.67:
+v1.0.67:
     - 'Created table rw_impulsabalears_session_participants'
     - builder_table_create_rw_impulsabalears_session_participants.php
-1.0.68:
+v1.0.68:
     - 'Created table rw_impulsabalears_articles'
     - builder_table_create_rw_impulsabalears_articles.php
-1.0.69:
+v1.0.69:
     - 'Created table rw_impulsabalears_corporative_logos'
     - builder_table_create_rw_impulsabalears_corporative_logos.php
-1.0.70:
+v1.0.70:
     - 'Created table rw_impulsabalears_corporative_colors'
     - builder_table_create_rw_impulsabalears_corporative_colors.php
-1.0.71:
+v1.0.71:
     - 'Updated table rw_impulsabalears_strategic_initiatives'
     - builder_table_update_rw_impulsabalears_strategic_initiatives.php
-1.0.72:
+v1.0.72:
     - 'Updated table rw_impulsabalears_impulse_company'
     - builder_table_update_rw_impulsabalears_impulse_company_8.php
-1.0.73:
+v1.0.73:
     - 'Updated table rw_impulsabalears_meetings'
     - builder_table_update_rw_impulsabalears_meetings_2.php
-1.0.74:
+v1.0.74:
     - 'Updated table rw_impulsabalears_meetings'
     - builder_table_update_rw_impulsabalears_meetings_3.php
-1.0.75:
+v1.0.75:
     - 'Updated table rw_impulsabalears_intervention_events'
     - builder_table_update_rw_impulsabalears_intervention_events.php
-1.0.76:
+v1.0.76:
     - 'Updated table rw_impulsabalears_sessions'
     - builder_table_update_rw_impulsabalears_sessions.php
-1.0.77:
+v1.0.77:
     - 'Created table rw_impulsabalears_newsletters'
     - builder_table_create_rw_impulsabalears_newsletters.php
-1.0.78:
+v1.0.78:
     - 'Created table rw_impulsabalears_corporative_images'
     - builder_table_create_rw_impulsabalears_corporative_images.php
-1.0.79:
+v1.0.79:
     - 'Created table rw_impulsabalears_corporative_videos'
     - builder_table_create_rw_impulsabalears_corporative_videos.php
-1.0.80:
+v1.0.80:
     - 'Updated table rw_impulsabalears_session_participants'
     - builder_table_update_rw_impulsabalears_session_participants.php
-1.0.81:
+v1.0.81:
     - 'Created table rw_impulsabalears_participants_types'
     - builder_table_create_rw_impulsabalears_participants_types.php
-1.0.82:
+v1.0.82:
     - 'Updated table rw_impulsabalears_session_participants'
     - builder_table_update_rw_impulsabalears_session_participants_2.php
-1.0.83:
+v1.0.83:
     - 'Created table rw_impulsabalears_medias'
     - builder_table_create_rw_impulsabalears_medias.php
-1.0.84:
+v1.0.84:
     - 'Created table rw_impulsabalears_media_types'
     - builder_table_create_rw_impulsabalears_media_types.php
-1.0.85:
+v1.0.85:
     - 'Created table rw_impulsabalears_media_classification'
     - builder_table_create_rw_impulsabalears_media_classification.php
-1.0.86:
+v1.0.86:
     - 'Created table rw_impulsabalears_media_posts'
     - builder_table_create_rw_impulsabalears_media_posts.php
-1.0.87:
+v1.0.87:
     - 'Updated table rw_impulsabalears_initiatives'
     - builder_table_update_rw_impulsabalears_initiatives.php
-1.0.88:
+v1.0.88:
     - 'Created table rw_impulsabalears_gov_companies'
     - builder_table_create_rw_impulsabalears_gov_companies.php
-1.0.89:
+v1.0.89:
     - 'Created table rw_impulsabalears_govcomp_members'
     - builder_table_create_rw_impulsabalears_govcomp_members.php
-1.0.90:
+v1.0.90:
     - 'Updated table rw_impulsabalears_impulse_company'
     - builder_table_update_rw_impulsabalears_impulse_company_9.php
-1.0.91:
+v1.0.91:
     - 'Updated table rw_impulsabalears_gov_companies'
     - builder_table_update_rw_impulsabalears_gov_companies.php
-1.0.92:
+v1.0.92:
     - 'Updated table rw_impulsabalears_gov_companies'
     - builder_table_update_rw_impulsabalears_gov_companies2.php
-1.0.93:
+v1.0.93:
     - 'Created table rw_impulsabalears_memories'
     - builder_table_create_rw_impulsabalears_memories.php
-1.0.94:
+v1.0.94:
     - 'Updated table rw_impulsabalears_strategic_initiatives'
     - builder_table_update_rw_impulsabalears_strategic_initiatives_2.php
-1.0.95:
+v1.0.95:
     - 'Updated table rw_impulsabalears_initiatives'
     - builder_table_update_rw_impulsabalears_initiatives_2.php
-1.0.96:
+v1.0.96:
     - 'Created table rw_impulsabalears_questions'
     - builder_table_create_rw_impulsabalears_questions.php
-1.0.97:
+v1.0.97:
     - 'Created table rw_impulsabalears_init_qns'
     - builder_table_create_rw_impulsabalears_init_qns.php
-1.0.98:
+v1.0.98:
     - 'Created table rw_impulsabalears_inter_qns'
     - builder_table_create_rw_impulsabalears_inter_qns.php
-1.0.99:
+v1.0.99:
     - 'Updated table rw_impulsabalears_interventions'
     - builder_table_update_rw_impulsabalears_interventions.php
-1.0.100:
+v1.0.100:
     - 'Updated table rw_impulsabalears_initiatives'
     - builder_table_update_rw_impulsabalears_initiatives3.php
-1.0.101:
+v1.0.101:
     - 'Updated table rw_impulsabalears_strategic_initiatives'
     - builder_table_update_rw_impulsabalears_strategic_initiatives_3.php
-1.0.102:
+v1.0.102:
     - 'Updated table rw_impulsabalears_meetings'
     - builder_table_update_rw_impulsabalears_meetings_4.php
-1.0.103:
+v1.0.103:
     - 'Updated table rw_impulsabalears_interventions'
     - builder_table_update_rw_impulsabalears_interventions_2.php
-1.0.104:
+v1.0.104:
     - 'Created table rw_impulsabalears_init_inter_featured'
     - builder_table_create_rw_impulsabalears_init_inter_featured.php
-1.0.105:
+v1.0.105:
     - 'Updated table rw_impulsabalears_articles'
     - builder_table_update_rw_impulsabalears_articles.php
-1.0.106:
+v1.0.106:
     - 'Updated table rw_impulsabalears_series'
     - builder_table_update_rw_impulsabalears_series_2.php
-1.0.107:
+v1.0.107:
     - 'Created table rw_impulsabalears_profiles'
     - builder_table_create_rw_impulsabalears_profiles.php
-1.0.108:
+v1.0.108:
     - 'Updated table rw_impulsabalears_interventions'
     - builder_table_update_rw_impulsabalears_interventions_3.php
-1.0.109:
+v1.0.109:
     - 'Created table rw_impulsabalears_legal_contents'
     - builder_table_create_rw_impulsabalears_legal_contents.php
-1.0.110:
+v1.0.110:
     - 'Created table rw_impulsabalears_aplications'
     - builder_table_create_rw_impulsabalears_aplications.php
-1.0.111:
+v1.0.111:
     - 'Created table rw_impulsabalears_aplication_contents'
     - builder_table_create_rw_impulsabalears_aplication_contents.php
-1.0.112:
+v1.0.112:
     - 'Created table rw_impulsabalears_aplication_resources'
     - builder_table_create_rw_impulsabalears_aplication_resources.php
-1.0.113:
+v1.0.113:
     - 'Created table rw_impulsabalears_doc_categories'
     - builder_table_create_rw_impulsabalears_doc_categories.php
-1.0.114:
+v1.0.114:
     - 'Created table rw_impulsabalears_doc_sessions'
     - builder_table_create_rw_impulsabalears_doc_sessions.php
-1.0.115:
+v1.0.115:
     - 'Created table rw_impulsabalears_docs'
     - builder_table_create_rw_impulsabalears_docs.php
-1.0.116:
+v1.0.116:
     - 'Updated table rw_impulsabalears_aplications'
     - builder_table_update_rw_impulsabalears_aplications.php
-1.0.117:
+v1.0.117:
     - 'Updated table rw_impulsabalears_aplications'
     - builder_table_update_rw_impulsabalears_aplications_2.php
-1.0.118:
+v1.0.118:
     - 'Updated table rw_impulsabalears_aplication_contents'
     - builder_table_update_rw_impulsabalears_aplication_contents.php
-1.0.119:
+v1.0.119:
     - 'Created table rw_impulsabalears_app_content_categories'
     - builder_table_create_rw_impulsabalears_app_content_categories.php
-1.0.120:
+v1.0.120:
     - 'Updated table rw_impulsabalears_aplication_contents'
     - builder_table_update_rw_impulsabalears_aplication_contents_2.php
-1.0.121:
+v1.0.121:
     - 'Created table rw_impulsabalears_alert_systems'
     - builder_table_create_rw_impulsabalears_alert_systems.php
-1.0.122:
+v1.0.122:
     - 'Updated table rw_impulsabalears_profiles'
     - builder_table_update_rw_impulsabalears_profiles.php
-1.0.123:
+v1.0.123:
     - 'Created table rw_impulsabalears_publications'
     - builder_table_create_rw_impulsabalears_publications.php
-1.0.124:
+v1.0.124:
     - 'Created table rw_impulsabalears_publication_tabs'
     - builder_table_create_rw_impulsabalears_publication_tabs.php
-1.0.125:
+v1.0.125:
     - 'Updated table rw_impulsabalears_publications'
     - builder_table_update_rw_impulsabalears_publications.php
-1.0.126:
+v1.0.126:
     - 'Updated table rw_impulsabalears_aplications'
     - builder_table_update_rw_impulsabalears_aplications_3.php
-1.0.127:
+v1.0.127:
     - 'Updated table rw_impulsabalears_publication_tabs'
     - builder_table_update_rw_impulsabalears_publication_tabs.php
-1.0.128:
+v1.0.128:
     - 'Created table rw_impulsabalears_focus_apps'
     - builder_table_create_rw_impulsabalears_focus_apps.php
-1.0.129:
+v1.0.129:
     - 'Updated table rw_impulsabalears_aplication_resources'
     - builder_table_update_rw_impulsabalears_aplication_resources.php
-1.0.130:
+v1.0.130:
     - 'Updated table rw_impulsabalears_publication_tabs'
     - builder_table_update_rw_impulsabalears_publication_tabs_2.php
-1.0.131:
+v1.0.131:
     - 'Created table rw_impulsabalears_doc_tabs'
     - builder_table_create_rw_impulsabalears_doc_tabs.php
-1.0.132:
+v1.0.132:
     - 'Updated table rw_impulsabalears_docs'
     - builder_table_update_rw_impulsabalears_docs.php
-1.0.133:
+v1.0.133:
     - 'Updated table rw_impulsabalears_doc_sessions'
     - builder_table_update_rw_impulsabalears_doc_sessions.php
-1.0.134:
+v1.0.134:
     - 'Updated table rw_impulsabalears_doc_sessions'
     - builder_table_update_rw_impulsabalears_doc_sessions_2.php
-1.0.135:
+v1.0.135:
     - 'Updated table rw_impulsabalears_profiles'
     - builder_table_update_rw_impulsabalears_profiles_2.php
-1.0.136:
+v1.0.136:
     - 'Updated table rw_impulsabalears_publication_tabs'
     - builder_table_update_rw_impulsabalears_publication_tabs_3.php
-1.0.137:
+v1.0.137:
     - 'Updated table rw_impulsabalears_func_members'
     - builder_table_update_rw_impulsabalears_func_members.php
-1.0.138:
+v1.0.138:
     - 'Updated table rw_impulsabalears_company_class'
     - builder_table_update_rw_impulsabalears_company_class.php
-1.0.139:
+v1.0.139:
     - 'Updated table rw_impulsabalears_questions'
     - builder_table_update_rw_impulsabalears_questions.php
-1.0.140:
+v1.0.140:
     - 'Updated table rw_impulsabalears_inter_qns'
     - builder_table_update_rw_impulsabalears_inter_qns.php
-1.0.141:
+v1.0.141:
     - 'Updated table rw_impulsabalears_init_qns'
     - builder_table_update_rw_impulsabalears_init_qns.php
-1.0.142:
+v1.0.142:
     - 'Updated table rw_impulsabalears_media_posts'
     - builder_table_update_rw_impulsabalears_media_posts.php
-1.0.150:
+v1.0.150:
     - 'Updated table rw_impulsabalears_rencase_mails'
     - builder_table_update_rw_impulsabalears_rencase_mails.php
-1.0.151:
+v1.0.151:
     - 'Updated table rw_impulsabalears_series'
     - builder_table_update_rw_impulsabalears_series_3.php
-1.0.152:
+v1.0.152:
     - 'Created table rw_impulsabalears_cih_registrations'
     - builder_table_create_rw_impulsabalears_cih_registrations.php
-1.0.153:
+v1.0.153:
     - 'Updated table rw_impulsabalears_aplication_contents'
     - builder_table_update_rw_impulsabalears_aplication_contents3.php
-1.0.154:
+v1.0.154:
     - 'Created table rw_impulsabalears_icg_rankings'
     - builder_table_create_rw_impulsabalears_icg_rankings.php
-1.0.155:
+v1.0.155:
     - 'Created table rw_impulsabalears_icg_results'
     - builder_table_create_rw_impulsabalears_icg_results.php
-1.0.156:
+v1.0.156:
     - 'Updated table rw_impulsabalears_icg_results'
     - builder_table_update_rw_impulsabalears_icg_results.php
-1.0.157:
+v1.0.157:
     - 'Updated table rw_impulsabalears_icg_results'
     - builder_table_update_rw_impulsabalears_icg_results_2.php
-1.0.158:
+v1.0.158:
     - 'Created table rw_impulsabalears_icgs_results'
     - builder_table_create_rw_impulsabalears_icgs_results.php
-1.0.159:
+v1.0.159:
     - 'Updated table rw_impulsabalears_icgs_results'
     - builder_table_update_rw_impulsabalears_icgs_results.php
-1.0.160:
+v1.0.160:
     - 'Updated table rw_impulsabalears_icg_rankings'
     - builder_table_update_rw_impulsabalears_icg_rankings.php
-1.0.161:
+v1.0.161:
     - 'Drop table rw_impulsabalears_icg_countries'
     - builder_table_delete_rw_impulsabalears_icg_countries.php
-1.0.162:
+v1.0.162:
     - 'Created table rw_impulsabalears_icg_countries'
     - builder_table_create_rw_impulsabalears_icg_countries.php
-1.0.163:
+v1.0.163:
     - 'Created table rw_impulsabalears_icg_regions'
     - builder_table_create_rw_impulsabalears_icg_regions.php
-1.0.164:
+v1.0.164:
     - 'Updated table rw_impulsabalears_icg_rankings'
     - builder_table_update_rw_impulsabalears_icg_rankings_2.php
-1.0.165:
+v1.0.165:
     - 'Created table rw_impulsabalears_icgs_rankings'
     - builder_table_create_rw_impulsabalears_icgs_rankings.php
-1.0.166:
+v1.0.166:
     - 'Created table rw_impulsabalears_icg_radarcharts'
     - builder_table_create_rw_impulsabalears_icg_radarcharts.php
-1.0.167:
+v1.0.167:
     - 'Updated table rw_impulsabalears_icg_radarcharts'
     - builder_table_update_rw_impulsabalears_icg_radarcharts.php
-1.0.168:
+v1.0.168:
     - 'Created table rw_impulsabalears_icg_sets'
     - builder_table_create_rw_impulsabalears_icg_sets.php
-1.0.169:
+v1.0.169:
     - 'Updated table rw_impulsabalears_articles'
     - builder_table_update_rw_impulsabalears_articles_2.php
-1.0.170:
+v1.0.170:
     - 'Updated table rw_impulsabalears_aplications'
     - builder_table_update_rw_impulsabalears_aplications_4.php
-1.0.171:
+v1.0.171:
     - 'Created table rw_impulsabalears_cnaes'
     - builder_table_create_rw_impulsabalears_cnaes.php
-1.0.172:
+v1.0.172:
     - 'Created table rw_impulsabalears_rating_calcs'
     - builder_table_create_rw_impulsabalears_rating_calcs.php
-1.0.173:
+v1.0.173:
     - 'Created table rw_impulsabalears_rating_categories'
     - builder_table_create_rw_impulsabalears_rating_categories.php
-1.0.174:
+v1.0.174:
     - 'Created table rw_impulsabalears_rating_forms'
     - builder_table_create_rw_impulsabalears_rating_forms.php
-1.0.175:
+v1.0.175:
     - 'Created table rw_impulsabalears_rating_islands'
     - builder_table_create_rw_impulsabalears_rating_islands.php
-1.0.176:
+v1.0.176:
     - 'Created table rw_impulsabalears_rating_measures'
     - builder_table_create_rw_impulsabalears_rating_measures.php
-1.0.177:
+v1.0.177:
     - 'Created table rw_impulsabalears_rating_ratios'
     - builder_table_create_rw_impulsabalears_rating_ratios.php
-1.0.178:
+v1.0.178:
     - 'Created table rw_impulsabalears_rating_results'
     - builder_table_create_rw_impulsabalears_rating_results.php
-1.0.179:
+v1.0.179:
     - 'Created table rw_impulsabalears_rating_templates'
     - builder_table_create_rw_impulsabalears_rating_templates.php
-1.0.180:
+v1.0.180:
     - 'Created table rw_impulsabalears_rating_units'
     - builder_table_create_rw_impulsabalears_rating_units.php
-1.0.181:
+v1.0.181:
     - 'Created table rw_impulsabalears_esg_indicators'
     - builder_table_create_rw_impulsabalears_esg_indicators.php
-1.0.182:
+v1.0.182:
     - 'Created table rw_impulsabalears_esg_pdfs'
     - builder_table_create_rw_impulsabalears_esg_pdfs.php
-1.0.183:
+v1.0.183:
     - 'Created table rw_impulsabalears_esg_subtopics'
     - builder_table_create_rw_impulsabalears_esg_subtopics.php
-1.0.184:
+v1.0.184:
     - 'Created table rw_impulsabalears_esg_topics'
     - builder_table_create_rw_impulsabalears_esg_topics.php
-1.0.185:
+v1.0.185:
     - 'Updated table rw_impulsabalears_articles'
     - builder_table_update_rw_impulsabalears_articles_3.php
-1.0.186:
+v1.0.186:
     - 'Created table rw_impulsabalears_meetingx_members'
     - builder_table_create_rw_impulsabalears_meetingx_members.php
-1.0.187:
+v1.0.187:
     - 'Created table rw_impulsabalears_meetingx_photos'
     - builder_table_create_rw_impulsabalears_meetingx_photos.php
-1.0.188:
+v1.0.188:
     - 'Created table rw_impulsabalears_meetingx_videos'
     - builder_table_create_rw_impulsabalears_meetingx_videos.php
-1.0.189:
+v1.0.189:
     - 'Updated table rw_impulsabalears_meetings'
     - builder_table_update_rw_impulsabalears_meetings_5.php
-1.0.190:
+v1.0.190:
     - 'Created table rw_impulsabalears_circular_mailings'
     - builder_table_create_rw_impulsabalears_circular_mailings.php
-1.0.191:
+v1.0.191:
     - 'Created table rw_impulsabalears_talent_demands'
     - builder_table_create_rw_impulsabalears_talent_demands.php
-1.0.192:
+v1.0.192:
     - 'Created table rw_impulsabalears_talent_mismatches'
     - builder_table_create_rw_impulsabalears_talent_mismatches.php
-1.0.193:
+v1.0.193:
     - 'Created table rw_impulsabalears_talent_offers'
     - builder_table_create_rw_impulsabalears_talent_offers.php
-1.0.194:
+v1.0.194:
     - 'Created table rw_impulsabalears_talent_sankey_details'
     - builder_table_create_rw_impulsabalears_talent_sankey_details.php
-1.0.195:
+v1.0.195:
     - 'Created table rw_impulsabalears_talent_sankeys'
     - builder_table_create_rw_impulsabalears_talent_sankeys.php
-1.0.196:
+v1.0.196:
     - 'Created table rw_impulsabalears_talent_shortages'
     - builder_table_create_rw_impulsabalears_talent_shortages.php
-1.0.197:
+v1.0.197:
     - 'Updated table rw_impulsabalears_meetingx_members'
     - builder_table_update_rw_impulsabalears_meetingx_members.php
-1.0.198:
+v1.0.198:
     - 'Created table rw_impulsabalears_meetingx_event_photos'
     - builder_table_create_rw_impulsabalears_meetingx_event_photos.php
-1.0.199:
+v1.0.199:
     - 'Created table rw_impulsabalears_cih_hackathons'
     - builder_table_create_rw_impulsabalears_cih_hackathons.php
-1.0.200:
+v1.0.200:
     - 'Created table rw_impulsabalears_cih_challenges'
     - builder_table_create_rw_impulsabalears_cih_challenges.php
-1.0.201:
+v1.0.201:
     - 'Created table rw_impulsabalears_cih_companies'
     - builder_table_create_rw_impulsabalears_cih_companies.php
-1.0.202:
+v1.0.202:
     - 'Created table rw_impulsabalears_cih_photos'
     - builder_table_create_rw_impulsabalears_cih_photos.php
-1.0.203:
+v1.0.203:
     - 'Created table rw_impulsabalears_idt_countries'
     - builder_table_create_rw_impulsabalears_idt_countries.php
-1.0.204:
+v1.0.204:
     - 'Created table rw_impulsabalears_idt_details'
     - builder_table_create_rw_impulsabalears_idt_details.php
-1.0.205:
+v1.0.205:
     - 'Created table rw_impulsabalears_idt_regions'
     - builder_table_create_rw_impulsabalears_idt_regions.php
-1.0.206:
+v1.0.206:
     - 'Created table rw_impulsabalears_idt_results'
     - builder_table_create_rw_impulsabalears_idt_results.php
-1.0.207:
+v1.0.207:
     - 'Created table rw_impulsabalears_idt_results_units'
     - builder_table_create_rw_impulsabalears_idt_results_units.php
-1.0.208:
+v1.0.208:
     - 'Created table rw_impulsabalears_idt_sets'
     - builder_table_create_rw_impulsabalears_idt_sets.php
-1.0.209:
+v1.0.209:
     - 'Updated table rw_impulsabalears_idt_details'
     - builder_table_update_rw_impulsabalears_idt_details.php
-1.0.210:
+v1.0.210:
     - 'Created table rw_impulsabalears_idt_definitions'
     - builder_table_create_rw_impulsabalears_idt_definitions.php
-1.0.211:
+v1.0.211:
     - 'Created table rw_impulsabalears_idt_spain_results'
     - builder_table_create_rw_impulsabalears_idt_spain_results.php
-1.0.212:
+v1.0.212:
     - 'Updated table rw_impulsabalears_idt_spain_results'
     - builder_table_update_rw_impulsabalears_idt_spain_results.php
-1.0.213:
+v1.0.213:
     - 'Created table rw_impulsabalears_event_photos'
     - builder_table_create_rw_impulsabalears_event_photos.php
-1.0.214:
+v1.0.214:
     - 'Created table rw_impulsabalears_empresa_clasifications'
     - builder_table_create_rw_impulsabalears_empresa_clasifications.php
-1.0.215:
+v1.0.215:
     - 'Created table rw_impulsabalears_empresa_clasificationsgroups'
     - builder_table_create_rw_impulsabalears_empresa_clasificationsgroups.php
-1.0.216:
+v1.0.216:
     - 'Created table rw_impulsabalears_empresa_details'
     - builder_table_create_rw_impulsabalears_empresa_details.php
-1.0.217:
+v1.0.217:
     - 'Created table rw_impulsabalears_empresa_ratiogroups'
     - builder_table_create_rw_impulsabalears_empresa_ratiogroups.php
-1.0.218:
+v1.0.218:
     - 'Created table rw_impulsabalears_'
     - builder_table_create_rw_impulsabalears_.php
-1.0.219:
+v1.0.219:
     - 'Created table rw_impulsabalears_empresas1_companies'
     - builder_table_create_rw_impulsabalears_empresas1_companies.php
-1.0.220:
+v1.0.220:
     - 'Created table rw_impulsabalears_empresas1_details'
     - builder_table_create_rw_impulsabalears_empresas1_details.php
-1.0.221:
+v1.0.221:
     - 'Created table rw_impulsabalears_empresas1_sectors'
     - builder_table_create_rw_impulsabalears_empresas1_sectors.php
-1.0.222:
+v1.0.222:
     - 'Created table rw_impulsabalears_empresas1_views'
     - builder_table_create_rw_impulsabalears_empresas1_views.php
-1.0.223:
+v1.0.223:
     - 'Created table rw_impulsabalears_empresas2_rankings'
     - builder_table_create_rw_impulsabalears_empresas2_rankings.php
-1.0.224:
+v1.0.224:
     - 'Created table rw_impulsabalears_empresas2_rates'
     - builder_table_create_rw_impulsabalears_empresas2_rates.php
-1.0.225:
+v1.0.225:
     - 'Created table rw_impulsabalears_empresa_ratios'
     - builder_table_create_rw_impulsabalears_empresa_ratios.php
-1.0.226:
+v1.0.226:
     - 'Created table rw_impulsabalears_ren_voices'
     - builder_table_create_rw_impulsabalears_ren_voices.php
-1.0.227:
+v1.0.227:
     - 'Created table rw_impulsabalears_ren_voices_questions'
     - builder_table_create_rw_impulsabalears_ren_voices_questions.php
-1.0.228:
+v1.0.228:
     - 'Updated table rw_impulsabalears_ren_voices'
     - builder_table_update_rw_impulsabalears_ren_voices.php
-1.0.229:
+v1.0.229:
     - 'Updated table rw_impulsabalears_ren_voices_questions'
     - builder_table_update_rw_impulsabalears_ren_voices_questions.php
-1.0.230:
+v1.0.230:
     - 'Created table rw_impulsabalears_focus_activities'
     - builder_table_create_rw_impulsabalears_focus_activities.php
-1.0.231:
+v1.0.231:
     - 'Created table rw_impulsabalears_focus_details'
     - builder_table_create_rw_impulsabalears_focus_details.php
-1.0.232:
+v1.0.232:
     - 'Created table rw_impulsabalears_ecosystems'
     - builder_table_create_rw_impulsabalears_ecosystems.php
-1.0.233:
+v1.0.233:
     - 'Updated table rw_impulsabalears_focus_apps'
     - builder_table_update_rw_impulsabalears_focus_apps.php
-1.0.234:
+v1.0.234:
     - 'Created table rw_impulsabalears_especializacion_islands'
     - builder_table_create_rw_impulsabalears_especializacion_islands.php
-1.0.235:
+v1.0.235:
     - 'Created table rw_impulsabalears_especializacion_branches'
     - builder_table_create_rw_impulsabalears_especializacion_branches.php
-1.0.236:
+v1.0.236:
     - 'Created table rw_impulsabalears_especializacion_countries'
     - builder_table_create_rw_impulsabalears_especializacion_countries.php
-1.0.237:
+v1.0.237:
     - 'Created table rw_impulsabalears_especializacion_details'
     - builder_table_create_rw_impulsabalears_especializacion_details.php
-1.0.238:
+v1.0.238:
     - 'Created table rw_impulsabalears_especializacion_esp_details_ie'
     - builder_table_create_rw_impulsabalears_especializacion_esp_details_ie.php
-1.0.239:
+v1.0.239:
     - 'Created table rw_impulsabalears_especializacion_esp_details_islands'
     - builder_table_create_rw_impulsabalears_especializacion_esp_details_islands.php
-1.0.240:
+v1.0.240:
     - 'Created table rw_impulsabalears_especializacion_esp_details_municipalities'
     - builder_table_create_rw_impulsabalears_especializacion_esp_details_municipalities.php
-1.0.241:
+v1.0.241:
     - 'Created table rw_impulsabalears_especializacion_esp_details_ue'
     - builder_table_create_rw_impulsabalears_especializacion_esp_details_ue.php
-1.0.242:
+v1.0.242:
     - 'Created table rw_impulsabalears_especializacion_municipalities'
     - builder_table_create_rw_impulsabalears_especializacion_municipalities.php
-1.0.243:
+v1.0.243:
     - 'Created table rw_impulsabalears_especializacion_sectors'
     - builder_table_create_rw_impulsabalears_especializacion_sectors.php
-1.0.244:
+v1.0.244:
     - 'Created table rw_impulsabalears_especializacion_sectors_balears'
     - builder_table_create_rw_impulsabalears_especializacion_sectors_balears.php
-1.0.245:
+v1.0.245:
     - 'Created table rw_impulsabalears_especializacion_sectors_ue'
     - builder_table_create_rw_impulsabalears_especializacion_sectors_ue.php
-1.0.246:
+v1.0.246:
     - 'Created table rw_impulsabalears_especializacion_subsectors'
     - builder_table_create_rw_impulsabalears_especializacion_subsectors.php
-1.0.247:
+v1.0.247:
     - 'Updated table rw_impulsabalears_especializacion_esp_details_municipalities'
     - builder_table_update_rw_impulsabalears_especializacion_esp_details_municipalities.php
-1.0.248:
+v1.0.248:
     - 'Updated table rw_impulsabalears_especializacion_esp_details_islands'
     - builder_table_update_rw_impulsabalears_especializacion_esp_details_islands.php
+v1.0.249:
+    - 'Created table rw_impulsabalears_new_initiatives'
+    - builder_table_create_rw_impulsabalears_new_initiatives.php
+v1.0.250:
+    - 'Created table rw_impulsabalears_initiatives_verticals'
+    - builder_table_create_rw_impulsabalears_initiatives_verticals.php
+v1.0.251:
+    - 'Created table rw_impulsabalears_initiatives_resources'
+    - builder_table_create_rw_impulsabalears_initiatives_resources.php
+v1.0.252:
+    - 'Updated table rw_impulsabalears_initiatives_verticals'
+    - builder_table_update_rw_impulsabalears_initiatives_verticals.php
+v1.0.253:
+    - 'Updated table rw_impulsabalears_new_initiatives'
+    - builder_table_update_rw_impulsabalears_new_initiatives.php
+v1.0.254:
+    - 'Updated table rw_impulsabalears_initiatives_verticals'
+    - builder_table_update_rw_impulsabalears_initiatives_verticals_2.php
+v1.0.255:
+    - 'Updated table rw_impulsabalears_new_initiatives'
+    - builder_table_update_rw_impulsabalears_new_initiatives_2.php
+v1.0.256:
+    - 'Updated table rw_impulsabalears_new_initiatives'
+    - builder_table_update_rw_impulsabalears_new_initiatives_3.php
+v1.0.257:
+    - 'Updated table rw_impulsabalears_new_initiatives'
+    - builder_table_update_rw_impulsabalears_new_initiatives_4.php
+v1.0.258:
+    - 'Updated table rw_impulsabalears_new_initiatives'
+    - builder_table_update_rw_impulsabalears_new_initiatives_5.php
+v1.0.259:
+    - 'Updated table rw_impulsabalears_new_initiatives'
+    - builder_table_update_rw_impulsabalears_new_initiatives_6.php
+v1.0.260:
+    - 'Updated table rw_impulsabalears_initiatives_resources'
+    - builder_table_update_rw_impulsabalears_initiatives_resources.php
+v1.0.261:
+    - 'Updated table rw_impulsabalears_initiatives_verticals'
+    - builder_table_update_rw_impulsabalears_initiatives_verticals_3.php
+v1.0.262:
+    - 'Updated table rw_impulsabalears_initiatives_resources'
+    - builder_table_update_rw_impulsabalears_initiatives_resources_2.php
+v1.0.263:
+    - 'Updated table rw_impulsabalears_initiatives_resources'
+    - builder_table_update_rw_impulsabalears_initiatives_resources_3.php
+v1.0.264:
+    - 'Updated table rw_impulsabalears_initiatives_resources'
+    - builder_table_update_rw_impulsabalears_initiatives_resources_4.php
+v1.0.265:
+    - 'Updated table rw_impulsabalears_initiatives_resources'
+    - builder_table_update_rw_impulsabalears_initiatives_resources_5.php

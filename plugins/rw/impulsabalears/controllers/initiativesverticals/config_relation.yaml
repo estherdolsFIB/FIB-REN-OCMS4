@@ -1,0 +1,9 @@
+# Relación con Resources
+resources:
+    label: Recursos
+    view:
+        list: $/rw/impulsabalears/models/initiativesresources/columns.yaml
+        toolbarButtons: create|add|remove
+    manage:
+        form: $/rw/impulsabalears/models/initiativesresources/fields.yaml
+        list: $/rw/impulsabalears/models/initiativesresources/columns.yaml

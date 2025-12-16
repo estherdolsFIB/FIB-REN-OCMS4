@@ -1,0 +1,4 @@
+title: Reordenar recursos
+modelClass: Rw\Impulsabalears\Models\InitiativesResources
+nameFrom: title
+sortable: sort_order

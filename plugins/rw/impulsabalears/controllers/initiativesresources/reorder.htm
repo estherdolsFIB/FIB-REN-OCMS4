@@ -1,0 +1,22 @@
+<?php Block::put('breadcrumb') ?>
+    <ul>
+        <li>
+            <a href="<?= Backend::url('rw/impulsabalears/initiativesresources') ?>">
+                Iniciativas
+            </a>
+        </li>
+        <li>Reordenar</li>
+    </ul>
+<?php Block::endPut() ?>
+
+<div class="control-toolbar">
+    <div class="toolbar-item">
+        <a
+            href="<?= Backend::url('rw/impulsabalears/initiativesresources') ?>"
+            class="btn btn-default oc-icon-chevron-left">
+            Volver al listado
+        </a>
+    </div>
+</div>
+
+<?= $this->reorderRender() ?>

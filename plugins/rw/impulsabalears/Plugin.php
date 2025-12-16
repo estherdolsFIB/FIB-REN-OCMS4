@@ -112,6 +112,7 @@ use Rw\Impulsabalears\Models\Article;
 use Rw\Impulsabalears\Models\Publication;
 use Rw\Impulsabalears\Models\StrategicInitiative;
 use System\Classes\PluginBase;
+use Rw\Impulsabalears\Components\InitiativesHome;
 
 class Plugin extends PluginBase
 {
@@ -211,7 +212,8 @@ class Plugin extends PluginBase
             EmpresaDinamicaInfo::class => 'EmpresaDinamicaInfo',
             CIHHackathonInfo::class => 'CIHHackathonInfo',
             CIHHackathonDetail::class => 'CIHHackathonDetail',
-            Registration::class => 'CustomRegistration'
+            Registration::class => 'CustomRegistration',
+            InitiativesHome::class => 'InitiativesHome',
         ];
     }
 
@@ -591,4 +593,5 @@ class Plugin extends PluginBase
             $controller->middleware('Rw\Impulsabalears\Middleware\CaptchaMiddleware');
         });
     }
+    
 }

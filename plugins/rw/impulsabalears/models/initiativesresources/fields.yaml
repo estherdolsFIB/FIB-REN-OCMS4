@@ -1,0 +1,40 @@
+fields:
+    title:
+        label: Título
+        span: left
+
+    type:
+        label: Tipo
+        type: dropdown
+        span: right
+        options:
+            app: Aplicación
+            app_focus: Aplicación Focus
+            pub: Publicación
+
+    desc:
+        label: Descripción
+        type: textarea
+        size: large
+        span: full
+
+    image:
+        label: Imagen
+        type: fileupload
+        mode: image
+        span: left
+
+    image_title:
+        label: Título sobre imagen
+        type: text
+        span: right
+        comment: Texto que aparece dentro de la imagen (opcional)
+
+    url:
+        label: URL
+        span: right
+
+    featured:
+        label: Destacado
+        type: switch
+        span: left

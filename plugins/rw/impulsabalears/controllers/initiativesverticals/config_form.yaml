@@ -1,0 +1,10 @@
+name: InitiativesVerticals
+form: $/rw/impulsabalears/models/initiativesverticals/fields.yaml
+modelClass: Rw\Impulsabalears\Models\InitiativesVerticals
+defaultRedirect: rw/impulsabalears/initiativesverticals
+create:
+    redirect: 'rw/impulsabalears/initiativesverticals/update/:id'
+    redirectClose: rw/impulsabalears/initiativesverticals
+update:
+    redirect: rw/impulsabalears/initiativesverticals
+    redirectClose: rw/impulsabalears/initiativesverticals

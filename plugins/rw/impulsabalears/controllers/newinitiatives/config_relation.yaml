@@ -1,0 +1,8 @@
+verticals:
+    label: Verticales
+    view:
+        list: $/rw/impulsabalears/models/initiativesverticals/columns.yaml
+        toolbarButtons: create|add|remove
+    manage:
+        form: $/rw/impulsabalears/models/initiativesverticals/fields.yaml
+        list: $/rw/impulsabalears/models/initiativesverticals/columns.yaml
