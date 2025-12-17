@@ -32,7 +32,7 @@ class VoicesList extends ComponentBase
         $activeLocale = $translator->getLocale();
 
 
-        $voices = RenVoice::paginate(12);
+        $voices = RenVoice::orderBy('sort_order','asc')->paginate(12);
 
 
         $this->page['voices'] = $voices;
