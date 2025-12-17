@@ -1,3 +1,148 @@
-<p>This is the default markup for component initiativesInfo</p>
+<div style="background:red; padding:20px; font-size:22px; font-weight:bold;">
+    DEBUG: ESTE ARCHIVO SE ESTÁ RENDERIZANDO ✔️
+    <br>
+    home_desc = {{ initiative.home_desc }}
+</div>
+<div class="u-position-relative c-banner-heading u-flex u-flex-middle
+    {% if initiative.is_orange %}
+        u-bg-color-primary
+    {% else %}
+        u-bg-color-banner
+    {% endif %}">
 
-<small>You can delete this file if you want</small>
+    <div class="o-wrapper o-wrapper--l u-pdv-xxh">
+
+        {# SUBTÍTULO (home_desc) #}
+        {% if initiative.home_desc %}
+        <div class="u-color-shade-0 c-banner-heading__subtitle u-mrb-s">
+            {{ initiative.home_desc|raw }}
+        </div>
+        {% endif %}
+
+        {# TÍTULO PRINCIPAL #}
+        <div class="u-color-shade-0 c-banner-heading__title c-banner-heading__title-short u-mrb-xl">
+            {{ initiative.name|raw }}
+        </div>
+    </div>
+
+    <div class="c-grid-items__patron c-grid-items__patron--gray c-grid-items__patron--right" style="z-index:1;">
+        {% if initiative.is_orange %}
+            (SVG naranja…)
+        {% else %}
+            (SVG gris…)
+        {% endif %}
+    </div>
+</div>
+<!-- DEBUG -->
+<div style="background:#ff0; padding:20px; font-size:20px;">
+    DEBUG home_desc: {{ initiative.home_desc }}
+</div>
+<div class="o-wrapper o-wrapper--l u-pdb-m u-pdt-xxh" data-aos="fade-up">
+    <div class="c-title--v2 c-title__h1 u-mrb-m">
+        {{ '¿En qué consiste esta iniciativa?'|_ }}
+    </div>
+    <div class="c-description--v1">
+        <p>{{ initiative.description }}</p>
+    </div>
+</div>
+
+<div class="u-position-relative u-pdv-l c-gradient-block">
+    <picture class="u-images u-images--background">
+        <img style="object-position:bottom;" src="{{ 'assets/images/fondo-iniciativas-difuminado.png'|theme }}">
+    </picture>
+
+    <div class="o-wrapper o-wrapper--l u-pdb-l" data-aos="fade-up">
+        <div class="c-title--v2 c-title__h1">
+            {{ 'Conoce las actuaciones de esta iniciativa'|_ }}
+        </div>
+    </div>
+
+    <div class="o-wrapper o-wrapper--xl u-mrb-l z-index-2">
+        <div class="o-layout o-layout--gutter-m">
+            {% for intervention in initiative.featured_interventions|sort|reverse %}
+                {% set color = '' %}
+                {% if initiative.is_orange %}
+                    {% if loop.index % 3 == 1 %} {% set color = 'u-bg-color-tertiary' %}
+                    {% elseif loop.index % 3 == 2 %} {% set color = 'u-bg-color-primary' %}
+                    {% else %} {% set color = 'u-bg-color-secondary' %}{% endif %}
+                {% else %}
+                    {% if loop.index % 3 == 1 %} {% set color = 'u-bg-color-iniciativa-1' %}
+                    {% elseif loop.index % 3 == 2 %} {% set color = 'u-bg-color-iniciativa-2' %}
+                    {% else %} {% set color = 'u-bg-color-iniciativa-3' %}{% endif %}
+                {% endif %}
+
+                <div class="o-layout__item u-1/3@m" data-aos="fade-up">
+                    <div class="{{ color }} u-pdh-l u-pdv-xl">
+
+                        <div class="c-title--v2 c-title__initiative u-mrb-m u-color-shade-0 u-align-center">
+                            {{ intervention.name }}
+                        </div>
+
+                        <div class="c-description--v1 {{ initiative.is_orange ? 'c-description--white-orange' : 'c-description--white-grey' }} u-align-center">
+                            <p>{{ intervention.description|raw }}</p>
+                        </div>
+
+                        <div class="js-accordion-selector u-mrt-l">
+                            {% for question in intervention.questions %}
+                                <div class="o-wrapper c-accordion">
+                                    <div class="c-accordion__item js-accordion u-color-shade-0" style="font-size:17px;">
+                                        {{ question.question|raw }}
+                                        <span class="c-accordion__floating-controls">+</span>
+                                    </div>
+
+                                    <div class="c-accordion__content">
+                                        <div class="c-description--v1 {{ initiative.is_orange ? 'c-description--white-orange' : 'c-description--white-grey' }}">
+                                            <p>{{ question.answer|raw }}</p>
+
+                                            {% if question.link %}
+                                                <p><a href="{{ question.link }}" class="{{ initiative.is_orange ? 'c-btn c-btn--white' : '' }}">{{ 'Consultar'|_ }}</a></p>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+                </div>
+
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="o-wrapper o-wrapper--l u-pdv-l" data-aos="fade-up">
+    <div class="c-title--v2 c-title__h1 u-mrb-l">{{ 'Otras preguntas destacadas'|_ }}</div>
+
+    <div class="js-accordion-selector">
+        {% for question in initiative.questions %}
+            <div class="o-wrapper c-accordion">
+
+                <div class="c-accordion__item js-accordion u-font-weight-400" style="font-size:21px;">
+                    {{ question.question|raw }}
+                    <span class="c-accordion__floating-controls">+</span>
+                </div>
+
+                <div class="c-accordion__content">
+                    <div class="c-description--v4">
+                        <p>{{ question.answer|raw }}</p>
+
+                        {% if question.link %}
+                            <p><a href="{{ question.link }}">{{ 'Consultar'|_ }}</a></p>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .c-banner-heading__subtitle {
+    font-size: 20px;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+</style>

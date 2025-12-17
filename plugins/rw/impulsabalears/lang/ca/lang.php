@@ -230,6 +230,7 @@
         'member' => 'Miembro',
         'members' => 'Miembros',
         'company_classification' => 'Classificación de empresas',
+        
     ],
     'tab' => [
         'maganer' => 'Representante de la empresa',

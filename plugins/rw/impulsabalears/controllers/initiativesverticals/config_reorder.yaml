@@ -1,0 +1,4 @@
+title: Reordenar verticales
+modelClass: Rw\Impulsabalears\Models\InitiativesVerticals
+nameFrom: name
+sortable: sort_order

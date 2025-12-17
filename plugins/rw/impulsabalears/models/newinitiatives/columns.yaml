@@ -1,0 +1,16 @@
+columns:
+    name:
+        label: Nombre
+        searchable: true
+
+    home_desc:
+        label: Descripción corta
+
+    color_naranja:
+        label: Color naranja?
+        type: switch
+        sortable: false
+
+    sort_order:
+        label: Orden
+        sortable: true

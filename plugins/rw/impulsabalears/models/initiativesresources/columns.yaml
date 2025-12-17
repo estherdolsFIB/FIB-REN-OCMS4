@@ -1,0 +1,15 @@
+columns:
+    title:
+        label: Título
+        searchable: true
+
+    type:
+        label: Tipo
+
+    featured:
+        label: Destacado
+        type: switch
+
+    order:
+        label: Orden
+        sortable: true

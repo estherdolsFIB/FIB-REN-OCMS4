@@ -1,0 +1,11 @@
+name: InitiativesResources
+modelClass: Rw\Impulsabalears\Models\InitiativesResources
+form: $/rw/impulsabalears/models/initiativesresources/fields.yaml
+defaultRedirect: rw/impulsabalears/initiativesresources
+create:
+    redirect: 'rw/impulsabalears/initiativesresources/update/:id'
+    redirectClose: rw/impulsabalears/initiativesresources
+update:
+    redirect: rw/impulsabalears/initiativesresources
+    redirectClose: rw/impulsabalears/initiativesresources
+preview: {  }

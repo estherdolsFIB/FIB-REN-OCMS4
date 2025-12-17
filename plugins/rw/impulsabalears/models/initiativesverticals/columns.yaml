@@ -1,0 +1,16 @@
+columns:
+    name:
+        label: Nombre
+        searchable: true
+
+    description:
+        label: Descripción
+        type: text
+
+    active:
+        label: Activo
+        type: switch
+
+    order:
+        label: Orden
+        sortable: true
