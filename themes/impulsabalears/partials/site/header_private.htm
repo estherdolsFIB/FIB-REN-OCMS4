@@ -5,11 +5,6 @@
                 <a href="{{ 'area-privada'|page }}">
                     <picture class="c-header__logo">
                         <img class="svg" src="{{ 'assets/images/logo_svg_blanc.svg'|theme }}" alt="Impulsa Balears" />
-                        <!--{% if this.site.code == 'es' %}
-                        <img class="svg" src="{{ 'assets/images/FIB_10ANYS_blanc.svg'|theme }}" alt="Impulsa Balears" />
-                        {% else %}
-                        <img class="svg" src="{{ 'assets/images/FIB_10ANYS_CA_blanc.svg'|theme }}" alt="Impulsa Balears" />
-                        {% endif %}-->
                     </picture>
                 </a>
             </div>
@@ -20,7 +15,6 @@
                             <a href="{{ 'area-privada'|page }}#applications">{{ 'Aplicaciones'|_ }}</a>
                             <div class="c-header__submenu">
                                 <ul class="c-header__submenu-list">
-                                    <!--<li><a href="{{ 'aplicacion'|page({slug: 'icg'}) }}">i|ICG</a></li>-->
                                     {% for solution in solutions %}
                                         <li><a href="{{ 'aplicacion'|page({slug: solution.slug}) }}">i|{{ solution.title }}</a></li>
                                     {% endfor %}
@@ -55,10 +49,11 @@
                     <a class="c-header__account u-mrl-s u-mrl-l@xxl {{ this.page.id == 'ap-cuenta' ? 'is-active' : '' }}" href="{{ 'ap-cuenta'|page }}"><img class="svg" width="20" src="{{ 'assets/images/usuario.svg'|theme }}" alt=""></a>
                 {% endif %}
                 {% component 'account' %}
+                {% component 'authentication' %}
                 {% if user and this.layout.id == 'area-privada' %}
-                <a href="{{ 'reN/reN'|page }}" class="c-header__ren c-header__ren__private c-btn--white">re<sup>N</sup></a>
+                    <a href="{{ 'reN/reN'|page }}" class="c-header__ren c-header__ren__private c-btn--white">re<sup>N</sup></a>
                 {% else %}
-                <a href="{{ 'reN/reN'|page }}" class="c-header__ren c-btn--white">re<sup>N</sup></a>
+                    <a href="{{ 'reN/reN'|page }}" class="c-header__ren c-btn--white">re<sup>N</sup></a>
                 {% endif %}
             </div>
         </div>

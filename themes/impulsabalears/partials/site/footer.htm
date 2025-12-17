@@ -4,7 +4,7 @@
             {% if not user %}
             <div class="o-layout__item u-1/2@m">
                 <div class="c-info-banner__title">{{ 'Iniciar sesión'|_ }}</div>
-                <form class="u-mrt-m" data-request="onSignin" data-request-flash data-request-redirect="{{ this.page.id|page }}">
+                <form class="u-mrt-m" data-request="onSignin" data-request-flash data-request-redirect="{{ ''|page }}">
                     <div class="o-layout o-layout--gutter-s o-layout--gutter-l@m">
                         <div class="o-layout__item u-4/7 u-3/5@m">
                             <input class="c-input u-mrb-s" name="email" placeholder="{{ 'Correo electrónico'|_ }}" type="text">
@@ -84,7 +84,6 @@
         </div>
     </div>
 </div>
-
 
 {% partial 'authentication/signin' %}
 {% partial 'authentication/resetPassword' %}
