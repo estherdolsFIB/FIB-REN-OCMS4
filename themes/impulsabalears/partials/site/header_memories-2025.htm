@@ -19,32 +19,32 @@
                     <ul class="c-header__menu-items-orange">
                         <li>
                             <a href="#{{ 'presentacion'|_ }}"
-                                >{% if activeLocale == 'es' %} Presentación {%
+                                >{% if this.site.code == 'es' %} Presentación {%
                                 else %} Presentació {% endif %}</a
                             >
                         </li>
                         <li>
                             <a href="#{{ 'sobre'|_ }}"
-                                >{% if activeLocale == 'es' %} Sobre nosotros {%
+                                >{% if this.site.code == 'es' %} Sobre nosotros {%
                                 else %} Sobre nosaltres {% endif %}</a
                             >
                         </li>
                         <li>
                             <a href="#{{ 'cifras'|_ }}"
-                                >{% if activeLocale == 'es' %} Cifras {% else %}
+                                >{% if this.site.code == 'es' %} Cifras {% else %}
                                 Xifres {% endif %}</a
                             >
                         </li>
                         <li class="has-submenu">
                             <a href="#{{ 'apuesta'|_ }}"
-                                >{% if activeLocale == 'es' %} Nuestra apuesta
+                                >{% if this.site.code == 'es' %} Nuestra apuesta
                                 {% else %} La nostra aposta {% endif %}
                             </a>
                             <div class="c-header__submenu-orange">
                                 <ul class="c-header__submenu-orange-list">
                                     <li>
                                         <a href="#{{'estrategia'|_}}">
-                                            {% if activeLocale == 'es' %} La
+                                            {% if this.site.code == 'es' %} La
                                             Estrategia de tránsito hacia un
                                             sistema turístico circular {% else
                                             %} L'Estratègia del trànsit cap a un
@@ -54,7 +54,7 @@
                                     </li>
                                     <li>
                                         <a href="#{{'roadmap'|_}}"
-                                            >{% if activeLocale == 'es' %} El
+                                            >{% if this.site.code == 'es' %} El
                                             primer Roadmap circular de Balears
                                             {% else %} El primer Roadmap
                                             circular de les Balears {% endif %}
@@ -62,7 +62,7 @@
                                     </li>
                                     <li>
                                         <a href="#{{'reN'|_}}"
-                                            >{% if activeLocale == 'es' %} El
+                                            >{% if this.site.code == 'es' %} El
                                             Movimiento re<sup>N</sup> {% else %}
                                             El Moviment re<sup>N</sup> {% endif
                                             %}</a
@@ -79,7 +79,7 @@
                         </li>
                         <li class="has-submenu">
                             <a href="#{{'iniciativas'|_}}"
-                                >{% if activeLocale == 'es' %} Nuestra actuación
+                                >{% if this.site.code == 'es' %} Nuestra actuación
                                 {% else %} La nostra actuació {% endif %}</a
                             >
                             <div class="c-header__submenu-orange">
@@ -117,48 +117,48 @@
                         </li>
                         <li>
                             <a href="#{{ 'intervenciones'|_ }}"
-                                >{% if activeLocale == 'es' %} Intervenciones {%
+                                >{% if this.site.code == 'es' %} Intervenciones {%
                                 else %} Intervencions {% endif %}</a
                             >
                         </li>
                         <li class="has-submenu">
                             <a href="#{{ 'impulso'|_ }}"
-                                >{% if activeLocale == 'es' %} Son Impulso {%
+                                >{% if this.site.code == 'es' %} Son Impulso {%
                                 else %} Són Impuls {% endif %}</a
                             >
                             <div class="c-header__submenu-orange">
                                 <ul class="c-header__submenu-orange-list">
                                     <li>
                                         <a href="#{{'patronato'|_}}"
-                                            >{% if activeLocale == 'es' %}
+                                            >{% if this.site.code == 'es' %}
                                             Patronato {% else %} Patronat {%
                                             endif %}</a
                                         >
                                     </li>
                                     <li>
                                         <a href="#{{'comite'|_}}"
-                                            >{% if activeLocale == 'es' %}
+                                            >{% if this.site.code == 'es' %}
                                             Comité ejecutivo {% else %} Comitè
                                             executiu {% endif %}</a
                                         >
                                     </li>
                                     <li>
                                         <a href="#{{'direccion-tecnica'|_}}"
-                                            >{% if activeLocale == 'es' %}
+                                            >{% if this.site.code == 'es' %}
                                             Dirección técnica {%
                                             else %} Direcció tècnica {% endif %}</a
                                         >
                                     </li>
                                     <li>
                                         <a href="#{{'colaboradores'|_}}"
-                                            >{% if activeLocale == 'es' %}
+                                            >{% if this.site.code == 'es' %}
                                             Colaboradores {% else %}
                                             Col·laboradors {% endif %}</a
                                         >
                                     </li>
                                     <li>
                                         <a href="#{{'equipo'|_}}"
-                                            >{% if activeLocale == 'es' %}
+                                            >{% if this.site.code == 'es' %}
                                             Equipo {% else %} Equip {% endif
                                             %}</a
                                         >

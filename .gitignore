@@ -29,6 +29,8 @@ storage
 config_impulsa
 pdf
 themes/impulsabalears/assets/images
+plugins/rw/impulsabalears/updates
+plugins/rw/impulsabalears/updates/version.yaml
 
 
 # Project
