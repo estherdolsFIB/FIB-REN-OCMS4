@@ -1,0 +1,54 @@
+<div class="u-relative u-pdv-l u-pdv-h@m">
+    <picture class="u-images u-images--background">
+        <img src="{{ 'assets/images/categoriashome.jpg'|theme }}" />
+    </picture>
+
+    <div class="o-wrapper o-wrapper--xl" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v5 u-align-center u-mrh-xxxl@l">
+            {{ 'IMPULSA BALEARS es una'|_ }}<br>
+            <span>{{ 'plataforma de conocimiento estratégico e interacción regional'|_ }}</span><br>
+            {{ 'para la transformación de la competitividad global de Balears.'|_ }}
+        </div>
+    </div>
+
+    <h2 class="c-description--v1 u-align-center u-mrt-xl" data-aos="fade-up" data-aos-duration="1000">
+        {{ 'Descubre todo lo relacionado con nuestras iniciativas estratégicas'|_ }}
+    </h2>
+
+    <div class="u-mrt-l u-pdh-xl@m u-pdh-none@m" data-aos="fade-up" data-aos-duration="1000">
+        <div class="o-wrapper">
+            <div class="c-carousel o-layout o-layout--gutter-l">
+
+                {% for ini in initiatives %}
+                <div class="o-layout__item u-1/4@l u-1/2@m u-flex">
+                    <div class="c-carousel__item" 
+     style="background: {{ ini.color }}; padding:45px 20px; min-height: 300px;">
+                       <div class="c-carousel__title">
+    {{ ini.name
+        | replace({
+            ' y ': ' <br>y ',
+            ' e ': ' <br>e ',
+            ' o ': ' <br>o ',
+            ' i ': ' <br>i ',
+        })
+        | raw
+    }}
+</div>
+                        <div class="c-carousel__description u-mrt-xs">
+                            {{ ini.home_desc|raw }}
+                        </div>
+
+                        <div>
+                           <a class="c-btn--white u-mrt-s u-uppercase"
+   href="{{ 'iniciativas'|page({ slug: ini.slug }) }}">
+    {{ 'Ver más'|_ }}
+</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+</div>

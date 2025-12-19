@@ -394,70 +394,80 @@
             {% endif %}
         </div>
 
-        {# TARJETAS #}
-        <div
-            class="o-layout o-layout--gutter-l u-mrb-l js-resources-wrap"
-            data-page-size="6"
-            data-aos="fade-up"
-        >
-            {% for resource in vertical.resources %} {% if resource.featured %}
-            <div
-                class="o-layout__item u-1/3@m js-resource-item u-flex u-flex-column"
-            >
-                <div class="c-prensa__item u-h-100 u-flex u-flex-column">
-                    {% if resource.image %}
-                    <div class="u-position-relative u-overflow-hidden">
-                        {# TEXTO SOBRE LA IMAGEN #} {% if resource.image_title
-                        %}
-                        <div
-                            class="u-position-absolute u-pd-s c-prensa__item--date u-fs-xs u-color-shade-0"
-                            style="z-index: 2; right: 8px; bottom: 0"
-                        >
-                            {{ resource.image_title|raw }}
-                        </div>
-                        {% endif %} {# IMAGEN #}
-                        <picture class="u-images u-images--75">
-                            <img
-                                src="{{ resource.image.path }}"
-                                alt="{{ resource.title }}"
-                            />
-                        </picture>
-                    </div>
-                    {% endif %}
+       {# TARJETAS #}
+<div
+    class="o-layout o-layout--gutter-l u-mrb-l js-resources-wrap"
+    data-page-size="6"
+    data-aos="fade-up"
+>
+    {% for resource in vertical.resources %}
+        {% if resource.featured %}
+        <div class="o-layout__item u-1/3@m js-resource-item u-flex u-flex-column">
+            <div class="c-prensa__item u-h-100 u-flex u-flex-column">
+
+                {% if resource.image %}
+                <div class="u-position-relative u-overflow-hidden">
+
+                    {# TEXTO SOBRE LA IMAGEN [Aplicación] / [Publicación] #}
                     <div
-                        class="u-pd-m u-flex u-flex-column u-flex-between u-h-100 c-prensa__container"
+                        class="u-position-absolute u-pd-s c-prensa__item--date u-fs-xs u-color-shade-0"
+                        style="z-index: 2; right: 8px; bottom: 0; min-height: 18px"
                     >
-                        <div class="u-mrb-s">
-                            {% if resource.type %}
-                            <div
-                                class="c-prensa__item--date u-fs-xs u-color-shade-4 u-mrb-xs"
-                            >
-                                {% if resource.type == 'pub' %}
-                                {{'Publicación'|_}} {% elseif resource.type ==
-                                'app_focus' %} {{'Aplicación Focus'|_}} {% else
-                                %} {{'Aplicación'|_}} {% endif %}
-                            </div>
+                        {% if resource.type %}
+                            {% if resource.type == 'pub' %}
+                                [{{ 'Publicación'|_ }}]
+                            {% elseif resource.type == 'app_focus' %}
+                                [{{ 'Aplicación Focus'|_ }}]
+                            {% else %}
+                                [{{ 'Aplicación'|_ }}]
                             {% endif %}
+                        {% endif %}
+                    </div>
 
-                            <div class="c-prensa__item--text u-mrb-xxs">
-                                {{ resource.title }}
-                            </div>
+                    {# IMAGEN #}
+                    <picture class="u-images u-images--75">
+                        <img
+                            src="{{ resource.image.path }}"
+                            alt="{{ resource.title }}"
+                        />
+                    </picture>
+
+                </div>
+                {% endif %}
+
+                <div
+                    class="u-pd-m u-flex u-flex-column u-flex-between u-h-100 c-prensa__container"
+                >
+                    <div class="u-mrb-s">
+                        <div
+                            class="c-prensa__item--date u-fs-xs u-color-shade-4 u-mrb-xs u-flex u-flex-middle"
+                            style="height: 18px"
+                        >
+                            {% if resource.image_title %}
+                                {{ resource.image_title|raw }}
+                            {% endif %}
                         </div>
 
-                        <div>
-                            <a
-                                href="{{ resource.url ?: '#' }}"
-                                class="c-prensa__item--link c-line-animation c-line-animation--primary"
-                            >
-                                {{ 'Accede'|_ }}
-                            </a>
+                        <div class="c-prensa__item--text u-mrb-xxs">
+                            {{ resource.title }}
                         </div>
+                    </div>
+
+                    <div>
+                        <a
+                            href="{{ resource.url ?: '#' }}"
+                            class="c-prensa__item--link c-line-animation c-line-animation--primary"
+                        >
+                            {{ 'Accede'|_ }}
+                        </a>
                     </div>
                 </div>
-            </div>
 
-            {% endif %} {% endfor %}
+            </div>
         </div>
+        {% endif %}
+    {% endfor %}
+</div>
 
         <div
             class="u-align-center u-1/1 u-mrt-xxh u-mrb-xl js-pager"
