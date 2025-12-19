@@ -20,20 +20,22 @@ class InitiativesInfo extends ComponentBase
     }
 
     public function onRun()
-{
-    
-    $slug = $this->param('slug');
+    {
+        $slug = $this->param('slug');
 
-    $initiative = NewInitiatives::where('slug', $slug)->first();
+        // Idioma actual (ca, es)
+        $locale = Translator::instance()->getLocale();
 
-    if (!$initiative) {
-        return $this->controller->run('404');
+        // Buscar por slug en el idioma actual
+        $initiative = NewInitiatives::transWhere('slug', $slug, $locale)->first();
+
+        if (!$initiative) {
+            return $this->controller->run('404');
+        }
+
+        // Forzar contexto de traducción
+        $initiative->translateContext($locale);
+
+        $this->page['initiative'] = $initiative;
     }
-
-
-    $initiative->translateContext(app()->getLocale());
-
-    $this->page['initiative'] = $initiative;
-}
-
 }
