@@ -272,6 +272,10 @@ class Plugin extends PluginBase
             if ($page->baseFileName == 'noticia') {
                 return Article::translateParams($params, $currentSite->hard_locale, $proposedSite->hard_locale);
             }
+
+            if ($page->baseFileName == 'publicacion') {
+                return Publication::translateParams($params, $currentSite->hard_locale, $proposedSite->hard_locale);
+            }
         });
     }
 
