@@ -8,11 +8,19 @@ class NewInitiatives extends Model
     use \October\Rain\Database\Traits\Validation;
     use \October\Rain\Database\Traits\Sortable; // <-- NECESARIO PARA ORDENAR
     use \Rw\Utils\Classes\Traits\SortableRelations;
+    use \October\Rain\Database\Traits\Sluggable;
+
+    public $implement = [
+        'RainLab.Translate.Behaviors.TranslatableModel',
+        'RW.Utils.Behaviors.SeoExtendableModel'
+    ];
 
     public $timestamps = false;
 
-    public $implement = [
-        'RainLab.Translate.Behaviors.TranslatableModel'
+    public $table = 'rw_impulsabalears_new_initiatives';
+
+    protected $slugs = [
+        'slug' => 'name'
     ];
 
     public $translatable = [
@@ -22,7 +30,6 @@ class NewInitiatives extends Model
         ['slug', 'index' => true],
     ];
     public $fillable = ['color'];
-    public $table = 'rw_impulsabalears_new_initiatives';
 
     // <-- Esto activa el reorder
     public $sortable = ['sort_order'];
@@ -68,31 +75,30 @@ class NewInitiatives extends Model
      */
     public function getPageUrlAttribute()
     {
-        return Page::url('iniciativas', ['slug' => $this->slug]);
+        $url = Page::url('aplicacion', ['slug' => $this->slug]);
+
+        return $url;
     }
-public function getColorNaranjaAttribute()
-{
-    return in_array($this->color, [
-        'var(--color-primary)',
-        'var(--color-secondary)',
-    ]);
-}
-    /**
-     * Soporte de traducción de slugs en URL
-     */
+
+    public function getColorNaranjaAttribute()
+    {
+        return in_array($this->color, [
+            'var(--color-primary)',
+            'var(--color-secondary)',
+        ]);
+    }
+
+    //translate slugs in url
     public static function translateParams($params, $oldLocale, $newLocale)
     {
         $newParams = $params;
-
         foreach ($params as $paramName => $paramValue) {
             $records = self::transWhere($paramName, $paramValue, $oldLocale)->first();
-
             if ($records) {
                 $records->translateContext($newLocale);
                 $newParams[$paramName] = $records->$paramName;
             }
         }
-
         return $newParams;
     }
 }

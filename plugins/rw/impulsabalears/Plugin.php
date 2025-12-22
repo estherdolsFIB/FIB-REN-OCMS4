@@ -113,6 +113,7 @@ use Rw\Impulsabalears\Models\Publication;
 use Rw\Impulsabalears\Models\StrategicInitiative;
 use System\Classes\PluginBase;
 use Rw\Impulsabalears\Components\InitiativesHome;
+use Rw\Impulsabalears\Models\NewInitiatives;
 
 class Plugin extends PluginBase
 {
@@ -248,7 +249,7 @@ class Plugin extends PluginBase
             }
 
             if ($page->baseFileName == 'iniciativas') {
-                return StrategicInitiative::translateParams($params, $currentSite->hard_locale, $proposedSite->hard_locale);
+                return NewInitiatives::translateParams($params, $currentSite->hard_locale, $proposedSite->hard_locale);
             }
 
             if ($page->baseFileName == 'patronos') {
@@ -275,6 +276,10 @@ class Plugin extends PluginBase
 
             if ($page->baseFileName == 'publicacion') {
                 return Publication::translateParams($params, $currentSite->hard_locale, $proposedSite->hard_locale);
+            }
+
+            if ($page->baseFileName == 'iniciativas') {
+                return NewInitiatives::translateParams($params, $currentSite->hard_locale, $proposedSite->hard_locale);
             }
         });
     }

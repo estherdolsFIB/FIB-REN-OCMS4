@@ -2,7 +2,7 @@
 
 use Cms\Classes\ComponentBase;
 use Rw\Impulsabalears\Models\NewInitiatives;
-use RainLab\Translate\Classes\Translator;
+//use RainLab\Translate\Classes\Translator;
 
 class InitiativesInfo extends ComponentBase
 {
@@ -23,19 +23,26 @@ class InitiativesInfo extends ComponentBase
     {
         $slug = $this->param('slug');
 
-        // Idioma actual (ca, es)
-        $locale = Translator::instance()->getLocale();
+        if ($slug==null){
+            $slug=$this->property('slug');
+        }
 
-        // Buscar por slug en el idioma actual
-        $initiative = NewInitiatives::transWhere('slug', $slug, $locale)->first();
+        $initiative = NewInitiatives::transWhere('slug', $slug)->first();
+        if ($this->property('slug') !=null) { 
+            $initiative = NewInitiatives::transWhere('slug', $slug)->first();
+        }
 
-        if (!$initiative) {
+        if (is_null($initiative)) {
+            $this->setStatusCode(404);
             return $this->controller->run('404');
         }
 
-        // Forzar contexto de traducción
-        $initiative->translateContext($locale);
+        
+        //$translator = Translator::instance();
+        //$activeLocale = $translator->getLocale();
 
         $this->page['initiative'] = $initiative;
+        //$this->page['activeLocale'] = $activeLocale;
+
     }
 }
