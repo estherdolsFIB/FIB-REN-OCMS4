@@ -19,11 +19,6 @@ class InitiativesResources extends Controller
     public function __construct()
     {
         parent::__construct();
-       BackendMenu::setContext(
-    'Rw.Impulsabalears',
-    'rw-impulsabalears',
-    'rw-impulsabalears-new-initiatives'
-);
-
+        BackendMenu::setContext('Rw.Impulsabalears','new-initiatives','new-initiatives');
     }
 }

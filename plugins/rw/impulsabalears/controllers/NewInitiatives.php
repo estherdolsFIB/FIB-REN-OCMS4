@@ -22,12 +22,8 @@ class NewInitiatives extends Controller
 
     public function __construct()
     {
-         parent::__construct();
-       BackendMenu::setContext(
-    'Rw.Impulsabalears',
-    'rw-impulsabalears',
-    'rw-impulsabalears-new-initiatives'
-);
+        parent::__construct();
+        BackendMenu::setContext('Rw.Impulsabalears','new-initiatives','new-initiatives');
 
     }
 
