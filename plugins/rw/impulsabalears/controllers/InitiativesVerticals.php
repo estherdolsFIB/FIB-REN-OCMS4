@@ -21,7 +21,7 @@ class InitiativesVerticals extends Controller
     public function __construct()
     {
         parent::__construct();
-        BackendMenu::setContext('Rw.Impulsabalears','new-initiatives','new-initiatives');
+        BackendMenu::setContext('Rw.Impulsabalears','new-initiatives','initiatives-verticales');
     }
 }
 

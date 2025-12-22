@@ -12,7 +12,12 @@ class InitiativesResources extends Model
     public $timestamps = false;
 
     public $implement = ['@RainLab.Translate.Behaviors.TranslatableModel'];
-    public $translatable = ['title', 'desc'];
+    public $translatable = [
+    'title',
+    'desc',
+    'image_title',
+    'url',
+];
 
     public $table = 'rw_impulsabalears_initiatives_resources';
 

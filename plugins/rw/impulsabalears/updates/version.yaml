@@ -771,3 +771,6 @@ v1.0.264:
 v1.0.265:
     - 'Updated table rw_impulsabalears_initiatives_resources'
     - builder_table_update_rw_impulsabalears_initiatives_resources_5.php
+v1.0.266:
+    - 'Updated table rw_impulsabalears_initiatives_verticals'
+    - builder_table_update_rw_impulsabalears_initiatives_verticals_4.php

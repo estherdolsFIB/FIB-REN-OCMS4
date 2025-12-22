@@ -1,19 +1,17 @@
 fields:
     name:
-        label: Nombre de la vertical
+        label: 'Nombre de la vertical'
         span: left
-
+        type: text
     active:
         label: Activa
         type: switch
         span: right
-
     description:
         label: Descripción
         type: textarea
         size: large
         span: full
-
     resources:
         label: Enlaces
         type: relation
