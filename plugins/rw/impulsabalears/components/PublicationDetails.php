@@ -24,7 +24,9 @@ class PublicationDetails extends ComponentBase
     public function onRun()
     {
         $slug = $this->param('slug');
-
+        if ($slug==null){
+            $slug=$this->property('slug');
+        }
         $publication = Publication::transWhere('slug', $slug)->active()->with(['tabs' => function($query) {
             $query->published();
         }])->first();
