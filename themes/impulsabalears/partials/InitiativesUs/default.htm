@@ -34,12 +34,10 @@
             {% for initiative in initiatives %}
             <div class="c-contact-banner--slider">
                 <div class="o-wrapper o-wrapper--m">
-                    <div class="c-contact-banner__subtitle u-pdh-xs u-pdh-l@m u-pdb-s u-pdb-m@m u-font-size-xl">
-                        <b>{{ initiative.initiative.name }}</b>
+                    <div class="c-contact-banner__subtitle u-pdh-xs u-pdh-l@m u-pdb-s u-font-size-xl">
+                        {{ initiative.initiative.name|raw }}
                     </div>
-                    <div class="c-contact-banner__subtitle u-pdh-xs u-pdh-l@m">
-                        {{ initiative.name }}
-                    </div>
+                    
                     <div class="c-contact-banner__title c-contact-banner__quotes u-pdb-xl u-pd-xs u-pd-l@m">
                         {{ initiative.quote }}
                     </div>

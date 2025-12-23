@@ -1,6 +1,7 @@
 fields:
     title:
         label: Título
+        type: richeditor
         span: left
 
     type:
@@ -14,8 +15,7 @@ fields:
 
     desc:
         label: Descripción
-        type: textarea
-        size: large
+        type: richeditor
         span: full
 
     image:

@@ -363,10 +363,10 @@
     </div>
 </div>
 <div style="background: #e6e6e6; padding-top: 80px; padding-bottom: 80px">
-    {# SECCIÓN: ¿En qué consiste esta iniciativa? #}
+    {# SECCIÓN: ¿En qué te podemos acompañar? #}
     <div class="o-wrapper o-wrapper--l u-pdb-m" data-aos="fade-up">
         <div class="c-title--v2 c-title__h1 u-mrb-m">
-            {{ '¿En qué consiste esta iniciativa?'|_ }}
+            {{ '¿En qué te podemos acompañar?'|_ }}
         </div>
 
         <div class="c-description--v1">
@@ -385,7 +385,7 @@
 
             <div class="u-mrb-m" data-aos="fade-up">
                 <h2 class="c-title--v2 c-title__h1 u-mrb-s">
-                    {{ vertical.name }}
+                    {{ vertical.name|raw }}
                 </h2>
 
                 {% if vertical.description %}
@@ -448,7 +448,7 @@
                                         </div>
 
                                         <div class="c-prensa__item--text u-mrb-xxs">
-                                            {{ resource.title }}
+                                            {{ resource.title|raw }}
                                         </div>
                                     </div>
 

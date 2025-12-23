@@ -39,10 +39,10 @@ class Initiative extends Model
     ];
 
     public $belongsTo = [
-        'initiative' => [
-            StrategicInitiative::class,
-            'key' => 'initiative_id',
-            'otherKey' => 'id'
-        ],
-    ];
+    'initiative' => [
+        NewInitiatives::class,
+        'key' => 'initiative_id',
+        'otherKey' => 'id'
+    ],
+];
 }

@@ -21,9 +21,14 @@
 
                 {% for ini in initiatives %}
                 <div class="o-layout__item u-1/4@l u-1/2@m u-flex">
-                    <div class="c-carousel__item" 
-     style="background: {{ ini.color }}; padding:45px 20px; min-height: 300px;">
-                       <div class="c-carousel__title">
+                    <div class="c-carousel__item"
+     style="
+       background: {{ ini.color }};
+       padding: clamp(14px, 3vw, 45px) clamp(14px, 3vw, 30px);
+       min-height: auto;
+     ">
+                       <div class="c-carousel__title"
+     style="line-height:1.2; margin-bottom: clamp(6px, 1vw, 12px);">
     {{ ini.name
         | replace({
             ' y ': ' <br>y ',
@@ -34,12 +39,14 @@
         | raw
     }}
 </div>
-                        <div class="c-carousel__description u-mrt-xs">
+                        <div class="c-carousel__description u-mrt-xs"
+     style="margin-top: clamp(4px, 1vw, 8px);">
                             {{ ini.home_desc|raw }}
                         </div>
 
                         <div>
                            <a class="c-btn--white u-mrt-s u-uppercase"
+   style="margin-top: clamp(8px, 1.5vw, 14px);"
    href="{{ 'iniciativas'|page({ slug: ini.slug }) }}">
     {{ 'Ver más'|_ }}
 </a>

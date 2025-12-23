@@ -2,15 +2,14 @@ fields:
     name:
         label: 'Nombre de la vertical'
         span: left
-        type: text
+        type: richeditor
     active:
         label: Activa
         type: switch
         span: right
     description:
         label: Descripción
-        type: textarea
-        size: large
+        type: richeditor
         span: full
     resources:
         label: Enlaces
