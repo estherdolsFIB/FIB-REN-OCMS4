@@ -78,6 +78,7 @@ modelField = "slug"
     <link href="{{ 'assets/css/custom.css'|theme }}" rel="stylesheet">
     <link href="{{ 'assets/css/style.css'|theme }}" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" icrossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     {% styles %}
     {% placeholder analytics %}
@@ -94,9 +95,8 @@ modelField = "slug"
     <div>
         {% partial 'site/footer' %}
     </div>
-
+<script src="{{ 'assets/js/app.js'|theme }}"></script>
     <script src="{{ [
-        'assets/js/app.js',
         'assets/js/custom.js',
         'assets/js/gdpr-rw-cookie-notice.min.js',
     ]|theme }}"></script>
@@ -121,6 +121,20 @@ modelField = "slug"
             });
             {% endif %}
         </script>
+
+         {# 3. Scripts inline - jQuery ya está disponible #}
+    <script>
+        // jQuery está disponible inmediatamente, puedes usarlo directamente
+        $(window).on('load', function () {
+            $('.c-modal').css('display', 'flex');
+        });
+        
+        // O con document ready
+        $(document).ready(function() {
+            console.log('jQuery version:', $.fn.jquery);
+            // Tu código...
+        });
+    </script>
     {% endput %}
 
     {% framework extras %}
