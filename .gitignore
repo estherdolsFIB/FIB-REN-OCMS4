@@ -31,7 +31,7 @@ pdf
 themes/impulsabalears/assets/images
 plugins/rw/impulsabalears/updates
 plugins/rw/impulsabalears/updates/version.yaml
-
+themes/demo
 
 # Project
 /bootstrap/compiled.php
