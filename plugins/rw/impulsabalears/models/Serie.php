@@ -1,13 +1,14 @@
 <?php namespace Rw\Impulsabalears\Models;
 
 use Model;
-
+use Rw\Impulsabalears\Models\NewInitiatives;
 /**
  * Model
  */
 class Serie extends Model
 {
     use \October\Rain\Database\Traits\Validation;
+    
 
     /*
      * Disable timestamps by default.
@@ -48,6 +49,11 @@ class Serie extends Model
             'key' => 'intervention_id',
             'otherKey' => 'id'
         ],
+        'newinitiative' => [
+        \Rw\Impulsabalears\Models\NewInitiatives::class, 
+        'key' => 'newinitiative_id',
+        'otherKey' => 'id',
+    ],
     ];
 
     public $hasMany = [
@@ -68,7 +74,10 @@ class Serie extends Model
     {
         return StrategicInitiative::all()->lists('name', 'id');
     }
-
+public function getNewinitiativesOptions()
+{
+    return NewInitiatives::all()->lists('name', 'id');
+}
     public function getInterventionOptions()
     {
         $id = (!is_null($this->initiative)) ? $this->initiative->id : -1;

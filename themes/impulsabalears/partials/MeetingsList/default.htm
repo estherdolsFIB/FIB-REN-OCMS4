@@ -33,12 +33,24 @@
                         {% if meeting.location %}
                         <b>{{ 'Lugar'|_ }}:</b> {{ meeting.location }}<br />
                         {% endif %}
-                        {% if meeting.initiative %}
-                        <b>{{ 'Iniciativa estratégica'|_ }}:</b> <a href="{{ 'iniciativas'|page({ slug:meeting.initiative.slug })}}">{{ meeting.initiative.name }}</a> <br />
-                        {% endif %}
-                        {% if meeting.intervention %}
-                        <b>{{ 'Actuación'|_ }}:</b> {{ meeting.intervention.name }}<br />
-                        {% endif %}
+                     
+                    {% if meeting.newinitiative %}
+  <b>{{ 'Iniciativa estratégica'|_ }}:</b>
+  <a href="{{ 'iniciativas'|page({ slug: meeting.newinitiative.slug }) }}">
+      {{ meeting.newinitiative.name|raw }}
+  </a>
+  <br />
+{% elseif meeting.initiative %}
+  <b>{{ 'Iniciativa estratégica'|_ }}:</b>
+  <a href="{{ 'iniciativas'|page({ slug: meeting.initiative.slug }) }}">
+      {{ meeting.initiative.name }}
+  </a>
+  <br />
+{% endif %}
+
+                        {% if meeting.intervention and not meeting.newinitiative %}
+    <b>{{ 'Actuación'|_ }}:</b> {{ meeting.intervention.name }}<br />
+{% endif %}
                         {% if meeting.organizers %}
                         <b>{{ 'Con el apoyo de'|_ }}:</b> {{ meeting.organizers }} <br />
                         {% endif %}

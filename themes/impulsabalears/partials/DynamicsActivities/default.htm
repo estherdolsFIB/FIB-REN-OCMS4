@@ -41,14 +41,24 @@
                 {% endif %}
             </p>
             <p>
-                {% if sessions[loop.index].initiative %}
-                <b>{{ 'Iniciativa estratégica'|_ }}:</b> <a href="{{ 'iniciativas'|page({ slug:sessions[loop.index].initiative.slug })}}">{{ sessions[loop.index].initiative.name }}</a> <br />
-                {% endif %}
+                {% if sessions[loop.index].serie.newinitiative %}
+    <b>{{ 'Iniciativa estratégica'|_ }}:</b>
+    <a href="{{ 'iniciativas'|page({ slug: sessions[loop.index].serie.newinitiative.slug }) }}">
+        {{ sessions[loop.index].serie.newinitiative.name|raw }}
+    </a>
+    <br />
+{% elseif sessions[loop.index].initiative %}
+    <b>{{ 'Iniciativa estratégica'|_ }}:</b>
+    <a href="{{ 'iniciativas'|page({ slug: sessions[loop.index].initiative.slug }) }}">
+        {{ sessions[loop.index].initiative.name|raw }}
+    </a>
+    <br />
+{% endif %}
             </p>
             <p>
-                {% if sessions[loop.index].intervention %}
-                <b>{{ 'Actuación'|_ }}:</b> {{ sessions[loop.index].intervention.name }} <br />
-                {% endif %}
+                {% if sessions[loop.index].intervention and not sessions[loop.index].serie.newinitiative %}
+    <b>{{ 'Actuación'|_ }}:</b> {{ sessions[loop.index].intervention.name }} <br />
+{% endif %}
             </p>
             <p>
                 {% if sessions[loop.index].serie.organizers %}

@@ -3,6 +3,7 @@
 use Carbon\Carbon;
 use Model;
 use System\Models\File;
+use Rw\Impulsabalears\Models\NewInitiatives;
 
 /**
  * Model
@@ -52,6 +53,11 @@ class Session extends Model
             'key' => 'intervention_id',
             'otherKey' => 'id'
         ],
+         'newinitiative' => [
+        NewInitiatives::class,
+        'key' => 'newinitiative_id',
+        'otherKey' => 'id',
+    ],
     ];
 
     public $attachMany = [
@@ -76,7 +82,10 @@ class Session extends Model
         })->get()
         ->lists('name', 'id');
     }
-
+public function getNewinitiativesOptions()
+{
+    return NewInitiatives::all()->lists('name', 'id');
+}
     /**
      * Scope a query to only include next session.
      */

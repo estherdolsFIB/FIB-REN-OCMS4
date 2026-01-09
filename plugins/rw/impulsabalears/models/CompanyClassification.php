@@ -1,19 +1,13 @@
 <?php namespace Rw\Impulsabalears\Models;
 
 use Model;
+use Rw\Impulsabalears\Models\NewInitiatives;
 
-/**
- * Model
- */
 class CompanyClassification extends Model
 {
     use \October\Rain\Database\Traits\Validation;
     use \October\Rain\Database\Traits\Sortable;
 
-    /*
-     * Disable timestamps by default.
-     * Remove this line if timestamps are defined in the database table.
-     */
     public $timestamps = false;
 
     public $implement = ['RainLab.Translate.Behaviors.TranslatableModel'];
@@ -23,17 +17,11 @@ class CompanyClassification extends Model
         'intervention_plan',
     ];
 
-    /**
-     * @var string The database table used by the model.
-     */
     public $table = 'rw_impulsabalears_company_class';
 
-    /**
-     * @var array Validation rules
-     */
     public $rules = [
         'company_id' => 'required',
-        'type_id' => 'required',
+        'type_id'    => 'required',
     ];
 
     public $fillable = [
@@ -44,6 +32,7 @@ class CompanyClassification extends Model
         'meeting_id',
         'initiative_id',
         'intervention_id',
+        'newinitiatives', // id de la nueva iniciativa
     ];
 
     public $nullable = [
@@ -52,6 +41,7 @@ class CompanyClassification extends Model
         'meeting_id',
         'initiative_id',
         'intervention_id',
+        'newinitiatives',
     ];
 
     public $belongsTo = [
@@ -80,7 +70,8 @@ class CompanyClassification extends Model
             ImpulseCompany::class,
             'key' => 'company_id',
             'otherKey' => 'id'
-        ]
+        ],
+     
     ];
 
     public function getReorderAttribute()
@@ -93,12 +84,29 @@ class CompanyClassification extends Model
         return StrategicInitiative::all()->lists('name', 'id');
     }
 
+    public function getNewinitiativesOptions()
+    {
+        return NewInitiatives::all()->lists('name', 'id');
+    }
+
     public function getInterventionOptions()
     {
         $id = (!is_null($this->initiative)) ? $this->initiative->id : -1;
+
         return Intervention::whereHas('initiatives', function ($query) use ($id) {
-            $query->where('id', $id);
-        })->get()
-        ->lists('name', 'id');
+                $query->where('id', $id);
+            })->get()
+            ->lists('name', 'id');
+    }
+
+    public function getNewinitiativeNameAttribute()
+    {
+        if (!$this->newinitiatives) {
+            return null;
+        }
+
+        $initiative = NewInitiatives::find($this->newinitiatives);
+
+        return $initiative ? $initiative->name : null;
     }
 }

@@ -20,9 +20,21 @@
                         {{ 'Serie'|_ }} {{ serie.number }} · {{ serie.name }}
                     </div>
                     <div class="c-description--v1 c-description--underlined-links c-description--underlined-links-secondary u-mrt-l">
-                        {% if serie.initiative %}
-                        <p><b>{{ 'Iniciativa estratégica'|_ }}:</b> <a href="{{ 'iniciativas'|page({ slug:sessions[loop.index].initiative.slug })}}">{{ serie.initiative.name }}</a></p>
-                        {% endif %}
+                       {% if serie.newinitiative %}
+    <p>
+        <b>{{ 'Iniciativa estratégica'|_ }}:</b>
+        <a href="{{ 'iniciativas'|page({ slug: serie.newinitiative.slug }) }}">
+            {{ serie.newinitiative.name|raw }}
+        </a>
+    </p>
+{% elseif serie.initiative %}
+    <p>
+        <b>{{ 'Iniciativa estratégica'|_ }}:</b>
+        <a href="{{ 'iniciativas'|page({ slug: serie.initiative.slug }) }}">
+            {{ serie.initiative.name|raw }}
+        </a>
+    </p>
+{% endif %}
                         {% if serie.intervention %}
                         <p><b>{{ 'Actuación'|_ }}:</b> {{ serie.intervention.name }} </p>
                         {% endif %}

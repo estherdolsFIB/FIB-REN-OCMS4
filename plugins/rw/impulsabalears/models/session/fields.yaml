@@ -70,3 +70,9 @@ fields:
             mode: crop
             extension: auto
         type: fileupload
+    newinitiative_id:
+        label: 'Nuevas iniciativas'
+        span: auto
+        type: dropdown
+        emptyOption: 'Selecciona una iniciativa'
+        options: getNewinitiativesOptions

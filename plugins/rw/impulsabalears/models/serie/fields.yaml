@@ -40,3 +40,9 @@ fields:
         size: ''
         span: full
         type: textarea
+    newinitiative_id:
+        label: 'Nuevas iniciativas'
+        span: auto
+        type: dropdown
+        emptyOption: 'Selecciona una iniciativa'
+        options: getNewinitiativesOptions

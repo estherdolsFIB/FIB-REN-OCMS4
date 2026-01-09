@@ -1,3 +1,31 @@
+tabs:
+    fields:
+        video_url:
+            label: 'rw.impulsabalears::lang.fields.video'
+            span: full
+            type: text
+            comment: 'rw.impulsabalears::lang.comment.tab_video'
+            tab: 'rw.impulsabalears::lang.tab.past_meeting'
+        images_past:
+            label: 'rw.impulsabalears::lang.fields.images_past'
+            mode: image
+            useCaption: true
+            thumbOptions:
+                mode: crop
+                extension: auto
+            span: auto
+            type: fileupload
+            tab: 'rw.impulsabalears::lang.tab.past_meeting'
+        files_past:
+            label: 'rw.impulsabalears::lang.fields.files_past'
+            mode: file
+            useCaption: true
+            thumbOptions:
+                mode: crop
+                extension: auto
+            span: auto
+            type: fileupload
+            tab: 'rw.impulsabalears::lang.tab.past_meeting'
 fields:
     name:
         label: 'rw.impulsabalears::lang.fields.name'
@@ -69,31 +97,9 @@ fields:
         label: 'rw.impulsabalears::lang.pageURL'
         span: full
         type: text
-tabs:
-    fields:
-        video_url:
-            label: 'rw.impulsabalears::lang.fields.video'
-            span: full
-            type: text
-            comment: 'rw.impulsabalears::lang.comment.tab_video'
-            tab: 'rw.impulsabalears::lang.tab.past_meeting'
-        images_past:
-            label: 'rw.impulsabalears::lang.fields.images_past'
-            mode: image
-            useCaption: true
-            thumbOptions:
-                mode: crop
-                extension: auto
-            span: auto
-            type: fileupload
-            tab: 'rw.impulsabalears::lang.tab.past_meeting'
-        files_past:
-            label: 'rw.impulsabalears::lang.fields.files_past'
-            mode: file
-            useCaption: true
-            thumbOptions:
-                mode: crop
-                extension: auto
-            span: auto
-            type: fileupload
-            tab: 'rw.impulsabalears::lang.tab.past_meeting'
+    newinitiative:
+        label: 'Nuevas iniciativas'
+        span: auto
+        type: dropdown
+        emptyOption: 'Selecciona una iniciativa'
+        options: getNewinitiativesOptions

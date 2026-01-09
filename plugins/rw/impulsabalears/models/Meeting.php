@@ -3,6 +3,7 @@
 use Carbon\Carbon;
 use Model;
 use System\Models\File;
+use Rw\Impulsabalears\Models\NewInitiatives;
 
 /**
  * Model
@@ -12,8 +13,7 @@ class Meeting extends Model
     use \October\Rain\Database\Traits\Validation;
 
     /*
-     * Disable timestamps by default.
-     * Remove this line if timestamps are defined in the database table.
+     * No timestamps
      */
     public $timestamps = false;
 
@@ -23,46 +23,47 @@ class Meeting extends Model
         'name',
         'location',
         'organizers',
-        'page_url',   
+        'page_url',
     ];
 
     /**
-     * @var string The database table used by the model.
+     * Tabla
      */
     public $table = 'rw_impulsabalears_meetings';
 
-    /**
-     * @var array Validation rules
-     */
-    public $rules = [
-    ];
+    public $rules = [];
 
     public $belongsTo = [
-        'organizer' => [
-            ImpulseCompany::class,
-            'key' => 'organizer_id',
-            'otherKey' => 'id'
-        ],
-        'initiative' => [
-            StrategicInitiative::class,
-            'key' => 'initiative_id',
-            'otherKey' => 'id'
-        ],
-        'intervention' => [
-            Intervention::class,
-            'key' => 'intervention_id',
-            'otherKey' => 'id'
-        ],
-    ];
+    'organizer' => [
+        ImpulseCompany::class,
+        'key'      => 'organizer_id',
+        'otherKey' => 'id',
+    ],
+    'initiative' => [
+        StrategicInitiative::class,
+        'key'      => 'initiative_id',
+        'otherKey' => 'id',
+    ],
+    'intervention' => [
+        Intervention::class,
+        'key'      => 'intervention_id',
+        'otherKey' => 'id',
+    ],
+    'newinitiative' => [
+    \Rw\Impulsabalears\Models\NewInitiatives::class,
+    'key' => 'newinitiative_id',
+    'otherKey' => 'id',
+],
+];
 
     public $attachOne = [
-        'image' => File::class,
+        'image'      => File::class,
         'invitation' => File::class,
     ];
 
     public $attachMany = [
         'images_past' => File::class,
-        'files_past' => File::class,
+        'files_past'  => File::class,
     ];
 
     public function getInitiativeOptions()
@@ -73,30 +74,48 @@ class Meeting extends Model
     public function getInterventionOptions()
     {
         $id = (!is_null($this->initiative)) ? $this->initiative->id : -1;
+
         return Intervention::whereHas('initiatives', function ($query) use ($id) {
             $query->where('id', $id);
-        })->get()
-        ->lists('name', 'id');
+        })->get()->lists('name', 'id');
     }
 
     /**
-     * Scope a query to only include next meetings.
+     * Opciones para el dropdown "newinitiatives"
+     */
+    public function getNewinitiativesOptions()
+    {
+        return NewInitiatives::all()->lists('name', 'id');
+    }
+
+    /**
+     * Texto de iniciativa que queremos mostrar en el front
+     * - Si hay nueva iniciativa => mostramos esa
+     * - Si no hay nueva iniciativa => usamos la antigua (initiative)
+     */
+    public function getNewinitiativeNameAttribute()
+{
+    return $this->newinitiative
+        ? $this->newinitiative->name
+        : ($this->initiative ? $this->initiative->name : null);
+}
+
+    /**
+     * Próximos meetings
      */
     public function scopeProx($query)
     {
-        $current_date = Carbon::now();
-        $date = Carbon::parse($current_date)->format('Y-m-d');
+        $date = Carbon::now()->format('Y-m-d');
 
         return $query->whereDate('date', '>=', $date);
     }
 
     /**
-     * Scope a query to only include past meetings.
+     * Meetings pasados
      */
     public function scopePast($query)
     {
-        $current_date = Carbon::now();
-        $date = Carbon::parse($current_date)->addMonths(24)->format('Y-m-d');
+        $date = Carbon::now()->addMonths(24)->format('Y-m-d');
 
         return $query->whereDate('date', '<', $date);
     }
