@@ -90,6 +90,12 @@ function onSaveImage()
         });
     });
 
+    function resetCaptureForm() {
+        // FUNCION Borrar capturas anteriores para no acumularlas en el POST
+        $('#capture-form input[name="imgData[]"]').remove();
+        $('#capture-form input[name="imgName[]"]').remove();
+    }
+
     function changePartialC(calc) {
         //var valor = $("input[@name='rating_filters[]']").val();
         //alert(valor);
@@ -146,6 +152,7 @@ function onSaveImage()
 
     function generar_pdf(calc)
     {
+        resetCaptureForm();
         $("#calc").val(calc);
         tapa_resultats(calc);
         var ids = ['PDFResc'+calc,'PDFPos1c'+calc, 'PDFPos2c'+calc, 'PDFPos3c'+calc]; // Agrega los IDs de los divs que quieres capturar
@@ -304,6 +311,7 @@ function captureImagesInBatches(ids, names) {
     function sendAjaxRequest() {
         $('#capture-form').request('onSaveImage', {
             success: function(response) {
+                resetCaptureForm();  
                 const formId = $("#formID").val(); // Reemplaza con el valor real o hazlo dinámico
                 const calc = $("#calc").val(); // Reemplaza con el valor real o hazlo dinámico
                 const locale = '{{ this.site.code }}';
@@ -326,6 +334,7 @@ function captureImagesInBatches(ids, names) {
                 .catch(error => console.error('Error:', error));
             },
             error: function() {
+                resetCaptureForm();   
                 alert('Error al guardar las imágenes');
                 mostra_resultats($("#calc").val());
             }
