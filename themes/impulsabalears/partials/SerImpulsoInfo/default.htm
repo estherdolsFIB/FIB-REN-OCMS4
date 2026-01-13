@@ -106,16 +106,16 @@
                                                 </p>
                                             {% endif %}
 
-                                            {% if company.intervention %}
-                                                <p class="u-mrb-none">
-                                                    {{ 'Actuación'|_ }}:
-                                                    {% if company.intervention.link %}
-                                                        <a href="{{ company.intervention.link }}" target="_blank">{{ company.intervention.name }}</a>
-                                                    {% else %}
-                                                        {{ company.intervention.name }}
-                                                    {% endif %}
-                                                </p>
-                                            {% endif %}
+                                            {% if company.intervention and not company.newinitiative_name %}
+    <p class="u-mrb-none">
+        {{ 'Actuación'|_ }}:
+        {% if company.intervention.link %}
+            <a href="{{ company.intervention.link }}" target="_blank">{{ company.intervention.name }}</a>
+        {% else %}
+            {{ company.intervention.name }}
+        {% endif %}
+    </p>
+{% endif %}
 
                                             {% if company.intervention_plan %}
                                                 <p class="u-mrb-none">
@@ -172,16 +172,16 @@
                                                 </p>
                                             {% endif %}
 
-                                            {% if company.intervention %}
-                                                <p class="u-mrb-none">
-                                                    {{ 'Actuación'|_ }}:
-                                                    {% if company.intervention.link %}
-                                                        <a href="{{ company.intervention.link }}" target="_blank">{{ company.intervention.name }}</a>
-                                                    {% else %}
-                                                        {{ company.intervention.name }}
-                                                    {% endif %}
-                                                </p>
-                                            {% endif %}
+                                            {% if company.intervention and not company.newinitiative_name %}
+    <p class="u-mrb-none">
+        {{ 'Actuación'|_ }}:
+        {% if company.intervention.link %}
+            <a href="{{ company.intervention.link }}" target="_blank">{{ company.intervention.name }}</a>
+        {% else %}
+            {{ company.intervention.name }}
+        {% endif %}
+    </p>
+{% endif %}
 
                                             {% if company.intervention_plan %}
                                                 <p class="u-mrb-none">
@@ -291,11 +291,11 @@
                                         </p>
                                     {% endif %}
 
-                                    {% if company.intervention %}
-                                        <p class="u-mrb-none">
-                                            {{ 'Actuación'|_ }}: {{ company.intervention.name }}
-                                        </p>
-                                    {% endif %}
+                                    {% if company.intervention and not company.newinitiative_name %}
+    <p class="u-mrb-none">
+        {{ 'Actuación'|_ }}: {{ company.intervention.name }}
+    </p>
+{% endif %}
 
                                     {% if company.intervention_plan %}
                                         <p class="u-mrb-none">

@@ -55,33 +55,56 @@
             iniciativas de tu interés y mantente al día de nuestros últimos resultados'|_ }}</div>
         </div>
         <div class="o-layout__item u-1/2@m">
-            <div class="c-account__field u-mrb-xs" data-aos="fade-up" data-aos-duration="1000">
-                <label class="c-account__field--checkbox">
-                    <input type="checkbox" name="is_position" value="1" {{ user.profile.is_position ? 'checked' : '' }}>&nbsp;{{ 'Posicionamiento competitivo y factores críticos'|_ }}<i class="fas fa-check"></i>
-                </label>
-            </div>
-            <div class="c-account__field u-mrb-xs" data-aos="fade-up" data-aos-duration="1000">
-                <label class="c-account__field--checkbox">
-                    <input type="checkbox" name="is_specialisation" value="1" {{ user.profile.is_specialisation ? 'checked' : '' }}>&nbsp;{{ 'Especialización productiva y clusterización'|_ }}<i class="fas fa-check"></i>
-                </label>
-            </div>
-            <div class="c-account__field u-mrb-xs" data-aos="fade-up" data-aos-duration="1000">
-                <label class="c-account__field--checkbox">
-                    <input type="checkbox" name="is_dynamics" value="1" {{ user.profile.is_dynamics ? 'checked' : '' }}>&nbsp;{{ 'Dinámica empresarial'|_ }}<i class="fas fa-check"></i>
-                </label>
-            </div>
-            <div class="c-account__field u-mrb-xs" data-aos="fade-up" data-aos-duration="1000">
-                <label class="c-account__field--checkbox">
-                    <input type="checkbox" name="is_exporter" value="1" {{ user.profile.is_exporter ? 'checked' : '' }}>&nbsp;{{ 'Capacidad exportadora'|_ }}<i class="fas fa-check"></i>
-                </label>
-            </div>
-            <div class="c-account__field u-mrb-xs" data-aos="fade-up" data-aos-duration="1000">
-                <label class="c-account__field--checkbox">
-                    <input type="checkbox" name="is_activation" value="1" {{ user.profile.is_activation ? 'checked' : '' }}>&nbsp;{{ 'Activación de palancas
-                    estratégicas'|_ }}<i class="fas fa-check"></i>
-                </label>
-            </div>
-        </div>
+  <div class="c-account__field u-mrb-xs" data-aos="fade-up" data-aos-duration="1000">
+    <label class="c-account__field--checkbox">
+      <input id="js-select-all-account" type="checkbox" value="1">
+      &nbsp;{{ 'Acepto recibir todos los boletines periódicos'|_ }}
+      <i class="fas fa-check"></i>
+    </label>
+  </div>
+</div>
+    
+<div class="o-layout__item u-1/2@m" hidden>
+  <div class="c-account__field u-mrb-xs">
+    <label class="c-account__field--checkbox">
+      <input type="checkbox" name="is_position" value="1" class="js-account-checks" {{ user.profile.is_position ? 'checked' : '' }}>
+      &nbsp;{{ 'Posicionamiento competitivo y factores críticos'|_ }}
+      <i class="fas fa-check"></i>
+    </label>
+  </div>
+
+  <div class="c-account__field u-mrb-xs">
+    <label class="c-account__field--checkbox">
+      <input type="checkbox" name="is_specialisation" value="1" class="js-account-checks" {{ user.profile.is_specialisation ? 'checked' : '' }}>
+      &nbsp;{{ 'Especialización productiva y clusterización'|_ }}
+      <i class="fas fa-check"></i>
+    </label>
+  </div>
+
+  <div class="c-account__field u-mrb-xs">
+    <label class="c-account__field--checkbox">
+      <input type="checkbox" name="is_dynamics" value="1" class="js-account-checks" {{ user.profile.is_dynamics ? 'checked' : '' }}>
+      &nbsp;{{ 'Dinámica empresarial'|_ }}
+      <i class="fas fa-check"></i>
+    </label>
+  </div>
+
+  <div class="c-account__field u-mrb-xs">
+    <label class="c-account__field--checkbox">
+      <input type="checkbox" name="is_exporter" value="1" class="js-account-checks" {{ user.profile.is_exporter ? 'checked' : '' }}>
+      &nbsp;{{ 'Capacidad exportadora'|_ }}
+      <i class="fas fa-check"></i>
+    </label>
+  </div>
+
+  <div class="c-account__field u-mrb-xs">
+    <label class="c-account__field--checkbox">
+      <input type="checkbox" name="is_activation" value="1" class="js-account-checks" {{ user.profile.is_activation ? 'checked' : '' }}>
+      &nbsp;{{ 'Activación de palancas estratégicas'|_ }}
+      <i class="fas fa-check"></i>
+    </label>
+  </div>
+</div>
         <div class="o-layout__item u-flex-self-end u-align-right u-1/2@m">
             <div class="u-align-center">
                 <div class="u-mrb-l">
@@ -140,22 +163,27 @@
 
 {% put scripts %}
     <script>
-        $(document).ready(function() {
-            $('#js-select-all').click(function (e) {
-                let value;
-                value = $(e.target).is(':checked');
+  $(document).ready(function () {
 
-                $('.js-checks').each(function () {
-                    $(this).prop('checked', value).trigger('change');
-                })
-            })
-            $('.js-checks').click(function (e) {
-                let value;
-                value = $(e.target).is(':checked');
-                if (!value) {
-                    $('#js-select-all').prop('checked', value).trigger('change');
-                }
-            })
-        });
-    </script>
+    function syncMasterAccount() {
+      const total = $('.js-account-checks').length;
+      const checked = $('.js-account-checks:checked').length;
+      $('#js-select-all-account').prop('checked', total > 0 && total === checked);
+    }
+
+    // Click en el checkbox maestro
+    $('#js-select-all-account').on('click', function (e) {
+      const value = $(e.target).is(':checked');
+      $('.js-account-checks').prop('checked', value).trigger('change');
+    });
+
+    // Si cambian los ocultos
+    $('.js-account-checks').on('change', function () {
+      syncMasterAccount();
+    });
+
+    // Inicializa al cargar según datos del usuario
+    syncMasterAccount();
+  });
+</script>
 {% endput %}

@@ -98,7 +98,10 @@ class CompanyClassification extends Model
             })->get()
             ->lists('name', 'id');
     }
-
+    public function setNewinitiativesAttribute($value)
+    {
+        $this->attributes['newinitiatives'] = ($value === '' || $value === false) ? null : $value;
+    }
     public function getNewinitiativeNameAttribute()
     {
         if (!$this->newinitiatives) {
