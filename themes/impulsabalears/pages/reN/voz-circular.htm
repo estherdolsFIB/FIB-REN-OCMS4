@@ -55,7 +55,11 @@ localeUrl[ca] = "/reN/veus-circulars/:slug"
                 <iframe style="height:100%; width:100%; min-height: 445px; " allowfullscreen src="{{ voice.url_video }}" frameBorder="0" autoplay=0>
                 </iframe>
                  {% else %}
-                    <img src="{{ voice.image_es.thumb(auto,auto) }}">
+                    {% if this.site.code == 'es' %}
+                        <img src="{{ voice.image_es.thumb(auto,auto) }}">
+                    {% else %}
+                        <img src="{{ voice.image_ca.thumb(auto,auto) }}">
+                    {% endif %}
                 {% endif %}
             </div>
             <div class="o-layout__item u-1/7@m u-bg-color-shade-300">
