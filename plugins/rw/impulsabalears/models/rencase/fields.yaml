@@ -1,12 +1,12 @@
 fields:
     statement:
         label: 'rw.impulsabalears::lang.Statement'
-        size: ''
+        size: small
         span: full
         type: richeditor
     title:
         label: 'rw.impulsabalears::lang.impulsabalears.title'
-        size: ''
+        size: small
         span: auto
         type: richeditor
     slug:
@@ -15,7 +15,7 @@ fields:
         type: text
     phrase:
         label: 'rw.impulsabalears::lang.phrase'
-        size: ''
+        size: small
         span: full
         type: richeditor
     company:
@@ -27,7 +27,7 @@ fields:
         type: relation
     company_desc:
         label: 'rw.impulsabalears::lang.fields.company'
-        size: ''
+        size: small
         span: auto
         type: richeditor
     challenges:
