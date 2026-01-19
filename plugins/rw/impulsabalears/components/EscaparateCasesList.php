@@ -51,59 +51,28 @@ class EscaparateCasesList extends ComponentBase
         $this->page['cases'] = $cases;
     }
 
-    public function onChangeFilters() 
-    {    
-        $sublist1 = explode('///', post('checked'));
+    public function onChangeFilters()
+{
+    $apas_list = post('apas_list') ? explode(',', post('apas_list')) : [];
+    $ejes_list = post('axes_list') ? explode(',', post('axes_list')) : [];
 
-        $apas_list= array();
-        if (!empty($sublist1[0]))
-        {
-            $apas_list = explode(',',$sublist1[0]);
-        }
+    $query = RenCase::whereNotNull('created_at');
 
-        $ejes_list= array();
-        if (!empty($sublist1[1]))
-        {
-            $ejes_list = explode(',',$sublist1[1]);
-        }
-
-
-
-        $query = RenCase::whereNotNull('created_at');
-        if (!empty($apas_list) && count($apas_list)>0)
-        {
-            $query = $query->whereHas('apas', function($q) use ($apas_list)
-                    {
-                        $q->whereIn('apa_id', $apas_list);
-                    });
-        }
-
-
-
-        if (!empty($ejes_list) && count($ejes_list)>0)
-        {
-            $query = $query->WhereHas('axes', function($q) use ($ejes_list)
-            {
-                $q->WhereIn('axis_id', $ejes_list);
-            });
-        }
-
-        /*$cases = RenCase::whereHas('apas', function($q) use ($apas_list)
-                {
-                    $q->whereIn('apa_id', $apas_list);
-                })->orWhereHas('axes', function($q) use ($ejes_list)
-                {
-                    $q->WhereIn('axis_id', $ejes_list);
-                })
-                ->paginate(3);*/
-   
-        $cases = $query->orderBy('created_at', 'desc')->paginate(9);
-       // dd($cases);
-       // $cases = RenCase::whereIn('apas', $apas_list)->orderBy('created_at', 'desc')->paginate(3);
-        $this->page['cases'] = $cases;
-        //echo $query;
-
+    if (count($apas_list)) {
+        $query->whereHas('apas', function($q) use ($apas_list) {
+            $q->whereIn('id', $apas_list);
+        });
     }
+
+    if (count($ejes_list)) {
+        $query->whereHas('axes', function($q) use ($ejes_list) {
+            $q->whereIn('id', $ejes_list);
+        });
+    }
+
+    $cases = $query->orderBy('created_at', 'desc')->paginate(9);
+    $this->page['cases'] = $cases;
+}
 
     public function onPartialPagination() 
     {
