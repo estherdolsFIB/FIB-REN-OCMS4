@@ -26,7 +26,7 @@ class NoticiasList extends ComponentBase
 
     public function onRun()
     {
-        $years = Article::select(DB::raw('YEAR(published_at) as year'))->orderBy('published_at', 'desc')->where('published_at', '<', Carbon::now()->format('Y-m-d'))->groupBy('published_at')->orderByDesc('year')->get()->pluck('year');
+        $years = Article::select(DB::raw('YEAR(published_at) as year'))->orderBy('published_at', 'desc')->where('published_at', '<=', Carbon::now()->format('Y-m-d'))->groupBy('published_at')->orderByDesc('year')->get()->pluck('year');
 
         $nYears = [];
 
@@ -51,7 +51,7 @@ class NoticiasList extends ComponentBase
 
     public function onChangeYear()
     {
-        $years = Article::select(DB::raw('YEAR(published_at) as year'))->orderBy('published_at', 'desc')->where('published_at', '<', Carbon::now()->format('Y-m-d'))->groupBy('published_at')->get()->pluck('year');
+        $years = Article::select(DB::raw('YEAR(published_at) as year'))->orderBy('published_at', 'desc')->where('published_at', '<=', Carbon::now()->format('Y-m-d'))->groupBy('published_at')->get()->pluck('year');
 
         $nYears = [];
 
@@ -76,7 +76,7 @@ class NoticiasList extends ComponentBase
 
     public function onPartialPagination()
     {
-        $years = Article::select(DB::raw('YEAR(published_at) as year'))->orderBy('published_at', 'desc')->where('published_at', '<', Carbon::now()->format('Y-m-d'))->groupBy('published_at')->get()->pluck('year');
+        $years = Article::select(DB::raw('YEAR(published_at) as year'))->orderBy('published_at', 'desc')->where('published_at', '<=', Carbon::now()->format('Y-m-d'))->groupBy('published_at')->get()->pluck('year');
 
         $nYears = [];
 
