@@ -5,12 +5,18 @@
             <i class="fal fa-times"></i>
         </a>
         <div class="c-login__title u-align-center">{{'Login de usuario'|_}}</div>
-        <form class="u-mrt-xl" data-request="onLogin" data-request-flash data-request-redirect="{{ ''|page }}">
-            <input id="urlHash" type="hidden" name="urlHash" value="" />
-            <input class="c-login__input u-mrb-m" type="text" name="email" placeholder="{{'Correo electrónico'|_}}" />
-            <input class="c-login__input u-mrb-m" type="password" name="password" placeholder="{{'Contraseña'|_}}" />
-            <div class="u-align-center u-mrt-s">
-                <input class="c-btn--text c-btn--big" type="submit" value="{{'Acceder'|_}}" />
+        <form class="u-mrt-xl" method="post" action="">
+    {{ form_token() }}
+    {{ form_sessionKey() }}
+
+    <input type="hidden" name="_handler" value="onLogin">
+    <input id="redirectUrl" type="hidden" name="redirectUrl" value="" />
+
+    <input class="c-login__input u-mrb-m" type="text" name="email" placeholder="{{'Correo electrónico'|_}}" />
+    <input class="c-login__input u-mrb-m" type="password" name="password" placeholder="{{'Contraseña'|_}}" />
+
+    <div class="u-align-center u-mrt-s">
+        <input class="c-btn--text c-btn--big" type="submit" value="{{'Acceder'|_}}" />
                 <div class="c-login__links u-mrt-l">
                     <a class="c-line-animation c-line-animation--primary" data-toggle-class-item="password" data-toggle-class="is-active" data-toggle-close-all="true"
                         href="#">{{'No recuerdo mi contraseña'|_}}</a><br>
@@ -22,11 +28,10 @@
     </div>
 </div>
 {% put scripts %}
-    <script>
-        $(document).ready(function() {
-            if (document.location.hash) {
-                $('#urlHash').val(document.location.hash);
-            }
-        });
-    </script>
+<script>
+  $(document).ready(function() {
+    var fullUrl = window.location.pathname + window.location.search + window.location.hash;
+    $('#redirectUrl').val(fullUrl);
+  });
+</script>
 {% endput %}
