@@ -71,7 +71,11 @@ class CompanyClassification extends Model
             'key' => 'company_id',
             'otherKey' => 'id'
         ],
-     
+     'newinitiative' => [
+    NewInitiatives::class,
+    'key' => 'newinitiatives',
+    'otherKey' => 'id'
+],
     ];
 
     public function getReorderAttribute()

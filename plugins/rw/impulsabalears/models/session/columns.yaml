@@ -22,17 +22,10 @@ columns:
         searchable: true
         sortable: true
         displayFrom: goal_label
-    initiative_id:
+    newinitiative_id:
         label: 'rw.impulsabalears::lang.fields.strategic_initiative'
         type: text
-        relation: initiative
-        select: name
-        searchable: true
-        sortable: true
-    intervention_id:
-        label: 'rw.impulsabalears::lang.fields.intervention'
-        type: text
-        relation: intervention
+        relation: newinitiative
         select: name
         searchable: true
         sortable: true

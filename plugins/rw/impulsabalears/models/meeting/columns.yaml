@@ -14,15 +14,11 @@ columns:
         type: text
         searchable: true
         sortable: true
-    initiative_id:
+    newinitiative_id:
         label: 'rw.impulsabalears::lang.fields.strategic_initiative'
-        type: number
-        searchable: true
-        sortable: true
-    intervention_id:
-        label: 'rw.impulsabalears::lang.fields.intervention'
-        type: number
-        searchable: true
+        type: text
+        select: name
+        relation: newinitiative
         sortable: true
     organizers:
         label: 'rw.impulsabalears::lang.fields.organizers'

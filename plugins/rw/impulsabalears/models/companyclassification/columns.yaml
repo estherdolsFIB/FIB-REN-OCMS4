@@ -13,17 +13,11 @@ columns:
         relation: type
         searchable: true
         sortable: true
-    initiative_id:
+    newinitiatives:
         label: 'rw.impulsabalears::lang.fields.strategic_initiative'
         type: text
         select: name
-        relation: initiative
-        sortable: true
-    intervention_id:
-        label: 'rw.impulsabalears::lang.fields.intervention'
-        type: text
-        select: name
-        relation: intervention
+        relation: newinitiative
         sortable: true
     meeting_id:
         label: 'rw.impulsabalears::lang.fields.meeting'

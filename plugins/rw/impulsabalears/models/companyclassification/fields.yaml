@@ -18,6 +18,12 @@ fields:
         span: auto
         type: text
         comment: 'rw.impulsabalears::lang.comment.period'
+    newinitiatives:
+        label: 'Iniciativas estratégicas'
+        span: auto
+        type: dropdown
+        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+        options: getNewinitiativesOptions
     meeting:
         label: 'rw.impulsabalears::lang.fields.meeting'
         nameFrom: name
@@ -25,30 +31,10 @@ fields:
         span: auto
         type: relation
         emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
-    initiative:
-        label: 'rw.impulsabalears::lang.fields.strategic_initiative'
-        nameFrom: name
-        descriptionFrom: description
-        span: auto
-        type: dropdown
-        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
-    intervention:
-        label: 'rw.impulsabalears::lang.fields.intervention'
-        nameFrom: name
-        descriptionFrom: description
-        span: auto
-        type: dropdown
-        dependsOn:
-            - initiative
-        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    
     intervention_plan:
         label: 'rw.impulsabalears::lang.fields.intervention_plan'
         span: auto
         type: text
         comment: 'rw.impulsabalears::lang.comment.intervention_plan'
-    newinitiatives:
-        label: 'Nuevas iniciativas'
-        span: auto
-        type: dropdown
-        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
-        options: getNewinitiativesOptions
+    

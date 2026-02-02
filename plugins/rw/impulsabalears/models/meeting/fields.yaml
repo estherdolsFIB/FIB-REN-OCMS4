@@ -51,22 +51,13 @@ fields:
         mode: datetime
         span: auto
         type: datepicker
-    initiative:
-        label: 'rw.impulsabalears::lang.fields.strategic_initiative'
-        nameFrom: name
-        descriptionFrom: description
+    newinitiative:
+        label: 'Iniciativas estratégicas'
         span: auto
         type: dropdown
-        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
-    intervention:
-        label: 'rw.impulsabalears::lang.fields.intervention'
-        nameFrom: name
-        descriptionFrom: description
-        span: auto
-        type: dropdown
-        dependsOn:
-            - initiative
-        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+        emptyOption: 'Selecciona una iniciativa'
+        options: getNewinitiativesOptions
+
     image:
         label: 'rw.impulsabalears::lang.fields.image_next'
         mode: image
@@ -97,9 +88,4 @@ fields:
         label: 'rw.impulsabalears::lang.pageURL'
         span: full
         type: text
-    newinitiative:
-        label: 'Nuevas iniciativas'
-        span: auto
-        type: dropdown
-        emptyOption: 'Selecciona una iniciativa'
-        options: getNewinitiativesOptions
+    

@@ -10,22 +10,7 @@ fields:
         span: auto
         type: relation
         emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
-    initiative:
-        label: 'rw.impulsabalears::lang.fields.strategic_initiative'
-        nameFrom: name
-        descriptionFrom: description
-        span: auto
-        type: dropdown
-        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
-    intervention:
-        label: 'rw.impulsabalears::lang.fields.intervention'
-        nameFrom: name
-        descriptionFrom: description
-        span: auto
-        type: dropdown
-        dependsOn:
-            - initiative
-        emptyOption: 'rw.impulsabalears::lang.impulsabalears.empty'
+    
     date:
         label: 'rw.impulsabalears::lang.fields.date'
         span: auto
@@ -39,6 +24,12 @@ fields:
         label: 'rw.impulsabalears::lang.fields.duration'
         span: auto
         type: text
+    newinitiative_id:
+        label: 'Iniciativas estratégicas'
+        span: auto
+        type: dropdown
+        emptyOption: 'Selecciona una iniciativa'
+        options: getNewinitiativesOptions
     goal:
         label: 'rw.impulsabalears::lang.fields.goal'
         size: large
@@ -70,9 +61,4 @@ fields:
             mode: crop
             extension: auto
         type: fileupload
-    newinitiative_id:
-        label: 'Nuevas iniciativas'
-        span: auto
-        type: dropdown
-        emptyOption: 'Selecciona una iniciativa'
-        options: getNewinitiativesOptions
+    

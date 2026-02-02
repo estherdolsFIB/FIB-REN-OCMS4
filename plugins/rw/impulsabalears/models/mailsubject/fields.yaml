@@ -3,4 +3,5 @@ fields:
         label: 'rw.impulsabalears::lang.fields.name'
         span: full
         required: 1
-        type: text
+        type: richeditor
+        size: small
