@@ -1091,12 +1091,12 @@ include('dades_resultats.php');
 			<td colspan="3"></td>
 		</tr>
 		<tfoot>
-			<td colspan="3" width="50%;">Mi capacidad de respuesta a corto plazo <a class="mes_detall" style="margin-left: 65px; cursor: pointer" shref="#" onClick="document.location.href='ifinances_subseccions.php?id_form=<?php echo $id_form; ?>&subseccio=3';">[+ Detalle]</a></td>
-			<td colspan="3">Mi capacidad de respuesta a largo plazo <a class="mes_detall" style="margin-left: 65px; cursor: pointer" shref="#" onClick="document.location.href='ifinances_subseccions.php?id_form=<?php echo $id_form; ?>&subseccio=4';">[+ Detalle]</a></td>
+			<td colspan="3" width="50%;">Mi capacidad de respuesta a corto plazo <a class="mes_detall" style="margin-left: 50px; cursor: pointer" shref="#" onClick="document.location.href='ifinances_subseccions.php?id_form=<?php echo $id_form; ?>&subseccio=3';">[+ Detalle]</a></td>
+			<td colspan="3">Mi capacidad de respuesta a largo plazo <a class="mes_detall" style="margin-left: 50px; cursor: pointer" shref="#" onClick="document.location.href='ifinances_subseccions.php?id_form=<?php echo $id_form; ?>&subseccio=4';">[+ Detalle]</a></td>
 		</tfoot>
 	</table>
 	<div style="width: 1140px;">
-		<input type="button" class="btn width-20" id="save_img" style="float:right; margin-left: 10px;" value=">> Descargar PDF"/>
+		<!--<input type="button" class="btn width-20" id="save_img" style="float:right; margin-left: 10px;" value=">> Descargar PDF"/>-->
 		<input type="button" class="btn2 width-20" style="float:right; margin-left: 10px; width: 170px;" onclick = "document.location.href='ifinances_form.php?id_form=<?php echo $id_form; ?>';" value="Volver a Mis datos"/>
 	</div>
 	

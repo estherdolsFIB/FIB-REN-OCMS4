@@ -225,7 +225,7 @@ include('dades_resultats.php');
 
 <body>
 <h1 style="font-weight:500;">El meu risc financer</h1>
-<p>A través del formulari següent és possible introduir el valor dels principals paràmetres comptables de l’empresa, els quals es referencien a les caselles dels models oficials (pime, abreujat o normal), corresponents a:</p>
+
 <p>A través de la visualització següent s’ofereix un mapa del risc financer de l’empresa vinculat a la situació de partida i als diferents escenaris que s’han projectat. En aquest sentit, els resultats de l’autodiagnòstic es distribueixen en quatre quadrants que permeten conformar una visió conjunta sobre la sensibilitat de l’empresa respecte de les distintes opcions de finançament què disposa per sostenir el desenvolupament de la seva activitat i planificar, en qualsevol cas, nous projectes d’inversió.</p>
 <p>Així mateix, s’ofereix un contingut específic per a cadascun dels quadrants que en facilita la interpretació i, per tant, la integració dels resultats en la presa de decisions financeres de l’empresa. En el transcurs d’aquesta interpretació és possible recuperar la visió conjunta i tornar a les ‘Meves dades’ per modificar o ampliar la informació que serveix de base per realitzar l’autodiagnòstic.</p>
 		<center><div id="load" style="display:none; padding-top:800px;"><img src="//i.imgur.com/QnRSWrr.gif"><br><div style="margin-top:-70px">Generant informe...</div></div></center>
@@ -256,8 +256,8 @@ include('dades_resultats.php');
 
 	<table style="background-color: #fff;width: 1140px; margin-bottom: 0px !important;">
 		<thead>
-			<th colspan="3" width="50%;" style="font-size: 14px;">Els meus beneficis<a class="mes_detall" href="#" onClick="parent.document.location.href='ifinances_subseccions_ca.php?id_form=<?php echo $id_form; ?>&subseccio=1';">[+ Detall]</a></th>
-			<th colspan="3" style=" font-size: 14px;">La meva estructura<a class="mes_detall" href="#" onClick="parent.document.location.href='ifinances_subseccions_ca.php?id_form=<?php echo $id_form; ?>&subseccio=2';">[+ Detall]</a></th>
+			<th colspan="3" width="50%;" style="font-size: 14px;">Els meus beneficis<a class="mes_detall" href="#" onClick="document.location.href='ifinances_subseccions_ca.php?id_form=<?php echo $id_form; ?>&subseccio=1';">[+ Detall]</a></th>
+			<th colspan="3" style=" font-size: 14px;">La meva estructura<a class="mes_detall" href="#" onClick="document.location.href='ifinances_subseccions_ca.php?id_form=<?php echo $id_form; ?>&subseccio=2';">[+ Detall]</a></th>
 		</thead>
 		<tr>
 			<td class="text-dreta" style="width: 150px;" onMouseOver="javascript:show('def_palan_operatiu');" onMouseOut="javascript:hide('def_palan_operatiu');">Palanquejament operatiu</td>
@@ -1096,7 +1096,7 @@ include('dades_resultats.php');
 		</tfoot>
 	</table>
 	<div style="width: 1140px;">
-		<input type="button" class="btn width-20" id="save_img" style="float:right; margin-left: 10px; width: 230px;" value=">> Descarregar PDF"/>
+		<!--<input type="button" class="btn width-20" id="save_img"  style="float:right; margin-left: 10px; width: 230px;" value=">> Descarregar PDF"/>-->
 		<input type="button" class="btn2 width-20" style="float:right; margin-left: 10px; width: 230px;" onclick = "document.location.href='ifinances_form_ca.php?id_form=<?php echo $id_form; ?>';" value="<< Tornar a Les meves dades"/>
 	</div>
 	

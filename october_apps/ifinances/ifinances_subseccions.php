@@ -20,7 +20,7 @@
 	<link rel="stylesheet" href="css/print.css" media="print" />
 	<link rel="stylesheet" href="css/custom.css<?php echo '?'.mt_rand(); ?>" />
 	<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" />
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&display=swap">
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 	<script src="//code.jquery.com/ui/1.11.0/jquery-ui.js"></script>
 	<script src="js/basics.js<?php echo '?'.mt_rand(); ?>"></script>
