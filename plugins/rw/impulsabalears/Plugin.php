@@ -89,6 +89,7 @@ use Rw\Impulsabalears\Components\RatingResultInfo;
 use Rw\Impulsabalears\Components\MeetingXInfo;
 use Rw\Impulsabalears\Components\MeetingSabadellInfo;
 use Rw\Impulsabalears\Components\MeetingSabadell2025Info;
+use Rw\Impulsabalears\Components\MeetingCushmanInfo;
 use Rw\Impulsabalears\Components\ICMInfo;
 use Rw\Impulsabalears\Components\EsgInfo;
 use Rw\Impulsabalears\Components\IdtInfo;
@@ -199,6 +200,7 @@ class Plugin extends PluginBase
             MeetingXInfo::class => 'MeetingXInfo',
             MeetingSabadellInfo::class => 'MeetingSabadellInfo',
             MeetingSabadell2025Info::class => 'MeetingSabadell2025Info',
+            MeetingCushmanInfo::class => 'MeetingCushmanInfo',
             ICMInfo::class => 'ICMInfo',
             EsgInfo::class => 'EsgInfo',
             IdtInfo::class => 'IdtInfo',

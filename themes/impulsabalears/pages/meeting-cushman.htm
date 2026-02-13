@@ -1,0 +1,356 @@
+url = "actividades/meetings/meeting-cushman"
+layout = "default"
+title = "Net Zero & Water-Efficient Hotels"
+
+
+[viewBag]
+localeUrl[ca] = "activitats/meetings/meeting-cushman"
+
+[QuotesUs]
+[MeetingCushmanInfo]
+==
+<div class="u-position-relative c-banner-heading u-flex u-flex-middle">
+    <!--<image class="u-images u-images--background-video" src="{{'assets/images/headers/faro.jpg'|theme}}" autoplay="true" muted="true" loop="true" style="width: fit-content; height: fit-content;">
+    </image>-->
+    {% component 'pageHeaderDetails' %}
+
+    <div class="o-wrapper o-wrapper--l u-pdv-xxh">
+        <div class="u-color-shade-0 c-banner-heading__title u-mrb-xs">
+            {{'Net Zero & Water-Efficient Hotels <br> Un nuevo marco estratégico'|_}}</div>
+            <div class="u-color-shade-0 c-banner-heading__subitems u-mrb-xxl">
+                12 {{'marzo'|_}}, Fundació Sa Nostra – Can Tàpera
+             </div>
+             <div class="u-flex u-flex-column u-flex-row@m c-banner-heading__subitems u-mrt-xxxl">
+                <a href="#{{ 'programa'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdr-m">{{ 'Programa'|_
+                    }}</a>
+                <a href="#{{ 'ponents'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdh-m">{{ 'Ponentes'|_
+                    }}</a>
+                <a href="#{{ 'galeria'|_ }}" class="u-uppercase c-banner-heading__subitems--border u-pdh-m">{{ 'Inscríbete'|_
+                    }}</a>
+            </div>
+    </div>
+</div>
+<div class="o-wrapper o-wrapper--l u-pdv-l">
+    <ul class="c-breadcrumbs" data-aos="fade-up" data-aos-duration="1000">
+        <li><a href="{{ 'index'|page }}">{{ 'Home'|_ }}</a></li>
+        <li><a href="{{ 'actividades'|page }}">{{'Actividades'|_ }}</a></li>
+        <li><a href="{{ 'meetings'|page }}">{{'Meetings'|_ }}</a></li>
+        <li class="active">{{'Net Zero & Water-Efficient Hotels'|_ }}</li>
+    </ul>
+</div>
+<div class="u-bg-color-shade-0">
+    <div class="o-wrapper o-wrapper--l u-pdv-xl" id="{{ 'programa'|_ }}">
+        <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+            Programa
+        </div>
+        <div class="c-description--v1" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000" style="text-align: justify;">
+            {% for text in texts %}
+                    {% if text.key == 'meeting-cushman-intro' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+        </div><br/>
+        <div class=" c-carousel o-layout o-layout--gutter-m u-align-center u-pdv-xl">
+            <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                        <p>9:30h</p>
+                </div>
+            </div>
+            <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+                <div class="c-carousel__item u-bg-color-text u-align-left u-pd-s" style="display: block; line-height: 1.8;">
+                    <p style="text-transform: uppercase; font-weight: bold;">{{'Bienvenida'|_}}</p>
+                    <p>
+                        •	María José Aguiló, {{'Vicepresidenta ejecutiva de la Federación Empresarial Hotelera de Mallorca'|_}}<br/>
+                        •	Magdalena Chybcinska, International Partner Strategic Consulting, Spain Board Member de Cushman & Wakefield</p>
+                </div>
+            </div>
+            <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+                </div>
+            </div>
+
+            <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>9:40h</p>
+             </div>
+            </div>
+            <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+                <div class="c-carousel__item u-bg-color-secondary u-align-left u-pd-s" style="display: block; line-height: 1.8;">
+                    <p style="text-transform: uppercase; font-weight: bold;">{{'El marco estratégico · Una nueva herramienta para invertir y operar'|_}}</p>
+                    <p style="font-style: italic; ">{{'Ponencia'|_}}<br/></p>
+                    <p>•	Antoni Riera, {{'director técnico de Impulsa Balears'|_}}</p>
+                </div>
+            </div>
+
+            <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+                </div>
+            </div>
+            <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                        <p>10:00h</p>
+                </div>
+            </div>
+            <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+                <div class="c-carousel__item u-bg-color-primary u-align-left u-pd-s" style="display: block; line-height: 1.8;">
+                    <p style="text-transform: uppercase; font-weight: bold;">{{'La experiencia piloto · El Hotel Artiem Carlos'|_}}</p>
+                    <p style="font-style: italic; ">{{'Conversación'|_}}<br/></p>
+                    <p style="padding-top: 10px;">•	Guiem Sintes, {{'Director de Calidad y Medio ambiente de Artiem'|_}}<br/>
+                                                  •	Miquel Estelrich, {{'Senior Consultant Sustainability de Cushman & Wakefield'|_}}<br/>
+                                                  •	Aina M. Ripoll, {{'directora de la Unidad de Inteligencia Económica de Impulsa Balears'|_}}<br/>
+                                                  •	Ángel Sánchez, {{'Senior Consultant Sustainability de Cushman & Wakefield'|_}} </p>
+                    
+                </div>
+            </div>
+            <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+                </div>
+            </div>
+
+            <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                        <p>10:40h</p>
+                </div>
+            </div>
+            <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+                <div class="c-carousel__item u-bg-color-tertiary u-align-left u-pd-s" style="display: block; line-height: 1.8;">
+                    <p style="text-transform: uppercase; font-weight: bold;">{{'La voz del mercado · Inversores, operadores y entidades financieras'|_}}</p>
+                    <p style="font-style: italic; ">{{'Panel'|_}}<br/></p>
+                    <p style="padding-top: 10px;">
+                        •	Pablo Alonso, {{'Sustainable Finance Empresas de Banco Santander'|_}}<br/>
+                        •	Bruno Hallé, {{'Partner Co-director Hospitality de Cushman & Wakefield'|_}}<br/>
+                        •	Cristina Llopis, {{'Directora de Sostenibilidad de CaixaBank'|_}}<br/>
+                        •	Álvaro Sánchez, {{'Global Sustainability Director de Grupo Iberostar'|_}}</p>
+                        </p>
+                    <p style="padding-top: 5px;">{{'Modera'|_}}: Magdalena Chybcinska, International Partner Strategic Consulting, Spain Board Member de Cushman & Wakefield</p>
+                </div>
+            </div>
+            <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+                </div>
+            </div>
+<div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                        <p>11:20h</p>
+                </div>
+            </div>
+            <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+                 <div class="c-carousel__item u-bg-color-text u-align-left u-pd-s" style="display: block; line-height: 1.8;">
+                    <p style="text-transform: uppercase; font-weight: bold;">{{'CLAUSURA'|_}}</p>
+                    <p style="padding-top: 10px;">
+                        •   Miguel Ángel Rosselló,  {{'Director general de Turismo del Govern de les Illes Balears'|_}}
+                        </p>
+                    
+                </div>
+            </div>
+            <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+                </div>
+            </div>
+            <div class="o-layout__item u-1/6@l u-2/2@m u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                        <p>11:30h</p>
+                </div>
+            </div>
+            <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-400 u-align-left u-pd-s" style="align-content: center; display: block;">
+                    <p style="text-transform: uppercase; font-weight: bold;">{{'CAFÉ & NETWORKING'|_}}</p>
+                </div>
+            </div>
+            <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+                </div>
+            </div>
+            <!--<div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-400 u-pd-s" style="align-content: center; display: block;">
+                    <p>11:30h</p>
+             </div>
+            </div>
+            <div class="o-layout__item u-4/6@l u-2/2@m u-pd-xs">
+                <div class="c-carousel__item u-bg-color-secondary u-align-left u-pd-s" style="display: block; line-height: 1.8;">
+                    <p style="text-transform: uppercase; font-weight: bold;">{{'Introducción al segundo bloque'|_}}</p>
+                    <p>• Carmen Muñoz, {{'directora de desarrollo comercial'|_}} de Banca Privada - SabadellUrquijo</p>
+                </div>
+            </div>
+
+            <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+                </div>
+            </div>-->
+           
+          <!--  <div class="o-layout__item u-5/6@l u-2/2@m u-pd-xs c-description--v1 u-align-left" style="text-align: justify;">
+                {% for text in texts %}
+                    {% if text.key == 'meeting-parking' %}
+                        {{ text.content|raw }}
+                    {% endif %}
+                {% endfor %}
+            </div>-->
+            <div class="o-layout__item u-1/6@l u-2/2@m  u-pd-xs">
+                <div class="c-carousel__item u-bg-color-shade-0 u-pd-s" style="align-content: center; display: block;">
+                </div>
+            </div>
+
+        </div>
+        <div class="o-layout u-mrv-l aos-init aos-animate">
+            <div class="u-pdr-s o-layout__item u-1/3@m u-align-left u-flex@m u-flex-column@m u-flex-between@m" style="display: block; align-content:start">
+                <div class="c-grid-blocks__item u-color-text" style="background: var(--color-shade-0);">
+                    <b class="u-color-text">{{'Actor Impulsor'|_}}</b><br/>
+                    <img style="max-width: 240px !important;" type="svg" src="https://impulsabalears.org/storage/app/uploads/public/697/0d0/906/6970d09060f16013241982.svg">
+
+                </div>
+            </div>
+            <div class="u-pdl-s o-layout__item u-1/3@m u-align-left u-flex@m u-flex-column@m u-flex-between@m" style="display: block; align-content: start;">
+                <div class="c-grid-blocks__item u-color-text" style="background: var(--color-shade-0);">
+                    <b>{{'Con el apoyo de'|_}}</b><br/>
+                    <img style="max-width: 160px !important;" type="svg" src="https://impulsabalears.org/storage/app/uploads/public/698/d97/e3e/698d97e3e6994969038022.svg">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="u-bg-color-shade-100 u-pdv-m">
+    <div class="o-wrapper o-wrapper--l u-pdv-xxl" id="{{ 'ponents'|_ }}">
+        <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+            {{'Ponentes'|_}}
+        </div>
+
+        <div class="o-layout o-layout--gutter-l">
+            {% for m in members %}
+            <div class="c-image-card__card o-layout__item u-1/4@l u-2/2@m u-flex@m u-flex-column@m u-flex-between@m">
+
+                <div>
+                <div class="c-image-card__item">
+                    <picture class="u-images u-images--100 u-images--zoom u-images--grey-scale">
+                        <img src="{{ m.memberPhoto.thumb(auto,auto) }}" alt="aaaa" />
+                    </picture>
+                </div>
+                <div class="c-image-card c-image-card__item--title u-pdt-s">{{ m.name ~ " " ~ m.surname }}</div>
+                <div class="c-image-card c-image-card__item--content u-pdv-xs">{{ m.position }}</div>
+            </div>
+            <div>
+                <div class="c-image-card c-image-card__item--content u-pdb-xs">{{ m.company }}</div>
+                <div class="c-image-card c-image-card__item--content">
+                    {% if m.cv_content is not null and m.cv_content is not empty %}
+                    <a class="u-color-primary u-font-size-s c-line-animation c-line-animation--primary" href="#" data-toggle-class="is-active" data-toggle-class-item="modal-cv{{ m.id }}" data-toggle-class-not-this>{{'Ver currículum'|_}}</a>
+                    {%else%}
+                    <span>&nbsp;&nbsp;</span>
+                    {% endif %}
+                </div>
+            </div>
+            </div>
+            {% endfor %}
+            <!--{% for i in 1..12 %}
+            <div class="c-image-card__card o-layout__item u-1/4@l u-2/2@m">
+                <div class="c-image-card__item">
+                    <picture class="u-images u-images--100 u-images--zoom u-images--grey-scale u-images--gradient-orange">
+                        <img src="https://impulsabalears.org/storage/app/uploads/public/633/c1d/a22/thumb_2269_0_0_0_0_auto.jpg" alt="aaaa" />
+                    </picture>
+                </div>
+                <div class="c-image-card c-image-card__item--title u-pdt-s">Antoni Riera Font</div>
+                <div class="c-image-card c-image-card__item--subtitle u-pdv-xs">Fundació IMPULSA BALEARS</div>
+                <div class="c-image-card c-image-card__item--subtitle">
+                    <a class="u-color-primary u-font-size-s c-line-animation c-line-animation--primary" href="">Ver currículum</a>
+                </div>
+            </div>
+            {% endfor %}-->
+            {% for m in members %}
+        <div class="c-modal" data-toggle-class-item="modal-cv{{ m.id }}" data-clickoutside-target>
+            <div class="c-modal__container" data-clickoutside>
+                <a class="c-modal__close c-modal__close--fit" data-toggle-class="is-active" data-toggle-class-item="modal-cv{{ m.id }}" data-toggle-class-not-this href="#">
+                    <i class="fal fa-times"></i>
+                </a>
+                <div class="c-title--v1 c-title__h2 u-mrt-none u-mrv-l">{{ m.name }} {{ m.surname }}</div>
+                <div class="c-description--v1">
+                    {{ m.cv_content|raw }}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        </div>
+    </div>
+</div>
+<div class="u-bg-color-shade-0">
+    <div class="o-wrapper o-wrapper--l u-pdv-xxl" id="{{ 'inscripcio'|_ }}">
+        <div class="c-title--v1 u-mrb-m" data-aos="fade-up" data-aos-duration="1000">
+            {{'Inscríbete'|_}}
+        </div>
+        <form id="meetingInscription"
+                  method="POST"
+                  data-request="MeetingCushmanInfo::onSend"
+                  data-request-success="document.getElementById('meetingInscription').reset();"
+                  data-request-files data-request-flash
+                  class="o-layout o-layout--gutter-m">
+                <div class="o-layout__item u-align-right c-contact-form__advise">* {{'Campos requeridos'|_}}</div>
+                    <input type="hidden" name="event_type" value="meeting">
+                    <input type="hidden" name="event_id" value="{{ meeting.id }}">
+                    <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                        <input class="c-login__input" type="text" name="name" placeholder="{{'Nombre'|_}}*" />
+                    </div>
+                    <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                        <input class="c-login__input" type="text" name="surname" placeholder="{{'Apellidos'|_}}*" />
+                    </div>
+                    <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                        <input class="c-login__input" type="text" name="company" placeholder="{{'Empresa'|_}}*" />
+                    </div>
+                    <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                        <input class="c-login__input" type="text" name="position" placeholder="{{'Cargo'|_}}*" />
+                    </div>
+                    <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                        <input class="c-login__input" type="text" name="phone" placeholder="{{'Teléfono de contacto'|_}}*" />
+                    </div>
+                    <div class="o-layout__item u-1/2@m c-contact-form__field" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                        <input class="c-login__input" type="text" name="email" placeholder="{{'Email'|_}}*" />
+                    </div>
+ 
+                <div class="o-layout__item u-1/2 u-2/3@m u-flex u-flex-left">
+                    <label class="c-contact-form__field--checkbox" for="legal">
+                        <input type="checkbox" name="legal" id="legal">
+                        <i class="fas fa-check"></i> {{ 'He leído y acepto la'|_ }}
+                        <a class="u-color-secondary c-line-animation c-line-animation--secondary" href="{{ this.layout.id is same as('area-privada') ? 'ap-politica-privacidad'|page : 'politica-privacidad'|page }}" target="_blank"> {{ 'Política de Privacidad'|_ }}</a>
+                    </label>
+                </div>
+                <div class="o-layout__item u-1/2 u-1/3@m u-flex u-flex-right">
+                    <input class="c-btn--text c-btn--mid" type="submit" value="{{'Inscribirse'|_}}" />
+                </div>
+        </form>
+    </div>
+</div>
+<!--GALERÍA -->
+<!--<div class="u-pdb-xh u-bg-color-shade-0">
+    <div id="{{ 'galeria'|_ }}"></div>
+    <div class="o-wrapper o-wrapper--l u-pdb-l u-pdt-xxh" data-aos="fade-up" data-aos-duration="1000">
+        <div class="c-title--v1 u-mrb-m">
+            {{'Galería'|_}}
+        </div>
+        <div class="c-description--v1" data-aos-delay="300" data-aos="fade-up" data-aos-duration="1000"
+            style="text-align: justify;">
+            {% for text in texts %}
+            {% if text.key == 'Sabadell2025-intro-galeria' %}
+            {{ text.content|raw }}
+            {% endif %}
+            {% endfor %}
+        </div>
+        <br /><br /><br />
+        <div class="{% if loop.index == 1 %}is-active{% endif %}" id="js-images__corporative">
+            {% partial 'Sabadell2025Gallery/default' %}
+        </div>
+    </div>
+</div>-->
+{% partial 'components/contactBanner' %}
+{% put scripts %}
+    <script>
+        $('body').on('click', '.c-images__pagination a', function (event) {
+        var page = $(this).text();
+        event.preventDefault();
+
+        if ($(this).attr('href') != '#') {
+            $.request('onPartialPaginationPhotos', {
+                data: {
+                    page: page
+                },
+                update: { 'Sabadell2025Gallery/default': '#js-images__corporative'}
+            });
+        }
+        });
+    </script>
+{% endput %}
