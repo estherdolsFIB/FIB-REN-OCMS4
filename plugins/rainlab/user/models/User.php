@@ -266,32 +266,37 @@ class User extends Model implements Authenticatable, CanResetPassword
      * beforeValidate event
      */
     public function beforeValidate()
-    {
-        // Apply rules Setting
-        $this->addValidationRule('password', Setting::makePasswordRule());
-
-        // Guests are special
-        if ($this->is_guest) {
-            $this->removeValidationRule('email', 'unique');
-        }
-
-        if ($this->is_guest && !$this->password) {
-            // @deprecated replace with interface below (3.6.23)
-            // $this->removeValidationRule('password');
-            unset($this->rules['password']);
-            $this->generatePassword();
-        }
-
-        // Confirmation would be an empty string if provided by a form
-        if ($this->password && $this->password_confirmation === null) {
-            $this->password_confirmation = $this->getOriginalHashValue('password');
-        }
-
-        // When the username is not used, the email is substituted.
-        if ($this->shouldRegenerateUsername()) {
-            $this->username = $this->email;
-        }
+{
+   //rellenar username antes de validar
+    if (empty($this->username) && !empty($this->email)) {
+        $this->username = $this->email;
     }
+
+    // Apply rules Setting
+    $this->addValidationRule('password', Setting::makePasswordRule());
+
+    // Guests are special
+    if ($this->is_guest) {
+        $this->removeValidationRule('email', 'unique');
+    }
+
+    if ($this->is_guest && !$this->password) {
+        // @deprecated replace with interface below (3.6.23)
+        // $this->removeValidationRule('password');
+        unset($this->rules['password']);
+        $this->generatePassword();
+    }
+
+    // Confirmation would be an empty string if provided by a form
+    if ($this->password && $this->password_confirmation === null) {
+        $this->password_confirmation = $this->getOriginalHashValue('password');
+    }
+
+    // Cuando no se usa username, sustituirlo por email (por si cambian el email en update)
+    if ($this->shouldRegenerateUsername()) {
+        $this->username = $this->email;
+    }
+}
 
     /**
      * beforeCreate event
