@@ -99,32 +99,27 @@ function initStickyHeader() {
   if (!header) return;
 
   const isNegativeHeader = header.classList.contains('hub-header--negative');
-  const logoImg = header.querySelector('.hub-header__logo-img');
+  const logoImgs = header.querySelectorAll('.hub-header__logo-img');
 
-  // Store original logo src if it's a negative header
-  const logoNegSrc = isNegativeHeader && logoImg ? logoImg.src : null;
-  const logoPosSrc = logoNegSrc ? logoNegSrc.replace('logo_neg.svg', 'logo_pos.svg') : null;
-
-  let lastScroll = 0;
+  // Store original logo srcs for negative header (swap neg ↔ pos on scroll)
+  const logoData = isNegativeHeader
+    ? Array.from(logoImgs).map((img) => ({
+        el: img,
+        negSrc: img.src,
+        posSrc: img.src.replace('_neg.svg', '_pos.svg').replace('logo_neg.svg', 'logo_pos.svg'),
+      }))
+    : [];
 
   function handleScroll() {
     const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
 
     if (currentScroll > SCROLL_THRESHOLD) {
       header.classList.add('is-scrolled');
-      // Change logo to positive version when scrolled (only for negative header)
-      if (isNegativeHeader && logoImg && logoPosSrc) {
-        logoImg.src = logoPosSrc;
-      }
+      logoData.forEach((d) => { d.el.src = d.posSrc; });
     } else {
       header.classList.remove('is-scrolled');
-      // Restore negative logo when at top
-      if (isNegativeHeader && logoImg && logoNegSrc) {
-        logoImg.src = logoNegSrc;
-      }
+      logoData.forEach((d) => { d.el.src = d.negSrc; });
     }
-
-    lastScroll = currentScroll;
   }
 
   window.addEventListener('scroll', handleScroll, { passive: true });
