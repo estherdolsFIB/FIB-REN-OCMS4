@@ -124,7 +124,8 @@ return [
     |
     */
 
-    'cookie' => env('SESSION_COOKIE', 'october_session'),
+    //'cookie' => env('SESSION_COOKIE', 'october_session'),
+    'cookie' => 'october_session_' . explode('.', request()->getHost())[0],
 
     /*
     |--------------------------------------------------------------------------

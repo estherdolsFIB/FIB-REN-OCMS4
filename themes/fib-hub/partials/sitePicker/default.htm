@@ -1,0 +1,12 @@
+<nav class="hub-header__lang-nav" aria-label="Selector de idioma">
+    {% for site in sitePicker.sites %}
+        {% if this.site.code == site.code %}
+            <span class="hub-header__lang-link hub-header__lang-link--active">{{ site.code|upper }}</span>
+        {% else %}
+            <a href="{{ site.url }}" class="hub-header__lang-link">{{ site.code|upper }}</a>
+        {% endif %}
+        {% if not loop.last %}
+            <span class="hub-header__lang-sep">|</span>
+        {% endif %}
+    {% endfor %}
+</nav>

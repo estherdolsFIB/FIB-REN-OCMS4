@@ -1,0 +1,33 @@
+[viewBag]
+headerClass = ""
+
+[sitePicker]
+==
+<!DOCTYPE html>
+<html lang="{{ this.site.code }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ this.page.title }} | Balear Circular Hub</title>
+    <link href="{{ 'assets/css/app.css'|theme }}" rel="stylesheet">
+    {% styles %}
+</head>
+
+<body>
+    {% partial 'site/header' headerClass=this.page.viewBag.headerClass %}
+
+    {% page %}
+
+    {% partial 'site/cta-banner' %}
+    {% partial 'site/footer' %}
+
+    <!-- UI vanilla: sticky header, mobile menu, hero slider, accordion -->
+    <script src="{{ 'assets/js/menu.js'|theme }}"></script>
+    <!-- Vue 3: se activara para componentes interactivos (filtros, mapas, etc.) -->
+    <!-- <script src="{{ 'assets/js/app.js'|theme }}" type="module"></script> -->
+    {% framework %}
+    {% scripts %}
+</body>
+
+</html>
