@@ -1,2 +1,5 @@
 v1.0.1:
     - 'Initialize plugin'
+v1.0.2:
+    - 'Created table fib_ren_static_texts'
+    - builder_table_create_fib_ren_static_texts.php
