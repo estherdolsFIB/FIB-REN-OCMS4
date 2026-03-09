@@ -1,0 +1,10 @@
+fields:
+    key:
+        label: Key
+        span: full
+        type: text
+    content:
+        label: Content
+        size: ''
+        span: full
+        type: richeditor

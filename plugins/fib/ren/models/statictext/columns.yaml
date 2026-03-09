@@ -1,0 +1,10 @@
+columns:
+    id:
+        label: id
+        type: number
+    key:
+        label: key
+        type: text
+    content:
+        label: content
+        type: text

@@ -4,3 +4,8 @@ plugin:
     author: fib
     icon: oc-icon-circle-o-notch
     homepage: ''
+navigation:
+    fib-ren-statictexts:
+        label: 'Textos Estáticos'
+        url: fib/ren/statictexts
+        icon: icon-pencil
