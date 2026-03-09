@@ -1,0 +1,10 @@
+name: StaticTexts
+form: $/fib/ren/models/statictext/fields.yaml
+modelClass: fib\Ren\Models\StaticText
+defaultRedirect: fib/ren/statictexts
+create:
+    redirect: 'fib/ren/statictexts/update/:id'
+    redirectClose: fib/ren/statictexts
+update:
+    redirect: fib/ren/statictexts
+    redirectClose: fib/ren/statictexts
