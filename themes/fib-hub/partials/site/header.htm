@@ -15,7 +15,7 @@
 
       <!-- Sobre nosotros -->
       <div class="hub-header__nav-item">
-        <a href="#" class="hub-header__link hub-header__link--has-sub">Sobre nosotros</a>
+        <a href="#" class="hub-header__link hub-header__link--has-sub {{ this.page.id in ['que-hacemos', 'como-trabajamos', 'hitos'] ? 'hub-header__link--active' }}">{{ 'Sobre nosotros'|_ }}</a>
         <div class="hub-dropdown">
           <div class="hub-dropdown__inner">
             <div class="hub-dropdown__col">
@@ -29,7 +29,7 @@
                 </li>
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Sobre el Hub</p>
+                    <p class="hub-dropdown__item-title">{{'Sobre el Hub'|_}}</p>
                     <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing.</p>
                   </a>
                 </li>
@@ -41,24 +41,24 @@
                 <li class="hub-dropdown__item">
                   <a href="{{ 'que-hacemos'|page }}" class="hub-dropdown__item-link">
                     <p class="hub-dropdown__item-title">{{ 'Qué hacemos'|_ }}</p>
-                    <p class="hub-dropdown__item-desc">{{ 'Nuestro trabajo hacia la economía circular'|_ }}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
                   </a>
                 </li>
                 <li class="hub-dropdown__item">
                   <a href="{{ 'como-trabajamos'|page }}" class="hub-dropdown__item-link">
                     <p class="hub-dropdown__item-title">{{ 'Cómo trabajamos'|_ }}</p>
-                    <p class="hub-dropdown__item-desc">{{ 'Nuestra metodología y enfoque colaborativo'|_ }}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
                   </a>
                 </li>
                 <li class="hub-dropdown__item">
                   <a href="{{ 'hitos'|page }}" class="hub-dropdown__item-link">
                     <p class="hub-dropdown__item-title">{{ 'Hitos'|_ }}</p>
-                    <p class="hub-dropdown__item-desc">{{ 'Nuestro camino hacia la economía circular'|_ }}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
                   </a>
                 </li>
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Apoyos</p>
+                    <p class="hub-dropdown__item-title">{{'Apoyos' |_}}</p>
                     <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores, expedita.</p>
                   </a>
                 </li>
@@ -69,13 +69,13 @@
               <ul class="hub-dropdown__items list-unstyled--vertical">
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Movimiento re<sup>N</sup></p>
+                    <p class="hub-dropdown__item-title">{{'Movimiento '|_}}re<sup>N</sup></p>
                     <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad, optio.</p>
                   </a>
                 </li>
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Fundación Impulsa Balears</p>
+                    <p class="hub-dropdown__item-title">{{'Fundación'|_}} Impulsa Balears</p>
                     <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet.</p>
                   </a>
                 </li>
@@ -93,86 +93,80 @@
 
       <!-- Enfoque -->
       <div class="hub-header__nav-item">
-        <a href="#enfoque" class="hub-header__link hub-header__link--has-sub">Enfoque</a>
+        <a href="#enfoque" class="hub-header__link hub-header__link--has-sub">{{ 'Enfoque'|_ }}</a>
         <div class="hub-dropdown">
           <div class="hub-dropdown__inner">
             <div class="hub-dropdown__col">
-              <h3 class="hub-dropdown__heading">Conceptos basicos</h3>
+              <h3 class="hub-dropdown__heading">{{'Infografías'|_}}</h3>
               <ul class="hub-dropdown__items list-unstyled--vertical">
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Introduccion</p>
-                    <p class="hub-dropdown__item-desc">Que es la economia circular?</p>
+                    <p class="hub-dropdown__item-title">{{'Que es la economia circular?'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
                   </a>
                 </li>
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Ideas clave</p>
-                    <p class="hub-dropdown__item-desc">Conceptos del nucleo de la economia circular</p>
+                    <p class="hub-dropdown__item-title">{{'Sistema turístico circular'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
                   </a>
                 </li>
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Principios</p>
-                    <p class="hub-dropdown__item-desc">Eliminar, Circular, Regenerar</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">El Diagrama Mariposa</p>
-                    <p class="hub-dropdown__item-desc">Una ilustracion que visualiza la economia circular</p>
+                    <p class="hub-dropdown__item-title">{{'Modelo de gobernanza'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
                   </a>
                 </li>
               </ul>
             </div>
             <div class="hub-dropdown__col">
-              <h3 class="hub-dropdown__heading">Sectores estrategicos</h3>
-              <ul class="hub-dropdown__items hub-dropdown__items--grid">
+              <h3 class="hub-dropdown__heading"></h3>
+              <ul class="hub-dropdown__items list-unstyled--vertical">
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Turismo sostenible</p>
-                    <p class="hub-dropdown__item-desc">Circularidad en el sector turistico balear</p>
+                    <p class="hub-dropdown__item-title">{{'Visión'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
                   </a>
                 </li>
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Construccion</p>
-                    <p class="hub-dropdown__item-desc">Materiales y edificacion circular</p>
+                    <p class="hub-dropdown__item-title">{{'Estrategia'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
                   </a>
                 </li>
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Agroalimentario</p>
-                    <p class="hub-dropdown__item-desc">Produccion, distribucion y residuo cero</p>
+                    <p class="hub-dropdown__item-title">{{'Sistema turístico'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi, sint?</p>
                   </a>
                 </li>
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Textil</p>
-                    <p class="hub-dropdown__item-desc">Moda circular y reutilizacion de textiles</p>
+                    <p class="hub-dropdown__item-title">{{'Marco de trabajo'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit.</p>
                   </a>
                 </li>
               </ul>
             </div>
             <div class="hub-dropdown__col">
-              <h3 class="hub-dropdown__heading">Recursos y conocimiento</h3>
+              <h3 class="hub-dropdown__heading">Saber más</h3>
               <ul class="hub-dropdown__items list-unstyled--vertical">
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Articulos</p>
-                    <p class="hub-dropdown__item-desc">Analisis y reflexiones sobre circularidad</p>
+                    <p class="hub-dropdown__item-title">{{'Lorem ipsum dolor'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
                   </a>
                 </li>
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Podcasts</p>
-                    <p class="hub-dropdown__item-desc">Explora los temas clave en formato audio</p>
+                    <p class="hub-dropdown__item-title">{{'Lorem ipsum dolor'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
                   </a>
                 </li>
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Publicaciones</p>
-                    <p class="hub-dropdown__item-desc">Informes y estudios sobre economia circular</p>
+                    <p class="hub-dropdown__item-title">{{'Lorem ipsum dolor'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
                   </a>
                 </li>
               </ul>
