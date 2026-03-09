@@ -1,0 +1,6 @@
+plugin:
+    name: 'fib.ren::lang.plugin.name'
+    description: 'fib.ren::lang.plugin.description'
+    author: fib
+    icon: oc-icon-circle-o-notch
+    homepage: ''
