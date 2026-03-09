@@ -5,6 +5,6 @@ fields:
         type: text
     content:
         label: Content
-        size: ''
+        size: large
         span: full
         type: richeditor

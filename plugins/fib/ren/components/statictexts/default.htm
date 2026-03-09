@@ -1,0 +1,5 @@
+{% for text in texts %}
+    <div class="static-text" data-key="{{ text.key }}">
+        {{ text.content|raw }}
+    </div>
+{% endfor %}

@@ -26,6 +26,9 @@ class Plugin extends PluginBase
      */
     public function registerComponents()
     {
+        return [
+            \Fib\Ren\Components\StaticTexts::class => 'hubStaticTexts',
+        ];
     }
 
     /**
