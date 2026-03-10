@@ -1,0 +1,203 @@
+title = "Contacto"
+url = "/contacto"
+layout = "default"
+is_hidden = 0
+meta_title = "Contacto - reN Balear Circular Hub"
+meta_description = "Contacta con reN Balear Circular Hub. Escríbenos si quieres colaborar, saber más o compartir tus inquietudes sobre economía circular en Balears."
+
+[viewBag]
+headerClass = ""
+localeUrl[ca] = "/contacte"
+localeUrl[en] = "/contact"
+localeTitle[ca] = "Contacte"
+localeTitle[en] = "Contact"
+localeMeta_title[ca] = "Contacte - reN Balear Circular Hub"
+localeMeta_title[en] = "Contact - reN Balear Circular Hub"
+localeMeta_description[ca] = "Contacta amb reN Balear Circular Hub. Escriu-nos si vols col·laborar, saber més o compartir les teves inquietuds sobre economia circular a Balears."
+localeMeta_description[en] = "Contact reN Balear Circular Hub. Write to us if you want to collaborate, learn more or share your thoughts on circular economy in the Balearic Islands."
+==
+<!-- PAGE HEADER (slim) -->
+<section class="hub-page-header hub-page-header--slim" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80');"></section>
+
+<!-- BREADCRUMB -->
+<nav class="hub-breadcrumb">
+  <div class="hub-container hub-breadcrumb__inner">
+    <ul class="hub-breadcrumb__list">
+      <li class="hub-breadcrumb__item">
+        <a href="/" class="hub-breadcrumb__link">{{ 'Inicio'|_ }}</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <span class="hub-breadcrumb__current">{{ 'Contacto'|_ }}</span>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+  <section class="hub-section">
+    <div class="hub-container">
+
+      <h2 class="text-display text-display--l text-primary">{{ 'Contacto'|_ }}</h2>
+      <p class="text-body text-body--m">
+        {{ 'Si quieres saber más sobre reN Balear Circular Hub, colaborar con nosotros o simplemente compartir tus inquietudes circulares, escríbenos. Estaremos encantados de conocerte.'|_ }}
+      </p>
+
+      <div class="hub-contact__form-wrapper">
+
+        <!-- Feedback de envío (oculto por defecto) -->
+        <div class="hub-form__feedback hub-form__feedback--success" role="alert" aria-live="polite">
+          <strong>{{ '¡Mensaje enviado correctamente!'|_ }}</strong><br/>
+          {{ 'Nos pondremos en contacto contigo en la mayor brevedad posible.'|_ }}
+        </div>
+        <div class="hub-form__feedback hub-form__feedback--error" role="alert" aria-live="polite">
+          <strong>{{ 'Ha ocurrido un error al enviar el mensaje.'|_ }}</strong><br/>
+          {{ 'Por favor, inténtalo de nuevo o escríbenos directamente a'|_ }} <a href="mailto:info@rencircularhub.com">info@rencircularhub.com</a>.
+        </div>
+
+        <form class="hub-form" id="hub-contact-form" novalidate>
+
+          <!-- Fila 1: Nombre + Apellidos -->
+          <div class="hub-form__row">
+            <div class="hub-form__group">
+              <label for="contact-nombre" class="hub-form__label">
+                {{ 'Nombre'|_ }} <span class="hub-form__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="contact-nombre"
+                name="nombre"
+                class="hub-form__input"
+                placeholder="{{ 'Tu nombre'|_ }}"
+                autocomplete="given-name"
+                required
+              />
+            </div>
+            <div class="hub-form__group">
+              <label for="contact-apellidos" class="hub-form__label">
+                {{ 'Apellidos'|_ }} <span class="hub-form__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="contact-apellidos"
+                name="apellidos"
+                class="hub-form__input"
+                placeholder="{{ 'Tus apellidos'|_ }}"
+                autocomplete="family-name"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Fila 2: Empresa + Cargo -->
+          <div class="hub-form__row">
+            <div class="hub-form__group">
+              <label for="contact-empresa" class="hub-form__label">{{ 'Empresa'|_ }}</label>
+              <input
+                type="text"
+                id="contact-empresa"
+                name="empresa"
+                class="hub-form__input"
+                placeholder="{{ 'Nombre de tu organización'|_ }}"
+                autocomplete="organization"
+              />
+            </div>
+            <div class="hub-form__group">
+              <label for="contact-cargo" class="hub-form__label">{{ 'Cargo'|_ }}</label>
+              <input
+                type="text"
+                id="contact-cargo"
+                name="cargo"
+                class="hub-form__input"
+                placeholder="{{ 'Tu puesto o rol'|_ }}"
+                autocomplete="organization-title"
+              />
+            </div>
+          </div>
+
+          <!-- Fila 3: Email + Teléfono -->
+          <div class="hub-form__row">
+            <div class="hub-form__group">
+              <label for="contact-email" class="hub-form__label">
+                {{ 'Correo electrónico'|_ }} <span class="hub-form__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                class="hub-form__input"
+                placeholder="tu@email.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="hub-form__group">
+              <label for="contact-telefono" class="hub-form__label">{{ 'Teléfono'|_ }}</label>
+              <input
+                type="tel"
+                id="contact-telefono"
+                name="telefono"
+                class="hub-form__input"
+                placeholder="+34 600 000 000"
+                autocomplete="tel"
+              />
+            </div>
+          </div>
+
+          <!-- Fila 4: Asunto (full width) -->
+          <div class="hub-form__group">
+            <label for="contact-asunto" class="hub-form__label">
+              {{ 'Asunto'|_ }} <span class="hub-form__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="contact-asunto"
+              name="asunto"
+              class="hub-form__input"
+              placeholder="{{ '¿Sobre qué quieres contactarnos?'|_ }}"
+              required
+            />
+          </div>
+
+          <!-- Fila 5: Mensaje (full width) -->
+          <div class="hub-form__group">
+            <label for="contact-mensaje" class="hub-form__label">
+              {{ 'Mensaje'|_ }} <span class="hub-form__required" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="contact-mensaje"
+              name="mensaje"
+              class="hub-form__textarea"
+              placeholder="{{ 'Cuéntanos en qué podemos ayudarte...'|_ }}"
+              rows="6"
+              required
+            ></textarea>
+          </div>
+
+          <!-- Consentimiento -->
+          <div class="hub-form__group">
+            <div class="hub-form__consent">
+              <input type="checkbox" id="contact-privacidad" name="privacidad" class="hub-form__consent-input" required />
+              <label for="contact-privacidad">{{ 'He leído y acepto la'|_ }} <a href="#" class="hub-link hub-link--accent">{{ 'política de privacidad'|_ }}</a> {{ 'y consiento el tratamiento de mis datos personales con la finalidad de gestionar mi consulta.'|_ }}</label>
+            </div>
+          </div>
+
+          <!-- Aviso legal -->
+          <p class="hub-form__legal">
+            {{ 'Los campos marcados con'|_ }} <strong>*</strong> {{ 'son obligatorios. Tus datos serán tratados por Fundació Impulsa Balears con la finalidad de atender tu consulta. Puedes ejercer tus derechos de acceso, rectificación, supresión y otros escribiendo a'|_ }} <a href="mailto:info@rencircularhub.com">info@rencircularhub.com</a>.
+          </p>
+
+          <!-- Submit -->
+          <div class="hub-form__footer">
+            <button type="submit" class="btn-hub btn-hub--primary">
+              {{ 'Enviar mensaje'|_ }}
+            </button>
+          </div>
+
+        </form>
+      </div><!-- /.hub-contact__form-wrapper -->
+
+    </div><!-- /.hub-container -->
+  </section>
+</main>
