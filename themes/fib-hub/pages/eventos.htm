@@ -1,0 +1,119 @@
+title = "Calendario de eventos"
+url = "/calendario"
+layout = "default"
+is_hidden = 0
+meta_title = "Calendario de eventos - reN Balear Circular Hub"
+meta_description = "Descubre los próximos encuentros, talleres y actividades del reN Balear Circular Hub. Conecta con actores clave de la economía circular en Balears."
+
+[viewBag]
+headerClass = ""
+localeUrl[ca] = "/calendario"
+localeUrl[en] = "/calendar"
+localeTitle[ca] = "Calendario d'esdeveniments"
+localeTitle[en] = "Events calendar"
+localeMeta_title[ca] = "Calendario d'esdeveniments - reN Balear Circular Hub"
+localeMeta_title[en] = "Events calendar - reN Balear Circular Hub"
+localeMeta_description[ca] = "Descobreix els propers encontres, tallers i activitats del reN Balear Circular Hub."
+localeMeta_description[en] = "Discover upcoming meetings, workshops and activities from reN Balear Circular Hub."
+==
+
+
+<!-- BREADCRUMB -->
+<nav class="hub-breadcrumb">
+  <div class="hub-container hub-breadcrumb__inner">
+    <ul class="hub-breadcrumb__list">
+      <li class="hub-breadcrumb__item">
+        <a href="/" class="hub-breadcrumb__link">{{ 'Inicio'|_ }}</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <span class="hub-breadcrumb__current">{{ 'Eventos'|_ }}</span>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+  <section class="hub-section">
+    <div class="hub-container">
+
+      <h2 class="text-display text-display--l text-primary">{{ 'Eventos'|_ }}</h2>
+      <p class="text-body text-body--m">
+        {{ 'Descubre los próximos encuentros, talleres y actividades del reN Balear Circular Hub. Conecta con actores clave de la economía circular en Balears.'|_ }}
+      </p>
+
+      <!-- Calendario -->
+      <div class="hub-calendar-wrapper">
+        <div id="hub-calendar"></div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- EVENT MODAL -->
+<div class="hub-event-modal" id="hub-event-modal" role="dialog" aria-modal="true" aria-labelledby="hub-event-modal-title">
+  <div class="hub-event-modal__overlay"></div>
+  <div class="hub-event-modal__container">
+
+    <div class="hub-event-modal__stripe" id="hub-event-modal-stripe"></div>
+
+    <button class="hub-event-modal__close" id="hub-event-modal-close" aria-label="{{ 'Cerrar'|_ }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="hub-event-modal__body">
+
+      <span class="hub-event-modal__tag" id="hub-event-modal-tag"></span>
+      <h2 class="hub-event-modal__title" id="hub-event-modal-title"></h2>
+
+      <ul class="hub-event-modal__meta" id="hub-event-modal-meta"></ul>
+
+      <p class="hub-event-modal__description" id="hub-event-modal-desc"></p>
+
+      <div class="hub-event-modal__footer" id="hub-event-modal-footer"></div>
+
+      <!-- Formulario de inscripción (se despliega al pulsar el botón) -->
+      <div class="hub-event-modal__register" id="hub-event-modal-register">
+        <p class="hub-event-modal__register-title">{{ 'Inscripción al evento'|_ }}</p>
+        <form class="hub-form" id="hub-event-register-form" novalidate>
+          <div class="hub-form__row">
+            <div class="hub-form__group">
+              <label for="reg-nombre" class="hub-form__label">{{ 'Nombre'|_ }} <span class="hub-form__required" aria-hidden="true">*</span></label>
+              <input type="text" id="reg-nombre" name="nombre" class="hub-form__input" placeholder="{{ 'Tu nombre'|_ }}" autocomplete="given-name" required />
+            </div>
+            <div class="hub-form__group">
+              <label for="reg-apellidos" class="hub-form__label">{{ 'Apellidos'|_ }} <span class="hub-form__required" aria-hidden="true">*</span></label>
+              <input type="text" id="reg-apellidos" name="apellidos" class="hub-form__input" placeholder="{{ 'Tus apellidos'|_ }}" autocomplete="family-name" required />
+            </div>
+          </div>
+          <div class="hub-form__group">
+            <label for="reg-empresa" class="hub-form__label">{{ 'Empresa / Organización'|_ }}</label>
+            <input type="text" id="reg-empresa" name="empresa" class="hub-form__input" placeholder="{{ 'Nombre de tu organización'|_ }}" autocomplete="organization" />
+          </div>
+          <div class="hub-form__row">
+            <div class="hub-form__group">
+              <label for="reg-email" class="hub-form__label">{{ 'Correo electrónico'|_ }} <span class="hub-form__required" aria-hidden="true">*</span></label>
+              <input type="email" id="reg-email" name="email" class="hub-form__input" placeholder="tu@email.com" autocomplete="email" required />
+            </div>
+            <div class="hub-form__group">
+              <label for="reg-telefono" class="hub-form__label">{{ 'Teléfono'|_ }}</label>
+              <input type="tel" id="reg-telefono" name="telefono" class="hub-form__input" placeholder="+34 600 000 000" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="hub-form__footer">
+            <button type="submit" class="btn-hub btn-hub--primary btn-hub--small">{{ 'Confirmar inscripción'|_ }}</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% put scripts %}
+<script src="{{ 'assets/js/app.js'|theme }}" type="module"></script>
+{% endput %}

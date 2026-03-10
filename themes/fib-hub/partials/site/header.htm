@@ -278,7 +278,7 @@
 
       <!-- Eventos -->
       <div class="hub-header__nav-item">
-        <a href="#eventos" class="hub-header__link hub-header__link--has-sub">Eventos</a>
+        <a href="#" class="hub-header__link hub-header__link--has-sub {{ this.page.id == 'eventos' ? 'hub-header__link--active' }}">{{ 'Eventos'|_ }}</a>
         <!-- Dropdown: 2 columnas (Principal + Destacado) -->
         <div class="hub-dropdown">
           <div class="hub-dropdown__inner hub-dropdown__inner--with-featured">
@@ -305,7 +305,7 @@
               <h3 class="hub-dropdown__heading">{{'Saber más'|_}}</h3>
               <ul class="hub-dropdown__items">
                 <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
+                  <a href="{{ 'eventos'|page }}" class="hub-dropdown__item-link">
                     <p class="hub-dropdown__item-title">{{'Agenda'|_}} re<sup>N</sup></p>
                     <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad, optio.</p>
                   </a>
