@@ -364,7 +364,7 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
         </button>
-        <a href="#contacto" class="btn-hub btn-hub--header-cta">Contáctanos</a>
+        <a href="{{ 'contacto'|page }}" class="btn-hub btn-hub--header-cta {{ this.page.id == 'contacto' ? 'is-active' }}">{{ 'Contáctanos'|_ }}</a>
       </div>
 
     </nav>
