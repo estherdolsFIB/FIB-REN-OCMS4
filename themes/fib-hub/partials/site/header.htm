@@ -13,9 +13,220 @@
 
     <nav id="header-nav" class="hub-header__nav">
 
-      <!-- Sobre nosotros -->
+
+
+      <!-- abecé -->
       <div class="hub-header__nav-item">
-        <a href="#" class="hub-header__link hub-header__link--has-sub {{ this.page.id in ['que-hacemos', 'como-trabajamos', 'hitos'] ? 'hub-header__link--active' }}">{{ 'Sobre nosotros'|_ }}</a>
+        <a href="#abecé" class="hub-header__link hub-header__link--has-sub">{{ 'Abecé'|_ }}</a>
+        <!-- Dropdown: 2 columnas (Sectores estratégicos + Infografías) -->
+        <div class="hub-dropdown">
+          <div class="hub-dropdown__inner hub-dropdown__inner--with-featured">
+            <!-- Col 1: Principal (izquierda, amplia) -->
+            <div class="hub-dropdown__col">
+             <!-- <h3 class="hub-dropdown__heading">{{'Sectores estratégicos'|_}}</h3>-->
+              <ul class="hub-dropdown__items hub-dropdown__items--grid">
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Economía circular ¿por qué es una vía de progreso?'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
+                  </a>
+                </li>
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Sistema turístico circular ¿en qué consiste la gran apuesta?'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
+                  </a>
+                </li>
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Gobernanza en red ¿cómo generamos un super-impacto? '|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </a>
+                </li>
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Glosario – Descubrimos un lenguaje común'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit.</p>
+                  </a>
+                </li>
+              </ul>
+            </div>            
+            <!-- Col 2: Destacado -->
+            <div class="hub-dropdown__col hub-dropdown__col--featured">
+              <h3 class="hub-dropdown__heading">Destacado</h3>
+              <a href="#" class="hub-dropdown__featured-item">
+                <img src="{{ 'assets/img/placeholder-red-1.jpg'|theme }}" alt="" class="hub-dropdown__featured-img">
+                <div class="hub-dropdown__featured-content">
+                  <p class="hub-dropdown__featured-title">Lorem ipsum dolor sit amet, consectetur adipisicing elit.º</p>
+                  <p class="hub-dropdown__featured-desc">Lorem ipsum dolor sit amet consectetur.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <!-- Acción -->
+      <div class="hub-header__nav-item">
+        <a href="#accion" class="hub-header__link hub-header__link--has-sub">Acción</a>
+        <!-- Dropdown: 2 columnas (Principal + Destacado) -->
+        <div class="hub-dropdown">
+          <div class="hub-dropdown__inner hub-dropdown__inner--with-featured">
+            <!-- Col 1: Principal (izquierda, amplia) -->
+            <div class="hub-dropdown__col">
+              <ul class="hub-dropdown__items hub-dropdown__items--grid">
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">Roadmap circular</p>
+                    <p class="hub-dropdown__item-desc">Lorem, ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </a>
+                </li>
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Dinámicas y proyectos'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet.</p>
+                  </a>
+                </li>
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Escaparate'|_}} re<sup>N</sup></p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
+                  </a>
+                </li>
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Voces circulares'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
+                  </a>
+                </li>
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Alianzas'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit.</p>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <!-- Col 2: Destacado -->
+            <div class="hub-dropdown__col hub-dropdown__col--featured">
+              <h3 class="hub-dropdown__heading">Destacado</h3>
+              <a href="#" class="hub-dropdown__featured-item">
+                <img src="{{ 'assets/img/placeholder-red-1.jpg'|theme }}" alt="" class="hub-dropdown__featured-img">
+                <div class="hub-dropdown__featured-content">
+                  <p class="hub-dropdown__featured-title">Descarga el roadmap circular.</p>
+                  <p class="hub-dropdown__featured-desc">Lorem ipsum dolor sit amet consectetur.</p>
+                </div>
+              </a>
+              <a href="{{ 'pages/eventos.htm'|theme }}" class="hub-dropdown__featured-item">
+                <img src="{{ 'assets/img/placeholder-red-1.jpg'|theme }}" alt="" class="hub-dropdown__featured-img">
+                <div class="hub-dropdown__featured-content">
+                  <p class="hub-dropdown__featured-title">Agenda dinámicas</p>
+                  <p class="hub-dropdown__featured-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, obcaecati?</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recursos -->
+      <div class="hub-header__nav-item">
+        <a href="#recursos" class="hub-header__link hub-header__link--has-sub">Recursos</a>
+        <!-- Dropdown: 2 columnas (Principal + Saber más) -->
+        <div class="hub-dropdown">
+          <div class="hub-dropdown__inner hub-dropdown__inner--with-featured">
+            <!-- Col 1: Principal (izquierda, amplia) -->
+            <div class="hub-dropdown__col">
+              <ul class="hub-dropdown__items hub-dropdown__items--grid">
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Estrategia regional'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
+                  </a>
+                </li>
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Empresas en acción'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </a>
+                </li>
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Monitorización'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing.</p>
+                  </a>
+                </li>
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Formación'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <!-- Col 2: Destacado Roadmap -->
+            <div class="hub-dropdown__col hub-dropdown__col--featured">
+              <h3 class="hub-dropdown__heading">Destacado</h3>
+              <a href="#" class="hub-dropdown__featured-item">
+                <img src="{{ 'assets/img/placeholder-red-1.jpg'|theme }}" alt="" class="hub-dropdown__featured-img">
+                <div class="hub-dropdown__featured-content">
+                  <p class="hub-dropdown__featured-title">Lorem ipsum dolor sit amet.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eventos -->
+      <div class="hub-header__nav-item">
+        <a href="#" class="hub-header__link hub-header__link--has-sub {{ this.page.id == 'eventos' ? 'hub-header__link--active' }}">{{ 'Eventos'|_ }}</a>
+        <!-- Dropdown: 2 columnas (Principal + Destacado) -->
+        <div class="hub-dropdown">
+          <div class="hub-dropdown__inner hub-dropdown__inner--with-info">
+            <!-- Col 1: Principal (izquierda, amplia) -->
+            <div class="hub-dropdown__col">
+              <ul class="hub-dropdown__items hub-dropdown__items--grid">
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">Impulsa Circular Meeting</p>
+                    <p class="hub-dropdown__item-desc">Lorem, ipsum dolor sit amet consectetur adipisicing.</p>
+                  </a>
+                </li>
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">Circular Innovation Hackathon</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </a>
+                </li>
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">Deep Talks</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <!-- Col 2: Destacado -->
+            <div class="hub-dropdown__col">
+              <h3 class="hub-dropdown__heading">{{'Saber más'|_}}</h3>
+              <ul class="hub-dropdown__items">
+                <li class="hub-dropdown__item">
+                  <a href="{{ 'eventos'|page }}" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Agenda'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad, optio.</p>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Media -->
+      <div class="hub-header__nav-item">
+        <a href="#media" class="hub-header__link hub-header__link--has-sub">Media</a>
         <div class="hub-dropdown">
           <div class="hub-dropdown__inner">
             <!-- Col 1: Saber más -->
@@ -24,10 +235,53 @@
               <ul class="hub-dropdown__items">
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Movimiento '|_}}re<sup>N</sup></p>
+                    <p class="hub-dropdown__item-title">Lorem ipsum dolor sit amet consectetur adipisicing.</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet.</p>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <!-- Col 1: Principal (izquierda, amplia) -->
+            <div class="hub-dropdown__col">
+              <ul class="hub-dropdown__items hub-dropdown__items--grid">
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Notícias'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem, ipsum dolor sit amet consectetur adipisicing.</p>
+                  </a>
+                </li>
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">{{'Kit de comunicación'|_}}</p>
+                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <!-- Col 2: Destacado -->
+            <div class="hub-dropdown__col hub-dropdown__col--featured">
+              <h3 class="hub-dropdown__heading">{{'Destacado'|_}}</h3>
+              <ul class="hub-dropdown__items">
+                <li class="hub-dropdown__item">
+                  <a href="#" class="hub-dropdown__item-link">
+                    <p class="hub-dropdown__item-title">Lorem ipsum dolor sit amet </p>
                     <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad, optio.</p>
                   </a>
                 </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Sobre reN -->
+      <div class="hub-header__nav-item">
+        <a href="#" class="hub-header__link hub-header__link--has-sub {{ this.page.id in ['que-hacemos', 'como-trabajamos', 'hitos'] ? 'hub-header__link--active' }}">{{ 'Sobre'|_ }} <span class="hub-header__ren">re<sup>N</sup></span></a>
+        <div class="hub-dropdown">
+          <div class="hub-dropdown__inner">
+            <!-- Col 1: Saber más -->
+            <div class="hub-dropdown__col">
+              <h3 class="hub-dropdown__heading">{{'Saber más'|_}}</h3>
+              <ul class="hub-dropdown__items">
                 <li class="hub-dropdown__item">
                   <a href="#" class="hub-dropdown__item-link">
                     <p class="hub-dropdown__item-title">{{'Fundación'|_}} Impulsa Balears</p>
@@ -44,14 +298,7 @@
             </div>
             <!-- Col 2: Principal (centro, amplia) -->
             <div class="hub-dropdown__col">
-              <h3 class="hub-dropdown__heading">re<sup>N</sup> Balear Circular Hub</h3>
               <ul class="hub-dropdown__items hub-dropdown__items--grid">
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Sobre el Hub'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing.</p>
-                  </a>
-                </li>
                 <li class="hub-dropdown__item">
                   <a href="{{ 'que-hacemos'|page }}" class="hub-dropdown__item-link">
                     <p class="hub-dropdown__item-title">{{ 'Qué hacemos'|_ }}</p>
@@ -87,274 +334,10 @@
                   <p class="hub-dropdown__featured-title">Lorem ipsum dolor sit amet consectetur.</p>
                 </div>
               </a>
-              <a href="#" class="hub-dropdown__featured-item">
-                <img src="{{ 'assets/img/placeholder-destacado-2.jpg'|theme }}" alt="" class="hub-dropdown__featured-img">
-                <div class="hub-dropdown__featured-content">
-                  <p class="hub-dropdown__featured-title">Lorem ipsum dolor sit amet.</p>
-                  <p class="hub-dropdown__featured-desc">Descripción opcional</p>
-                </div>
-              </a>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Enfoque -->
-      <div class="hub-header__nav-item">
-        <a href="#enfoque" class="hub-header__link hub-header__link--has-sub">{{ 'Enfoque'|_ }}</a>
-        <!-- Dropdown: 2 columnas (Sectores estratégicos + Infografías) -->
-        <div class="hub-dropdown">
-          <div class="hub-dropdown__inner hub-dropdown__inner--with-info">
-            <!-- Col 1: Principal (izquierda, amplia) -->
-            <div class="hub-dropdown__col">
-              <h3 class="hub-dropdown__heading">{{'Sectores estratégicos'|_}}</h3>
-              <ul class="hub-dropdown__items hub-dropdown__items--grid">
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Visión'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Estrategia'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Sistema turístico'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Marco de trabajo'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit.</p>
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <!-- Col 2: Infografías (derecha) -->
-            <div class="hub-dropdown__col">
-              <h3 class="hub-dropdown__heading">{{'Infografías'|_}}</h3>
-              <ul class="hub-dropdown__items">
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Que es la economia circular?'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Sistema turístico circular'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Modelo de gobernanza'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Recursos -->
-      <div class="hub-header__nav-item">
-        <a href="#recursos" class="hub-header__link hub-header__link--has-sub">Recursos</a>
-        <!-- Dropdown: 2 columnas (Principal + Saber más) -->
-        <div class="hub-dropdown">
-          <div class="hub-dropdown__inner hub-dropdown__inner--with-info">
-            <!-- Col 1: Principal (izquierda, amplia) -->
-            <div class="hub-dropdown__col">
-              <h3 class="hub-dropdown__heading">Recursos</h3>
-              <ul class="hub-dropdown__items hub-dropdown__items--grid">
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Estrategia regional'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Empresa circular'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Monitorización'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Formación'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <!-- Col 2: Destacado Roadmap -->
-            <div class="hub-dropdown__col hub-dropdown__col--featured">
-              <h3 class="hub-dropdown__heading">Destacado</h3>
-              <a href="#" class="hub-dropdown__featured-item">
-                <img src="{{ 'assets/img/placeholder-red-1.jpg'|theme }}" alt="" class="hub-dropdown__featured-img">
-                <div class="hub-dropdown__featured-content">
-                  <p class="hub-dropdown__featured-title">Roadmap del tránsito hacia un sistema turístico circular en Balears. Horizonte 2025-2035</p>
-                </div>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Red -->
-      <div class="hub-header__nav-item">
-        <a href="#red" class="hub-header__link hub-header__link--has-sub">Red</a>
-        <!-- Dropdown: 2 columnas (Principal + Destacado) -->
-        <div class="hub-dropdown">
-          <div class="hub-dropdown__inner hub-dropdown__inner--with-featured">
-            <!-- Col 1: Principal (izquierda, amplia) -->
-            <div class="hub-dropdown__col">
-              <h3 class="hub-dropdown__heading">{{'Comunidad circular'|_}}</h3>
-              <ul class="hub-dropdown__items hub-dropdown__items--grid">
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Circular Network</p>
-                    <p class="hub-dropdown__item-desc">Lorem, ipsum dolor sit amet consectetur adipisicing elit.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Dinámicas'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Proyectos'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Escaparate BCH'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Alianzas'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit.</p>
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <!-- Col 2: Destacado -->
-            <div class="hub-dropdown__col hub-dropdown__col--featured">
-              <h3 class="hub-dropdown__heading">Destacado</h3>
-              <a href="#" class="hub-dropdown__featured-item">
-                <img src="{{ 'assets/img/placeholder-red-1.jpg'|theme }}" alt="" class="hub-dropdown__featured-img">
-                <div class="hub-dropdown__featured-content">
-                  <p class="hub-dropdown__featured-title">Lorem ipsum dolor sit.</p>
-                  <p class="hub-dropdown__featured-desc">Lorem ipsum dolor sit amet consectetur.</p>
-                </div>
-              </a>
-              <a href="#" class="hub-dropdown__featured-item">
-                <div class="hub-dropdown__featured-content">
-                  <p class="hub-dropdown__featured-title">Convocatoria nuevos miembros 2026</p>
-                  <p class="hub-dropdown__featured-desc">Abierta hasta el 30 de abril</p>
-                </div>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Eventos -->
-      <div class="hub-header__nav-item">
-        <a href="#" class="hub-header__link hub-header__link--has-sub {{ this.page.id == 'eventos' ? 'hub-header__link--active' }}">{{ 'Eventos'|_ }}</a>
-        <!-- Dropdown: 2 columnas (Principal + Destacado) -->
-        <div class="hub-dropdown">
-          <div class="hub-dropdown__inner hub-dropdown__inner--with-featured">
-            <!-- Col 1: Principal (izquierda, amplia) -->
-            <div class="hub-dropdown__col">
-              <h3 class="hub-dropdown__heading">{{'Eventos destacados'|_}}</h3>
-              <ul class="hub-dropdown__items hub-dropdown__items--grid">
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Impulsa Circular Meeting</p>
-                    <p class="hub-dropdown__item-desc">Lorem, ipsum dolor sit amet consectetur adipisicing.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">Circular Innovation Hackathon</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <!-- Col 2: Destacado -->
-            <div class="hub-dropdown__col">
-              <h3 class="hub-dropdown__heading">{{'Saber más'|_}}</h3>
-              <ul class="hub-dropdown__items">
-                <li class="hub-dropdown__item">
-                  <a href="{{ 'eventos'|page }}" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Agenda'|_}} re<sup>N</sup></p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad, optio.</p>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Media -->
-      <div class="hub-header__nav-item">
-        <a href="#media" class="hub-header__link hub-header__link--has-sub">Media</a>
-        <div class="hub-dropdown">
-          <div class="hub-dropdown__inner hub-dropdown__inner--with-featured">
-            <!-- Col 1: Principal (izquierda, amplia) -->
-            <div class="hub-dropdown__col">
-              <h3 class="hub-dropdown__heading">{{'Media'|_}}</h3>
-              <ul class="hub-dropdown__items hub-dropdown__items--grid">
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Notícias'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem, ipsum dolor sit amet consectetur adipisicing.</p>
-                  </a>
-                </li>
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Kit de comunicación'|_}}</p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <!-- Col 2: Destacado -->
-            <div class="hub-dropdown__col">
-              <h3 class="hub-dropdown__heading">{{'Saber más'|_}}</h3>
-              <ul class="hub-dropdown__items">
-                <li class="hub-dropdown__item">
-                  <a href="#" class="hub-dropdown__item-link">
-                    <p class="hub-dropdown__item-title">{{'Agenda'|_}} re<sup>N</sup></p>
-                    <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad, optio.</p>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- Actions -->
       <div class="hub-header__actions">
         {% component 'sitePicker' %}
