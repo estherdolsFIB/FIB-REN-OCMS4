@@ -9,6 +9,41 @@
 const MOBILE_BP = 899;
 const SCROLL_THRESHOLD = 50; // pixels scrolled before header changes
 
+function initMegamenuFooter() {
+  // El footer se muestra con CSS (:hover ~ ), pero al moverlo al footer
+  // el nav-item pierde hover y el dropdown se cierra. Lo mantenemos abierto
+  // añadiendo una clase al nav-item activo mientras el footer está hovered.
+  //
+  // Fix race condition: mouseleave del nav-item dispara ANTES de que llegue
+  // mouseenter del footer, por lo que usamos un pequeño delay para dar tiempo
+  // a que ambos eventos se procesen en orden.
+  const footer = document.querySelector('.hub-megamenu-footer');
+  if (!footer) return;
+
+  let activeItem = null;
+  let leaveTimer = null;
+
+  document.querySelectorAll('.hub-header__nav-item').forEach((item) => {
+    item.addEventListener('mouseenter', () => {
+      clearTimeout(leaveTimer);
+      activeItem = item;
+    });
+    item.addEventListener('mouseleave', () => {
+      leaveTimer = setTimeout(() => { activeItem = null; }, 150);
+    });
+  });
+
+  footer.addEventListener('mouseenter', () => {
+    clearTimeout(leaveTimer);
+    if (activeItem) activeItem.classList.add('is-footer-hovered');
+  });
+  footer.addEventListener('mouseleave', () => {
+    document.querySelectorAll('.hub-header__nav-item.is-footer-hovered')
+      .forEach((item) => item.classList.remove('is-footer-hovered'));
+    activeItem = null;
+  });
+}
+
 function initMobileMenu() {
   const toggle = document.querySelector('.hub-header__toggle');
   const nav = document.getElementById('header-nav');
@@ -281,12 +316,14 @@ function initQAAccordion() {
 // Init on DOM ready
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => {
+    initMegamenuFooter();
     initMobileMenu();
     initStickyHeader();
     initHeroSlider();
     initQAAccordion();
   });
 } else {
+  initMegamenuFooter();
   initMobileMenu();
   initStickyHeader();
   initHeroSlider();
