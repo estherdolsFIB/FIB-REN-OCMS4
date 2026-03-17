@@ -15,6 +15,8 @@ use System\Classes\PluginBase;
 use Lang;
 use Event;
 use RW\Utils\Classes\BehaviorsRegistry;
+use Backend\Facades\BackendAuth;
+use System\Models\SiteDefinition;
 
 class Plugin extends PluginBase
 {
@@ -58,6 +60,7 @@ class Plugin extends PluginBase
         $this->bootWysiwygEditor();
 
         $this->bootMiddlewares();
+        $this->bootBackendSiteFiltering();
 
     }
 
@@ -75,4 +78,36 @@ class Plugin extends PluginBase
         $this->app['Illuminate\Contracts\Http\Kernel']
             ->prependMiddleware(HttpsRedirect::class);
     }
+     private function bootBackendSiteFiltering()
+{
+    SiteDefinition::extend(function ($model) {
+        static $scopeApplied = false;
+
+        if ($scopeApplied) {
+            return;
+        }
+
+        $scopeApplied = true;
+
+        $model->addGlobalScope('rw_utils_filter_sites_by_permission', function ($query) {
+            $user = BackendAuth::getUser();
+
+            if (!$user || $user->is_superuser) {
+                return;
+            }
+
+            // Usuario solo de Impulsa -> mostrar solo FIB
+            if ($user->hasPermission('fib.impulsabalears.access') && !$user->hasPermission('fib.ren.access')) {
+                $query->whereIn('code', ['es', 'ca'])
+                      ->where('theme', 'impulsabalears');
+            }
+
+            // Usuario solo de ren/HUB -> mostrar solo HUB
+            if ($user->hasPermission('fib.ren.access') && !$user->hasPermission('fib.impulsabalears.access')) {
+                $query->whereIn('code', ['es', 'ca'])
+                      ->where('theme', 'fib-hub');
+            }
+        });
+    });
+}
 }

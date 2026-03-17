@@ -9,6 +9,8 @@ navigation:
         label: 'rw.impulsabalears::lang.impulsabalears.home'
         url: /
         icon: icon-home
+        permissions:
+            - fib.impulsabalears.access
         sideMenu:
             rw-impulsabalears-home-slides:
                 label: Slides
@@ -38,6 +40,8 @@ navigation:
         label: 'rw.impulsabalears::lang.impulsabalears.us'
         url: /
         icon: icon-users
+        permissions:
+            - fib.impulsabalears.access
         sideMenu:
             rw-impulsabalears-us-governance:
                 label: 'rw.impulsabalears::lang.impulsabalears.governance'
@@ -91,6 +95,8 @@ navigation:
         label: 'rw.impulsabalears::lang.impulsabalears.impulse'
         url: /
         icon: icon-bolt
+        permissions:
+            - fib.impulsabalears.access
         sideMenu:
             rw-impulsabalears-ser-types:
                 label: 'rw.impulsabalears::lang.impulsabalears.types'
@@ -124,6 +130,8 @@ navigation:
         label: 'rw.impulsabalears::lang.menu.contactMail'
         url: rw/impulsabalears/contactmails
         icon: icon-inbox
+        permissions:
+            - fib.impulsabalears.access
         sideMenu:
             rw-impulsabalears-contact-mails:
                 label: 'rw.impulsabalears::lang.menu.mail'
@@ -153,10 +161,14 @@ navigation:
         label: 'rw.impulsabalears::lang.menu.staticTexts'
         url: rw/impulsabalears/statictexts
         icon: icon-pencil
+        permissions:
+            - fib.impulsabalears.access
     rw-impulsabalears-calendar:
         label: 'rw.impulsabalears::lang.menu.calendar'
         url: rw/impulsabalears/meetings
         icon: icon-calendar
+        permissions:
+            - fib.impulsabalears.access
         sideMenu:
             rw-impulsabalears-calendar-meetings:
                 label: 'rw.impulsabalears::lang.menu.meetings'
@@ -210,6 +222,8 @@ navigation:
         label: 'rw.impulsabalears::lang.menu.sala_prensa'
         url: /
         icon: icon-bullhorn
+        permissions:
+            - fib.impulsabalears.access
         sideMenu:
             rw-impulsabalears-prensa-articles:
                 label: 'rw.impulsabalears::lang.menu.articles'
@@ -263,6 +277,8 @@ navigation:
         label: 'rw.impulsabalears::lang.plugin.private-area'
         url: rw/impulsabalears/aplications
         icon: icon-gear
+        permissions:
+            - fib.impulsabalears.access
         sideMenu:
             side-menu-users:
                 label: Usuarios
@@ -312,6 +328,8 @@ navigation:
         label: 'rw.impulsabalears::lang.ren'
         url: rw/impulsabalears/reN
         icon: icon-circle-o-notch
+        permissions:
+            - fib.impulsabalears.access
         sideMenu:
             side-menu-apas:
                 label: APAS
@@ -357,6 +375,8 @@ navigation:
         label: i|circular
         url: rw/impulsabalears/circular
         icon: icon-life-ring
+        permissions:
+            - fib.impulsabalears.access
         sideMenu:
             side-menu-circular-apas:
                 label: APAS
@@ -393,6 +413,8 @@ navigation:
         label: 'Iniciativas estrategicas'
         url: rw/impulsabalears/newinitiatives
         icon: icon-life-ring
+        permissions:
+            - fib.impulsabalears.access
         sideMenu:
             new-initiatives:
                 label: 'Iniciativas estrategicas'
@@ -410,3 +432,6 @@ permissions:
     gestor:
         tab: gestor
         label: 'ocultar documentacion insitucional'
+    fib.impulsabalears.access:
+        tab: Impulsa
+        label: 'Acceso completo plugin ImpulsaBalears'

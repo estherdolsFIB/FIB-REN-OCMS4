@@ -9,3 +9,9 @@ navigation:
         label: 'Textos Estáticos'
         url: fib/ren/statictexts
         icon: icon-pencil
+        permissions:
+            - fib.ren.access
+permissions:
+    fib.ren.access:
+        tab: ren
+        label: 'Acceso completo plugin ren'
