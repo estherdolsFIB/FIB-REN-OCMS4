@@ -1,0 +1,193 @@
+title = "Voz circular"
+url = "/accion/voces-circulares/:slug"
+layout = "default"
+is_hidden = 0
+
+[viewBag]
+headerClass = ""
+==
+<?php
+use fib\Ren\Models\Voice;
+use fib\Ren\Models\VoiceQuestion;
+
+function onStart()
+{
+    $slug = $this->param('slug');
+
+    $voice = Voice::with('company')->where('slug', $slug)->first();
+
+    if (!$voice) {
+        return \Response::make($this->controller->run('404'), 404);
+    }
+
+    $questions = VoiceQuestion::where('voice_id', $voice->id)
+    ->orderBy('number', 'asc')
+    ->get();
+
+    $this['voice'] = $voice;
+    $this['questions'] = $questions;
+
+    $this->page->title = $voice->voice;
+    $this->page->meta_title = $voice->voice . ' - Voces circulares - reN Balear Circular Hub';
+}
+?>
+==
+<!-- BREADCRUMB -->
+<nav class="hub-breadcrumb">
+  <div class="hub-container hub-breadcrumb__inner">
+    <ul class="hub-breadcrumb__list">
+      <li class="hub-breadcrumb__item">
+        <a href="/" class="hub-breadcrumb__link">Inicio</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <a href="/accion/voces-circulares" class="hub-breadcrumb__link">Voces circulares</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <span class="hub-breadcrumb__current">{{ voice.voice }}</span>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section class="hub-section">
+    <div class="hub-container">
+
+      <!-- Introducción -->
+      <div style="margin-top: var(--space-2xl);">
+        {% if voice.title %}
+          <h3 class="text-display text-display--m text-primary">{{ voice.title }}</h3>
+        {% endif %}
+
+        {% if voice.intro_voice %}
+          <div class="text-body text-body--m">
+            {{ voice.intro_voice|raw }}
+          </div>
+        {% endif %}
+
+        {% if voice.intro_questions %}
+          <div class="text-body text-body--m">
+            {{ voice.intro_questions|raw }}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Voice Card -->
+      <div class="hub-voice-card">
+
+        <!-- Col izquierda: foto -->
+        <div class="hub-voice-card__photo-wrapper">
+         
+  <img src="{{ voice.voice_foto.path }}"
+       alt="{{ voice.voice }}"
+       class="hub-voice-card__photo" />
+        </div>
+
+        <!-- Col derecha -->
+        <div class="hub-voice-card__right">
+
+          {% if voice.quote %}
+            <div class="hub-voice-card__quote">
+              <p class="hub-voice-card__quote-text">
+                {{ voice.quote|striptags }}
+              </p>
+            </div>
+          {% endif %}
+
+          <div class="hub-voice-card__info">
+            <p class="hub-voice-card__name">{{ voice.voice }}</p>
+
+            {% if voice.position %}
+              <p class="hub-voice-card__role">{{ voice.position }}</p>
+            {% endif %}
+
+            {% if voice.company and voice.company.white_logo %}
+  <img src="{{ voice.company.white_logo.path }}"
+       alt="{{ voice.company.name }}"
+       class="hub-voice-card__company-logo" />
+{% elseif voice.company %}
+  <p class="hub-voice-card__role">{{ voice.company.name }}</p>
+{% endif %}
+
+            {% if voice.url_video %}
+              <a
+                href="{{ voice.url_video }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-hub btn-hub--on-accent hub-voice-card__cta"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+                Escuchar voz
+              </a>
+            {% endif %}
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Q&A Accordion -->
+      <div class="hub-qa-accordion">
+        {% for question in questions %}
+          <div class="hub-qa-item">
+            <div class="hub-qa-item__question-wrapper">
+              <div class="hub-qa-item__number">
+                {{ '%02d'|format(question.number ?: loop.index) }}
+              </div>
+
+              <div class="hub-qa-item__question">
+                <div class="hub-qa-item__question-text">{{ question.question|raw }}</div>
+                <svg class="hub-qa-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <div class="hub-qa-item__answer">
+              <div class="hub-qa-item__answer-text">
+                {{ question.response|raw }}
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <p>No hay preguntas disponibles para esta voz.</p>
+        {% endfor %}
+
+        {% if voice.read_time %}
+          <div class="hub-qa-item hub-qa-item--cta">
+            <div class="hub-qa-item__question-wrapper">
+              <div class="hub-qa-item__number hub-qa-item__number--plus">+</div>
+              <div class="hub-qa-item__question">
+                <p class="hub-qa-item__question-text">¿Quieres continuar la conversación?</p>
+                <svg class="hub-qa-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <div class="hub-qa-item__answer">
+              <div class="hub-qa-item__answer-cta">
+                <p class="hub-qa-item__answer-text">
+                  Te la transcribimos y aportamos en formato pdf. El tiempo estimado de lectura es {{ voice.read_time }}.
+                </p>
+
+                <a href="#" class="btn-hub btn-hub--primary hub-qa-item__download">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  Descargar
+                </a>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+    </div>
+  </section>
+</main>

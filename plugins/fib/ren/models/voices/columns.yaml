@@ -1,0 +1,20 @@
+columns:
+    id:
+        label: ID
+        type: number
+
+    voice:
+        label: Voz
+        type: text
+
+    title:
+        label: Título
+        type: text
+
+    company:
+        label: Empresa
+        type: number
+
+    updated_at:
+        label: Última act
+        type: datetime

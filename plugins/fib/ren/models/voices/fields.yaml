@@ -1,0 +1,65 @@
+fields:
+    voice:
+        label: Voz
+        span: auto
+        type: text
+
+    title:
+        label: Título
+        span: auto
+        type: text
+
+    company:
+        label: Empresa
+        nameFrom: name
+        descriptionFrom: name
+        span: auto
+        type: relation
+
+    url_video:
+        label: Url video
+        span: auto
+        type: text
+
+    slug:
+        label: Slug
+        span: auto
+        type: text
+
+    quote:
+        label: Cita
+        size: large
+        span: full
+        type: richeditor
+
+    intro_voice:
+        label: Intro voz
+        size: large
+        span: full
+        type: richeditor
+
+    intro_questions:
+        label: Intro preguntas
+        size: large
+        span: full
+        type: richeditor
+
+    top3:
+        label: Top 3
+        span: auto
+        type: checkbox
+
+    is_soon:
+        label: ¿Próximamente?
+        span: auto
+        type: checkbox
+
+    voice_foto:
+        label: Foto voz
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: full
+        type: fileupload

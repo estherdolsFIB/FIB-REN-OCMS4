@@ -1,0 +1,25 @@
+fields:
+    name:
+        label: Nombre
+        span: auto
+        type: text
+
+    profile_logo:
+        label: Logo
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: full
+        type: fileupload
+
+    white_logo:
+        label: Logo en blanco
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: full
+        type: fileupload

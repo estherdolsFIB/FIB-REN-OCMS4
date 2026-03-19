@@ -1,0 +1,10 @@
+name: Companies
+form: $/fib/ren/models/company/fields.yaml
+modelClass: fib\Ren\Models\Company
+defaultRedirect: fib/ren/companies
+create:
+    redirect: 'fib/ren/companies/update/:id'
+    redirectClose: fib/ren/companies
+update:
+    redirect: fib/ren/companies
+    redirectClose: fib/ren/companies

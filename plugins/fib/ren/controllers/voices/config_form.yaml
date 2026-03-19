@@ -1,0 +1,10 @@
+name: Voices
+form: $/fib/ren/models/voices/fields.yaml
+modelClass: fib\Ren\Models\Voice
+defaultRedirect: fib/ren/voices
+create:
+    redirect: 'fib/ren/voices/update/:id'
+    redirectClose: fib/ren/voices
+update:
+    redirect: fib/ren/voices
+    redirectClose: fib/ren/voices

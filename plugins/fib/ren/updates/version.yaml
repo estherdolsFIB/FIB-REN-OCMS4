@@ -3,3 +3,18 @@ v1.0.1:
 v1.0.2:
     - 'Created table fib_ren_static_texts'
     - builder_table_create_fib_ren_static_texts.php
+v1.0.3:
+    - 'Created table fib_ren_voices'
+    - builder_table_create_fib_ren_voices.php
+v1.0.4:
+    - 'Created table fib_ren_voices_questions'
+    - builder_table_create_fib_ren_voices_questions.php
+v1.0.5:
+    - 'Updated table fib_ren_voices_questions'
+    - builder_table_update_fib_ren_voices_questions.php
+v1.0.6:
+    - 'Created table fib_ren_companies'
+    - builder_table_create_fib_ren_companies.php
+v1.0.7:
+    - 'Updated table fib_ren_companies'
+    - builder_table_update_fib_ren_companies.php

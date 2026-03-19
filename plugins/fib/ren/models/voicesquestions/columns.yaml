@@ -1,0 +1,20 @@
+columns:
+    id:
+        label: ID
+        type: number
+
+    voice_id:
+        label: Voz
+        type: number
+
+    question:
+        label: Pregunta
+        type: text
+
+    number:
+        label: Número
+        type: number
+
+    updated_at:
+        label: Actualizado el
+        type: datetime

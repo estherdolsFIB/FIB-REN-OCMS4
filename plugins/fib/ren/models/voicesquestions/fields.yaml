@@ -1,0 +1,27 @@
+fields:
+    voice_id:
+        label: Voz circular
+        span: auto
+        type: number
+
+    number:
+        label: Num. pregunta
+        span: auto
+        type: number
+
+    question:
+        label: Pregunta
+        size: large
+        span: full
+        type: richeditor
+
+    response:
+        label: Respuesta
+        size: large
+        span: full
+        type: richeditor
+
+    is_download:
+        label: ¿Acceso descarga?
+        span: auto
+        type: checkbox

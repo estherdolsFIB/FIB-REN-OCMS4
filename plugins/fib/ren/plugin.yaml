@@ -11,6 +11,31 @@ navigation:
         icon: icon-pencil
         permissions:
             - fib.ren.access
+    voices:
+        label: 'Voces Circulares'
+        url: fib/ren/voices
+        icon: icon-bullhorn
+        permissions:
+            - fib.ren.access
+        sideMenu:
+            voices-list:
+                label: voices-list
+                url: fib/ren/voices
+                icon: icon-space-shuttle
+                permissions:
+                    - fib.ren.access
+            voices-questions:
+                label: 'Preguntas voces'
+                url: fib/ren/voicesquestions
+                icon: icon-star
+                permissions:
+                    - fib.ren.access
+    companies:
+        label: Empresas
+        url: fib/ren/companies
+        icon: icon-car
+        permissions:
+            - fib/ren/companies
 permissions:
     fib.ren.access:
         tab: ren
