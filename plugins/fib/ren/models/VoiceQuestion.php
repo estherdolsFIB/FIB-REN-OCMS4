@@ -1,4 +1,4 @@
-<?php namespace fib\Ren\Models;
+<?php namespace Fib\Ren\Models;
 
 use Model;
 

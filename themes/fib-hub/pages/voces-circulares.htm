@@ -6,19 +6,9 @@ meta_title = "Voces circulares - reN Balear Circular Hub"
 meta_description = "Una colección de testimonios que inspiran la transición circular"
 
 [viewBag]
-
 headerClass = ""
-==
-<?php
-use fib\Ren\Models\Voice;
-use fib\Ren\Models\StaticText;
 
-function onStart()
-{
-    $this['voices'] = Voice::orderBy('sort_order', 'asc')->get();
-
-}
-?>
+[hubVoiceLists]
 ==
 <!-- PAGE HEADER -->
 <section class="hub-page-header" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80');">

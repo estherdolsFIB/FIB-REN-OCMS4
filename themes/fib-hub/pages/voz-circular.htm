@@ -5,32 +5,8 @@ is_hidden = 0
 
 [viewBag]
 headerClass = ""
-==
-<?php
-use fib\Ren\Models\Voice;
-use fib\Ren\Models\VoiceQuestion;
 
-function onStart()
-{
-    $slug = $this->param('slug');
-
-    $voice = Voice::with('company')->where('slug', $slug)->first();
-
-    if (!$voice) {
-        return \Response::make($this->controller->run('404'), 404);
-    }
-
-    $questions = VoiceQuestion::where('voice_id', $voice->id)
-    ->orderBy('number', 'asc')
-    ->get();
-
-    $this['voice'] = $voice;
-    $this['questions'] = $questions;
-
-    $this->page->title = $voice->voice;
-    $this->page->meta_title = $voice->voice . ' - Voces circulares - reN Balear Circular Hub';
-}
-?>
+[hubVoiceDetails]
 ==
 <!-- BREADCRUMB -->
 <nav class="hub-breadcrumb">

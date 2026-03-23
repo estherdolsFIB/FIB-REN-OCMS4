@@ -28,6 +28,8 @@ class Plugin extends PluginBase
     {
         return [
             \Fib\Ren\Components\StaticTexts::class => 'hubStaticTexts',
+            \Fib\Ren\Components\VoiceDetails::class => 'hubVoiceDetails',
+            \Fib\Ren\Components\VoiceLists::class => 'hubVoiceLists',
         ];
     }
 
