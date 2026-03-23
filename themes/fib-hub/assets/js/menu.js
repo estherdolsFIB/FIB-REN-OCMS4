@@ -126,41 +126,20 @@ function closeAllDropdowns(nav) {
 
 /**
  * Sticky header scroll behavior
- * When scrolling down, adds .is-scrolled to change transparent header to white
- * Also swaps logo from negative (white) to positive (color) version
+ * On --negative headers (home): adds .is-scrolled to transition to --primary.
+ * Logo stays negative (white) in both states since --primary is also dark.
  */
 function initStickyHeader() {
-  const header = document.querySelector('.hub-header');
+  const header = document.querySelector('.hub-header--negative');
   if (!header) return;
 
-  const isNegativeHeader = header.classList.contains('hub-header--negative');
-  const logoImgs = header.querySelectorAll('.hub-header__logo-img');
-
-  // Store original logo srcs for negative header (swap neg ↔ pos on scroll)
-  const logoData = isNegativeHeader
-    ? Array.from(logoImgs).map((img) => ({
-        el: img,
-        negSrc: img.src,
-        posSrc: img.src.replace('_neg.svg', '_pos.svg').replace('logo_neg.svg', 'logo_pos.svg'),
-      }))
-    : [];
-
   function handleScroll() {
-    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-
-    if (currentScroll > SCROLL_THRESHOLD) {
-      header.classList.add('is-scrolled');
-      logoData.forEach((d) => { d.el.src = d.posSrc; });
-    } else {
-      header.classList.remove('is-scrolled');
-      logoData.forEach((d) => { d.el.src = d.negSrc; });
-    }
+    const scrolled = (window.pageYOffset || document.documentElement.scrollTop) > SCROLL_THRESHOLD;
+    header.classList.toggle('is-scrolled', scrolled);
   }
 
   window.addEventListener('scroll', handleScroll, { passive: true });
-
-  // Check initial state
-  handleScroll();
+  handleScroll(); // estado inicial
 }
 
 /**

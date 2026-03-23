@@ -1,5 +1,5 @@
 [viewBag]
-headerClass = ""
+headerClass = "hub-header--primary"
 
 [sitePicker]
 [hubStaticTexts]
@@ -21,7 +21,7 @@ headerClass = ""
 </head>
 
 <body>
-    {% partial 'site/header' headerClass=this.page.viewBag.headerClass %}
+    {% partial 'site/header' headerClass=(this.page.viewBag.headerClass ?: 'hub-header--primary') %}
 
     {% page %}
 
