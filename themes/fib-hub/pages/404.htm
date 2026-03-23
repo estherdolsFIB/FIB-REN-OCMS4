@@ -1,0 +1,88 @@
+title = 404
+url = "/404"
+layout = "default"
+
+[viewBag]
+headerClass = ""
+localeUrl[ca] = "/404"
+localeUrl[en] = "/404"
+==
+
+    <main class="hub-404">
+
+      <div class="hub-container">
+        <div class="hub-404__inner">
+
+          <!-- Visual: 404 con ciclo roto como "0" -->
+          <div class="hub-404__visual">
+
+            <div class="hub-404__numeral" aria-label="Error 404">
+              <span class="hub-404__digit">4</span>
+
+              <div class="hub-404__cycle">
+                <svg class="hub-404__cycle-svg"
+                     viewBox="0 0 200 200"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true">
+                  <!-- Anillo base difuminado -->
+                  <circle cx="100" cy="100" r="85"
+                          stroke="rgba(196,214,0,0.07)"
+                          stroke-width="12" />
+                  <!-- Arco principal — ciclo roto (~270° visible) -->
+                  <circle cx="100" cy="100" r="85"
+                          stroke="#C4D600"
+                          stroke-width="12"
+                          stroke-dasharray="400 134"
+                          stroke-linecap="round" />
+                  <!-- Tramo de la brecha (muy sutil) -->
+                  <circle cx="100" cy="100" r="85"
+                          stroke="rgba(196,214,0,0.15)"
+                          stroke-width="4"
+                          stroke-dasharray="128 406"
+                          stroke-dashoffset="-402"
+                          stroke-linecap="round" />
+                  <!-- Punto central -->
+                  <circle cx="100" cy="100" r="5"
+                          fill="rgba(196,214,0,0.45)" />
+                  <!-- Extremo inicial del arco -->
+                  <circle cx="100" cy="15" r="6"
+                          fill="#C4D600" />
+                  <!-- Extremo final del arco (roto) -->
+                  <circle cx="185" cy="100" r="6"
+                          fill="rgba(196,214,0,0.25)" />
+                </svg>
+                <!-- El "0" fantasma dentro del círculo -->
+                <span class="hub-404__cycle-zero" aria-hidden="true">0</span>
+              </div>
+
+              <span class="hub-404__digit">4</span>
+            </div>
+
+            <p class="hub-404__error-tag">Error 404</p>
+
+          </div>
+
+          <!-- Copy -->
+          <div class="hub-404__copy">
+
+            <h1 class="hub-404__title">
+              Este recurso ha<br />salido <em>del ciclo</em>
+            </h1>
+
+            <p class="hub-404__text">
+              La página que buscas no existe, ha sido movida o ya no forma parte del ecosistema. Pero en la economía circular nada se pierde del todo — el ciclo continúa desde aquí.
+            </p>
+
+            <div class="hub-404__actions">
+              <a href="./index.html" class="btn-hub btn-hub--accent btn-hub--large">
+                Volver al inicio
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </main>
