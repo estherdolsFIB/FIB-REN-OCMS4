@@ -6,6 +6,7 @@ meta_title = "Voces circulares - reN Balear Circular Hub"
 meta_description = "Una colección de testimonios que inspiran la transición circular"
 
 [viewBag]
+
 headerClass = ""
 ==
 <?php
@@ -16,15 +17,6 @@ function onStart()
 {
     $this['voices'] = Voice::orderBy('sort_order', 'asc')->get();
 
-    $texts = StaticText::whereIn('key', [
-        'voces_circulares_page_title',
-        'voces_circulares_intro_title',
-        'voces_circulares_intro_text'
-    ])->pluck('content', 'key');
-
-    $this['pageTitleText'] = $texts['voces_circulares_page_title'] ?? 'Voces circulares';
-    $this['introTitleText'] = $texts['voces_circulares_intro_title'] ?? 'Una colección de testimonios que inspiran la transición circular';
-    $this['introBodyText'] = $texts['voces_circulares_intro_text'] ?? '';
 }
 ?>
 ==
@@ -32,7 +24,13 @@ function onStart()
 <section class="hub-page-header" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80');">
   <div class="hub-container">
     <div class="hub-page-header__inner">
-      <h1 class="hub-page-header__title">{{ pageTitleText|raw }}</h1>
+      <h1 class="hub-page-header__title">
+        {% for text in texts %}
+            {% if text.key == 'accion_lema_title' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+      </h1>
     </div>
   </div>
 </section>
@@ -60,12 +58,20 @@ function onStart()
   <section class="hub-section">
     <div class="hub-container">
       <div class="text-display text-display--l text-primary">
-  {{ introTitleText|raw }}
-</div>
+       {% for text in texts %}
+            {% if text.key == 'voces_circulares_intro_title' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+      </div>
 
-<div class="text-body text-body--m">
-  {{ introBodyText|raw }}
-</div>
+      <div class="text-body text-body--m">
+        {% for text in texts %}
+            {% if text.key == 'voces_circulares_intro_text' %}
+                {{ text.content|raw }}
+            {% endif %}
+        {% endfor %}
+      </div>
 
       <div class="hub-cards-grid hub-cards-grid--3-cols">
         {% for voice in voices %}
