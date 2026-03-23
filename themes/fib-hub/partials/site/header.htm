@@ -73,7 +73,7 @@
       
       <!-- Acción -->
       <div class="hub-header__nav-item">
-        <a href="#accion" class="hub-header__link hub-header__link--has-sub">Acción</a>
+        <a href="#accion" class="hub-header__link hub-header__link--has-sub {{ this.page.id in ['voces-circulares', 'voz-circular'] ? 'hub-header__link--active' }}">Acción</a>
         <!-- Dropdown: 2 columnas (Principal + Destacado) -->
         <div class="hub-dropdown">
           <div class="hub-dropdown__inner hub-dropdown__inner--with-featured">
@@ -102,7 +102,7 @@
                 </ul>  
                 <ul class="hub-dropdown__items">
                   <li class="hub-dropdown__item">
-                    <a href="#" class="hub-dropdown__item-link">
+                    <a href="{{ 'voces-circulares'|page }}" class="hub-dropdown__item-link">
                       <p class="hub-dropdown__item-title">{{'Voces circulares'|_}}</p>
                       <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
                     </a>
