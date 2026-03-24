@@ -36,6 +36,31 @@ navigation:
         icon: icon-car
         permissions:
             - fib/ren/companies
+    pildoraslist:
+        label: Píldoras
+        url: /fib/ren/rencases
+        icon: icon-bolt
+        permissions:
+            - fib.ren.access
+        sideMenu:
+            apas:
+                label: Apas
+                url: /fib/ren/apas
+                icon: icon-smile-o
+                permissions:
+                    - fib.ren.access
+            axes:
+                label: Ejes
+                url: /fib/ren/axes
+                icon: icon-stethoscope
+                permissions:
+                    - fib.ren.access
+            cases:
+                label: Píldoras
+                url: /fib/ren/rencases
+                icon: icon-thumb-tack
+                permissions:
+                    - fib.ren.access
 permissions:
     fib.ren.access:
         tab: ren

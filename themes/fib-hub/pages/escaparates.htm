@@ -1,0 +1,175 @@
+title = "Escaparates"
+url = "/accion/escaparates"
+layout = "default"
+is_hidden = 0
+meta_title = "Escaparates - reN Balear Circular Hub"
+meta_description = "Conoce iniciativas circulares activas en las islas"
+
+[viewBag]
+headerClass = ""
+
+[hubStaticTexts]
+[hubEscaparateCasesList]
+==
+<!-- PAGE HEADER -->
+<section class="hub-page-header" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80');">
+  <div class="hub-container">
+    <div class="hub-page-header__inner">
+      <h1 class="hub-page-header__title">
+        {% for text in texts %}
+          {% if text.key == 'accion_lema_title' %}
+            {{ text.content|raw }}
+          {% endif %}
+        {% endfor %}
+      </h1>
+    </div>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<nav class="hub-breadcrumb">
+  <div class="hub-container hub-breadcrumb__inner">
+    <ul class="hub-breadcrumb__list">
+      <li class="hub-breadcrumb__item">
+        <a href="/" class="hub-breadcrumb__link">Inicio</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <a href="#" class="hub-breadcrumb__link">Recursos</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <span class="hub-breadcrumb__current">Escaparates</span>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section class="hub-section">
+    <div class="hub-container">
+      <h2 class="text-display text-display--l text-primary">
+        {% for text in texts %}
+          {% if text.key == 'ren_escaparate_title' %}
+            {{ text.content|raw }}
+          {% endif %}
+        {% endfor %}
+      </h2>
+
+      <div class="rich-text text-body">
+        
+        {% for text in texts %}
+          {% if text.key == 'ren_escaparate_content' %}
+            {{ text.content|raw }}
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="hub-filter-bar">
+
+        <!-- Ámbitos prioritarios de acción -->
+        <div class="hub-filter-bar__group">
+          <p class="hub-filter-bar__label">Ámbitos prioritarios de acción</p>
+          <div class="hub-filter-bar__pills">
+            
+
+            {% for apa in apas %}
+  <a href="javascript:;"
+     class="hub-filter-pill hub-filter-pill--apa"
+     data-id="{{ apa.id }}">
+    {{ apa.description|striptags }}
+  </a>
+{% endfor %}
+          </div>
+        </div>
+
+        <!-- Ejes estratégicos -->
+        <div class="hub-filter-bar__group">
+          <p class="hub-filter-bar__label">Ejes estratégicos</p>
+          <div class="hub-filter-bar__pills">
+            
+
+            {% for axis in axes %}
+  <a href="javascript:;"
+     class="hub-filter-pill hub-filter-pill--eje"
+     data-id="{{ axis.id }}">
+    {{ axis.description|striptags }}
+  </a>
+{% endfor %}
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="escaparateCasesWrapper">
+  <div class="hub-cards-grid">
+        {% for item in cases %}
+          <article class="hub-card">
+            {% if item.photo %}
+              <div class="hub-card__image" style="background-image: url('{{ item.photo.path }}');"></div>
+            {% endif %}
+
+            <div class="hub-card__content">
+              <h3 class="hub-card__title">
+                {% if item.company %}
+                  {{ item.company.name }}
+                {% else %}
+                  {{ item.title|striptags }}
+                {% endif %}
+              </h3>
+
+              <div class="hub-card__tags">
+                {% for apa in item.apas %}
+                  <span class="hub-card__tag">{{ apa.description|striptags }}</span>
+                {% endfor %}
+
+                {% for axis in item.axes %}
+                  <span class="hub-card__tag hub-card__tag--eje">{{ axis.description|striptags }}</span>
+                {% endfor %}
+              </div>
+
+              <p class="hub-card__subtitle">
+                {{ item.title|striptags }}
+              </p>
+
+              <a href="#" class="hub-card__link">Descubrir</a>
+            </div>
+          </article>
+        {% else %}
+          <p>No hay escaparates disponibles.</p>
+        {% endfor %}
+      </div>
+
+      {% if cases.lastPage > 1 %}
+        <nav class="hub-pagination" aria-label="Paginación">
+          {% if cases.currentPage > 1 %}
+            <a href="?page={{ cases.currentPage - 1 }}" class="hub-pagination__button" aria-label="Página anterior">«</a>
+          {% else %}
+            <button class="hub-pagination__button" disabled aria-label="Página anterior">«</button>
+          {% endif %}
+
+          {% for pageNumber in 1..cases.lastPage %}
+            {% if pageNumber == cases.currentPage %}
+              <a href="?page={{ pageNumber }}" class="hub-pagination__page hub-pagination__page--active" aria-current="page">
+                {{ pageNumber }}
+              </a>
+            {% else %}
+              <a href="?page={{ pageNumber }}" class="hub-pagination__page">
+                {{ pageNumber }}
+              </a>
+            {% endif %}
+          {% endfor %}
+
+          {% if cases.currentPage < cases.lastPage %}
+            <a href="?page={{ cases.currentPage + 1 }}" class="hub-pagination__button" aria-label="Página siguiente">»</a>
+          {% else %}
+            <button class="hub-pagination__button" disabled aria-label="Página siguiente">»</button>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </div>
+    </div>
+  </section>
+</main>

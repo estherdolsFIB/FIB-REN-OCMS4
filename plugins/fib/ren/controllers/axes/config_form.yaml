@@ -1,0 +1,10 @@
+name: Ejes
+form: ~/plugins/fib/ren/models/axis/fields.yaml
+modelClass: Fib\Ren\Models\Axis
+defaultRedirect: fib/ren/axes
+create:
+    redirect: 'fib/ren/axes/update/:id'
+    redirectClose: fib/ren/axes
+update:
+    redirect: fib/ren/axes
+    redirectClose: fib/ren/axes

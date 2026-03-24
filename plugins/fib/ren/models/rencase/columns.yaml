@@ -1,0 +1,18 @@
+columns:
+    id:
+        label: id
+        type: number
+
+    title:
+        label: Título
+        type: text
+
+    company_id:
+        label: Empresa
+        type: number
+        select: name
+        relation: company
+
+    is_frontpage:
+        label: 'Top 3 destacado'
+        type: switch

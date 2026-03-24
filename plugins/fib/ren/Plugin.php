@@ -30,6 +30,9 @@ class Plugin extends PluginBase
             \Fib\Ren\Components\StaticTexts::class => 'hubStaticTexts',
             \Fib\Ren\Components\VoiceDetails::class => 'hubVoiceDetails',
             \Fib\Ren\Components\VoiceLists::class => 'hubVoiceLists',
+            \Fib\Ren\Components\Apas::class => 'hubApas',
+            \Fib\Ren\Components\Axes::class => 'hubAxes',
+            \Fib\Ren\Components\EscaparateCasesList::class => 'hubEscaparateCasesList',
         ];
     }
 

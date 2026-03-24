@@ -1,0 +1,10 @@
+name: RenCases
+form: $/fib/ren/models/rencase/fields.yaml
+modelClass: fib\Ren\Models\RenCase
+defaultRedirect: fib/ren/rencases
+create:
+    redirect: 'fib/ren/rencases/update/:id'
+    redirectClose: fib/ren/rencases
+update:
+    redirect: fib/ren/rencases
+    redirectClose: fib/ren/rencases

@@ -1,0 +1,5 @@
+fields:
+    description:
+        label: Descripción
+        span: full
+        type: text

@@ -1,0 +1,10 @@
+name: APAs
+form: ~/plugins/fib/ren/models/apa/fields.yaml
+modelClass: Fib\Ren\Models\Apa
+defaultRedirect: fib/ren/apas
+create:
+    redirect: 'fib/ren/apas/update/:id'
+    redirectClose: fib/ren/apas
+update:
+    redirect: fib/ren/apas
+    redirectClose: fib/ren/apas

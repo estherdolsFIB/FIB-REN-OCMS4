@@ -1,0 +1,146 @@
+fields:
+    statement:
+        label: Statement
+        size: small
+        span: full
+        type: richeditor
+
+    title:
+        label: Título
+        size: small
+        span: auto
+        type: richeditor
+
+    slug:
+        label: Slug
+        span: auto
+        type: text
+
+    phrase:
+        label: Frase
+        size: small
+        span: full
+        type: richeditor
+
+    company:
+        label: Empresa
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+
+    company_desc:
+        label: Descripción empresa
+        size: small
+        span: auto
+        type: richeditor
+
+    challenges:
+        label: Retos
+        size: large
+        span: full
+        type: richeditor
+
+    solutions:
+        label: Soluciones
+        size: large
+        span: full
+        type: richeditor
+
+    results:
+        label: Resultados
+        size: large
+        span: full
+        type: richeditor
+
+    is_frontpage:
+        label: 'Top 3 destacado'
+        span: left
+        type: checkbox
+
+    url1:
+        label: 'Enlace relacionado 1'
+        span: left
+        type: text
+
+    url2:
+        label: 'Enlace relacionado 2'
+        span: left
+        type: text
+
+    url3:
+        label: 'Enlace relacionado 3'
+        span: left
+        type: text
+
+    photo:
+        label: Foto
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+
+    case_url:
+        label: 'Case url'
+        span: full
+        type: text
+
+    apas:
+        label: APAs
+        nameFrom: description
+        span: auto
+        type: relation
+
+    axes:
+        label: Ejes
+        nameFrom: description
+        span: auto
+        type: relation
+
+    fileupload1:
+        label: 'Foto slider 1'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+
+    fileupload2:
+        label: 'Foto slider 2'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+
+    fileupload3:
+        label: 'Foto slider 3'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+
+    fileupload4:
+        label: 'Foto slider 4'
+        mode: image
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: fileupload
+
+    template:
+        label: Template
+        span: auto
+        type: number

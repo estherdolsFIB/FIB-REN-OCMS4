@@ -1,0 +1,13 @@
+fields:
+    description:
+        label: Descripción
+        span: full
+        type: text
+
+    icon:
+        label: Icono
+        type: fileupload
+        mode: image
+        span: full
+        imageWidth: 120
+        imageHeight: 120

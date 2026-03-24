@@ -1,0 +1,12 @@
+columns:
+    id:
+        label: id
+        type: number
+
+    description:
+        label: Contenido
+        type: text
+
+    icon:
+        label: Icono
+        type: image
