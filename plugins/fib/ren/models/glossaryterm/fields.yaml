@@ -1,0 +1,14 @@
+fields:
+    term:
+        label: Término
+        span: full
+        type: text
+    definition:
+        label: Definición
+        size: large
+        span: full
+        type: richeditor
+    is_published:
+        label: 'Is published'
+        span: auto
+        type: checkbox
