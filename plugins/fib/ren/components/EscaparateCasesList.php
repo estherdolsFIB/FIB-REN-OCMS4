@@ -36,11 +36,26 @@ class EscaparateCasesList extends ComponentBase
 
     public function onChangeFilters()
     {
-        $apas_list = post('apas_list') ? explode(',', post('apas_list')) : [];
-        $axes_list = post('axes_list') ? explode(',', post('axes_list')) : [];
+        $checked = post('checked');
+        $page = post('page', 1);
+
+        $apas_list = [];
+        $axes_list = [];
+
+        if ($checked) {
+            $parts = explode('///', $checked);
+
+            if (!empty($parts[0])) {
+                $apas_list = array_filter(explode(',', $parts[0]));
+            }
+
+            if (!empty($parts[1])) {
+                $axes_list = array_filter(explode(',', $parts[1]));
+            }
+        }
 
         $query = RenCase::with(['company', 'apas', 'axes', 'photo'])
-            ->whereNotNull('id');
+            ->orderBy('id', 'desc');
 
         if (count($apas_list)) {
             $query->whereHas('apas', function ($q) use ($apas_list) {
@@ -54,8 +69,12 @@ class EscaparateCasesList extends ComponentBase
             });
         }
 
-        $cases = $query->orderBy('id', 'desc')->paginate(9);
+        $cases = $query->paginate(9, $page);
 
         $this->page['cases'] = $cases;
+
+        return [
+            '#js-content' => $this->renderPartial('EscaparateCasesList/list')
+        ];
     }
 }

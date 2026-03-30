@@ -1,0 +1,54 @@
+<div class="hub-cards-grid">
+  {% for item in cases %}
+    <article class="hub-card">
+      {% if item.photo %}
+        <div class="hub-card__image" style="background-image: url('{{ item.photo.path }}');"></div>
+      {% endif %}
+
+      <div class="hub-card__content">
+        <h3 class="hub-card__title">
+          {% if item.company %}
+            {{ item.company.name }}
+          {% else %}
+            {{ item.title|striptags }}
+          {% endif %}
+        </h3>
+
+        <div class="hub-card__tags">
+          {% for apa in item.apas %}
+            <span class="hub-card__tag">{{ apa.description|striptags }}</span>
+          {% endfor %}
+          {% for axis in item.axes %}
+            <span class="hub-card__tag hub-card__tag--eje">{{ axis.description|striptags }}</span>
+          {% endfor %}
+        </div>
+
+        <p class="hub-card__subtitle">{{ item.title|striptags }}</p>
+
+        <a href="#" class="hub-card__link">Descubrir</a>
+      </div>
+    </article>
+  {% else %}
+    <p>No hay escaparates disponibles.</p>
+  {% endfor %}
+</div>
+
+{% if cases.lastPage > 1 %}
+  <nav class="hub-pagination" aria-label="Paginación">
+    {% if cases.currentPage > 1 %}
+      <a href="javascript:;" class="hub-pagination__button js-esc-page" data-page="{{ cases.currentPage - 1 }}">«</a>
+    {% else %}
+      <button class="hub-pagination__button" disabled>«</button>
+    {% endif %}
+
+    {% for pageNumber in 1..cases.lastPage %}
+      <a href="javascript:;" class="hub-pagination__page js-esc-page {{ cases.currentPage == pageNumber ? 'hub-pagination__page--active' : '' }}" data-page="{{ pageNumber }}">{{ pageNumber }}</a>
+    {% endfor %}
+
+    {% if cases.currentPage < cases.lastPage %}
+      <a href="javascript:;" class="hub-pagination__button js-esc-page" data-page="{{ cases.currentPage + 1 }}">»</a>
+    {% else %}
+      <button class="hub-pagination__button" disabled>»</button>
+    {% endif %}
+  </nav>
+{% endif %}
