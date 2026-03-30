@@ -1,0 +1,122 @@
+title = "Gobernanza en red"
+url = "/abece/gobernanza-en-red"
+layout = "default"
+is_hidden = 0
+meta_title = "Gobernanza en red — reN Balear Circular Hub"
+meta_description = "La gobernanza en red como motor del tránsito circular en Balears."
+
+[viewBag]
+headerClass = "hub-header--negative"
+localeUrl[ca] = "/abece/governanca-en-xarxa"
+localeUrl[en] = "/abece/network-governance"
+localeTitle[ca] = "Governança en xarxa"
+localeTitle[en] = "Network governance"
+==
+<!-- PAGE HEADER -->
+<section class="hub-page-header" style="background-image: url('{{ 'assets/images/headers/abc.jpg'|theme }}');">
+  <div class="hub-container">
+    <div class="hub-page-header__inner">
+      <h1 class="hub-page-header__title">
+        {% for text in texts %}{% if text.key == 'abece_lema_title' %}{{ text.content|raw }}{% endif %}{% endfor %}
+      </h1>
+    </div>
+</section>
+
+<!-- BREADCRUMB -->
+<nav class="hub-breadcrumb">
+  <div class="hub-container hub-breadcrumb__inner">
+    <ul class="hub-breadcrumb__list">
+      <li class="hub-breadcrumb__item">
+        <a href="/" class="hub-breadcrumb__link">Inicio</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <a href="#" class="hub-breadcrumb__link">Abecé</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <span class="hub-breadcrumb__current">{% for text in texts %}{% if text.key == 'abece_s3_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</span>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- Intro -->
+  <div class="hub-section hub-section--compact" style="padding-bottom: var(--space-m)">
+    <div class="hub-container hub-container--narrow">
+      <h2 class="text-display text-display--l text-primary">{% for text in texts %}{% if text.key == 'abece_s3_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h2>
+    </div>
+  </div>
+
+  <!-- Circular map: 4 paneles interactivos en ruta circular -->
+  <div class="hub-circular-map hub-container">
+
+    <!-- Panel 01 — activo por defecto -->
+    <div class="hub-circular-map__panel hub-circular-map__panel--active" data-panel="1">
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/gobernanza-01.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__overlay"></div>
+      <div class="hub-circular-map__content">
+        <span class="hub-circular-map__number">01</span>
+        <h3 class="hub-circular-map__heading">{% for text in texts %}{% if text.key == 'abece_s3_sec1_title' %}{{ text.content|raw }}{% endif %}{% endfor %}</h3>
+        <div class="hub-circular-map__text">{% for text in texts %}{% if text.key == 'abece_s3_sec1_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}</div>
+      </div>
+      <button class="hub-circular-map__next" data-next="2" aria-label="Siguiente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Panel 02 -->
+    <div class="hub-circular-map__panel" data-panel="2">
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/gobernanza-02.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__overlay"></div>
+      <div class="hub-circular-map__content">
+        <span class="hub-circular-map__number">02</span>
+        <h3 class="hub-circular-map__heading">{% for text in texts %}{% if text.key == 'abece_s3_sec2_title' %}{{ text.content|raw }}{% endif %}{% endfor %}</h3>
+        <div class="hub-circular-map__text">{% for text in texts %}{% if text.key == 'abece_s3_sec2_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}</div>
+      </div>
+      <button class="hub-circular-map__next" data-next="3" aria-label="Siguiente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 13l7 7 7-7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Panel 03 -->
+    <div class="hub-circular-map__panel" data-panel="3">
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/gobernanza-03.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__overlay"></div>
+      <div class="hub-circular-map__content">
+        <span class="hub-circular-map__number">03</span>
+        <h3 class="hub-circular-map__heading">{% for text in texts %}{% if text.key == 'abece_s3_sec3_title' %}{{ text.content|raw }}{% endif %}{% endfor %}</h3>
+        <div class="hub-circular-map__text">{% for text in texts %}{% if text.key == 'abece_s3_sec3_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}</div>
+      </div>
+      <button class="hub-circular-map__next" data-next="4" aria-label="Siguiente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M11 19l-7-7 7-7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Panel 04 — fin de ciclo, sin flecha -->
+    <div class="hub-circular-map__panel" data-panel="4">
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/gobernanza-04.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__overlay"></div>
+      <div class="hub-circular-map__content">
+        <span class="hub-circular-map__number">04</span>
+        <h3 class="hub-circular-map__heading">{% for text in texts %}{% if text.key == 'abece_s3_sec4_title' %}{{ text.content|raw }}{% endif %}{% endfor %}</h3>
+        <div class="hub-circular-map__text">{% for text in texts %}{% if text.key == 'abece_s3_sec4_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}</div>
+      </div>
+    </div>
+
+  </div><!-- /hub-circular-map -->
+
+  <!-- Quote -->
+  <div class="hub-quote hub-quote--inline hub-container">
+    <p class="hub-quote__content">{% for text in texts %}{% if text.key == 'abece_s3_cita' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
+  </div>
+
+</main>

@@ -50,7 +50,7 @@ localeMeta_description[en] = "The circular economy is a path to progress capable
   <!-- Intro -->
   <div class="hub-section hub-section--compact" style="padding-bottom: var(--space-m)">
     <div class="hub-container hub-container--narrow">
-      <h2 class="text-display text-display--l text-primary">Sistema turístico · la gran baza a jugar</h2>
+      <h2 class="text-display text-display--l text-primary">{% for text in texts %}{% if text.key == 'abece_s2_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h2>
     </div>
   </div>
 
@@ -60,12 +60,12 @@ localeMeta_description[en] = "The circular economy is a path to progress capable
 
     <!-- Panel 01 — activo por defecto -->
     <div class="hub-circular-map__panel hub-circular-map__panel--active" data-panel="1">
-      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/economia-circular-01.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/sistema-turistico-01.jpg'|theme }}');"></div>
       <div class="hub-circular-map__overlay"></div>
       <div class="hub-circular-map__content">
         <span class="hub-circular-map__number">01</span>
-        <h3 class="hub-circular-map__heading"><p>La economía circular exige sistema </p></h3>
-        <div class="hub-circular-map__text"><p>La economía circular es sistémica por definición. No avanza cuando se aplica solo a sectores o actividades entendidos de manera estrecha, sino cuando actúa sobre flujos, interdependencias y relaciones entre recursos, actores, reglas, entornos y actividades diversas que se condicionan mutuamente y pueden reorganizar la producción y el consumo en clave circular. Por esto, dar curso al tránsito circular exige actuar sobre un sistema.</p></div>
+        <h3 class="hub-circular-map__heading">{% for text in texts %}{% if text.key == 'abece_s2_sec1_title' %}{{ text.content|raw }}{% endif %}{% endfor %}</h3>
+        <div class="hub-circular-map__text">{% for text in texts %}{% if text.key == 'abece_s2_sec1_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}</div>
       </div>
       <!-- Flecha derecha → panel 02 -->
       <button class="hub-circular-map__next" data-next="2" aria-label="Siguiente: Mucho más que una respuesta ambiental">
@@ -77,12 +77,12 @@ localeMeta_description[en] = "The circular economy is a path to progress capable
 
     <!-- Panel 02 — sólo foto -->
     <div class="hub-circular-map__panel" data-panel="2">
-      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/economia-circular-02.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/sistema-turistico-02.jpg'|theme }}');"></div>
       <div class="hub-circular-map__overlay"></div>
       <div class="hub-circular-map__content">
         <span class="hub-circular-map__number">02</span>
-        <h3 class="hub-circular-map__heading"><p>En Balears, este sistema existe</p></h3>
-        <div class="hub-circular-map__text"><p>El amplio abanico de activos, capacidades, recursos naturales y culturales, instituciones, políticas y dinámicas sociales que, con el paso del tiempo, se han aglutinado en torno al hecho turístico, han conformado un sistema que, pese a su fragmentación y falta de integración, admite múltiples posibilidades a la hora de orquestarse a favor del tránsito circular. Se trata de un entramado de activos y capacidades altamente interrelacionado, flexible y adaptable.</p></div>
+        <h3 class="hub-circular-map__heading">{% for text in texts %}{% if text.key == 'abece_s2_sec2_title' %}{{ text.content|raw }}{% endif %}{% endfor %}</h3>
+        <div class="hub-circular-map__text">{% for text in texts %}{% if text.key == 'abece_s2_sec2_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}</div>
       </div>
       <!-- Flecha abajo ↓ panel 03 -->
       <button class="hub-circular-map__next" data-next="3" aria-label="Siguiente: En Balears, una vía de progreso">
@@ -94,12 +94,12 @@ localeMeta_description[en] = "The circular economy is a path to progress capable
 
     <!-- Panel 03 — sólo foto -->
     <div class="hub-circular-map__panel" data-panel="3">
-      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/economia-circular-03.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/sistema-turistico-03.jpg'|theme }}');"></div>
       <div class="hub-circular-map__overlay"></div>
       <div class="hub-circular-map__content">
         <span class="hub-circular-map__number">03</span>
-        <h3 class="hub-circular-map__heading"><p>La gran baza a jugar</p></h3>
-        <div class="hub-circular-map__text"><p>La fuerza de este sistema no deriva solo del peso de la actividad turística, sino del hecho de que integra e interrelaciona buena parte de los recursos, actividades y servicios donde la circularidad se juega de manera efectiva. En él confluyen el suministro y tratamiento de materiales y recursos, la cadena de valor turística y los servicios de apoyo indispensables para sostenerla, todo ello en interacción continua con la sociedad y el medio ambiente. Por esto, concentra al mismo tiempo muchos de los retos y muchas de las soluciones que asociamos al futuro de Balears.</p></div>
+        <h3 class="hub-circular-map__heading">{% for text in texts %}{% if text.key == 'abece_s2_sec3_title' %}{{ text.content|raw }}{% endif %}{% endfor %}</h3>
+        <div class="hub-circular-map__text">{% for text in texts %}{% if text.key == 'abece_s2_sec3_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}</div>
       </div>
       <!-- Flecha izquierda ← panel 04 -->
       <button class="hub-circular-map__next" data-next="4" aria-label="Siguiente: Un tránsito de naturaleza sistémica">
@@ -111,12 +111,12 @@ localeMeta_description[en] = "The circular economy is a path to progress capable
 
     <!-- Panel 04 — fin de ciclo, sin flecha -->
     <div class="hub-circular-map__panel" data-panel="4">
-      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/economia-circular-04.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/sistema-turistico-04.jpg'|theme }}');"></div>
       <div class="hub-circular-map__overlay"></div>
       <div class="hub-circular-map__content">
         <span class="hub-circular-map__number">04</span>
-        <h3 class="hub-circular-map__heading"><p>Una apuesta de desarrollo regional</p></h3>
-        <div class="hub-circular-map__text"><p>Esta es nuestra apuesta: transitar hacia un sistema turístico circular. No solo en clave circular, sino como vector de desarrollo regional. Orientar el sistema turístico hacia la circularidad permite fortalecer las relaciones a lo largo de la cadena de valor turística —a través de ganancias de productividad, rentabilidad y ventaja competitiva— y vehicular al mismo tiempo aspiraciones más altas de progreso y bienestar dentro de los límites ecológicos y culturales del archipiélago.</p></div>
+        <h3 class="hub-circular-map__heading">{% for text in texts %}{% if text.key == 'abece_s2_sec4_title' %}{{ text.content|raw }}{% endif %}{% endfor %}</h3>
+        <div class="hub-circular-map__text">{% for text in texts %}{% if text.key == 'abece_s2_sec4_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}</div>
       </div>
     </div>
 
@@ -124,7 +124,7 @@ localeMeta_description[en] = "The circular economy is a path to progress capable
 
   <!-- Quote -->
   <div class="hub-quote hub-quote--inline hub-container">
-    <p class="hub-quote__content">En Balears, la gran baza a jugar es transitar hacia un sistema turístico circular: no como una respuesta sectorial, sino como la vía para reconectar crecimiento, progreso y bienestar.</p>
+    <p class="hub-quote__content">{% for text in texts %}{% if text.key == 'abece_s2_cita' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
   </div>
 
 </main>

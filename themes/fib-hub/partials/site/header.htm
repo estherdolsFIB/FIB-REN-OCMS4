@@ -28,28 +28,28 @@
                 <ul class="hub-dropdown__items hub-dropdown__items">
                   <li class="hub-dropdown__item">
                     <a href="{{ 'economia-circular'|page }}" class="hub-dropdown__item-link">
-                      <p class="hub-dropdown__item-title">{{'Economía circular ¿por qué es una vía de progreso?'|_}}</p>
-                      <p class="hub-dropdown__item-desc">La economía circular abre la puerta a una nueva forma de generar prosperidad.</p>
+                      <p class="hub-dropdown__item-title">{% for text in texts %}{% if text.key == 'abece_s1_title' %}{{ text.content|striptags|raw }}{% endif %}{% endfor %}</p>
+                      <p class="hub-dropdown__item-desc">{% for text in texts %}{% if text.key == 'abece_s1_menu' %}{{ text.content|striptags|raw }}{% endif %}{% endfor %}</p>
                     </a>
                   </li>
                   <li class="hub-dropdown__item">
-                    <a href="#" class="hub-dropdown__item-link">
-                      <p class="hub-dropdown__item-title">{{'Sistema turístico circular ¿en qué consiste la gran apuesta?'|_}}</p>
-                      <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur.</p>
+                    <a href="{{ 'sistema-turistico'|page }}" class="hub-dropdown__item-link">
+                      <p class="hub-dropdown__item-title">{% for text in texts %}{% if text.key == 'abece_s2_title' %}{{ text.content|striptags|raw }}{% endif %}{% endfor %}</p>
+                      <p class="hub-dropdown__item-desc">{% for text in texts %}{% if text.key == 'abece_s2_menu' %}{{ text.content|striptags|raw }}{% endif %}{% endfor %}</p>
                     </a>
                   </li>
                   <li class="hub-dropdown__item">
-                    <a href="#" class="hub-dropdown__item-link">
-                      <p class="hub-dropdown__item-title">{{'Gobernanza en red ¿cómo generamos un super-impacto? '|_}}</p>
-                      <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                    <a href="{{ 'gobernanza-red'|page }}" class="hub-dropdown__item-link">
+                      <p class="hub-dropdown__item-title">{% for text in texts %}{% if text.key == 'abece_s3_title' %}{{ text.content|striptags|raw }}{% endif %}{% endfor %}</p>
+                      <p class="hub-dropdown__item-desc">{% for text in texts %}{% if text.key == 'abece_s3_menu' %}{{ text.content|striptags|raw }}{% endif %}{% endfor %}</p>
                     </a>
                   </li>
                   </ul>
                   <ul class="hub-dropdown__items hub-dropdown__items">
                   <li class="hub-dropdown__item">
                     <a href="{{ 'glosario'|page }}" class="hub-dropdown__item-link">
-                      <p class="hub-dropdown__item-title">{% for text in texts %}{% if text.key == 'abece_glosario_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
-                      <p class="hub-dropdown__item-desc">{% for text in texts %}{% if text.key == 'abece_glosario_menu' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
+                      <p class="hub-dropdown__item-title">{% for text in texts %}{% if text.key == 'abece_glosario_title' %}{{ text.content|striptags|raw }}{% endif %}{% endfor %}</p>
+                      <p class="hub-dropdown__item-desc">{% for text in texts %}{% if text.key == 'abece_glosario_menu' %}{{ text.content|striptags|raw }}{% endif %}{% endfor %}</p>
                     </a>
                   </li>
                 </ul>
