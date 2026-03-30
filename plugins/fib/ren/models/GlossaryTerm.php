@@ -9,7 +9,10 @@ class GlossaryTerm extends Model
 {
     use \October\Rain\Database\Traits\Validation;
 
+    
+    public $implement = ['RainLab.Translate.Behaviors.TranslatableModel'];
 
+    public $translatable = ['term', 'definition'];
     /**
      * @var string table in the database used by the model.
      */
