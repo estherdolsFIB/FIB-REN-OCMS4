@@ -1,0 +1,128 @@
+title = "Sistema turístico"
+url = "/abece/sistema-turistico"
+layout = "default"
+is_hidden = 0
+meta_title = "Sistema turístico · la gran baza a jugar — reN Balear Circular Hub"
+meta_description = "La economía circular es una vía de progreso capaz de activar eficiencia, innovación y sostenibilidad en Balears."
+
+[viewBag]
+headerClass = "hub-header--negative"
+localeUrl[ca] = "/abece/sistema-turistic"
+localeUrl[en] = "/abece/circular-economy"
+localeTitle[ca] = "Sistema turístic"
+localeTitle[en] = "Touristic system"
+localeMeta_title[ca] = "Sistema turístic · la gran basa a jugar — reN Balear Circular Hub"
+localeMeta_title[en] = "Touristic system · the great strategic asset to play — reN Balear Circular Hub"
+localeMeta_description[ca] = "L'economia circular és una via de progrés capaç d'activar eficiència, innovació i sostenibilitat a les Balears."
+localeMeta_description[en] = "The circular economy is a path to progress capable of activating efficiency, innovation and sustainability in the Balearic Islands."
+==
+<!-- PAGE HEADER -->
+<section class="hub-page-header" style="background-image: url('{{ 'assets/images/headers/abc.jpg'|theme }}');">
+  <div class="hub-container">
+    <div class="hub-page-header__inner">
+      <h1 class="hub-page-header__title">Compartimos la mirada que orienta el tránsito circular</h1>
+    </div>
+</section>
+
+<!-- BREADCRUMB -->
+<nav class="hub-breadcrumb">
+  <div class="hub-container hub-breadcrumb__inner">
+    <ul class="hub-breadcrumb__list">
+      <li class="hub-breadcrumb__item">
+        <a href="/" class="hub-breadcrumb__link">Inicio</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <a href="#" class="hub-breadcrumb__link">Abecé</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <span class="hub-breadcrumb__current">Economía circular</span>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- Intro -->
+  <div class="hub-section hub-section--compact" style="padding-bottom: var(--space-m)">
+    <div class="hub-container hub-container--narrow">
+      <h2 class="text-display text-display--l text-primary">Sistema turístico · la gran baza a jugar</h2>
+    </div>
+  </div>
+
+  <!-- Circular map: 4 paneles interactivos en ruta circular -->
+  <!-- Orden: 01 (top-left) → 02 (top-right) → 03 (bottom-right) → 04 (bottom-left) -->
+  <div class="hub-circular-map hub-container">
+
+    <!-- Panel 01 — activo por defecto -->
+    <div class="hub-circular-map__panel hub-circular-map__panel--active" data-panel="1">
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/economia-circular-01.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__overlay"></div>
+      <div class="hub-circular-map__content">
+        <span class="hub-circular-map__number">01</span>
+        <h3 class="hub-circular-map__heading"><p>La economía circular exige sistema </p></h3>
+        <div class="hub-circular-map__text"><p>La economía circular es sistémica por definición. No avanza cuando se aplica solo a sectores o actividades entendidos de manera estrecha, sino cuando actúa sobre flujos, interdependencias y relaciones entre recursos, actores, reglas, entornos y actividades diversas que se condicionan mutuamente y pueden reorganizar la producción y el consumo en clave circular. Por esto, dar curso al tránsito circular exige actuar sobre un sistema.</p></div>
+      </div>
+      <!-- Flecha derecha → panel 02 -->
+      <button class="hub-circular-map__next" data-next="2" aria-label="Siguiente: Mucho más que una respuesta ambiental">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Panel 02 — sólo foto -->
+    <div class="hub-circular-map__panel" data-panel="2">
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/economia-circular-02.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__overlay"></div>
+      <div class="hub-circular-map__content">
+        <span class="hub-circular-map__number">02</span>
+        <h3 class="hub-circular-map__heading"><p>En Balears, este sistema existe</p></h3>
+        <div class="hub-circular-map__text"><p>El amplio abanico de activos, capacidades, recursos naturales y culturales, instituciones, políticas y dinámicas sociales que, con el paso del tiempo, se han aglutinado en torno al hecho turístico, han conformado un sistema que, pese a su fragmentación y falta de integración, admite múltiples posibilidades a la hora de orquestarse a favor del tránsito circular. Se trata de un entramado de activos y capacidades altamente interrelacionado, flexible y adaptable.</p></div>
+      </div>
+      <!-- Flecha abajo ↓ panel 03 -->
+      <button class="hub-circular-map__next" data-next="3" aria-label="Siguiente: En Balears, una vía de progreso">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 13l7 7 7-7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Panel 03 — sólo foto -->
+    <div class="hub-circular-map__panel" data-panel="3">
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/economia-circular-03.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__overlay"></div>
+      <div class="hub-circular-map__content">
+        <span class="hub-circular-map__number">03</span>
+        <h3 class="hub-circular-map__heading"><p>La gran baza a jugar</p></h3>
+        <div class="hub-circular-map__text"><p>La fuerza de este sistema no deriva solo del peso de la actividad turística, sino del hecho de que integra e interrelaciona buena parte de los recursos, actividades y servicios donde la circularidad se juega de manera efectiva. En él confluyen el suministro y tratamiento de materiales y recursos, la cadena de valor turística y los servicios de apoyo indispensables para sostenerla, todo ello en interacción continua con la sociedad y el medio ambiente. Por esto, concentra al mismo tiempo muchos de los retos y muchas de las soluciones que asociamos al futuro de Balears.</p></div>
+      </div>
+      <!-- Flecha izquierda ← panel 04 -->
+      <button class="hub-circular-map__next" data-next="4" aria-label="Siguiente: Un tránsito de naturaleza sistémica">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M11 19l-7-7 7-7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Panel 04 — fin de ciclo, sin flecha -->
+    <div class="hub-circular-map__panel" data-panel="4">
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/economia-circular-04.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__overlay"></div>
+      <div class="hub-circular-map__content">
+        <span class="hub-circular-map__number">04</span>
+        <h3 class="hub-circular-map__heading"><p>Una apuesta de desarrollo regional</p></h3>
+        <div class="hub-circular-map__text"><p>Esta es nuestra apuesta: transitar hacia un sistema turístico circular. No solo en clave circular, sino como vector de desarrollo regional. Orientar el sistema turístico hacia la circularidad permite fortalecer las relaciones a lo largo de la cadena de valor turística —a través de ganancias de productividad, rentabilidad y ventaja competitiva— y vehicular al mismo tiempo aspiraciones más altas de progreso y bienestar dentro de los límites ecológicos y culturales del archipiélago.</p></div>
+      </div>
+    </div>
+
+  </div><!-- /hub-circular-map -->
+
+  <!-- Quote -->
+  <div class="hub-quote hub-quote--inline hub-container">
+    <p class="hub-quote__content">En Balears, la gran baza a jugar es transitar hacia un sistema turístico circular: no como una respuesta sectorial, sino como la vía para reconectar crecimiento, progreso y bienestar.</p>
+  </div>
+
+</main>
