@@ -1,0 +1,128 @@
+title = "Economía circular"
+url = "/abece/economia-circular"
+layout = "default"
+is_hidden = 0
+meta_title = "Economía circular · por qué es una vía de progreso — reN Balear Circular Hub"
+meta_description = "La economía circular es una vía de progreso capaz de activar eficiencia, innovación y sostenibilidad en Balears."
+
+[viewBag]
+headerClass = "hub-header--negative"
+localeUrl[ca] = "/abece/economia-circular"
+localeUrl[en] = "/abece/circular-economy"
+localeTitle[ca] = "Economia circular"
+localeTitle[en] = "Circular economy"
+localeMeta_title[ca] = "Economia circular · per què és una via de progrés — reN Balear Circular Hub"
+localeMeta_title[en] = "Circular economy · why it is a path to progress — reN Balear Circular Hub"
+localeMeta_description[ca] = "L'economia circular és una via de progrés capaç d'activar eficiència, innovació i sostenibilitat a les Balears."
+localeMeta_description[en] = "The circular economy is a path to progress capable of activating efficiency, innovation and sustainability in the Balearic Islands."
+==
+<!-- PAGE HEADER -->
+<section class="hub-page-header" style="background-image: url('{{ 'assets/images/headers/abc.jpg'|theme }}');">
+  <div class="hub-container">
+    <div class="hub-page-header__inner">
+      <h1 class="hub-page-header__title">Compartimos la mirada que orienta el tránsito circular</h1>
+    </div>
+</section>
+
+<!-- BREADCRUMB -->
+<nav class="hub-breadcrumb">
+  <div class="hub-container hub-breadcrumb__inner">
+    <ul class="hub-breadcrumb__list">
+      <li class="hub-breadcrumb__item">
+        <a href="/" class="hub-breadcrumb__link">Inicio</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <a href="#" class="hub-breadcrumb__link">Abecé</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <span class="hub-breadcrumb__current">Economía circular</span>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- Intro -->
+  <div class="hub-section hub-section--compact" style="padding-bottom: var(--space-m)">
+    <div class="hub-container hub-container--narrow">
+      <h2 class="text-display text-display--l text-primary">Economía circular · por qué es una vía de progreso</h2>
+    </div>
+  </div>
+
+  <!-- Circular map: 4 paneles interactivos en ruta circular -->
+  <!-- Orden: 01 (top-left) → 02 (top-right) → 03 (bottom-right) → 04 (bottom-left) -->
+  <div class="hub-circular-map hub-container">
+
+    <!-- Panel 01 — activo por defecto -->
+    <div class="hub-circular-map__panel hub-circular-map__panel--active" data-panel="1">
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/economia-circular-01.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__overlay"></div>
+      <div class="hub-circular-map__content">
+        <span class="hub-circular-map__number">01</span>
+        <h3 class="hub-circular-map__heading"><p>Un nuevo paradigma</p></h3>
+        <div class="hub-circular-map__text"><p>La economía circular es un paradigma de producción y consumo, restaurador por intención y por diseño, que abre la puerta a una nueva forma de generar prosperidad. Altera el patrón lineal de extraer, producir, consumir y tirar, y permite mantener el valor funcional de los materiales y los recursos durante el mayor tiempo posible.</p></div>
+      </div>
+      <!-- Flecha derecha → panel 02 -->
+      <button class="hub-circular-map__next" data-next="2" aria-label="Siguiente: Mucho más que una respuesta ambiental">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Panel 02 — sólo foto -->
+    <div class="hub-circular-map__panel" data-panel="2">
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/economia-circular-02.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__overlay"></div>
+      <div class="hub-circular-map__content">
+        <span class="hub-circular-map__number">02</span>
+        <h3 class="hub-circular-map__heading"><p>Una nueva lógica</p></h3>
+        <div class="hub-circular-map__text"><p>Pero su alcance no se limita al plano ambiental. La economía circular introduce una nueva lógica dentro de la actividad económica: ayuda a aprovechar mejor los recursos, alargar su uso, reducir ineficiencias y evitar que se pierda valor a lo largo de los procesos de producción y consumo. Al mismo tiempo, abre oportunidades para generar nuevas soluciones, nuevas combinaciones de producto y servicio y nuevas formas de crear más y nuevos tipos de valor.</p></div>
+      </div>
+      <!-- Flecha abajo ↓ panel 03 -->
+      <button class="hub-circular-map__next" data-next="3" aria-label="Siguiente: En Balears, una vía de progreso">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 13l7 7 7-7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Panel 03 — sólo foto -->
+    <div class="hub-circular-map__panel" data-panel="3">
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/economia-circular-03.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__overlay"></div>
+      <div class="hub-circular-map__content">
+        <span class="hub-circular-map__number">03</span>
+        <h3 class="hub-circular-map__heading"><p>Productividad y competitividad</p></h3>
+        <div class="hub-circular-map__text"><p>Es aquí donde la economía circular conecta con los fundamentos de la competitividad. Al actuar sobre la manera de producir, organizar y aprovechar los recursos, contribuye a mejorar la productividad y activa palancas de eficiencia, innovación y sostenibilidad. Es esta activación la que permite reforzar el potencial competitivo de los territorios, mejorar su resiliencia y sostener la creación de valor económico, social y ambiental a largo plazo.</p></div>
+      </div>
+      <!-- Flecha izquierda ← panel 04 -->
+      <button class="hub-circular-map__next" data-next="4" aria-label="Siguiente: Un tránsito de naturaleza sistémica">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M11 19l-7-7 7-7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Panel 04 — fin de ciclo, sin flecha -->
+    <div class="hub-circular-map__panel" data-panel="4">
+      <div class="hub-circular-map__bg" style="background-image: url('{{ 'assets/images/abc/economia-circular-04.jpg'|theme }}');"></div>
+      <div class="hub-circular-map__overlay"></div>
+      <div class="hub-circular-map__content">
+        <span class="hub-circular-map__number">04</span>
+        <h3 class="hub-circular-map__heading"><p>En Balears, una vía de progreso</p></h3>
+        <div class="hub-circular-map__text"><p>En Balears, la economía circular puede leerse como una vía de progreso porque permite reconectar la trayectoria de crecimiento y bienestar regional con nuevas estrategias que priorizan la diversificación, la innovación y una relación más inteligente con los límites ecológicos y culturales del territorio.</p></div>
+      </div>
+    </div>
+
+  </div><!-- /hub-circular-map -->
+
+  <!-- Quote -->
+  <div class="hub-quote hub-quote--inline hub-container">
+    <p class="hub-quote__content">En Balears, la economía circular no es solo un paradigma de producción y consumo. Es una vía de progreso con capacidad para activar eficiencia, innovación y sostenibilidad, abrir nuevas oportunidades de creación de valor y acelerar el tránsito hacia un futuro regenerativo.</p>
+  </div>
+
+</main>
