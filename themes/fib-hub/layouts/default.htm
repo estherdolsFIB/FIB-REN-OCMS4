@@ -16,7 +16,8 @@ headerClass = "hub-header--primary"
     <link rel="alternate" hreflang="{{ site.locale }}" href="{{ site.url }}">
     {% endfor %}
     <link rel="alternate" hreflang="x-default" href="{{ this.page.url }}">
-    <link href="{{ 'assets/css/app.css'|theme }}" rel="stylesheet">
+    {% set v = '20260330' %}
+    <link href="{{ 'assets/css/app.css'|theme }}?v={{ v }}" rel="stylesheet">
     {% styles %}
 </head>
 
@@ -29,9 +30,9 @@ headerClass = "hub-header--primary"
     {% partial 'site/footer' %}
 
     <!-- UI vanilla: sticky header, mobile menu, hero slider, accordion -->
-    <script src="{{ 'assets/js/menu.js'|theme }}"></script>
+    <script src="{{ 'assets/js/menu.js'|theme }}?v={{ v }}"></script>
     <!-- Vue 3 + módulos interactivos (filtros, mapas, circular map, etc.) -->
-    <script src="{{ 'assets/js/app.js'|theme }}" type="module"></script>
+    <script src="{{ 'assets/js/app.js'|theme }}?v={{ v }}" type="module"></script>
     {% framework %}
     {% scripts %}
 </body>
