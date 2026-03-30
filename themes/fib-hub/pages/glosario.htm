@@ -1,0 +1,78 @@
+title = "Glosario"
+url = "/abece/glosario"
+layout = "default"
+is_hidden = 0
+meta_title = "Glosario - reN Balear Circular Hub"
+meta_description = "Conceptos clave de la economía circular y del hub reN · Balears Circular Hub"
+
+[viewBag]
+headerClass = "hub-header--negative"
+localeUrl[ca] = "/abece/glossari"
+localeUrl[en] = "/abece/glossary"
+localeTitle[ca] = "Glossari"
+localeTitle[en] = "Glossary"
+localeMeta_title[ca] = "Glossari"
+localeMeta_title[en] = "Glossary"
+localeMeta_description[ca] = "Conceptes clau de l'economia circular i del hub reN · Balears Circular Hub"
+localeMeta_description[en] = "Key concepts of the circular economy and the reN · Balears Circular Hub"
+
+[hubGlossaryList]
+==
+<!-- PAGE HEADER -->
+<section class="hub-page-header" style="background-image: url('{{ 'assets/images/headers/abc.jpg'|theme }}');">
+  <div class="hub-container">
+    <div class="hub-page-header__inner">
+      <h1 class="hub-page-header__title">        
+        {% for text in texts %}
+          {% if text.key == 'abece_lema_title' %}
+            {{ text.content|raw }}
+          {% endif %}
+        {% endfor %}
+    </h1>
+    </div>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<nav class="hub-breadcrumb">
+  <div class="hub-container hub-breadcrumb__inner">
+    <ul class="hub-breadcrumb__list">
+      <li class="hub-breadcrumb__item">
+        <a href="/" class="hub-breadcrumb__link">Inicio</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <a href="#" class="hub-breadcrumb__link">Abecé</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <span class="hub-breadcrumb__current">Glosario</span>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section class="hub-section">
+    <div class="hub-container">
+
+      <h2 class="text-display text-display--l text-primary">
+        {% for text in texts %}
+          {% if text.key == 'glosario_title' %}
+            {{ text.content|raw }}
+          {% endif %}
+        {% endfor %}
+      </h2>
+      <div class="rich-text">
+        {% for text in texts %}
+          {% if text.key == 'glosario_description' %}
+            {{ text.content|raw }}
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {% partial 'glossarylist/default' %}
+
+    </div>
+  </section>
+</main>

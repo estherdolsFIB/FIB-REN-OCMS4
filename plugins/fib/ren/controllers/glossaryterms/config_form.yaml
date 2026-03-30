@@ -1,0 +1,10 @@
+name: GlossaryTerms
+form: $/fib/ren/models/glossaryterm/fields.yaml
+modelClass: fib\Ren\Models\GlossaryTerm
+defaultRedirect: fib/ren/glossaryterms
+create:
+    redirect: 'fib/ren/glossaryterms/update/:id'
+    redirectClose: fib/ren/glossaryterms
+update:
+    redirect: fib/ren/glossaryterms
+    redirectClose: fib/ren/glossaryterms

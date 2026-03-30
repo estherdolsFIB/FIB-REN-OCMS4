@@ -36,3 +36,9 @@ v1.0.12:
 v1.0.13:
     - 'Updated table fib_ren_apa_cases'
     - builder_table_update_fib_ren_apa_cases.php
+v1.0.14:
+    - 'Created table fib_ren_glossary'
+    - builder_table_create_fib_ren_glossary.php
+v1.0.15:
+    - 'Updated table fib_ren_glossary'
+    - builder_table_update_fib_ren_glossary_terms.php

@@ -1,0 +1,145 @@
+<div class="hub-glossary" id="hub-glossary-root">
+
+  <!-- Search -->
+  <div class="hub-glossary__search-wrapper" id="glossarySearchWrapper">
+    <svg class="hub-glossary__search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input
+      type="search"
+      id="glossarySearch"
+      class="hub-glossary__search-input"
+      placeholder="Buscar un concepto…"
+      autocomplete="off"
+      aria-label="Buscar término en el glosario"
+    />
+    <button class="hub-glossary__search-clear" id="glossarySearchClear" type="button" aria-label="Limpiar búsqueda">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Results count -->
+  <p class="hub-glossary__results-count" id="glossaryResultsCount" aria-live="polite"></p>
+
+  <!-- Empty state -->
+  <div class="hub-glossary__empty" id="glossaryEmpty" role="status">
+    <p class="hub-glossary__empty-text">
+      No se han encontrado resultados para "<span class="hub-glossary__empty-query" id="glossaryEmptyQuery"></span>"
+    </p>
+  </div>
+
+  <!-- Terms grouped by letter -->
+  <div id="glossarySections">
+    {% for letter, terms in termsByLetter %}
+      <div class="hub-glossary__section" data-letter="{{ letter }}" id="glossary-section-{{ letter }}">
+        <div class="hub-glossary__section-header">
+          <span class="hub-glossary__letter-label">{{ letter }}</span>
+          <span class="hub-glossary__section-line"></span>
+        </div>
+        <ul class="hub-glossary__list list-unstyled">
+          {% for term in terms %}
+            <li class="hub-glossary__term" data-term="{{ term.term|lower }}">
+              <p class="hub-glossary__term-name">{{ term.term }}</p>
+              <p class="hub-glossary__term-definition">{{ term.definition }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var searchInput   = document.getElementById('glossarySearch');
+  var searchWrapper = document.getElementById('glossarySearchWrapper');
+  var clearBtn      = document.getElementById('glossarySearchClear');
+  var emptyState    = document.getElementById('glossaryEmpty');
+  var emptyQuery    = document.getElementById('glossaryEmptyQuery');
+  var resultsCount  = document.getElementById('glossaryResultsCount');
+  var sections      = document.querySelectorAll('.hub-glossary__section');
+  var allTerms      = document.querySelectorAll('.hub-glossary__term');
+
+  function normalize(str) {
+    return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function highlight(text, query) {
+    if (!query) return text;
+    var safe  = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var regex = new RegExp('(' + safe + ')', 'gi');
+    return text.replace(regex, '<mark>$1</mark>');
+  }
+
+  function performSearch(rawQuery) {
+    var query      = normalize(rawQuery.trim());
+    var isSearching = query.length > 0;
+
+    searchWrapper.classList.toggle('hub-glossary__search-wrapper--has-value', rawQuery.length > 0);
+
+    if (!isSearching) {
+      allTerms.forEach(function (t) {
+        t.classList.remove('hub-glossary__term--hidden');
+        var nameEl = t.querySelector('.hub-glossary__term-name');
+        if (nameEl) nameEl.innerHTML = nameEl.textContent;
+      });
+      sections.forEach(function (s) { s.style.display = ''; });
+      emptyState.classList.remove('hub-glossary__empty--visible');
+      resultsCount.classList.remove('hub-glossary__results-count--visible');
+      return;
+    }
+
+    var total = 0;
+
+    sections.forEach(function (section) {
+      var terms   = section.querySelectorAll('.hub-glossary__term');
+      var visible = 0;
+
+      terms.forEach(function (term) {
+        var nameEl   = term.querySelector('.hub-glossary__term-name');
+        var defEl    = term.querySelector('.hub-glossary__term-definition');
+        var nameText = nameEl ? nameEl.textContent : '';
+        var defText  = defEl  ? defEl.textContent  : '';
+        var termData = normalize(term.dataset.term || '');
+        var matches  = termData.includes(query)
+                    || normalize(nameText).includes(query)
+                    || normalize(defText).includes(query);
+
+        if (matches) {
+          term.classList.remove('hub-glossary__term--hidden');
+          if (nameEl) nameEl.innerHTML = highlight(nameText, rawQuery.trim());
+          visible++;
+          total++;
+        } else {
+          term.classList.add('hub-glossary__term--hidden');
+          if (nameEl) nameEl.innerHTML = nameText;
+        }
+      });
+
+      section.style.display = visible > 0 ? '' : 'none';
+    });
+
+    emptyState.classList.toggle('hub-glossary__empty--visible', total === 0);
+    if (total === 0) emptyQuery.textContent = rawQuery.trim();
+
+    resultsCount.classList.add('hub-glossary__results-count--visible');
+    resultsCount.textContent = total === 1
+      ? '1 resultado encontrado'
+      : total + ' resultados encontrados';
+  }
+
+  searchInput.addEventListener('input', function () { performSearch(searchInput.value); });
+  clearBtn.addEventListener('click', function () {
+    searchInput.value = '';
+    performSearch('');
+    searchInput.focus();
+  });
+})();
+</script>

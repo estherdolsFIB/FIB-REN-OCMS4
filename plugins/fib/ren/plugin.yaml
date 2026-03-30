@@ -61,6 +61,10 @@ navigation:
                 icon: icon-thumb-tack
                 permissions:
                     - fib.ren.access
+    Glosario:
+        label: Glosario
+        url: fib/ren/glossaryterms
+        icon: icon-file-word-o
 permissions:
     fib.ren.access:
         tab: ren
