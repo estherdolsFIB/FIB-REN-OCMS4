@@ -77,7 +77,10 @@ headerClass = ""
             {% for apa in apas %}
   <a href="javascript:;"
      class="hub-filter-pill hub-filter-pill--apa"
-     data-id="{{ apa.id }}">
+     data-id="{{ apa.id }}"
+     data-request="hubEscaparateCasesList::onChangeFilters"
+     data-request-update="EscaparateCasesList/list: '#js-content'"
+     onclick="toggleEscFilter(this, 'apa')">
     {{ apa.description|striptags }}
   </a>
 {% endfor %}
@@ -93,7 +96,10 @@ headerClass = ""
             {% for axis in axes %}
   <a href="javascript:;"
      class="hub-filter-pill hub-filter-pill--eje"
-     data-id="{{ axis.id }}">
+     data-id="{{ axis.id }}"
+     data-request="hubEscaparateCasesList::onChangeFilters"
+     data-request-update="EscaparateCasesList/list: '#js-content'"
+     onclick="toggleEscFilter(this, 'eje')">
     {{ axis.description|striptags }}
   </a>
 {% endfor %}
@@ -103,73 +109,39 @@ headerClass = ""
       </div>
 
       <!-- Cards Grid -->
-      <div id="escaparateCasesWrapper">
-  <div class="hub-cards-grid">
-        {% for item in cases %}
-          <article class="hub-card">
-            {% if item.photo %}
-              <div class="hub-card__image" style="background-image: url('{{ item.photo.path }}');"></div>
-            {% endif %}
-
-            <div class="hub-card__content">
-              <h3 class="hub-card__title">
-                {% if item.company %}
-                  {{ item.company.name }}
-                {% else %}
-                  {{ item.title|striptags }}
-                {% endif %}
-              </h3>
-
-              <div class="hub-card__tags">
-                {% for apa in item.apas %}
-                  <span class="hub-card__tag">{{ apa.description|striptags }}</span>
-                {% endfor %}
-
-                {% for axis in item.axes %}
-                  <span class="hub-card__tag hub-card__tag--eje">{{ axis.description|striptags }}</span>
-                {% endfor %}
-              </div>
-
-              <p class="hub-card__subtitle">
-                {{ item.title|striptags }}
-              </p>
-
-              <a href="#" class="hub-card__link">Descubrir</a>
-            </div>
-          </article>
-        {% else %}
-          <p>No hay escaparates disponibles.</p>
-        {% endfor %}
+      <div id="js-content">
+        {% partial 'EscaparateCasesList/list' %}
       </div>
 
-      {% if cases.lastPage > 1 %}
-        <nav class="hub-pagination" aria-label="Paginación">
-          {% if cases.currentPage > 1 %}
-            <a href="?page={{ cases.currentPage - 1 }}" class="hub-pagination__button" aria-label="Página anterior">«</a>
-          {% else %}
-            <button class="hub-pagination__button" disabled aria-label="Página anterior">«</button>
-          {% endif %}
-
-          {% for pageNumber in 1..cases.lastPage %}
-            {% if pageNumber == cases.currentPage %}
-              <a href="?page={{ pageNumber }}" class="hub-pagination__page hub-pagination__page--active" aria-current="page">
-                {{ pageNumber }}
-              </a>
-            {% else %}
-              <a href="?page={{ pageNumber }}" class="hub-pagination__page">
-                {{ pageNumber }}
-              </a>
-            {% endif %}
-          {% endfor %}
-
-          {% if cases.currentPage < cases.lastPage %}
-            <a href="?page={{ cases.currentPage + 1 }}" class="hub-pagination__button" aria-label="Página siguiente">»</a>
-          {% else %}
-            <button class="hub-pagination__button" disabled aria-label="Página siguiente">»</button>
-          {% endif %}
-        </nav>
-      {% endif %}
-    </div>
     </div>
   </section>
 </main>
+
+<style>
+  .hub-card__tags { align-items: flex-start; }
+</style>
+
+{% put scripts %}
+<script>
+var _escApas = [];
+var _escAxes = [];
+
+function toggleEscFilter(el, type) {
+    var id = String(el.dataset.id);
+    var list = type === 'apa' ? _escApas : _escAxes;
+    var idx = list.indexOf(id);
+    if (idx === -1) { list.push(id); el.classList.add('is-active'); }
+    else            { list.splice(idx, 1); el.classList.remove('is-active'); }
+    el.dataset.requestData = JSON.stringify({ checked: _escApas.join(',') + '///' + _escAxes.join(',') });
+}
+
+document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.js-esc-page');
+    if (!btn) return;
+    oc.request(btn, 'hubEscaparateCasesList::onChangeFilters', {
+        data: { checked: _escApas.join(',') + '///' + _escAxes.join(','), page: btn.dataset.page },
+        update: { 'EscaparateCasesList/list': '#js-content' }
+    });
+});
+</script>
+{% endput %}
