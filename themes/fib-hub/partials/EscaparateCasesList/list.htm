@@ -25,7 +25,7 @@
 
         <p class="hub-card__subtitle">{{ item.title|striptags }}</p>
 
-        <a href="#" class="hub-card__link">Descubrir</a>
+        <a href="{{ 'escaparate-caso'|page({slug: item.slug}) }}" class="hub-card__link">{{ 'Descubrir'|_ }}</a>
       </div>
     </article>
   {% else %}

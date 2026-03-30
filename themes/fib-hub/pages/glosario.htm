@@ -58,14 +58,14 @@ localeMeta_description[en] = "Key concepts of the circular economy and the reN Â
 
       <h2 class="text-display text-display--l text-primary">
         {% for text in texts %}
-          {% if text.key == 'glosario_title' %}
+          {% if text.key == 'abece_glosario_title' %}
             {{ text.content|raw }}
           {% endif %}
         {% endfor %}
       </h2>
       <div class="rich-text">
         {% for text in texts %}
-          {% if text.key == 'glosario_description' %}
+          {% if text.key == 'abece_glosario_desc' %}
             {{ text.content|raw }}
           {% endif %}
         {% endfor %}

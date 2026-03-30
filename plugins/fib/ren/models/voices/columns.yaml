@@ -11,9 +11,11 @@ columns:
         label: Título
         type: text
 
-    company:
+    company_name:
         label: Empresa
-        type: number
+        type: text
+        select: name
+        relation: company
 
     updated_at:
         label: Última act

@@ -20,7 +20,9 @@ localeMeta_description[en] = "The circular economy is a path to progress capable
 <section class="hub-page-header" style="background-image: url('{{ 'assets/images/headers/abc.jpg'|theme }}');">
   <div class="hub-container">
     <div class="hub-page-header__inner">
-      <h1 class="hub-page-header__title">Compartimos la mirada que orienta el tránsito circular</h1>
+      <h1 class="hub-page-header__title">
+        {% for text in texts %}{% if text.key == 'abece_lema_title' %}{{ text.content|raw }}{% endif %}{% endfor %}
+      </h1>
     </div>
 </section>
 

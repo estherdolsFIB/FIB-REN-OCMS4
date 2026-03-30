@@ -33,6 +33,7 @@ class Plugin extends PluginBase
             \Fib\Ren\Components\Apas::class => 'hubApas',
             \Fib\Ren\Components\Axes::class => 'hubAxes',
             \Fib\Ren\Components\EscaparateCasesList::class => 'hubEscaparateCasesList',
+            \Fib\Ren\Components\EscaparateCaseDetail::class => 'hubEscaparateCaseDetail',
             \Fib\Ren\Components\GlossaryList::class => 'hubGlossaryList',
         ];
     }

@@ -16,10 +16,17 @@ class GlossaryList extends ComponentBase
     public function onRun()
     {
         $this->page['termsByLetter'] = GlossaryTerm::where('is_published', true)
-            ->orderBy('term')
             ->get()
+            ->sortBy('term')
             ->groupBy(function ($t) {
-                return mb_strtoupper(mb_substr($t->term, 0, 1));
+                $letter = mb_strtoupper(mb_substr($t->term, 0, 1));
+                return strtr($letter, [
+                    'À'=>'A','Á'=>'A',
+                    'È'=>'E','É'=>'E',
+                    'Ì'=>'I','Í'=>'I',
+                    'Ò'=>'O','Ó'=>'O',
+                    'Ù'=>'U','Ú'=>'U',
+                ]);
             })
             ->toArray();
     }

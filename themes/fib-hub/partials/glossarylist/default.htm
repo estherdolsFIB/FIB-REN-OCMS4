@@ -44,7 +44,7 @@
           {% for term in terms %}
             <li class="hub-glossary__term" data-term="{{ term.term|lower }}">
               <p class="hub-glossary__term-name">{{ term.term }}</p>
-              <p class="hub-glossary__term-definition">{{ term.definition }}</p>
+              <div class="hub-glossary__term-definition">{{ term.definition|raw }}</div>
             </li>
           {% endfor %}
         </ul>

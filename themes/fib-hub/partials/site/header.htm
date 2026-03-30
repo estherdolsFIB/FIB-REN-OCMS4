@@ -48,8 +48,8 @@
                   <ul class="hub-dropdown__items hub-dropdown__items">
                   <li class="hub-dropdown__item">
                     <a href="{{ 'glosario'|page }}" class="hub-dropdown__item-link">
-                      <p class="hub-dropdown__item-title">{{'Glosario · construimos un lenguaje común'|_}}</p>
-                      <p class="hub-dropdown__item-desc">Nombrar bien las cosas también forma parte del tránsito circular.</p>
+                      <p class="hub-dropdown__item-title">{% for text in texts %}{% if text.key == 'abece_glosario_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
+                      <p class="hub-dropdown__item-desc">{% for text in texts %}{% if text.key == 'abece_glosario_menu' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
                     </a>
                   </li>
                 </ul>

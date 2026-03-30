@@ -1,0 +1,149 @@
+title = "Escaparate"
+url = "/accion/escaparates/:slug"
+layout = "default"
+is_hidden = 0
+
+[viewBag]
+headerClass = "hub-header--primary"
+
+[hubStaticTexts]
+[hubEscaparateCaseDetail]
+==
+<!-- BREADCRUMB -->
+<nav class="hub-breadcrumb">
+  <div class="hub-container hub-breadcrumb__inner">
+    <ul class="hub-breadcrumb__list list-unstyled">
+      <li class="hub-breadcrumb__item">
+        <a href="/" class="hub-breadcrumb__link">Inicio</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <a href="{{ 'accion/escaparates'|page }}" class="hub-breadcrumb__link">Escaparates</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <span class="hub-breadcrumb__current">{{ case.title|striptags }}</span>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section class="hub-section">
+    <div class="hub-container">
+
+      <h2 class="text-display text-display--l text-primary">
+        {% if case.company %}{{ case.company.name }}{% else %}{{ case.title|striptags }}{% endif %}
+      </h2>
+      <p class="text-lead">{{ case.statement|striptags }}</p>
+
+      <!-- SHOWCASE GRID -->
+      <div class="hub-showcase-grid"
+        {% if case.fileupload1 %}
+          style="background: linear-gradient(rgba(255,255,255,.3), rgba(255,255,255,.3)), url('{{ case.fileupload1.path }}'); background-size: cover; background-position: center;"
+        {% endif %}>
+
+        <!-- Tags -->
+        <div class="hub-showcase-grid__tags">
+          {% for apa in case.apas %}
+            <span class="hub-showcase-grid__tag">{{ apa.description|striptags }}</span>
+          {% endfor %}
+          {% for axis in case.axes %}
+            <span class="hub-showcase-grid__tag hub-showcase-grid__tag--eje">{{ axis.description|striptags }}</span>
+          {% endfor %}
+        </div>
+
+        <!-- Logo empresa -->
+        <div class="hub-showcase-grid__logo hub-showcase-grid__item-content hub-showcase-grid__logo-wrapper">
+          {% if case.company and case.company.banner_image %}
+            <img src="{{ case.company.banner_image.path }}" alt="{{ case.company.name }}" class="hub-showcase-grid__logo" />
+          {% endif %}
+        </div>
+
+        <!-- Imagen secundaria -->
+        <div class="hub-showcase-grid__tags-area"
+          {% if case.fileupload2 %}style="background-image: url('{{ case.fileupload2.path }}'); background-size: cover; background-position: center;"{% endif %}>
+        </div>
+
+        <!-- Retos y oportunidades -->
+        <div class="hub-showcase-grid__challenges hub-showcase-grid__item-content" style="background-color: var(--color-primary);">
+          <h3 class="hub-showcase-grid__title">{{ 'Retos y oportunidades'|_ }}</h3>
+          <div class="hub-showcase-grid__description">
+            {{ case.challenges|raw }}
+          </div>
+        </div>
+
+        <!-- Frase destacada -->
+        <div class="hub-showcase-grid__quote-area hub-showcase-grid__item-content" style="background-color: var(--color-primary);">
+          <p class="hub-showcase-grid__quote">{{ case.phrase|striptags }}</p>
+        </div>
+
+        <!-- Icono APA -->
+        <div class="hub-showcase-grid__icon hub-showcase-grid__item-content hub-showcase-grid__icon-wrapper" style="background-color: #7A8A99;">
+          {% if case.apas[0] %}
+            <img src="{{ 'assets/images/apas/apa' ~ case.apas[0].id ~ '.svg'|theme }}" alt="{{ case.apas[0].description|striptags }}" />
+          {% endif %}
+        </div>
+
+        <!-- Líneas de actuación -->
+        <div class="hub-showcase-grid__actions hub-showcase-grid__item-content" style="background-color: var(--color-primary);">
+          <h3 class="hub-showcase-grid__title">{{ 'Líneas de actuación y soluciones'|_ }}</h3>
+          <div class="hub-showcase-grid__description">
+            {{ case.solutions|raw }}
+          </div>
+        </div>
+
+        <!-- Imagen izquierda -->
+        <div class="hub-showcase-grid__image-left hub-showcase-grid__item-content hub-showcase-grid__overlay"
+          {% if case.fileupload4 %}style="background-image: url('{{ case.fileupload4.path }}'); background-size: cover; background-position: center; padding:0;"{% endif %}>
+        </div>
+
+        <!-- Resultados -->
+        <div class="hub-showcase-grid__results hub-showcase-grid__item-content hub-showcase-grid__overlay hub-showcase-grid__overlay--dark"
+          {% if case.fileupload3 %}style="background-image: url('{{ case.fileupload3.path }}');"{% endif %}>
+          <h3 class="hub-showcase-grid__title">{{ 'Resultados alcanzados'|_ }}</h3>
+          <div class="hub-showcase-grid__description">
+            {{ case.results|raw }}
+          </div>
+        </div>
+
+        <!-- Video -->
+        <div class="hub-showcase-grid__video-area hub-showcase-grid__item-content hub-showcase-grid__video">
+          {% if case.url1 %}
+            {% if 'youtube' in case.url1 or 'vimeo' in case.url1 %}
+              <iframe src="{{ case.url1 }}" title="Video del proyecto" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+            {% else %}
+              <video controls style="width:100%; height:100%;"><source src="{{ case.url1 }}" type="video/mp4"></video>
+            {% endif %}
+          {% endif %}
+        </div>
+
+        <!-- Imagen final -->
+        <div class="hub-showcase-grid__image-final hub-showcase-grid__item-content hub-showcase-grid__overlay"
+          {% if case.fileupload3 %}style="background-image: url('{{ case.fileupload3.path }}'); padding:0;"{% endif %}>
+        </div>
+
+        <!-- Spacers -->
+        <div class="hub-showcase-grid__spacer-right"></div>
+        <div class="hub-showcase-grid__spacer-right-2"></div>
+        <div class="hub-showcase-grid__spacer-bottom-left"></div>
+        <div class="hub-showcase-grid__spacer-bottom-right"></div>
+
+      </div>
+
+      {% if case.case_url %}
+      <div style="margin-top: var(--space-l);">
+        <p><strong>{{ 'Para saber más:'|_ }}</strong> <a href="{{ case.case_url }}" target="_blank">{{ case.case_url }}</a></p>
+      </div>
+      {% endif %}
+
+      {% if case.company %}
+      <div style="margin-top: var(--space-l);">
+        <h3 class="text-display text-display--s text-primary">{{ 'Sobre'|_ }} {{ case.company.name }}</h3>
+        <p class="text-body">{{ case.company_desc|striptags }}</p>
+      </div>
+      {% endif %}
+
+    </div>
+  </section>
+</main>
