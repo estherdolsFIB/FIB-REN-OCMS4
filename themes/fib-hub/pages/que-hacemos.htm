@@ -20,7 +20,8 @@ localeMeta_description[en] = "Discover how we drive the transition towards the c
 <section class="hub-page-header" style="background-image: url({{ 'assets/images/headers/sobre_ren.jpg'|theme }});">
   <div class="hub-container">
     <div class="hub-page-header__inner">
-      <h1 class="hub-page-header__title">La primera comunidad de economía circular de Balears</h1>
+      <h1 class="hub-page-header__title">re<sup>N</sup> Balear Circular Hub</h1>
+      <p class="hub-page-header__subtitle">La primera comunidad de economía circular de Balears</p>
     </div>
   </div>
 </section>
@@ -55,88 +56,90 @@ localeMeta_description[en] = "Discover how we drive the transition towards the c
             {% endif %}
         {% endfor %}
       </h2>
-      <p class="text-body text-body--compact">
-        En re<sup>N</sup> - Balears Circular Hub aceleramos el tránsito hacia la economía circular en el archipiélago. 
-      </p>
-      <p class="text-body text-body--compact">
-        Así pues, nuestra labor se orienta a fomentar la conexión entre los actores y la planificación de proyectos circulares escalables en las islas.  
-      </p>
-      <p class="text-body text-body--compact">
-        Estamos convencidos de que es posible provocar el cambio sistémico que propone la economía circular promoviendo un liderazgo compartido con las empresas, organismos públicos, la academia y entidades de investigación, las asociaciones, clústeres, sindicatos, entidades ambientales y, por supuesto, la sociedad.
-      </p>
+      <div class="text-body text-body--compact">
+        {% for text in texts %}{% if text.key == 'que-hacemos_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}
+      </div>
 
-      <!-- Action Blocks -->
-      <div class="hub-action-blocks" style="background-image: url('https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=2400&q=80');">
+      <!-- Flip Grid — 4 acciones -->
+      <div class="hub-flip-grid">
 
-            <!-- Aglutinamos -->
-            <div class="hub-action-block">
-              <div class="hub-action-block__title-side">
-                <h3 class="hub-action-block__title">Aglutinamos<sup>N</sup></h3>
-              </div>
-              <div class="hub-action-block__flip-side">
-                <div class="hub-action-block__flip-inner">
-                  <div class="hub-action-block__flip-front">
-                    <p class="hub-action-block__description">Sumar el mayor número y diversidad de voces, ideas e inquietudes...</p>
-                  </div>
-                  <div class="hub-action-block__flip-back">
-                    <p class="hub-action-block__description">..construir una <span class="hub-action-block__highlight">ambición compartida</span>.</p>
-                  </div>
-                </div>
+        <!-- Sec 1 -->
+        <div class="hub-flip-card">
+          <div class="hub-flip-card__inner">
+            <div class="hub-flip-card__front" style="background-image: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=80');">
+              <h3 class="hub-flip-card__title">{% for text in texts %}{% if text.key == 'que-hacemos_sec1_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}<sup>N</sup></h3>
+              <span class="hub-flip-card__hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+            <div class="hub-flip-card__back">
+              <div class="hub-flip-card__content">
+                {% for text in texts %}{% if text.key == 'que-hacemos_sec1_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}
               </div>
             </div>
-
-            <!-- Conectamos -->
-            <div class="hub-action-block">
-              <div class="hub-action-block__title-side">
-                <h3 class="hub-action-block__title">Conectamos<sup>N</sup></h3>
-              </div>
-              <div class="hub-action-block__flip-side">
-                <div class="hub-action-block__flip-inner">
-                  <div class="hub-action-block__flip-front">
-                    <p class="hub-action-block__description">Facilitar oportunidades de colaboración y crecimiento en el desarrollo de proyectos de economía circular...</p>
-                  </div>
-                  <div class="hub-action-block__flip-back">
-                    <p class="hub-action-block__description">... descubrir las ventajas de la  <span class="hub-action-block__highlight">colaboración radical</span>.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Movilizamos -->
-            <div class="hub-action-block">
-              <div class="hub-action-block__title-side">
-                <h3 class="hub-action-block__title">Movilizamos<sup>N</sup></h3>
-              </div>
-              <div class="hub-action-block__flip-side">
-                <div class="hub-action-block__flip-inner">
-                  <div class="hub-action-block__flip-front">
-                    <p class="hub-action-block__description">Orientar los esfuerzos de inversión, innovación y gobernanza sobre el terreno...</p>
-                  </div>
-                  <div class="hub-action-block__flip-back">
-                    <p class="hub-action-block__description">...accionar un <span class="hub-action-block__highlight">cambio real y con impacto</span>.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Proyectamos -->
-            <div class="hub-action-block">
-              <div class="hub-action-block__title-side">
-                <h3 class="hub-action-block__title">Proyectamos<sup>N</sup></h3>
-              </div>
-              <div class="hub-action-block__flip-side">
-                <div class="hub-action-block__flip-inner">
-                  <div class="hub-action-block__flip-front">
-                    <p class="hub-action-block__description">Abrir el tránsito circular de las Islas a la comunidad internacional y poner en valor los proyectos y casos de éxito...</p>
-                  </div>
-                  <div class="hub-action-block__flip-back">
-                    <p class="hub-action-block__description">... aprender y enseñar para <span class="hub-action-block__highlight">escalar los resultados</span>.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
           </div>
+        </div>
+
+        <!-- Sec 2 -->
+        <div class="hub-flip-card">
+          <div class="hub-flip-card__inner">
+            <div class="hub-flip-card__front" style="background-image: url('https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?w=1200&q=80');">
+              <h3 class="hub-flip-card__title">{% for text in texts %}{% if text.key == 'que-hacemos_sec2_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}<sup>N</sup></h3>
+              <span class="hub-flip-card__hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+            <div class="hub-flip-card__back">
+              <div class="hub-flip-card__content">
+                {% for text in texts %}{% if text.key == 'que-hacemos_sec2_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sec 3 -->
+        <div class="hub-flip-card">
+          <div class="hub-flip-card__inner">
+            <div class="hub-flip-card__front" style="background-image: url('https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=1200&q=80');">
+              <h3 class="hub-flip-card__title">{% for text in texts %}{% if text.key == 'que-hacemos_sec3_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}<sup>N</sup></h3>
+              <span class="hub-flip-card__hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+            <div class="hub-flip-card__back">
+              <div class="hub-flip-card__content">
+                {% for text in texts %}{% if text.key == 'que-hacemos_sec3_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sec 4 -->
+        <div class="hub-flip-card">
+          <div class="hub-flip-card__inner">
+            <div class="hub-flip-card__front" style="background-image: url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&q=80');">
+              <h3 class="hub-flip-card__title">{% for text in texts %}{% if text.key == 'que-hacemos_sec4_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}<sup>N</sup></h3>
+              <span class="hub-flip-card__hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+            <div class="hub-flip-card__back">
+              <div class="hub-flip-card__content">
+                {% for text in texts %}{% if text.key == 'que-hacemos_sec4_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
   </section>
 </main>
