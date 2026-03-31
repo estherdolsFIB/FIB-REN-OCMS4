@@ -1,0 +1,168 @@
+title = "Manifiesto"
+url = "/sobre-nosotros/manifiesto"
+layout = "default"
+is_hidden = 0
+meta_title = "Manifiesto · La convicción que da sentido a la acción del hub — reN Balear Circular Hub"
+meta_description = "El manifiesto de reN Balear Circular Hub: nuestra visión para un futuro regenerativo en Balears"
+
+[viewBag]
+headerClass = "hub-header--negative"
+localeUrl[ca] = "/sobre-nosaltres/manifest"
+localeUrl[en] = "/about-us/manifesto"
+localeTitle[ca] = "Manifest"
+localeTitle[en] = "Manifesto"
+localeMeta_title[ca] = "Manifest · La convicció que dóna sentit a l'acció del hub — reN Balear Circular Hub"
+localeMeta_title[en] = "Manifesto · The conviction behind the hub's action — reN Balear Circular Hub"
+==
+<!-- PAGE HEADER -->
+<section class="hub-page-header" style="background-image: url({{ 'assets/images/headers/sobre_ren.jpg'|theme }});">
+  <div class="hub-container">
+    <div class="hub-page-header__inner">
+      <h1 class="hub-page-header__title">{% for text in texts %}{% if text.key == 'manifiesto-header-title' %}{{ text.content|raw }}{% endif %}{% endfor %}</h1>
+    </div>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<nav class="hub-breadcrumb">
+  <div class="hub-container hub-breadcrumb__inner">
+    <ul class="hub-breadcrumb__list">
+      <li class="hub-breadcrumb__item">
+        <a href="/" class="hub-breadcrumb__link">Inicio</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <a href="#" class="hub-breadcrumb__link">Sobre re<sup>N</sup></a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <span class="hub-breadcrumb__current">Manifiesto</span>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- Intro -->
+  <section class="hub-section hub-section--no-bottom">
+    <div class="hub-container hub-container--narrow">
+      <h2 class="text-display text-display--l text-primary">Manifiesto</h2>
+    </div>
+  </section>
+
+  <!-- Sección 1 -->
+  <section class="hub-section hub-section--compact">
+    <div class="hub-container hub-container--narrow">
+      <div class="hub-two-cols">
+        <div>
+          <h2 class="text-display text-display--s text-primary">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec1-title' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </h2>
+        </div>
+        <div class="hub-two-cols__divider"></div>
+        <div>
+          <div class="rich-text">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec1-content' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 2 -->
+  <section class="hub-section hub-section--compact">
+    <div class="hub-container hub-container--narrow">
+      <div class="hub-two-cols">
+        <div>
+          <h2 class="text-display text-display--s text-primary">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec2-title' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </h2>
+        </div>
+        <div class="hub-two-cols__divider"></div>
+        <div>
+          <div class="rich-text">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec2-content' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </div>
+          {% set featured2 = '' %}
+          {% for text in texts %}{% if text.key == 'manifiesto-sec2-featured' %}{% set featured2 = text.content|striptags %}{% endif %}{% endfor %}
+          {% if featured2 %}
+          <p class="text-body text-body--featured">{{ featured2 }}</p>
+          {% endif %}
+          <div class="rich-text">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec2-content-b' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 3 -->
+  <section class="hub-section hub-section--compact">
+    <div class="hub-container hub-container--narrow">
+      <div class="hub-two-cols">
+        <div>
+          <h2 class="text-display text-display--s text-primary">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec3-title' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </h2>
+        </div>
+        <div class="hub-two-cols__divider"></div>
+        <div>
+          <div class="rich-text">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec3-content' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 4 -->
+  <section class="hub-section hub-section--compact">
+    <div class="hub-container hub-container--narrow">
+      <div class="hub-two-cols">
+        <div>
+          <h2 class="text-display text-display--s text-primary">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec4-title' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </h2>
+        </div>
+        <div class="hub-two-cols__divider"></div>
+        <div>
+          <div class="rich-text">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec4-content' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </div>
+          {% set featured4 = '' %}
+          {% for text in texts %}{% if text.key == 'manifiesto-sec4-featured' %}{% set featured4 = text.content|striptags %}{% endif %}{% endfor %}
+          {% if featured4 %}
+          <p class="text-body text-body--featured">{{ featured4 }}</p>
+          {% endif %}
+          <div class="rich-text">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec4-content-b' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="hub-section hub-section--compact">
+    <div class="hub-container hub-container--narrow">
+      {% set closing_quote = '' %}
+      {% for text in texts %}{% if text.key == 'manifiesto-closing-quote' %}{% set closing_quote = text.content|striptags %}{% endif %}{% endfor %}
+      {% if closing_quote %}
+      <div class="hub-quote hub-quote--inline hub-quote--large">
+        <p class="hub-quote__content">{{ closing_quote }}</p>
+      </div>
+      {% endif %}
+      <div class="hub-manifesto-signature">
+        <span class="hub-manifesto-signature__name">
+          {% for text in texts %}{% if text.key == 'manifiesto-signature-name' %}{{ text.content|striptags }}{% endif %}{% endfor %}
+        </span>
+        <span class="hub-manifesto-signature__date">
+          {% for text in texts %}{% if text.key == 'manifiesto-signature-date' %}{{ text.content|striptags }}{% endif %}{% endfor %}
+        </span>
+      </div>
+    </div>
+  </section>
+
+</main>
