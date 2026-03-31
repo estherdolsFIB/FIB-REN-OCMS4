@@ -20,8 +20,7 @@ localeMeta_description[en] = "Discover how we drive the transition towards the c
 <section class="hub-page-header" style="background-image: url({{ 'assets/images/headers/sobre_ren.jpg'|theme }});">
   <div class="hub-container">
     <div class="hub-page-header__inner">
-      <h1 class="hub-page-header__title">re<sup>N</sup> Balear Circular Hub</h1>
-      <p class="hub-page-header__subtitle">La primera comunidad de economía circular de Balears</p>
+       <h1 class="hub-page-header__title">{% for text in texts %}{% if text.key == 'sobreren-lema-title' %}{{ text.content|raw }}{% endif %}{% endfor %}</h1>
     </div>
   </div>
 </section>

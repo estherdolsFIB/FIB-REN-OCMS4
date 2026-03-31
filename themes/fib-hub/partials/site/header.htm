@@ -287,7 +287,7 @@
       </div>
       <!-- Sobre reN -->
       <div class="hub-header__nav-item">
-        <a href="#" class="hub-header__link hub-header__link--has-sub {{ this.page.id in ['que-hacemos', 'como-trabajamos', 'hitos'] ? 'hub-header__link--active' }}">{{ 'Sobre'|_ }} <span class="hub-header__ren">re<sup>N</sup></span></a>
+        <a href="#" class="hub-header__link hub-header__link--has-sub {{ this.page.id in ['que-hacemos', 'como-trabajamos', 'hitos', 'manifiesto'] ? 'hub-header__link--active' }}">{{ 'Sobre'|_ }} <span class="hub-header__ren">re<sup>N</sup></span></a>
         <div class="hub-dropdown">
           <div class="hub-dropdown__inner">
             <!-- Col 1: Saber más -->
@@ -335,7 +335,7 @@
                   <li class="hub-dropdown__item">
                     <a href="{{ 'manifiesto'|page }}" class="hub-dropdown__item-link">
                       <p class="hub-dropdown__item-title">{{ 'Manifiesto'|_ }}</p>
-                      <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
+                      <p class="hub-dropdown__item-desc">{% for text in texts %}{% if text.key == 'sobreren-manifiesto-menu' %}{{ text.content|striptags|raw }}{% endif %}{% endfor %}</p>
                     </a>
                   </li>
                   <li class="hub-dropdown__item">
