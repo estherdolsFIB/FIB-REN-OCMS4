@@ -3,7 +3,7 @@ url = "/sobre-nosotros/como-trabajamos"
 layout = "default"
 is_hidden = 0
 meta_title = "Cómo trabajamos - reN Balear Circular Hub"
-meta_description = "Conoce nuestra metodología de trabajo para impulsar la economía circular en las Illes Balears"
+meta_description = "Descubre cómo aplicamos inteligencia económica y dinámica colaborativa a la transición circular de Balears"
 
 [viewBag]
 headerClass = "hub-header--negative"
@@ -17,10 +17,10 @@ localeMeta_description[ca] = "Coneix la nostra metodologia de treball per impuls
 localeMeta_description[en] = "Learn about our methodology to drive the circular economy in the Balearic Islands"
 ==
 <!-- PAGE HEADER -->
-<section class="hub-page-header" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1600&q=80');">
+<section class="hub-page-header" style="background-image: url({{ 'assets/images/headers/sobre_ren.jpg'|theme }});">
   <div class="hub-container">
     <div class="hub-page-header__inner">
-      <h1 class="hub-page-header__title">Convertimos una ambición compartida en capacidad de acción</h1>
+      <h1 class="hub-page-header__title">{% for text in texts %}{% if text.key == 'sobreren-lema-title' %}{{ text.content|raw }}{% endif %}{% endfor %}</h1>
     </div>
   </div>
 </section>
@@ -46,122 +46,106 @@ localeMeta_description[en] = "Learn about our methodology to drive the circular 
 
 <!-- MAIN CONTENT -->
 <main>
-  <!--<section class="hub-section">
-    <div class="hub-container">
-      <h2 class="text-display text-display--l text-primary">Cómo trabajamos</h2>
-      <p class="text-body text-body--m">
-        re<sup>N</sup> · Balears Circular Hub es una iniciativa de Impulsa Balears, una plataforma de conocimiento estratégico e interacción regional que opera como entidad sin ánimo de lucro en las islas desde 2014. 
-        <br/>
-        Aplicamos la experiencia que atesoramos en inteligencia económica y dinámica colaborativa a la transición circular del archipiélago, para que se despliegue más fácil y más rápido.
-      </p>
-      <div class="hub-feature-grid">
+  <section class="hub-section">
+    <div class="hub-container hub-container--narrow">
 
-        <div class="hub-feature-card hub-feature-card--accent">
-          <h3 class="hub-feature-card__title">Masa <br/>crítica</h3>
-          <p class="hub-feature-card__description">
-            Estamos cerca de actores relevantes para trasladar la transición hacia la economía circular de Balears.
-          </p>
+      <div class="rich-text">
+        <h2>{% for text in texts %}{% if text.key == 'como-trabajamos_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h2>
+        {% for text in texts %}{% if text.key == 'como-trabajamos_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}
+      </div>
+
+      <!-- Process Steps -->
+      <div class="hub-process" style="--process-bg: url({{ 'assets/images/headers/sobre_ren.jpg'|theme }});">
+
+        <!-- Paso 01 — abierto por defecto -->
+        <div class="hub-process__block is-open">
+          <div class="hub-process__block-inner">
+            <div class="hub-process__panel">
+              <div class="hub-process__left">
+                <h3 class="hub-process__title">{% for text in texts %}{% if text.key == 'como-trabajamos_sec1_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h3>
+                <div class="hub-process__text">
+                  {% for text in texts %}{% if text.key == 'como-trabajamos_sec1_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}
+                </div>
+              </div>
+              <span class="hub-process__number" aria-hidden="true">01</span>
+              <button class="hub-process__next" aria-label="Ver siguiente paso">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="hub-feature-card hub-feature-card--primary">
-          <h3 class="hub-feature-card__title">Espacios de cocreación</h3>
-          <p class="hub-feature-card__description">
-            Promovemos y moderamos dinámicas multiactor para impulsar iniciativas circulares. Creemos en el <i>matchmaking</i> de proyectos y la experimentación que emana de los pilotos.
-          </p>
+        <!-- Paso 02 -->
+        <div class="hub-process__block">
+          <div class="hub-process__block-inner">
+            <div class="hub-process__panel">
+              <div class="hub-process__left">
+                <h3 class="hub-process__title">{% for text in texts %}{% if text.key == 'como-trabajamos_sec2_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h3>
+                <div class="hub-process__text">
+                  {% for text in texts %}{% if text.key == 'como-trabajamos_sec2_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}
+                </div>
+              </div>
+              <span class="hub-process__number" aria-hidden="true">02</span>
+              <button class="hub-process__next" aria-label="Ver siguiente paso">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="hub-feature-card hub-feature-card--accent">
-          <h3 class="hub-feature-card__title">Conocimiento estratégico</h3>
-          <p class="hub-feature-card__description">
-            Informamos la toma de decisiones de empresas, gobiernos y demás entidades en la transición circular y los equipamos con nuevas herramientas para convertirlos en actores con impacto sistémico.
-          </p>
+        <!-- Paso 03 -->
+        <div class="hub-process__block">
+          <div class="hub-process__block-inner">
+            <div class="hub-process__panel">
+              <div class="hub-process__left">
+                <h3 class="hub-process__title">{% for text in texts %}{% if text.key == 'como-trabajamos_sec3_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h3>
+                <div class="hub-process__text">
+                  {% for text in texts %}{% if text.key == 'como-trabajamos_sec3_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}
+                </div>
+              </div>
+              <span class="hub-process__number" aria-hidden="true">03</span>
+              <button class="hub-process__next" aria-label="Ver siguiente paso">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="hub-feature-card hub-feature-card--primary">
-          <h3 class="hub-feature-card__title">Formación y divulgación</h3>
-          <p class="hub-feature-card__description">
-            Cultivamos el paradigma de la economía circular –en qué consiste, qué supone y cuáles son sus beneficios– y lo extendemos a los distintos colectivos de actores y, en general, a la sociedad.
-          </p>
+        <!-- Paso 04 -->
+        <div class="hub-process__block">
+          <div class="hub-process__block-inner">
+            <div class="hub-process__panel">
+              <div class="hub-process__left">
+                <h3 class="hub-process__title">{% for text in texts %}{% if text.key == 'como-trabajamos_sec4_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h3>
+                <div class="hub-process__text">
+                  {% for text in texts %}{% if text.key == 'como-trabajamos_sec4_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}
+                </div>
+              </div>
+              <span class="hub-process__number" aria-hidden="true">04</span>
+              <button class="hub-process__next" aria-label="Ver siguiente paso">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="hub-feature-card hub-feature-card--accent">
-          <h3 class="hub-feature-card__title">Alianzas internacionales</h3>
-          <p class="hub-feature-card__description">
-            Compartimos la transición circular de Balears con otras regiones del mundo y estrechamos lazos con otras plataformas y organizaciones que nos permiten multiplicar nuestros esfuerzos.
-          </p>
-        </div>
-
-        <div class="hub-feature-card hub-feature-card--primary hub-feature-card--image" style="background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80');">
+        <!-- Paso 05 — sin flecha (último) -->
+        <div class="hub-process__block">
+          <div class="hub-process__block-inner">
+            <div class="hub-process__panel">
+              <div class="hub-process__left">
+                <h3 class="hub-process__title">{% for text in texts %}{% if text.key == 'como-trabajamos_sec5_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h3>
+                <div class="hub-process__text">
+                  {% for text in texts %}{% if text.key == 'como-trabajamos_sec5_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}
+                </div>
+              </div>
+              <span class="hub-process__number" aria-hidden="true">05</span>
+            </div>
+          </div>
         </div>
 
       </div>
+
     </div>
-  </section>-->
-
-  <section class="hub-section">
-        <div class="hub-container">
-          <h2 class="text-display text-display--l text-primary">Cómo trabajamos</h2>
-          <p class="text-body text-body--m">
-            En reN · Balears Circular Hub es una iniciativa de Impulsa Balears, una plataforma de conocimiento estratégico e interacción regional que opera como entidad sin ánimo de lucro en las islas desde 2014. 
-            <br/>
-Aplicamos la experiencia que atesoramos en inteligencia económica y dinámica colaborativa a la transición circular del archipiélago, para que se despliegue más fácil y más rápido. 
-          </p>
-
-          <!-- Action Blocks (versión simple sin flip) ----------------- -->
-          <div class="hub-action-blocks hub-action-blocks--simple">
-
-            <!-- Masa crítica -->
-            <div class="hub-action-block hub-action-block--simple" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=2400&q=80');">
-              <div class="hub-action-block__simple-content">
-                <h3 class="hub-action-block__simple-title">Masa crítica</h3>
-                <p class="hub-action-block__simple-text">
-                  Estamos cerca de <span class="hub-action-block__highlight">actores relevantes</span> para trasladar la transición hacia la economía circular de Balears.
-                </p>
-              </div>
-            </div>
-
-            <!-- Espacios de cocreación -->
-            <div class="hub-action-block hub-action-block--simple" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=2400&q=80');">
-              <div class="hub-action-block__simple-content">
-                <h3 class="hub-action-block__simple-title">Espacios de cocreación</h3>
-                <p class="hub-action-block__simple-text">
-                  Promovemos y moderamos <span class="hub-action-block__highlight">dinámicas multiactor</span> para impulsar iniciativas circulares. Creemos en el matchmaking de proyectos y la experimentación que emana de los pilotos colaborativos.
-                </p>
-              </div>
-            </div>
-
-            <!-- Conocimiento estratégico -->
-            <div class="hub-action-block hub-action-block--simple" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=2400&q=80');">
-              <div class="hub-action-block__simple-content">
-                <h3 class="hub-action-block__simple-title">Conocimiento estratégico</h3>
-                <p class="hub-action-block__simple-text">
-                  Informamos la <span class="hub-action-block__highlight">toma de decisiones</span> de empresas, gobiernos y demás entidades en la transición circular y los equipamos con nuevas herramientas para convertirlos en actores con impacto sistémico.
-                </p>
-              </div>
-            </div>
-
-            <!-- Formación y divulgación -->
-            <div class="hub-action-block hub-action-block--simple" style="background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=2400&q=80');">
-              <div class="hub-action-block__simple-content">
-                <h3 class="hub-action-block__simple-title">Formación y divulgación</h3>
-                <p class="hub-action-block__simple-text">
-                  Cultivamos el <span class="hub-action-block__highlight">paradigma de la economía circular</span> –en qué consiste, qué supone y cuáles son sus beneficios– y lo extendemos a los distintos colectivos de actores y, en general, a la sociedad.
-                </p>
-              </div>
-            </div>
-
-            <!-- Alianzas internacionales -->
-            <div class="hub-action-block hub-action-block--simple" style="background-image: url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=2400&q=80');">
-              <div class="hub-action-block__simple-content">
-                <h3 class="hub-action-block__simple-title">Alianzas internacionales</h3>
-                <p class="hub-action-block__simple-text">
-                  Compartimos la transición circular de Balears con <span class="hub-action-block__highlight">otras regiones del mundo</span> y estrechamos lazos con otras plataformas y organizaciones que nos permiten multiplicar nuestros esfuerzos.
-                </p>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
+  </section>
 </main>

@@ -1,0 +1,213 @@
+title = "Apoyos"
+url = "/sobre-nosotros/apoyos"
+layout = "default"
+is_hidden = 0
+meta_title = "Apoyos - reN Balear Circular Hub"
+meta_description = "Descubre cómo puedes sumarte al tránsito circular de Balears"
+
+[viewBag]
+headerClass = "hub-header--negative"
+localeUrl[ca] = "/sobre-nosaltres/suports"
+localeUrl[en] = "/about-us/support"
+localeTitle[ca] = "Suports"
+localeTitle[en] = "Support"
+==
+<!-- PAGE HEADER -->
+<section class="hub-page-header" style="background-image: url({{ 'assets/images/headers/sobre_ren.jpg'|theme }});">
+  <div class="hub-container">
+    <div class="hub-page-header__inner">
+      <h1 class="hub-page-header__title">{% for text in texts %}{% if text.key == 'sobreren-lema-title' %}{{ text.content|raw }}{% endif %}{% endfor %}</h1>
+    </div>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<nav class="hub-breadcrumb">
+  <div class="hub-container hub-breadcrumb__inner">
+    <ul class="hub-breadcrumb__list">
+      <li class="hub-breadcrumb__item">
+        <a href="/" class="hub-breadcrumb__link">Inicio</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <a href="#" class="hub-breadcrumb__link">Sobre nosotros</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <span class="hub-breadcrumb__current">Apoyos</span>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+  <section class="hub-section">
+    <div class="hub-container">
+
+      <div class="rich-text">
+        <h2>{% for text in texts %}{% if text.key == 'apoyos_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h2>
+        {% for text in texts %}{% if text.key == 'apoyos_desc' %}{{ text.content|raw }}{% endif %}{% endfor %}
+      <h3 >{% for text in texts %}{% if text.key == 'apoyos_subtitle' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h3>
+      </div>
+
+      
+
+      <!-- Grid flip 3×2 -->
+      <div class="hub-flip-grid hub-flip-grid--cols-3">
+
+        <!-- Tarjeta 1 — primary -->
+        <div class="hub-flip-card hub-flip-card--primary">
+          <div class="hub-flip-card__inner">
+            <div class="hub-flip-card__front">
+              <svg class="hub-flip-card__deco" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="210" cy="210" r="200" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="210" cy="210" r="160" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <h3 class="hub-flip-card__title">{% for text in texts %}{% if text.key == 'apoyos_sec1_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h3>
+              <p class="hub-flip-card__desc">{% for text in texts %}{% if text.key == 'apoyos_sec1_desc' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
+              <div class="hub-flip-card__hint" aria-label="Ver para quién">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="hub-flip-card__back">
+              <div class="hub-flip-card__content">
+                {% for text in texts %}{% if text.key == 'apoyos_sec1_back' %}{{ text.content|raw }}{% endif %}{% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2 — accent -->
+        <div class="hub-flip-card hub-flip-card--accent">
+          <div class="hub-flip-card__inner">
+            <div class="hub-flip-card__front">
+              <svg class="hub-flip-card__deco" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="210" cy="210" r="200" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="210" cy="210" r="160" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <h3 class="hub-flip-card__title">{% for text in texts %}{% if text.key == 'apoyos_sec2_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h3>
+              <p class="hub-flip-card__desc">{% for text in texts %}{% if text.key == 'apoyos_sec2_desc' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
+              <div class="hub-flip-card__hint" aria-label="Ver para quién">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="hub-flip-card__back">
+              <div class="hub-flip-card__content">
+                {% for text in texts %}{% if text.key == 'apoyos_sec2_back' %}{{ text.content|raw }}{% endif %}{% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3 — primary -->
+        <div class="hub-flip-card hub-flip-card--primary">
+          <div class="hub-flip-card__inner">
+            <div class="hub-flip-card__front">
+              <svg class="hub-flip-card__deco" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="210" cy="210" r="200" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="210" cy="210" r="160" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <h3 class="hub-flip-card__title">{% for text in texts %}{% if text.key == 'apoyos_sec3_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h3>
+              <p class="hub-flip-card__desc">{% for text in texts %}{% if text.key == 'apoyos_sec3_desc' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
+              <div class="hub-flip-card__hint" aria-label="Ver para quién">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="hub-flip-card__back">
+              <div class="hub-flip-card__content">
+                {% for text in texts %}{% if text.key == 'apoyos_sec3_back' %}{{ text.content|raw }}{% endif %}{% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 4 — accent -->
+        <div class="hub-flip-card hub-flip-card--accent">
+          <div class="hub-flip-card__inner">
+            <div class="hub-flip-card__front">
+              <svg class="hub-flip-card__deco" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="210" cy="210" r="200" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="210" cy="210" r="160" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <h3 class="hub-flip-card__title">{% for text in texts %}{% if text.key == 'apoyos_sec4_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h3>
+              <p class="hub-flip-card__desc">{% for text in texts %}{% if text.key == 'apoyos_sec4_desc' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
+              <div class="hub-flip-card__hint" aria-label="Ver para quién">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="hub-flip-card__back">
+              <div class="hub-flip-card__content">
+                {% for text in texts %}{% if text.key == 'apoyos_sec4_back' %}{{ text.content|raw }}{% endif %}{% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 5 — primary -->
+        <div class="hub-flip-card hub-flip-card--primary">
+          <div class="hub-flip-card__inner">
+            <div class="hub-flip-card__front">
+              <svg class="hub-flip-card__deco" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="210" cy="210" r="200" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="210" cy="210" r="160" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <h3 class="hub-flip-card__title">{% for text in texts %}{% if text.key == 'apoyos_sec5_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h3>
+              <p class="hub-flip-card__desc">{% for text in texts %}{% if text.key == 'apoyos_sec5_desc' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
+              <div class="hub-flip-card__hint" aria-label="Ver para quién">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="hub-flip-card__back">
+              <div class="hub-flip-card__content">
+                {% for text in texts %}{% if text.key == 'apoyos_sec5_back' %}{{ text.content|raw }}{% endif %}{% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 6 — accent -->
+        <div class="hub-flip-card hub-flip-card--accent">
+          <div class="hub-flip-card__inner">
+            <div class="hub-flip-card__front">
+              <svg class="hub-flip-card__deco" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="210" cy="210" r="200" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="210" cy="210" r="160" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <h3 class="hub-flip-card__title">{% for text in texts %}{% if text.key == 'apoyos_sec6_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h3>
+              <p class="hub-flip-card__desc">{% for text in texts %}{% if text.key == 'apoyos_sec6_desc' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
+              <div class="hub-flip-card__hint" aria-label="Ver para quién">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="hub-flip-card__back">
+              <div class="hub-flip-card__content">
+                {% for text in texts %}{% if text.key == 'apoyos_sec6_back' %}{{ text.content|raw }}{% endif %}{% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</main>

@@ -292,6 +292,26 @@ function initQAAccordion() {
   });
 }
 
+function initProcessAccordion() {
+  const blocks = document.querySelectorAll('.hub-process__block');
+  if (!blocks.length) return;
+
+  blocks.forEach((block) => {
+    const nextBtn = block.querySelector('.hub-process__next');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const next = block.nextElementSibling;
+        if (next && next.classList.contains('hub-process__block')) {
+          nextBtn.classList.add('is-done');
+          next.classList.add('is-open');
+          next.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+  });
+}
+
 // Init on DOM ready
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => {
@@ -300,6 +320,7 @@ if (document.readyState === 'loading') {
     initStickyHeader();
     initHeroSlider();
     initQAAccordion();
+    initProcessAccordion();
   });
 } else {
   initMegamenuFooter();
@@ -307,4 +328,5 @@ if (document.readyState === 'loading') {
   initStickyHeader();
   initHeroSlider();
   initQAAccordion();
+  initProcessAccordion();
 }
