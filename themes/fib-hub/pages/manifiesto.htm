@@ -55,17 +55,17 @@ localeMeta_title[en] = "Manifesto · The conviction behind the hub's action — 
   <!-- Sección 1 -->
   <section class="hub-section hub-section--compact">
     <div class="hub-container hub-container--narrow">
-      <div class="hub-two-cols">
-        <div>
-          <h2 class="text-display text-display--s text-primary">
-            {% for text in texts %}{% if text.key == 'manifiesto-sec1-title' %}{{ text.content|raw }}{% endif %}{% endfor %}
-          </h2>
-        </div>
-        <div class="hub-two-cols__divider"></div>
+      <div class="hub-two-cols hub-two-cols--reverse">
         <div>
           <div class="rich-text">
             {% for text in texts %}{% if text.key == 'manifiesto-sec1-content' %}{{ text.content|raw }}{% endif %}{% endfor %}
           </div>
+        </div>
+        <div class="hub-two-cols__divider"></div>
+        <div>
+          <h2 class="text-display text-display--s text-primary">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec1-title' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </h2>
         </div>
       </div>
     </div>
@@ -74,25 +74,23 @@ localeMeta_title[en] = "Manifesto · The conviction behind the hub's action — 
   <!-- Sección 2 -->
   <section class="hub-section hub-section--compact">
     <div class="hub-container hub-container--narrow">
-      <div class="hub-two-cols">
-        <div>
-          <h2 class="text-display text-display--s text-primary">
-            {% for text in texts %}{% if text.key == 'manifiesto-sec2-title' %}{{ text.content|raw }}{% endif %}{% endfor %}
-          </h2>
-        </div>
-        <div class="hub-two-cols__divider"></div>
+      <div class="hub-two-cols hub-two-cols--reverse">
         <div>
           <div class="rich-text">
             {% for text in texts %}{% if text.key == 'manifiesto-sec2-content' %}{{ text.content|raw }}{% endif %}{% endfor %}
           </div>
-          {% set featured2 = '' %}
-          {% for text in texts %}{% if text.key == 'manifiesto-sec2-featured' %}{% set featured2 = text.content|striptags %}{% endif %}{% endfor %}
-          {% if featured2 %}
-          <p class="text-body text-body--featured">{{ featured2 }}</p>
-          {% endif %}
+          <div class="rich-text text-body--featured">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec2-featured' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </div>
           <div class="rich-text">
             {% for text in texts %}{% if text.key == 'manifiesto-sec2-content-b' %}{{ text.content|raw }}{% endif %}{% endfor %}
           </div>
+        </div>
+        <div class="hub-two-cols__divider"></div>
+        <div>
+          <h2 class="text-display text-display--s text-primary">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec2-title' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </h2>
         </div>
       </div>
     </div>
@@ -101,17 +99,17 @@ localeMeta_title[en] = "Manifesto · The conviction behind the hub's action — 
   <!-- Sección 3 -->
   <section class="hub-section hub-section--compact">
     <div class="hub-container hub-container--narrow">
-      <div class="hub-two-cols">
-        <div>
-          <h2 class="text-display text-display--s text-primary">
-            {% for text in texts %}{% if text.key == 'manifiesto-sec3-title' %}{{ text.content|raw }}{% endif %}{% endfor %}
-          </h2>
-        </div>
-        <div class="hub-two-cols__divider"></div>
+      <div class="hub-two-cols hub-two-cols--reverse">
         <div>
           <div class="rich-text">
             {% for text in texts %}{% if text.key == 'manifiesto-sec3-content' %}{{ text.content|raw }}{% endif %}{% endfor %}
           </div>
+        </div>
+        <div class="hub-two-cols__divider"></div>
+        <div>
+          <h2 class="text-display text-display--s text-primary">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec3-title' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </h2>
         </div>
       </div>
     </div>
@@ -120,25 +118,23 @@ localeMeta_title[en] = "Manifesto · The conviction behind the hub's action — 
   <!-- Sección 4 -->
   <section class="hub-section hub-section--compact">
     <div class="hub-container hub-container--narrow">
-      <div class="hub-two-cols">
-        <div>
-          <h2 class="text-display text-display--s text-primary">
-            {% for text in texts %}{% if text.key == 'manifiesto-sec4-title' %}{{ text.content|raw }}{% endif %}{% endfor %}
-          </h2>
-        </div>
-        <div class="hub-two-cols__divider"></div>
+      <div class="hub-two-cols hub-two-cols--reverse">
         <div>
           <div class="rich-text">
             {% for text in texts %}{% if text.key == 'manifiesto-sec4-content' %}{{ text.content|raw }}{% endif %}{% endfor %}
           </div>
-          {% set featured4 = '' %}
-          {% for text in texts %}{% if text.key == 'manifiesto-sec4-featured' %}{% set featured4 = text.content|striptags %}{% endif %}{% endfor %}
-          {% if featured4 %}
-          <p class="text-body text-body--featured">{{ featured4 }}</p>
-          {% endif %}
+          <div class="text-body text-body--featured">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec4-featured' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </div>
           <div class="rich-text">
             {% for text in texts %}{% if text.key == 'manifiesto-sec4-content-b' %}{{ text.content|raw }}{% endif %}{% endfor %}
           </div>
+        </div>
+        <div class="hub-two-cols__divider"></div>
+        <div>
+          <h2 class="text-display text-display--s text-primary">
+            {% for text in texts %}{% if text.key == 'manifiesto-sec4-title' %}{{ text.content|raw }}{% endif %}{% endfor %}
+          </h2>
         </div>
       </div>
     </div>
@@ -151,7 +147,7 @@ localeMeta_title[en] = "Manifesto · The conviction behind the hub's action — 
       {% for text in texts %}{% if text.key == 'manifiesto-closing-quote' %}{% set closing_quote = text.content|striptags %}{% endif %}{% endfor %}
       {% if closing_quote %}
       <div class="hub-quote hub-quote--inline hub-quote--large">
-        <p class="hub-quote__content">{{ closing_quote }}</p>
+        <div class="hub-quote__content">{% for text in texts %}{% if text.key == 'manifiesto-closing-quote' %}{{ text.content|raw }}{% endif %}{% endfor %}</div>
       </div>
       {% endif %}
       <div class="hub-manifesto-signature">
