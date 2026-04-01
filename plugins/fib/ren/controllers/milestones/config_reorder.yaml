@@ -1,0 +1,5 @@
+title: Milestones
+modelClass: Fib\Ren\Models\Milestone
+nameFrom: title
+toolbar:
+    buttons: reorder_toolbar

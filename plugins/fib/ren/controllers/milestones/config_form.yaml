@@ -1,0 +1,10 @@
+name: Milestones
+form: $/fib/ren/models/milestone/fields.yaml
+modelClass: fib\Ren\Models\Milestone
+defaultRedirect: fib/ren/milestones
+create:
+    redirect: 'fib/ren/milestones/update/:id'
+    redirectClose: fib/ren/milestones
+update:
+    redirect: fib/ren/milestones
+    redirectClose: fib/ren/milestones

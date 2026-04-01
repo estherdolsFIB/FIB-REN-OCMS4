@@ -1,0 +1,12 @@
+list: $/fib/ren/models/milestone/columns.yaml
+modelClass: fib\Ren\Models\Milestone
+title: Milestones
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'fib/ren/milestones/update/:id'

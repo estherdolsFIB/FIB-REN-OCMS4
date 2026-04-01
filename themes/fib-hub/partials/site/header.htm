@@ -315,7 +315,7 @@
                   <li class="hub-dropdown__item">
                     <a href="{{ 'que-hacemos'|page }}" class="hub-dropdown__item-link">
                       <p class="hub-dropdown__item-title">{{ 'Qué hacemos'|_ }}</p>
-                      <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
+                      <p class="hub-dropdown__item-desc">{% for text in texts %}{% if text.key == 'que-hacemos_menu' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
                     </a>
                   </li>
                   <li class="hub-dropdown__item">
@@ -327,7 +327,7 @@
                   <li class="hub-dropdown__item">
                     <a href="{{ 'hitos'|page }}" class="hub-dropdown__item-link">
                       <p class="hub-dropdown__item-title">{{ 'Hitos'|_ }}</p>
-                      <p class="hub-dropdown__item-desc">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
+                      <p class="hub-dropdown__item-desc">{% for text in texts %}{% if text.key == 'hitos_menu' %}{{ text.content|striptags }}{% endif %}{% endfor %}</p>
                     </a>
                   </li>
                   </ul>

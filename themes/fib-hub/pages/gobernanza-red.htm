@@ -20,6 +20,7 @@ localeTitle[en] = "Network governance"
         {% for text in texts %}{% if text.key == 'abece_lema_title' %}{{ text.content|raw }}{% endif %}{% endfor %}
       </h1>
     </div>
+  </div>
 </section>
 
 <!-- BREADCRUMB -->
@@ -44,11 +45,11 @@ localeTitle[en] = "Network governance"
 <main>
 
   <!-- Intro -->
-  <div class="hub-section hub-section--compact" style="padding-bottom: var(--space-m)">
+  <section class="hub-section hub-section--no-bottom">
     <div class="hub-container hub-container--narrow">
       <h2 class="text-display text-display--l text-primary">{% for text in texts %}{% if text.key == 'abece_s3_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h2>
     </div>
-  </div>
+  </section>
 
   <!-- Circular map: 4 paneles interactivos en ruta circular -->
   <div class="hub-circular-map hub-container">

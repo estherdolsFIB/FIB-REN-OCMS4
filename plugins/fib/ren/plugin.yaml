@@ -65,6 +65,10 @@ navigation:
         label: Glosario
         url: fib/ren/glossaryterms
         icon: icon-file-word-o
+    main-menu-item:
+        label: Hitos
+        url: fib/ren/milestones
+        icon: icon-binoculars
 permissions:
     fib.ren.access:
         tab: ren

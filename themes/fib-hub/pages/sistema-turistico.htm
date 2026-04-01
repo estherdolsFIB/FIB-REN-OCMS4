@@ -24,6 +24,7 @@ localeMeta_description[en] = "The circular economy is a path to progress capable
         {% for text in texts %}{% if text.key == 'abece_lema_title' %}{{ text.content|raw }}{% endif %}{% endfor %}
       </h1>
     </div>
+  </div>
 </section>
 
 <!-- BREADCRUMB -->
@@ -48,11 +49,11 @@ localeMeta_description[en] = "The circular economy is a path to progress capable
 <main>
 
   <!-- Intro -->
-  <div class="hub-section hub-section--compact" style="padding-bottom: var(--space-m)">
+  <section class="hub-section hub-section--no-bottom">
     <div class="hub-container hub-container--narrow">
       <h2 class="text-display text-display--l text-primary">{% for text in texts %}{% if text.key == 'abece_s2_title' %}{{ text.content|striptags }}{% endif %}{% endfor %}</h2>
     </div>
-  </div>
+  </section>
 
   <!-- Circular map: 4 paneles interactivos en ruta circular -->
   <!-- Orden: 01 (top-left) → 02 (top-right) → 03 (bottom-right) → 04 (bottom-left) -->

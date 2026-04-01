@@ -1,0 +1,17 @@
+columns:
+    id:
+        label: ID
+
+    date:
+        label: Fecha
+        type: date
+
+    title:
+        label: Título
+
+    active:
+        label: Activo
+        type: switch
+
+    sort_order:
+        label: Orden

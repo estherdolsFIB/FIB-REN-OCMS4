@@ -1,0 +1,34 @@
+fields:
+    date:
+        label: Fecha
+        type: datepicker
+        mode: date
+
+    title:
+        label: Título
+        type: richeditor
+        size: small
+
+    description:
+        label: Descripción
+        type: richeditor
+        size: large
+
+    link:
+        label: Enlace
+        type: text
+
+    photo:
+        label: Imagen
+        type: fileupload
+        mode: image
+
+    active:
+        label: Activo
+        type: switch
+        default: true
+
+    order:
+        label: Orden
+        type: number
+        default: 0

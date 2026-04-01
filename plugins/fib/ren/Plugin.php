@@ -35,6 +35,7 @@ class Plugin extends PluginBase
             \Fib\Ren\Components\EscaparateCasesList::class => 'hubEscaparateCasesList',
             \Fib\Ren\Components\EscaparateCaseDetail::class => 'hubEscaparateCaseDetail',
             \Fib\Ren\Components\GlossaryList::class => 'hubGlossaryList',
+            \Fib\Ren\Components\MilestoneList::class => 'hubMilestoneList',
         ];
     }
 
