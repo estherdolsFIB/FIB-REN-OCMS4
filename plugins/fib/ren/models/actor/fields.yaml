@@ -1,0 +1,6 @@
+fields:
+    name:
+        label: Nombre
+        span: full
+        type: text
+        required: true

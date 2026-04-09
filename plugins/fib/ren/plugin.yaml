@@ -69,6 +69,37 @@ navigation:
         label: Hitos
         url: fib/ren/milestones
         icon: icon-binoculars
+    adds:
+        label: Adhesión
+        url: fib/ren/adds
+        icon: icon-handshake-o
+        permissions:
+            - fib.ren.access
+        sideMenu:
+            adds-list:
+                label: Formularios recibidos
+                url: fib/ren/adds
+                icon: icon-inbox
+                permissions:
+                    - fib.ren.access
+            actors-list:
+                label: Tipos de actor
+                url: fib/ren/actors
+                icon: icon-users
+                permissions:
+                    - fib.ren.access
+            contributions-list:
+                label: Tipos de contribución
+                url: fib/ren/contributions
+                icon: icon-check-square-o
+                permissions:
+                    - fib.ren.access
+            aportations-list:
+                label: Tipos de aportación
+                url: fib/ren/aportations
+                icon: icon-cubes
+                permissions:
+                    - fib.ren.access
 permissions:
     fib.ren.access:
         tab: ren

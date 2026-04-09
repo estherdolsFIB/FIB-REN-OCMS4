@@ -1,0 +1,229 @@
+title = "Adhesión"
+url = "/sobre-nosotros/adhesion"
+layout = "default"
+is_hidden = 0
+meta_title = "Formulario de adhesión - reN Balear Circular Hub"
+meta_description = "Suma capacidades al tránsito circular de Balears. Rellena el formulario de adhesión y apoyo al reN Balear Circular Hub."
+
+[viewBag]
+headerClass = "hub-header--negative"
+localeUrl[ca] = "/sobre-nosaltres/adhesio"
+localeUrl[en] = "/about-us/adhesion"
+localeTitle[ca] = "Adhesió"
+localeTitle[en] = "Adhesion"
+
+[hubAdhesionForm]
+==
+<!-- PAGE HEADER -->
+<section class="hub-page-header" style="background-image: url({{ 'assets/images/headers/sobre_ren.jpg'|theme }});">
+  <div class="hub-container">
+    <div class="hub-page-header__inner">
+      <h1 class="hub-page-header__title">{% for text in texts %}{% if text.key == 'sobreren-lema-title' %}{{ text.content|raw }}{% endif %}{% endfor %}</h1>
+    </div>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<nav class="hub-breadcrumb">
+  <div class="hub-container hub-breadcrumb__inner">
+    <ul class="hub-breadcrumb__list">
+      <li class="hub-breadcrumb__item">
+        <a href="/" class="hub-breadcrumb__link">{{ 'Inicio'|_ }}</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <a href="{{ 'apoyos'|page }}" class="hub-breadcrumb__link">{{ 'Apoyos'|_ }}</a>
+        <span class="hub-breadcrumb__separator">›</span>
+      </li>
+      <li class="hub-breadcrumb__item">
+        <span class="hub-breadcrumb__current">{{ 'Formulario de adhesión'|_ }}</span>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+  <section class="hub-section">
+    <div class="hub-container">
+
+      <h2 class="text-display text-display--l text-primary">{{ 'Formulario de adhesión y apoyo'|_ }}</h2>
+      <p class="text-body text-body--m">{{ 'Suma capacidades al tránsito circular de Balears'|_ }}</p>
+
+      <div class="hub-contact__form-wrapper">
+
+        <!-- Feedback -->
+        <div class="hub-form__feedback hub-form__feedback--success" role="alert" aria-live="polite">
+          <strong>{{ '¡Formulario enviado correctamente!'|_ }}</strong><br/>
+          {{ 'Gracias por sumarte. Nos pondremos en contacto contigo próximamente.'|_ }}
+        </div>
+        <div class="hub-form__feedback hub-form__feedback--error" role="alert" aria-live="polite">
+          <strong>{{ 'Ha ocurrido un error al enviar el formulario.'|_ }}</strong><br/>
+          {{ 'Por favor, inténtalo de nuevo o escríbenos a'|_ }} <a href="mailto:info@rencircularhub.com">info@rencircularhub.com</a>.
+        </div>
+
+        <form class="hub-form" id="hub-adhesion-form" novalidate>
+
+          <!-- ══ 01. DATOS DE CONTACTO ══ -->
+          <h3 class="hub-form__section-heading">{{ 'Datos de contacto'|_ }}</h3>
+
+          <div class="hub-form__row">
+            <div class="hub-form__group">
+              <label for="adh-nombre" class="hub-form__label">{{ 'Nombre'|_ }} <span class="hub-form__required" aria-hidden="true">*</span></label>
+              <input type="text" id="adh-nombre" name="name" class="hub-form__input" placeholder="{{ 'Tu nombre'|_ }}" autocomplete="given-name" required />
+            </div>
+            <div class="hub-form__group">
+              <label for="adh-apellidos" class="hub-form__label">{{ 'Apellidos'|_ }} <span class="hub-form__required" aria-hidden="true">*</span></label>
+              <input type="text" id="adh-apellidos" name="surname" class="hub-form__input" placeholder="{{ 'Tus apellidos'|_ }}" autocomplete="family-name" required />
+            </div>
+          </div>
+
+          <div class="hub-form__row">
+            <div class="hub-form__group">
+              <label for="adh-organizacion" class="hub-form__label">{{ 'Organización / entidad'|_ }}</label>
+              <input type="text" id="adh-organizacion" name="organization" class="hub-form__input" placeholder="{{ 'Nombre de tu organización'|_ }}" autocomplete="organization" />
+            </div>
+            <div class="hub-form__group">
+              <label for="adh-cargo" class="hub-form__label">{{ 'Cargo / función'|_ }}</label>
+              <input type="text" id="adh-cargo" name="position" class="hub-form__input" placeholder="{{ 'Tu puesto o rol'|_ }}" autocomplete="organization-title" />
+            </div>
+          </div>
+
+          <div class="hub-form__row">
+            <div class="hub-form__group">
+              <label for="adh-email" class="hub-form__label">{{ 'Correo electrónico'|_ }} <span class="hub-form__required" aria-hidden="true">*</span></label>
+              <input type="email" id="adh-email" name="email" class="hub-form__input" placeholder="tu@email.com" autocomplete="email" required />
+            </div>
+            <div class="hub-form__group">
+              <label for="adh-telefono" class="hub-form__label">{{ 'Teléfono'|_ }}</label>
+              <input type="tel" id="adh-telefono" name="phone" class="hub-form__input" placeholder="+34 600 000 000" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="hub-form__group">
+            <label for="adh-isla" class="hub-form__label">{{ 'Isla / municipio'|_ }}</label>
+            <input type="text" id="adh-isla" name="island" class="hub-form__input" placeholder="{{ 'Mallorca, Menorca, Ibiza, Formentera...'|_ }}" />
+          </div>
+
+          <!-- ══ 02. TIPO DE ACTOR ══ -->
+          <h3 class="hub-form__section-heading">{{ '¿Qué tipo de actor eres?'|_ }}</h3>
+
+          <div class="hub-form__group">
+            <label for="adh-actor" class="hub-form__label">{{ 'Tipo de actor'|_ }}</label>
+            <select id="adh-actor" name="actor_id" class="hub-form__input">
+              <option value="">{{ '— Selecciona una opción —'|_ }}</option>
+              {% for actor in actors %}
+              <option value="{{ actor.id }}">{{ actor.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- ══ 03. CÓMO CONTRIBUIR ══ -->
+          <h3 class="hub-form__section-heading">{{ '¿Cómo te gustaría contribuir?'|_ }}</h3>
+
+          <div class="hub-form__group">
+            {% for contribution in contributions %}
+            <div class="hub-form__consent">
+              <input type="checkbox" id="cont-{{ contribution.id }}" name="contributions[]" value="{{ contribution.id }}" class="hub-form__consent-input" />
+              <label for="cont-{{ contribution.id }}">{{ contribution.name }}</label>
+            </div>
+            {% endfor %}
+          </div>
+
+          <!-- ══ 04. TIPO DE APORTACIÓN ══ -->
+          <h3 class="hub-form__section-heading">{{ '¿Qué tipo de aportación puedes hacer?'|_ }}</h3>
+
+          <div class="hub-form__group">
+            {% for aportation in aportations %}
+            <div class="hub-form__consent">
+              <input type="checkbox" id="apor-{{ aportation.id }}" name="aportations[]" value="{{ aportation.id }}" class="hub-form__consent-input" />
+              <label for="apor-{{ aportation.id }}">{{ aportation.name }}</label>
+            </div>
+            {% endfor %}
+          </div>
+
+          <!-- ══ 05. ÁMBITO DE ACCIÓN ══ -->
+          <h3 class="hub-form__section-heading">{{ '¿Dónde te gustaría incidir?'|_ }}</h3>
+
+          <div class="hub-form__group">
+            <label class="hub-form__label">{{ 'Ámbito prioritario de acción'|_ }}</label>
+            {% for apa in apas %}
+            <div class="hub-form__consent">
+              <input type="checkbox" id="apa-{{ apa.id }}" name="apas[]" value="{{ apa.id }}" class="hub-form__consent-input" />
+              <label for="apa-{{ apa.id }}">{{ apa.description }}</label>
+            </div>
+            {% endfor %}
+          </div>
+
+          <div class="hub-form__group">
+            <label class="hub-form__label">{{ 'Eje estratégico'|_ }}</label>
+            {% for axis in axes %}
+            <div class="hub-form__consent">
+              <input type="checkbox" id="axe-{{ axis.id }}" name="axes[]" value="{{ axis.id }}" class="hub-form__consent-input" />
+              <label for="axe-{{ axis.id }}">{{ axis.description }}</label>
+            </div>
+            {% endfor %}
+          </div>
+
+          <!-- ══ 06. CUÉNTANOS TU PROPUESTA ══ -->
+          <h3 class="hub-form__section-heading">{{ 'Cuéntanos tu propuesta'|_ }}</h3>
+
+          <div class="hub-form__group">
+            <label for="adh-description" class="hub-form__label">{{ 'Descripción breve de la contribución o interés'|_ }}</label>
+            <textarea id="adh-description" name="description" class="hub-form__textarea" rows="4" placeholder="{{ 'Describe brevemente cómo quieres contribuir...'|_ }}"></textarea>
+          </div>
+          <div class="hub-form__group">
+            <label for="adh-proyecto" class="hub-form__label">{{ 'Proyecto o iniciativa en cartera'|_ }}</label>
+            <textarea id="adh-proyecto" name="proyecto_cartera" class="hub-form__textarea" rows="4" placeholder="{{ '¿Tienes algún proyecto o iniciativa en mente?'|_ }}"></textarea>
+          </div>
+          <div class="hub-form__group">
+            <label for="adh-necesidades" class="hub-form__label">{{ 'Necesidades o retos que te gustaría abordar'|_ }}</label>
+            <textarea id="adh-necesidades" name="necesidades_retos" class="hub-form__textarea" rows="4" placeholder="{{ '¿Qué retos o necesidades quieres trabajar?'|_ }}"></textarea>
+          </div>
+          <div class="hub-form__group">
+            <label for="adh-actores" class="hub-form__label">{{ 'Actores con los que te gustaría colaborar'|_ }}</label>
+            <input type="text" id="adh-actores" name="actores_colaborar" class="hub-form__input" placeholder="{{ 'Empresas, instituciones, investigadores...'|_ }}" />
+          </div>
+
+          <!-- ══ 07. HORIZONTE TEMPORAL ══ -->
+          <h3 class="hub-form__section-heading">{{ 'Horizonte temporal'|_ }}</h3>
+
+          <div class="hub-form__group">
+            <div class="hub-form__consent"><input type="radio" id="hor-1" name="horizonte_temp" value="inmediato" class="hub-form__consent-input" /><label for="hor-1">{{ 'Inmediato'|_ }}</label></div>
+            <div class="hub-form__consent"><input type="radio" id="hor-2" name="horizonte_temp" value="6-12-meses" class="hub-form__consent-input" /><label for="hor-2">{{ '6–12 meses'|_ }}</label></div>
+            <div class="hub-form__consent"><input type="radio" id="hor-3" name="horizonte_temp" value="1-3-anos" class="hub-form__consent-input" /><label for="hor-3">{{ '1–3 años'|_ }}</label></div>
+            <div class="hub-form__consent"><input type="radio" id="hor-4" name="horizonte_temp" value="mas-3-anos" class="hub-form__consent-input" /><label for="hor-4">{{ 'Más de 3 años'|_ }}</label></div>
+          </div>
+
+          <!-- ══ 08. AUTORIZACIÓN ══ -->
+          <h3 class="hub-form__section-heading">{{ 'Autorización'|_ }}</h3>
+
+          <div class="hub-form__group">
+            <div class="hub-form__consent">
+              <input type="checkbox" id="adh-privacidad" name="privacidad" class="hub-form__consent-input" required />
+              <label for="adh-privacidad">{{ 'Acepto la'|_ }} <a href="#" class="hub-link hub-link--accent">{{ 'política de privacidad'|_ }}</a> {{ 'y consiento el tratamiento de mis datos personales.'|_ }} <span class="hub-form__required" aria-hidden="true">*</span></label>
+            </div>
+            <div class="hub-form__consent">
+              <input type="checkbox" id="adh-contacto" name="autorizo_contacto" class="hub-form__consent-input" />
+              <label for="adh-contacto">{{ 'Autorizo el contacto por parte del hub.'|_ }}</label>
+            </div>
+          </div>
+
+          <!-- Aviso legal -->
+          <p class="hub-form__legal">
+            {{ 'Los campos marcados con'|_ }} <strong>*</strong> {{ 'son obligatorios. Tus datos serán tratados por Fundació Impulsa Balears con la finalidad de gestionar tu adhesión. Puedes ejercer tus derechos escribiendo a'|_ }} <a href="mailto:info@rencircularhub.com">info@rencircularhub.com</a>.
+          </p>
+
+          <!-- Submit -->
+          <div class="hub-form__footer">
+            <button type="submit" class="btn-hub btn-hub--primary">
+              {{ 'Enviar solicitud de adhesión'|_ }}
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+</main>

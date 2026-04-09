@@ -1,0 +1,10 @@
+name: Tipo de actor
+form: ~/plugins/fib/ren/models/actor/fields.yaml
+modelClass: fib\Ren\Models\Actor
+defaultRedirect: fib/ren/actors
+create:
+    redirect: 'fib/ren/actors/update/:id'
+    redirectClose: fib/ren/actors
+update:
+    redirect: fib/ren/actors
+    redirectClose: fib/ren/actors

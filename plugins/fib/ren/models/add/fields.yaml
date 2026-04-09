@@ -1,0 +1,74 @@
+fields:
+    name:
+        label: Nombre
+        span: left
+        type: text
+    surname:
+        label: Apellidos
+        span: right
+        type: text
+    organization:
+        label: Organización
+        span: left
+        type: text
+    position:
+        label: Cargo
+        span: right
+        type: text
+    email:
+        label: Email
+        span: left
+        type: text
+    phone:
+        label: Teléfono
+        span: right
+        type: text
+    island:
+        label: Isla / Municipio
+        span: left
+        type: text
+    actor:
+        label: Tipo de actor
+        span: right
+        type: relation
+        nameFrom: name
+    description:
+        label: Descripción de la contribución
+        span: full
+        type: textarea
+    proyecto_cartera:
+        label: Proyecto o iniciativa en cartera
+        span: full
+        type: textarea
+    necesidades_retos:
+        label: Necesidades / Retos
+        span: full
+        type: textarea
+    actores_colaborar:
+        label: Actores con los que colaborar
+        span: full
+        type: text
+    horizonte_temp:
+        label: Horizonte temporal
+        span: left
+        type: text
+    apas:
+        label: Ámbitos prioritarios (APAs)
+        type: relation
+        nameFrom: description
+        span: full
+    axes:
+        label: Ejes estratégicos
+        type: relation
+        nameFrom: description
+        span: full
+    contributions:
+        label: Cómo contribuir
+        type: relation
+        nameFrom: name
+        span: full
+    aportations:
+        label: Tipo de aportación
+        type: relation
+        nameFrom: name
+        span: full

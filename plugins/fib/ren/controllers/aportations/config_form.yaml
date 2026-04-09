@@ -1,0 +1,10 @@
+name: Tipo de aportación
+form: ~/plugins/fib/ren/models/aportation/fields.yaml
+modelClass: fib\Ren\Models\Aportation
+defaultRedirect: fib/ren/aportations
+create:
+    redirect: 'fib/ren/aportations/update/:id'
+    redirectClose: fib/ren/aportations
+update:
+    redirect: fib/ren/aportations
+    redirectClose: fib/ren/aportations

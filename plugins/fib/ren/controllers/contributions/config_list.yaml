@@ -1,0 +1,12 @@
+list: $/fib/ren/models/contribution/columns.yaml
+modelClass: fib\Ren\Models\Contribution
+title: Tipos de contribución
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'fib/ren/contributions/update/:id'

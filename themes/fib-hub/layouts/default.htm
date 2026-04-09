@@ -26,7 +26,7 @@ headerClass = "hub-header--primary"
 
     {% page %}
 
-    {% partial 'site/cta-banner' %}
+    {% partial 'site/cta-banner' ctaUrl=this.page.viewBag.ctaUrl ctaLabel=this.page.viewBag.ctaLabel %}
     {% partial 'site/footer' %}
 
     <!-- UI vanilla: sticky header, mobile menu, hero slider, accordion -->
