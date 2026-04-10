@@ -5,6 +5,8 @@ columns:
     key:
         label: key
         type: text
+        searchable: true
     content:
         label: content
         type: text
+        searchable: true

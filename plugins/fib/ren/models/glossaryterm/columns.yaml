@@ -5,9 +5,11 @@ columns:
     term:
         label: term
         type: text
+        searchable: true
     definition:
         label: definition
         type: text
+        searchable: true
     is_published:
         label: is_published
         type: text
